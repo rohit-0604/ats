@@ -1,6 +1,6 @@
 # Current state
 
-Status as of 2026-10-25; audit baseline 2026-10-22. This is the concise current summary.
+Status as of 2026-11-04; audit baseline 2026-10-22. This is the concise current summary.
 Verification counts below are recorded milestone evidence, **not new runs**.
 
 | Implemented offline milestone | Verified evidence | Boundary |
@@ -9,12 +9,21 @@ Verification counts below are recorded milestone evidence, **not new runs**.
 | M1 - authority-bound scenario plans | [78 passed, 30.575 s](M1_VERIFICATION.md) | Includes unchanged M0; immutable proposals, no plan/execution approval |
 | M2 - inert artifact packages/mappings | [116 passed, 66.165 s](M2_VERIFICATION.md) | Includes M0/M1 + 26 M2 acceptance families + 12 boundary regressions; closure unverified |
 | M2-R - durable plan/package review | [157 passed, 85.484 s](M2R_VERIFICATION.md) | Includes unchanged M0-M2 + 41 M2-R methods; explicit local review, no execution authority |
+| M3 - deterministic result reconciliation | [204 passed, 110.565 s](M3_VERIFICATION.md) | Includes unchanged prior 157 + 47 M3 methods; exact sets/retries/provenance, no trusted worker or execution authority |
 
 M0-M2 implementation checkpoint is `b94d76da1a09d6b3df220965c1c7f14884ca394c`.
 C20-C22 reviews/refactor are saved in local documentation checkpoint `569d839`.
-C23 approved [M2-R v1](M2R_DURABLE_REVIEW.md), now implemented and verified offline.
-The approved specification checkpoint is `2cd0537`; the reviewed implementation checkpoint
-saves this verified state. Inspect local Git for its exact hash. No push is authorized.
+C23 approved [M2-R v1](M2R_DURABLE_REVIEW.md), implemented at `e6259e3` and verified offline.
+Its specification checkpoint is `2cd0537`. C24 completed normal publication to intentionally
+public `rohit-0604/ats`, preserving the remote README change through a merge. Local/tracking
+and live main match `8a6c5ab674223b6eec72b94512611a420218122b` (2026-11-04 read-only check).
+C25 prepared the [M3 specification](M3_RESULT_RECONCILIATION.md); C26 approved its exact
+offline implementation after preflight, now verified. One reviewed local M3 checkpoint
+is authorized after safety review; inspect Git for its subject/hash before any retry.
+Stop after that checkpoint. No push or M4/M5 work. The
+[delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker) retains all 19 CAP
+owners, and the [working-product gate](ROADMAP.md#first-controlled-working-product-gate)
+prioritizes integration after M4/M5 with separately scoped UI/Lab/generation/OBS/EVAL work.
 
 The separate legacy Python/LangGraph CLI implements PDF/JSON extraction, discovery,
 authentication, inline TypeScript/Playwright execution and attempted repair. It does

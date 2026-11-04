@@ -13,6 +13,11 @@
    Verify compatibility and applicable ATS-FIT gates; do not replace checks with assumptions.
 5. Update only authoritative documents whose actual status, requirements or decisions
    changed. Link to existing obligations rather than copying the full CAP register.
+6. At every new milestone's specification and completion review, reconcile affected
+   capabilities against the [delivery tracker](docs/ROADMAP.md#persistent-capability-delivery-tracker).
+   Explicitly identify due, completed, blocked and deferred obligations. Any postponement
+   must have a documented reason and next review trigger. Never silently remove or
+   indefinitely defer a requirement.
 
 ## Independent engineering judgment
 
@@ -96,7 +101,7 @@
   substantive fixes must exercise the failure and intended behavior; do not weaken
   assertions or suppress errors to pass checks. Documentation-only edits need
   document/link validation, not browser or LLM execution.
-- The offline M0/M1/M2 suite exists; maintained legacy-runtime regression, lint/type
+- The offline M0-M3 suite exists; maintained legacy-runtime regression, lint/type
   and CI gates remain unverified. npm test is a scaffold failure. Do not invent gates.
 - Do not run existing generated specs against external sites by default. Even
   main.py --help imports configuration that can create directories; inspect effects.
@@ -110,16 +115,24 @@
 
 ## Current authorization boundary
 
-The latest request (C23, 2026-10-25) asks to move to implementation and commit/save
-progress. Reviewed local progress checkpoints are authorized; the C20-C22 documentation
-checkpoint is `569d839`. The user explicitly approved offline M2-R:
-[M2R-SPEC-2026-10-25-v1](docs/M2R_DURABLE_REVIEW.md), M2R-D01..08 and M2R-AC-01..30
-for offline implementation/tests and reviewed local commits. M2-R is now implemented
-and verified: 157 offline tests pass; see [verification](docs/M2R_VERIFICATION.md).
-Save only the reviewed M2-R implementation checkpoint, then stop. Preserve M0/M1/M2
-and legacy source. No agents, new dependencies, providers,
-auth/crawl, generated compilation/execution, M3/M4/M5, push, publication or deployment.
-Stop after verified M2-R completion and its reviewed local implementation checkpoint.
+The current request (C26, 2026-11-04) explicitly approved
+[M3-SPEC-2026-11-04-v1](docs/M3_RESULT_RECONCILIATION.md), M3-D01..10 and
+M3-AC-01..36 for offline implementation after contract preflight, plus persistent
+capability tracking and a controlled working-product delivery gate. Preflight passed;
+M3 is implemented/verified offline: **204 tests passed in 110.565 seconds, zero
+failures/errors/skips**, including all 157 unchanged prior tests. See
+[M3 verification](docs/M3_VERIFICATION.md). All 71 preexisting non-documentation files
+remain unchanged; existing authority contracts and legacy runtime are preserved.
+
+After verification/safety/inventory review, C26 authorizes one reviewed local M3 commit
+with subject `feat: implement offline M3 result reconciliation and delivery tracking`,
+parent `8a6c5ab674223b6eec72b94512611a420218122b`. If that checkpoint exists, this commit
+authorization is exhausted. Stop after verifying it. No agents, installs, providers,
+live auth/crawl, Playwright/generated execution/compilation, M4/M5 work, push, history
+rewrite, visibility change or deployment. C24's public `rohit-0604/ats` publication is
+completed history, not a new push permission. Legacy F01-F17 remain open; closure is
+unverified and execution denied. Next is a separately authorized M4 specification;
+parallel product workstreams also require their own scope.
 
 Authorization history remains in [DECISIONS](docs/DECISIONS.md#accepted-constraints);
 [older instructions](docs/history/CONTEXT_BEFORE_2026-10-25.md#agents-current-authorization-boundary)

@@ -242,6 +242,25 @@ and uncommitted. No live remote query, dependency install, application test exec
 provider/model invocation, generated compilation/execution or deployment was performed.
 Official documentation was accessed read-only; it does not qualify ATS adapters.
 
+## Offline M3 deterministic result reconciliation
+
+C26 approves [M3 v1](M3_RESULT_RECONCILIATION.md), an additive pure subsystem:
+[result_contracts](../app/result_contracts.py), [reconciliation](../app/core/result_reconciliation.py)
+and the pinned [Playwright JSON data reader](../app/core/playwright_results.py).
+`reconcile_results` accepts exact frozen baseline/plan/package bytes, an inert attempt
+binding, raw report bytes and bounded auxiliary JSON. It derives explicit expected
+test/config pairs, retains discrepancies/retries/unknowns, and separates completeness
+from raw pass fraction and structural candidate criterion rollups. No titles/code-text
+joins, authority-store access, evidence-path access, runner imports or execution occur.
+
+Evidence is synthetic or untrusted-import only; closure remains unverified, execution
+false and verified criterion support empty. No pytest/JUnit adapters or legacy graph
+integration exist. M4 must issue/fence attempts and reserve effects; M5 must qualify
+actual isolated collection/execution and authenticated evidence. See [M3 verification](M3_VERIFICATION.md)
+for actual offline results and limits; F05 and all legacy runtime findings remain open.
+The [working-product gate](ROADMAP.md#first-controlled-working-product-gate) coordinates
+these prerequisites with minimal UI, generation/POM, Lab, telemetry and evaluation work.
+
 ## Offline M2-R plan and whole-package review
 
 The explicitly approved [M2-R v1](M2R_DURABLE_REVIEW.md) is implemented and

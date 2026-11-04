@@ -34,6 +34,9 @@ These reflect explicit user direction, not approval of a new runtime architectur
 | C21 | APPROVED ARCHITECTURE ASSURANCE/DOCUMENTATION SCOPE ONLY 2026-10-25 | Consolidated Architecture Assurance and Extensibility Review: inspect current architecture/contracts/providers, consult official sources, preserve existing edits and update documentation only. [Architecture assurance](ARCHITECTURE.md#consolidated-assurance-review---2026-10-25) owns classification, compatibility, alternatives, coherence and ATS-FIT v1; CAP-REG v3 adds FRAMEWORK and MODEL interoperability acceptance. No source/contracts/tests/dependencies, agents, model invocation, auth/crawl, generated execution/compilation, M2-R implementation, commits, push, publication or deployment. Stop for review; no fresh milestone or commit permission. |
 | C22 | APPROVED DOCUMENTATION REFACTOR ONLY 2026-10-25 | User requested semantics-preserving documentation/context refactor and read-only inventory/link/identity/obligation verification. Preserve all prior uncommitted edits, exact contracts/results/acceptance/CAP/ADR/finding/security/product obligations and unchanged M2-R recommendation. [Index](README.md) defines three loading levels; [preserved context](history/CONTEXT_BEFORE_2026-10-25.md) retains superseded guidance and evidence. No product/source/test/dependency changes, agents, installs, models/providers, live auth/crawl, generated compilation/execution, architecture research, M2-R work, commits, push, publication or deployment. Stop after documentation refactor. |
 | C23 | APPROVED M2-R IMPLEMENTATION/LOCAL CHECKPOINTS 2026-10-25; VERIFIED OFFLINE | User said "lets move to implementation and also commiting and saving the progress". This authorizes reviewed local progress commits and expresses next-milestone implementation intent, superseding C22's no-commit/documentation-only stop. Completed reviews/refactor saved as `569d839`. No M2-R specification previously existed: [M2R-SPEC-2026-10-25-v1](M2R_DURABLE_REVIEW.md) now makes contracts, D01..08 and AC-01..30 reviewable. The user then explicitly approved v1, all eight decisions and 30 acceptance families for offline implementation/tests and reviewed local commits, satisfying the standing contract agreement rule. M2-R is now implemented and verified: 157 tests passed in 85.484 seconds, no failures/errors/skips; see M2R_VERIFICATION. Save the reviewed local implementation checkpoint, preserving M0-M2/legacy. No agents, dependencies, providers, auth/crawl, generated execution/compilation, M3/M4/M5, push, publication or deployment. |
+| C24 | COMPLETED PUBLICATION; historical scope | User requested publication checks then said "push it, i made it public" after public visibility, five unpublished ancestors and remote README divergence were disclosed. Both histories were preserved with README-only merge `8a6c5ab674223b6eec72b94512611a420218122b`; normal non-force push published all five local ancestors including M2-R `e6259e3`. Remote hash and clean 0/0 state were verified then and match the 2026-11-04 live read. Public visibility is intentional, not permission for future publication/history/visibility changes. |
+| C25 | APPROVED M3 SPECIFICATION/READ-ONLY INSPECTION ONLY 2026-11-04 | Prepare [M3-SPEC-2026-11-04-v1](M3_RESULT_RECONCILIATION.md): exact result accounting, framework compatibility, authority limits, offline acceptance and explicit implementation gate; selective source/official reference reads and bounded tracked/reachable-history safety inventory. M3-D01..10 and M3-AC-01..36 remain PROPOSED. Preserve all M0-M2-R contracts and unrelated edits. No application/test changes, agents, installs, providers, live auth/crawl, generated execution, M3 implementation, local commits, push, history rewriting, visibility change or deployment. Stop at M3 approval. |
+| C26 | APPROVED M3 OFFLINE IMPLEMENTATION/LOCAL CHECKPOINT AND DELIVERY TRACKING 2026-11-04 | User explicitly approved M3-SPEC-2026-11-04-v1, all ten decisions and 36 acceptance families subject to preflight. The frozen golden chain/revision/obligations preflight passed without existing contract changes. Implement only the additive offline modules/tests; preserve legacy and M0-M2-R. After full verification, safety/inventory review and accurate documentation, create one reviewed local M3 commit. Add persistent capability delivery tracking and standing milestone reconciliation, and prioritize the controlled working-product gate with M4/M5 security prerequisites and separately scoped parallel workstreams. No Playwright/generated execution, targets/auth/crawl, providers, installs, agents, push, deployment, history rewrite or starting M4/M5. See [M3 verification](M3_VERIFICATION.md); stop after the verified local checkpoint. |
 
 C11's local commit completed as `4a59405ef19f82fbee7c09e2edb3a28cfdf1fcee`.
 The intervening specification-only request did not reopen its Git authorization.
@@ -43,7 +46,7 @@ change independently; do not infer permission to push from tracking configuratio
 
 ## Foundational ADR register and implementation status
 
-**The six full ADRs remain PROPOSED. Only the exact M0, M1 and M2 milestone scopes are approved and implemented offline.**
+**The six full ADRs remain PROPOSED. Only the exact M0, M1, M2, M2-R and M3 milestone scopes are approved and implemented offline.**
 Provisional acceptance of a direction is not acceptance of every schema, security
 assumption, migration or milestone. The ADRs are self-contained proposals; the
 [review index](adr/README.md) preserves criticism of earlier recommendations.
@@ -59,6 +62,9 @@ assumption, migration or milestone. The ADRs are self-contained proposals; the
 | [M0: Versioned Baselines and Review Records](M0_VERSIONED_BASELINES.md) | APPROVED AND IMPLEMENTED offline | Narrow subset of ADR-01/06; 33 acceptance cases plus 15 focused regressions pass; no runtime integration. |
 | [Post-M0 foundation sequence](POST_M0_FOUNDATIONS.md) | PROPOSED | Refines follow-up ordering: M1 authority/scenario plans, M2 bundles/review, M3 results and M4 lifecycle/effects, M5 worker readiness; no live execution authorization. |
 | [M1: Authority-bound scenario plans](M1_AUTHORITY_BOUND_PLANS.md) | APPROVED AND IMPLEMENTED offline | M1-SPEC-2026-10-25-v2; all 30 acceptance families and 48 unchanged M0 tests pass; read-only M0 consumer, no new authority store or runtime integration. See M1_VERIFICATION. |
+| [M2: immutable artifact packages](M2_ARTIFACT_PACKAGES.md) | APPROVED AND IMPLEMENTED offline | Exact inert byte/mapping subset; [116-test verification](M2_VERIFICATION.md), no execution authority. |
+| [M2-R: durable plan/package review](M2R_DURABLE_REVIEW.md) | APPROVED AND IMPLEMENTED offline | Exact C23 review/custody subset; [157-test verification](M2R_VERIFICATION.md), no dispatch authority. |
+| [M3: deterministic result reconciliation](M3_RESULT_RECONCILIATION.md) | APPROVED AND IMPLEMENTED offline | Exact C26 data-only subset; [204 tests passed in 110.565 s](M3_VERIFICATION.md), no worker/provenance trust upgrade or runtime integration. |
 | [Capability requirements register](CAPABILITY_REQUIREMENTS.md) | USER-REQUESTED REQUIREMENTS RECORDED; delivery deferred | CAP-REG-2026-10-25-v1 owns cross-cutting required behavior, current evidence and future acceptance; not approval of delivery implementations. |
 | [Broader roadmap](ROADMAP.md) | PROPOSED | Retains D04-D07 and product/UI/lab/observability/evaluation/security/deployment work. |
 
@@ -83,6 +89,10 @@ and uncertain post-commit acknowledgment is reconciled by the original request I
 
 M2-R completion under C23 covers only its exact local review/custody subset of ADR-03/06.
 See [verification](M2R_VERIFICATION.md); the full ADRs and later runtime work remain proposed.
+The [M3 specification](M3_RESULT_RECONCILIATION.md) originated under C25; C26 explicitly
+approved its exact M3-D01..10 and AC-01..36 for offline implementation after preflight.
+[M3 verification](M3_VERIFICATION.md) owns actual results and limitations. Broader CAP/ADR
+statuses and M0-M2-R obligations remain unchanged; M3 is not runtime execution authority.
 
 ## Recommendations awaiting an implementation decision
 
@@ -151,9 +161,10 @@ decisions remain at their delivery gates; Git publication needs separate approva
   review specification was authorized by C18; C19 subsequently approved the exact M2 v2 package slice, now implemented/verified. M2-R v1 is explicitly approved under C23 for bounded offline implementation. Later lifecycle,
   artifacts, eligibility, results and worker controls remain separately scoped.
   M0 approval does not authorize them or close any existing runtime finding.
-- Git destination is resolved for the private initial snapshot (`rohit-0604/ats`).
-  Prior upstream history remains unknown; public release/licensing and additional
-  publication require their own scope. Git approval is not feature approval.
+- Git destination is resolved: the initial private `rohit-0604/ats` is now intentionally
+  public; C24 records the approved normal publication. Prior upstream provenance and
+  licensing remain unresolved; additional publication needs its own scope. Git approval
+  is not feature approval.
 - Which requirement types belong in the first product scope? How are unsupported,
   ambiguous, and inferred requirements represented and approved?
 - Who may approve changed expected behavior? What evidence distinguishes a test

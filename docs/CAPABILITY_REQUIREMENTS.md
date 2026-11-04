@@ -1,5 +1,12 @@
 # ATS capability requirements register
 
+M3 delivery update, 2026-11-04 (C26): the approved offline
+[M3 subsystem](M3_VERIFICATION.md) adds exact result reconciliation; it does not integrate
+the legacy runtime or establish trusted execution, model quality or business-criterion
+satisfaction. [Persistent delivery tracking](ROADMAP.md#persistent-capability-delivery-tracker)
+now records minimum/mature increments, evidence, dependencies, gates and deferral triggers
+for every CAP. CAP-REG v3, all CAP/acceptance IDs and obligations below are unchanged.
+
 C23 implementation status, 2026-10-25: [M2-R verification](M2R_VERIFICATION.md)
 records 157 passing offline tests (116 unchanged M0-M2 plus 41 M2-R methods). Exact
 local plan/package custody, separate durable decisions and fresh effective review now

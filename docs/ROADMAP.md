@@ -6,7 +6,10 @@ own cross-cutting obligations, [CURRENT_STATE](CURRENT_STATE.md) owns current ve
 status and [DECISIONS](DECISIONS.md) owns choices/authorization. No workstream or vendor
 is approved merely by being listed. M0/M1/M2 and the M2-R review subsystem are complete
 offline; see [M2-R verification](M2R_VERIFICATION.md).
-The next proposed boundary is M3 reconciliation specification, requiring a new scoped request.
+The [M3 reconciliation specification](M3_RESULT_RECONCILIATION.md), revision
+M3-SPEC-2026-11-04-v1, was approved under C26 and implemented offline;
+[204 tests passed](M3_VERIFICATION.md). Actual product integration remains the next
+delivery priority after the M4/M5 prerequisites; no runtime execution is authorized.
 
 Load the relevant section through the [documentation index](README.md#level-2---task-specific-authorities).
 The [prior preamble](history/CONTEXT_BEFORE_2026-10-25.md#roadmap-product-and-engineering-roadmap)
@@ -450,6 +453,78 @@ authorization/isolation, crash/cancellation/replay and data-lifecycle requiremen
 CAP-EXT supplies versioned adapter compatibility only as real integrations are scoped.
 These entries neither create additional frameworks nor move future work into M1.
 
+## Persistent capability delivery tracker
+
+This is the delivery/status view of [CAP-REG v3](CAPABILITY_REQUIREMENTS.md), not a
+second requirements register. **Every recorded CAP remains required.** The minimum
+and mature behaviors below are different delivery increments, not substitutes for the
+full acceptance obligations. M3 establishes offline reconciliation only; no product
+integration, framework, provider, UI, lab or deployment capability is thereby qualified.
+
+Delivery classes: **1 REQUIRED FOR FIRST WORKING SLICE**; **2 REQUIRED BEFORE INITIAL
+PRODUCT RELEASE**; **3 PLANNED PRODUCT EXPANSION** (still required); **4 EXPERIMENTAL /
+CONDITIONAL** (implementation approaches only, never an automatic downgrade of a CAP).
+Numbers in the gate column schedule increments. Each specification and completion review
+must mark affected obligations due/completed/blocked/deferred against this table, with
+evidence, reason and next review trigger. The named milestone/workstream owns that review.
+
+| Stable CAP ID | Minimum usable product behavior | Intended mature capability | Current evidence-backed status | Dependencies | Earliest delivery/review gate | Acceptance / verification | Deferral reason and next trigger |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [CAP-MODEL](CAPABILITY_REQUIREMENTS.md#cap-model---adaptive-model-selection-and-routing) | Explicit qualified model/provider, bounded attempts and failure/unknown-usage reporting | Task-aware adaptive routing; managed/local/self-hosted/hosted open-weight interoperability with deployment/model identity | Legacy tier/fallback exists; adaptive/interop quality unverified | M4; EXT/OBS/EVAL/DATA | 1 qualified generation path; 3 adaptive/interop expansion | CAP-MODEL.A1..A5 | Live qualification needs approved data/budgets; review catalog/adapters at M4 spec and policy at EVAL gate. Learned selectors/gateways are class 4 alternatives only. |
+| [CAP-FRAMEWORK](CAPABILITY_REQUIREMENTS.md#cap-framework---versioned-automation-profiles-and-multi-language-generation) | One pinned TS/Playwright Test profile preserves ATS IDs and evidence | All four required language/library/runner combinations, with versioned qualification | Legacy TS execution unsafe; M3 only data reader/common vocabulary; pytest/JUnit adapters absent | M3/M4/M5; EXT/POM/EVAL | 1 TS profile; 3 remaining required profiles | CAP-FRAMEWORK.A1..A4; M3-AC-14..17/29..32 | Extra runners need separate qualified adapters, not universal IR; review at M5 profile gate, then each FRAMEWORK increment. |
+| [CAP-DIAG](CAPABILITY_REQUIREMENTS.md#cap-diag---evidence-driven-failure-intelligence) | Exact failure/evidence references, infrastructure distinction and honest abstention | Evidence-based diagnosis and reviewed safe repair retaining genuine defects and oracle fidelity | Legacy heuristics/repair unsafe; M3 accounting is not causal diagnosis | M3/M5; LAB/EVAL; ADR-05 | 1 actionable evidence; 2 diagnosis/repair acceptance | CAP-DIAG.A1..A2; F01/F05 | Causal/repair claims need controlled defect evidence; review after first LAB executions and before release. |
+| [CAP-OBS](CAPABILITY_REQUIREMENTS.md#cap-obs---observability-and-telemetry) | Inspect every stage/attempt/retry and original evidence; redact sensitive data | Complete versioned model/tool/worker telemetry, known/unknown tokens/cost, retention/access and export | Legacy JSONL/dashboard partial; M3 result correlations offline only | M4/M5; DATA | 1 minimal trajectory; 2 full operational coverage | CAP-OBS.A1..A3 | Shared effect/event IDs precede integration; review schema at M4, collection gaps at working slice. External backend choice is class 4, not a prerequisite. |
+| [CAP-EVAL](CAPABILITY_REQUIREMENTS.md#cap-eval---model-agent-and-system-evaluations) | Owned good/defective smoke fixtures and explicit validity/unknown outcomes | Held-out model/agent/system evaluation, causal/repair quality, cost/latency and uncertainty | Offline contracts verified; no measured model quality or maintained runtime corpus | LAB/M5; MODEL/OBS | 1 reference fixtures; 2 release thresholds/corpus | CAP-EVAL.A1..A3; FIT-09/10 | Live quality proof requires controlled runs; review labels/thresholds before working-slice trial and before any promotion/release claim. |
+| [CAP-MANUAL](CAPABILITY_REQUIREMENTS.md#cap-manual---manual-cases-incremental-design-and-selective-automation) | Human-reviewed scenario foundations; separately usable manual design/review/export | Full manual case/campaign lifecycle, import/augmentation, selected automation and incremental impact | M0/M1 reviews/plans reusable; independent manual-case/selection authority absent | M0/M1; new MANUAL/selection contracts; M3/M4 for automation | 1 scenario review; 2 manual lifecycle/selective automation; 3 richer impact | CAP-MANUAL.A1..A3 | Do not relabel M1 as manual-case support. Review standalone MANUAL scope alongside product integration; selection needs versioned denominator compatibility. |
+| [CAP-AUTHENV](CAPABILITY_REQUIREMENTS.md#cap-authenv---authentication-aware-discovery-and-environment-identity) | Explicit owned-lab guest environment/target identity; no forced auth | Qualified auth/environment/role/tenant/session profiles and authorized human challenge handling | Legacy auth plumbing mismatches execution; profile authority unverified | M4/M5; EXEC/DATA/RECOVERY | 1 guest lab profile; 2 declared initial auth modes; 3 additional required profiles | CAP-AUTHENV.A1..A4 | Real identities/secrets need isolated policy; review supported modes at M4/M5 and each initial-release journey. No bypass requirement. |
+| [CAP-HITL](CAPABILITY_REQUIREMENTS.md#cap-hitl---professional-workflow-ux-and-human-review) | Usable import/scenario/package reviews plus evidence explorer through authoritative services | Professional accessible UI, durable stage/log/repair comparison and honest permission states | M0/M2-R offline CLI reviews verified; integrated minimal UI/professional UX absent | M0-M4 services; M5 evidence; DATA | 1 minimal operator flow; 2 professional UI/usability | CAP-HITL.A1..A3; FIT-14 | Synthetic UI/service design can run in parallel under separate approval; review minimal UI at product-integration spec and accessibility before release. |
+| [CAP-PORT](CAPABILITY_REQUIREMENTS.md#cap-port---cloud-and-infrastructure-portability) | Reproducible named supported local deployment with explicit restrictions | At least two tested profiles with identity-preserving migration/rollback and cloud boundaries | Windows offline evidence only; clean-install/cloud portability unverified | M5; EXT/DATA/RECOVERY/EXEC | 1 named local profile; 2 claimed release profile; 3 required second-profile portability | CAP-PORT.A1..A2; FIT-04/12 | One local pilot first; review at first deployment/PORT spec. Full portability remains due for two-profile delivery, never claim it from a single host. |
+| [CAP-LAB](CAPABILITY_REQUIREMENTS.md#cap-lab---controlled-test-lab) | Owned reproducible good build and known defective variant with independent ground truth | Versioned seeded defects, realistic auth/roles and held-out evaluation/reset controls | No verified owned executable lab/ground truth; synthetic contracts are not the Lab | Lab fixtures can precede M5; actual ATS execution waits M4/M5 | 1 controlled lab; 2 release reference corpus | CAP-LAB.A1..A2 | Ground-truth design can run in parallel under separate scope; review/reset/ownership before first authorized generated run. |
+| [CAP-SHOWCASE](CAPABILITY_REQUIREMENTS.md#cap-showcase---public-ats-showcase) | SC-01 static case study and sanitized evidence explorer, clearly labeled | Maintainable public evidence of actual capabilities and measured limitations | Public repository exists; SC-01 not built or published | DATA; honest recorded/synthetic evidence; separate publication approval | 2 showcase deliverable; preparation can precede product runtime | CAP-SHOWCASE.A1..A2; SC-AC-01..06 | Public Git is not showcase completion. Review SC-01 prep after M3/working-slice evidence; publication remains a distinct gate. |
+| [CAP-EFFICIENCY](CAPABILITY_REQUIREMENTS.md#cap-efficiency---context-and-execution-efficiency) | Finite budgets, explicit scope and traceable known/unknown usage | Measured context/token/latency/cache/retrieval savings without lost assertions or defect sensitivity | Context docs improved; runtime efficiency/limits unverified | M4; OBS/EVAL; WORKFLOW/DATA | 1 enforced bounds; 3 measured optimization; 4 speculative methods | CAP-EFFICIENCY.A1..A3 | No optimization blocks the working slice without a real budget/correctness risk; review usage at M4 and measured bottlenecks after first trials. |
+| [CAP-WORKFLOW](CAPABILITY_REQUIREMENTS.md#cap-workflow---capability-driven-testing-workflows) | Integrated black-box import/review/design/generate/review/execute/results, explicit requested stop modes | Required source-aware/API/incremental workflows with independent capability/permission checks | Foundations offline; legacy graph not integrated and unsafe | M0-M5; MANUAL/AUTHENV/EXT | 1 controlled black-box flow; 3 source-aware expansion | CAP-WORKFLOW.A1..A3 | Source-aware integration is deferred, not removed; review at working-product integration spec and next WORKFLOW increment. Unrequested effects remain forbidden. |
+| [CAP-EXT](CAPABILITY_REQUIREMENTS.md#cap-ext---plug-and-play-extensibility) | Small qualified boundaries for provider/generation/result/worker integrations | Versioned compatible adapters and unsupported-capability rejection | Domain seams exist; general safe extension acceptance incomplete | Each real integration; M4/M5; FRAMEWORK/MODEL | 1 scoped seams; 2 compatibility evidence; 3 added adapters | CAP-EXT.A1..A2 | Avoid speculative plugin platforms; review contracts whenever adding an adapter/profile and before release. Dynamic plugins remain class 4 pending need. |
+| [CAP-DATA](CAPABILITY_REQUIREMENTS.md#cap-data---data-lifecycle-and-project-governance) | Private project evidence, secret references/redaction and explicit disclosure permissions | Retention/deletion/restore/migration/access governance across all data classes | M0/M2-R bounded local custody; full retention/access/backup policy absent | M4/M5; OBS/PORT/SHOWCASE | 1 disclosure/security; 2 retention/operations; 3 multi-user governance | CAP-DATA.A1..A2 | Hosted access/export cannot precede policy; review at M4/M5 and before product release. Destructive purge needs its own compatibility/authorization decision. |
+| [CAP-COVERAGE](CAPABILITY_REQUIREMENTS.md#cap-coverage---test-design-methods-and-truthful-coverage) | Exact expected/reported/decisive sets and visible unsupported/missing evidence | Reviewed finite design obligations and defensible manual/automated/criterion/defect measures | M1/M2 structural mapping; M3 offline accounting; legacy metrics still defective | M3; MANUAL/EVAL/LAB; reviewed coverage policy | 1 truthful accounting; 2 evidence/coverage policy; 3 richer methods | CAP-COVERAGE.A1..A3; M3-AC-05/06/27/28 | Passing tests cannot prove business criteria. Review denominators at every selection/framework change and evidence policy before release claims. |
+| [CAP-POM](CAPABILITY_REQUIREMENTS.md#cap-pom---maintainable-playwright-artifacts) | Candidate generation consumes reviewed scenarios and emits immutable reviewable packages | Small typed POM/components/fixtures with explicit criterion assertions and maintainable shared locators | Legacy inline generator; package contracts exist; POM/integrated generation absent | M1/M2/M2-R; M4 budgets/provider policy; M5 static/closure checks | 1 generation/package integration; 2 maintainable POM qualification | CAP-POM.A1..A2 | Design/inert fixture work may run in parallel; executable validation awaits isolation. Review at generation-integration spec and M5 profile gate. |
+| [CAP-EXEC](CAPABILITY_REQUIREMENTS.md#cap-exec---execution-authorization-and-isolation) | Revision/target-bound authorized isolated Playwright execution against owned Lab | Tested profile-specific filesystem/network/process/secret/resource and cancellation controls | Execution remains denied; legacy host runner unsafe | M2/M2-R/M3/M4/M5; AUTHENV/DATA | 1 mandatory execution gate; 2 operational qualification | CAP-EXEC.A1..A2; ADR-04; FIT-06/08 | Real security prerequisite, not hypothetical architecture work; review at M4 admission and M5 worker qualification before any generated run. |
+| [CAP-RECOVERY](CAPABILITY_REQUIREMENTS.md#cap-recovery---durable-effects-and-operational-recovery) | Durable attempt/effect reservations, uncertain outcomes and safe cancellation/replay | Tested crash/restore/lease/cancellation operations without exactly-once target promises | M0/M2-R review recovery verified; runtime effects unverified | M4 ledger/admission; M5 worker; DATA/OBS | 1 bounded effects/recovery; 2 operational drills | CAP-RECOVERY.A1..A2; ADR-06; FIT-11 | M3 only reconciles supplied attempt IDs. Review reservation/crash matrix at M4 spec and actual cancellation before first controlled run. |
+
+### First controlled working-product gate
+
+After M3, the next bounded milestone is **M4 specification**, then approved offline
+lifecycle/admission/reservation implementation. M5 must qualify isolated materialization,
+closure/collection, pinned runner evidence and denied-effect/cancellation behavior.
+No M3 completion or roadmap row authorizes either milestone or generated execution.
+
+The first integrated acceptance journey must demonstrate requirements import and human
+review -> reviewed scenario design -> candidate generation and immutable package ->
+whole-package review -> separately authorized isolated Playwright execution against an
+owned Lab -> reconciled evidence and actionable results. Preserve the same exact identity/
+review chain through every stage. Denied/stale review, missing evidence, ordinary failure,
+infrastructure failure, interruption and a seeded defect must be inspectable outcomes.
+This gate is **NOT DELIVERED** by offline contracts alone.
+
+Minimal UI/service orchestration, Lab/reference fixtures, generation/POM integration,
+OBS event/usage records and EVAL datasets are parallel workstreams where dependencies
+allow, each needing its own scoped approval. Design and inert fixtures can progress
+before M5; provider calls, code collection/builds and generated execution require the
+appropriate data/budget/isolation/target permissions. Reuse foundations instead of a
+new orchestration architecture. Due now: M3 offline proof and this tracker reconciliation.
+Blocked: runtime execution by M4/M5. Deferred: all parallel implementations pending
+scope agreement; next review is the M4 specification and working-slice integration plan.
+
+### Initial product release gate
+
+The working slice is an owned controlled demonstration, not a general production claim.
+Before initial release, review every class 2 increment above, named supported profiles,
+independent code/security review, reproducible install, retained-defect/false-alarm
+evidence, professional review/result UX, finite budgets and data/recovery operations.
+Resolve actual correctness/security/compatibility gaps; do not add speculative frameworks
+or optimize hypothetical bottlenecks as release blockers. Class 3 requirements remain
+scheduled obligations with the listed next triggers. Changing a committed release scope
+requires a recorded decision, never silently relabeling a required capability optional.
+
 ## Dependency-aware delivery order
 
 Every stage below requires its own scoped approval. These are proposed milestones,
@@ -461,7 +536,7 @@ not dates, delivery commitments or passing gates.
 | M1 - COMPLETE offline | [Authority-bound scenario plans](M1_AUTHORITY_BOUND_PLANS.md): read-only M0 adapter, stable scenarios and complete criterion disposition | All 30 M1 cases and 48 unchanged M0 tests passed; see M1_VERIFICATION; no plan/code/execution authority granted |
 | M2 - COMPLETE offline | [Immutable artifact packages and mappings](M2_ARTIFACT_PACKAGES.md), M2-SPEC-2026-10-25-v2; non-authorizing assessment | [M2 verification](M2_VERIFICATION.md): M2-AC-01..26 plus 12 boundary regressions and all 78 unchanged M0/M1 tests pass; closure unverified and execution always denied |
 | M2-R - COMPLETE offline | [Approved v1](M2R_DURABLE_REVIEW.md): durable plan/whole-package review, implemented under C23 | [157 passing offline tests](M2R_VERIFICATION.md), including 41 M2-R methods; exact custody, separate reviews, stale-parent denial, idempotency/crash/fresh observations; execution remains denied |
-| M3 - PROPOSED boundary | Complete offline result reconciliation, after M2 | Nested/retry/unknown/missing/duplicate/runner-error fixtures; exact planned set and truthful criterion accounting |
+| M3 - COMPLETE offline | [Approved M3 v1](M3_RESULT_RECONCILIATION.md): pure exact-pair reconciliation, pinned existing Playwright JSON reader, provenance and truthful denominators | [204 tests passed](M3_VERIFICATION.md), including all 36 M3 acceptance families and unchanged prior 157; synthetic/untrusted evidence only, no execution or pytest/JUnit adapters |
 | M4 - PROPOSED boundary | Deterministic lifecycle, finite budgets and durable effect reservations, using M2 identities, M2-R reviews and agreed M3 result vocabulary | Fake-dispatch transition/mode/budget tests; duplicate/crash/cancellation/uncertain-effect recovery; no actual runtime dispatch |
 | M5 - PROPOSED boundary | Worker isolation, actual closure/discovery/materialization validation and combined execution-readiness review | Independent secret/filesystem/egress/process denials, trusted evidence, crash/cancellation/cleanup and owned lab fixtures; separate execution approval |
 | MANUAL - DEFERRED independent specification | Criterion-linked case design/review/import/export, then manual evidence | CAP-MANUAL.A1..A3 and workflow A-F fixtures; usable design-only stop without authentication/worker dependency |
