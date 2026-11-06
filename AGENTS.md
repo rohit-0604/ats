@@ -101,7 +101,7 @@
   substantive fixes must exercise the failure and intended behavior; do not weaken
   assertions or suppress errors to pass checks. Documentation-only edits need
   document/link validation, not browser or LLM execution.
-- The offline M0-M3 suite exists; maintained legacy-runtime regression, lint/type
+- The offline M0-M4 suite exists; maintained legacy-runtime regression, lint/type
   and CI gates remain unverified. npm test is a scaffold failure. Do not invent gates.
 - Do not run existing generated specs against external sites by default. Even
   main.py --help imports configuration that can create directories; inspect effects.
@@ -115,24 +115,27 @@
 
 ## Current authorization boundary
 
-The current request (C26, 2026-11-04) explicitly approved
-[M3-SPEC-2026-11-04-v1](docs/M3_RESULT_RECONCILIATION.md), M3-D01..10 and
-M3-AC-01..36 for offline implementation after contract preflight, plus persistent
-capability tracking and a controlled working-product delivery gate. Preflight passed;
-M3 is implemented/verified offline: **204 tests passed in 110.565 seconds, zero
-failures/errors/skips**, including all 157 unchanged prior tests. See
-[M3 verification](docs/M3_VERIFICATION.md). All 71 preexisting non-documentation files
-remain unchanged; existing authority contracts and legacy runtime are preserved.
+The current request (C29, 2026-11-06) explicitly approves
+[M4-SPEC-2026-11-06-v1](docs/M4_LIFECYCLE_RESERVATIONS.md), M4-D01..12 and
+M4-AC-01..40 for bounded offline implementation/testing after the mandatory real-process
+authority-guard proof. That proof passed before substantive implementation. M4 is
+implemented offline; [verification](docs/M4_VERIFICATION.md) owns exact commands/results,
+corrections and limits. Preserve all M0-M3 contracts and the legacy runtime.
 
-After verification/safety/inventory review, C26 authorizes one reviewed local M3 commit
-with subject `feat: implement offline M3 result reconciliation and delivery tracking`,
-parent `8a6c5ab674223b6eec72b94512611a420218122b`. If that checkpoint exists, this commit
-authorization is exhausted. Stop after verifying it. No agents, installs, providers,
-live auth/crawl, Playwright/generated execution/compilation, M4/M5 work, push, history
-rewrite, visibility change or deployment. C24's public `rohit-0604/ats` publication is
-completed history, not a new push permission. Legacy F01-F17 remain open; closure is
-unverified and execution denied. Next is a separately authorized M4 specification;
-parallel product workstreams also require their own scope.
+After full verification, documentation, staged inventory and sensitive-content review,
+C29 authorizes **one reviewed local checkpoint**, subject
+`feat: implement offline M4 lifecycle and durable reservations`, parent
+`bf0011ac9587fedb82f8df214206a76e84c4f3cf`. If it exists, this commit authorization is
+exhausted. Stop after verifying its hash and Git status. No agents, installs,
+providers, targets/auth/crawl, real/generated execution, legacy integration, UI/cloud,
+M5 work, push, history/visibility change or deployment. All M4 effects are synthetic,
+execution_authorized remains false, and F01-F17 remain open.
+
+M5 specification is the next separately requested milestone: isolated worker,
+closure/materialization/collection, authenticated bounded evidence and actual cancellation
+qualification. Separately scoped Lab/UI/generation-POM/OBS/EVAL workstreams remain
+required; none is implemented or automatically authorized by M4. C27's publication
+of the M3 commit to public rohit-0604/ats is completed history, not new push permission.
 
 Authorization history remains in [DECISIONS](docs/DECISIONS.md#accepted-constraints);
 [older instructions](docs/history/CONTEXT_BEFORE_2026-10-25.md#agents-current-authorization-boundary)

@@ -1,5 +1,12 @@
 # ATS capability requirements register
 
+M4 delivery update, 2026-11-06 (C29): [offline verification](M4_VERIFICATION.md)
+adds guarded admission, issued synthetic attempts, finite budget holds, durable events
+and fake-only recovery/cancellation. This is scoped foundation evidence for
+EXEC/RECOVERY/EFFICIENCY/OBS/HITL/WORKFLOW; no entire CAP, real execution, professional
+UI, model quality or operational portability is qualified. All v3 requirement and
+acceptance text/IDs below remain unchanged; the roadmap retains due/blocked/deferred gates.
+
 M3 delivery update, 2026-11-04 (C26): the approved offline
 [M3 subsystem](M3_VERIFICATION.md) adds exact result reconciliation; it does not integrate
 the legacy runtime or establish trusted execution, model quality or business-criterion

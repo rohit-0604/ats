@@ -242,6 +242,29 @@ and uncommitted. No live remote query, dependency install, application test exec
 provider/model invocation, generated compilation/execution or deployment was performed.
 Official documentation was accessed read-only; it does not qualify ATS adapters.
 
+## Offline M4 lifecycle, admission and reservations
+
+C29 approved [M4 v1](M4_LIFECYCLE_RESERVATIONS.md), implemented as additive
+[contracts](../app/lifecycle_contracts.py), [pure policy](../app/core/lifecycle_policy.py),
+[ledger](../app/core/lifecycle_store.py) and [service](../app/core/lifecycle_service.py).
+A real-process feasibility gate preceded application code. Read-only rollback transactions
+hold M0 then M2-R authority stable through the operational launch-commit T; public
+observations precede the ledger write. After T, revocation/cancellation can race an
+in-flight launch; no instantaneous revocation or exactly-once external effect is claimed.
+
+One per-project identified SQLite store owns atomic commands/state/events, immutable
+issuance, finite run/project reservations, conservative unknown holds, fencing and
+explicit recovery. Only a static in-process synthetic dispatcher exists. Checkpoints
+carry references; replay reloads the ledger and never redispatches uncertain work.
+M3 remains unchanged; the ledger retains text-free result summaries and exact original
+digests, with full source/result bytes caller-owned. See [M4 verification](M4_VERIFICATION.md)
+for real process/journal/crash/LangGraph evidence and local bounds/limitations.
+
+Execution remains false; no authority store, legacy graph/runner, model provider or
+worker adapter was changed. M5 still must qualify closure/materialization/collection,
+isolation, trusted evidence and actual cancellation before any separately authorized
+owned-Lab generated execution. Full ADRs/F01-F17 and product gates retain their statuses.
+
 ## Offline M3 deterministic result reconciliation
 
 C26 approves [M3 v1](M3_RESULT_RECONCILIATION.md), an additive pure subsystem:

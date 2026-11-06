@@ -2,43 +2,39 @@
 
 ## Current scope and stop point
 
-C26 approved [M3 v1](M3_RESULT_RECONCILIATION.md), its ten decisions and 36 acceptance
-families after compatibility preflight. **M3 is implemented and verified offline:
-204 tests passed in 110.565 seconds, zero failures/errors/skips**, including 157
-unchanged prior tests and 47 M3 methods. Read [M3 verification](M3_VERIFICATION.md)
-for actual interfaces, defects corrected, limits and scoped capability/fitness evidence.
-All 71 prior non-documentation files remain unchanged; M0-M2-R authority and legacy
-runtime preserved. Closure remains unverified, execution false and F01-F17 open.
+C29 approved [M4 v1](M4_LIFECYCLE_RESERVATIONS.md), all 12 decisions and 40 acceptance
+families, the real-process feasibility gate, bounded offline implementation and one
+reviewed local checkpoint. M4 is implemented offline; [M4 verification](M4_VERIFICATION.md)
+owns exact results, corrections, limits and acceptance/CAP trace. M0-M3 source/contracts
+and legacy runtime remain unchanged. All execution is denied; fake receipts are synthetic.
 
-Starting main/tracking ref was `8a6c5ab674223b6eec72b94512611a420218122b`; seven existing
-specification/handoff documentation edits were preserved. C26 permits one reviewed local
-checkpoint after verification, subject `feat: implement offline M3 result reconciliation
-and delivery tracking`, with that parent. Verify Git before retrying any interrupted
-commit; if this checkpoint exists, authorization is exhausted. Stop after its verification.
-Public `rohit-0604/ats` is intentional. No push, agents, installs, providers, live auth/crawl,
-Playwright/generated execution, M4/M5 implementation, history/visibility change or deploy.
+Starting main/tracking ref was `bf0011ac9587fedb82f8df214206a76e84c4f3cf`.
+The seven existing M4 specification/handoff documentation changes were preserved.
+After final verification/staged safety review, create only the authorized local checkpoint,
+subject `feat: implement offline M4 lifecycle and durable reservations`, with that parent.
+Verify Git before retrying an interrupted commit; if this checkpoint exists, permission
+is exhausted. Stop after commit/hash/working-tree verification. No push, agents, installs,
+providers, targets/auth/crawl, generated execution, M5, UI/cloud integration or deployment.
 
 ## Next action
 
-After the checkpoint, the exact next milestone is a separately authorized **M4
-specification**: deterministic lifecycle, issued/fenced attempts, admission/budgets,
-durable effect reservations and recovery with fakes. M5 isolation/trusted worker evidence
-still precedes any generated execution. No automatic legacy integration or next milestone.
+After the checkpoint, the exact next milestone is a **separately requested M5
+specification**: worker isolation, actual closure/materialization/collection qualification,
+profile/environment enforcement, trusted receipt/evidence chain and process cancellation/
+cleanup. M4's launch intent, unknown holds and local single-user contexts are not real
+execution permission. Do not connect the unsafe host runner or auto-resume old checkpoints.
 
-At this completion review: **due/completed** M3 offline acceptance and persistent tracker;
-**blocked** controlled execution by M4/M5; **deferred** UI, Lab, generation/POM, telemetry,
-evaluations and remaining expansions pending separate scope. Each retains its reason
-and next trigger in the [delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker).
-The [working-product gate](ROADMAP.md#first-controlled-working-product-gate) connects
-import/review -> scenarios -> generation/package review -> authorized owned-Lab isolated
-execution -> reconciled actionable evidence. Parallel workstreams may design inert
-fixtures/services alongside foundations only after their own approvals; never drop
-their requirements or make speculative improvements barriers to an owned working slice.
+At this completion review: **due/completed offline** lifecycle/admission, reservations,
+finite usage, durable events, truthful backend review/cancel states and fixed stops;
+**blocked** real execution/trusted worker evidence by M5 and explicit target permission;
+**deferred** separately scoped owned Lab, minimal professional UI/HITL, generation/POM,
+basic OBS and EVAL fixtures, with review at M5 specification and working-slice integration.
+All 19 capabilities and remaining expansion/release obligations remain in the
+[tracker](ROADMAP.md#persistent-capability-delivery-tracker). The
+[working-product gate](ROADMAP.md#first-controlled-working-product-gate) still requires
+requirements import/review -> scenarios -> immutable generated package/review -> owned-Lab
+isolated execution -> trustworthy reconciled evidence and actionable results.
 Use the [index](README.md) and [current status](CURRENT_STATE.md) for selective loading.
-
-Completion document checks: 34 Markdown files, 770 local links and 342 anchors passed;
-all 19 CAP owners tracked, original CAP/acceptance text and IDs retained. The checkpoint
-inventory is 16 paths: ten documentation files and six new source/test/fixture files.
 
 <a id="next-bounded-specification---unchanged-recommendation"></a>
 ## Completed M2-R specification scope
