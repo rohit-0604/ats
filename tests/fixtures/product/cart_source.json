@@ -1,0 +1,27 @@
+{
+  "use_case": "shop-cart-v1",
+  "ownership": "Synthetic proposed owned Lab; no target configured",
+  "currency": "USD",
+  "unit_price_cents": 1999,
+  "minimum_quantity": 1,
+  "maximum_quantity": 5,
+  "requirement": "A guest can update the cart quantity without changing the unit price.",
+  "criteria": [
+    {
+      "key": "valid-quantity",
+      "preconditions": [
+        "One SKU costs 1999 US cents; cart quantity is 1."
+      ],
+      "action": "Set a valid integer quantity from 1 through 5.",
+      "expected_outcome": "The subtotal equals quantity multiplied by 1999 US cents; quantity 2 totals 3998."
+    },
+    {
+      "key": "invalid-quantity",
+      "preconditions": [
+        "The last valid cart quantity is 2 and subtotal is 3998 US cents."
+      ],
+      "action": "Submit quantity 0 or 6.",
+      "expected_outcome": "Show a validation message; retain quantity 2 and subtotal 3998 US cents."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project_id": "346b212a-b9e1-4582-9ae2-989fc4296a4a",
+  "parent_digest": null,
+  "requirements": [
+    {
+      "requirement_id": "66958326-c44f-57b0-a838-18180d8dfe1b",
+      "title": "Guest cart quantity",
+      "description": "A guest can update the cart quantity without changing the unit price.",
+      "source_ids": [
+        "6fc3c822-4524-5d53-a11b-33dad2f92c07"
+      ],
+      "dependency_ids": [],
+      "legacy": null
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "1b9502b5-23f7-5b70-a5a3-be2e50747f9c",
+      "requirement_id": "66958326-c44f-57b0-a838-18180d8dfe1b",
+      "preconditions": [
+        "One SKU costs 1999 US cents; cart quantity is 1."
+      ],
+      "action": "Set a valid integer quantity from 1 through 5.",
+      "expected_outcome": "The subtotal equals quantity multiplied by 1999 US cents; quantity 2 totals 3998.",
+      "origin": "human_authored",
+      "clarity": "specified",
+      "unresolved_reason": null,
+      "automation_support": "supported",
+      "support_reason": null,
+      "source_ids": [
+        "6fc3c822-4524-5d53-a11b-33dad2f92c07"
+      ]
+    },
+    {
+      "criterion_id": "b46f9a8e-d81c-560b-9376-00a963ad95c5",
+      "requirement_id": "66958326-c44f-57b0-a838-18180d8dfe1b",
+      "preconditions": [
+        "The last valid cart quantity is 2 and subtotal is 3998 US cents."
+      ],
+      "action": "Submit quantity 0 or 6.",
+      "expected_outcome": "Show a validation message; retain quantity 2 and subtotal 3998 US cents.",
+      "origin": "human_authored",
+      "clarity": "specified",
+      "unresolved_reason": null,
+      "automation_support": "supported",
+      "support_reason": null,
+      "source_ids": [
+        "6fc3c822-4524-5d53-a11b-33dad2f92c07"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "evidence_id": "6fc3c822-4524-5d53-a11b-33dad2f92c07",
+      "kind": "document",
+      "reference": "cart_source.json",
+      "content_digest": "sha256:d48125376f86e8065ef67a488c24075a68099b452eac3d1a9af95a7a8bcf4263",
+      "excerpt": "A guest can update the cart quantity without changing the unit price."
+    }
+  ]
+}

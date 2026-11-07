@@ -1,0 +1,11 @@
+{
+  "requirements": [
+    {
+      "req_id": "CART-1",
+      "title": "Guest cart quantity",
+      "description": "A guest can update the cart quantity without changing the unit price.",
+      "approved": true,
+      "rejected": false
+    }
+  ]
+}

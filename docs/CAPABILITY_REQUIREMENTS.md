@@ -213,6 +213,9 @@ records direct SDK vs compatible API vs optional gateway alternatives and curren
   pipeline with policy/mode gaps; source/API-contract ingestion absent. M0 authority is
   [verified offline](M0_VERIFICATION.md); [M1 planning](M1_VERIFICATION.md) is now verified
   as a separate offline subsystem and remains disconnected from the legacy runtime.
+  C32 now connects M0/M1/M2-R through the separate local product CLI/StateGraph for
+  structured intake and exact reviewed plans; [verified scope](PRODUCT_WORKFLOW_VERIFICATION.md).
+  Generation/execution/results and broader capability-driven modes remain outstanding.
 - **Delivery/dependencies:** M1-M5 foundations then source-aware expansion, CAP-EXT and
   CAP-DATA; state/recovery semantics owned by M4/ADR-06, not redefined here.
 - **Decision/trade-off:** one modular workflow with explicit branches vs another agent
@@ -257,6 +260,9 @@ records direct SDK vs compatible API vs optional gateway alternatives and curren
   approval. Completion is not proof of requirement satisfaction. Stale feedback is rejected.
 - **Current evidence:** M0 and M2-R explicit offline reviews are verified; legacy review defaults/feedback
   are unsafe (F04/F11); [professional UI](ROADMAP.md#professional-ui-and-ux) is proposed.
+  C32's [local operator workflow](PRODUCT_WORKFLOW_VERIFICATION.md) now demonstrates
+  explicit baseline/whole-plan review, true blocked states and restart; package/repair
+  surfaces and professional accessibility remain required.
 - **Delivery/dependencies:** completed M2-R offline reviews and future M4 durable state/recovery,
   then private professional UI; M1 has a separate offline CLI and grants no plan approval.
 - **Decision/trade-off:** CLI/polling first vs streaming/full UI; adopt UI for demonstrated

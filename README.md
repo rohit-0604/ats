@@ -1,8 +1,16 @@
 # ATS — Autonomous Test System
 
-> **Transform PDF requirements into a live, self-repairing Playwright test suite — fully automatically.**
+ATS is an agentic testing platform under development. Its verified integrated local
+workflow imports structured requirements, preserves criteria/provenance, records explicit
+baseline/scenario-plan reviews and recovers progress across restart. It currently stops
+at **plan reviewed / generation pending / execution disabled**.
 
-ATS is an agentic AI pipeline that reads a PDF requirements document, crawls a live web application, generates TypeScript Playwright tests, runs them, repairs failures, and learns from every run. It requires zero manual test authoring.
+Use the [local product operator guide](docs/PRODUCT_WORKFLOW_VERIFICATION.md) for actual
+commands, results and limits, or start with `python -B -m app.product_cli --help`.
+M0-M5 foundations remain in place; AI generation, qualified execution and results/diagnosis
+are not yet integrated. The following pipeline documentation describes the separate legacy
+runtime, whose [open safety findings](docs/AUDIT_FINDINGS.md) preclude approved generated
+execution on the host. Its historical claims are not current product qualification.
 
 ---
 
@@ -31,7 +39,7 @@ ATS is an agentic AI pipeline that reads a PDF requirements document, crawls a l
 
 ---
 
-## Quick Start
+## Legacy runtime setup reference
 
 ```bash
 # 1. Clone and install Python dependencies

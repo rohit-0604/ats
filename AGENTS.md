@@ -115,19 +115,23 @@
 
 ## Current authorization boundary
 
-C31 (2026-11-07) approves [M5-SPEC-2026-11-06-v1](docs/M5_ISOLATED_WORKER.md),
-M5-D01..12 and M5-AC-01..40 as staged obligations, for **P1 offline implementation only**,
-including additive lifecycle V2 and the successor-ledger design. It authorizes one
-reviewed local P1 checkpoint, including the preexisting C30 documentation, after full
-offline verification and inventory/security/link checks. Stop after that verified commit;
-its permission is exhausted once created. [M5 verification](docs/M5_VERIFICATION.md)
-owns actual results, O versus I/L boundaries and exact P2 prerequisites.
-Preserve completed M0-M4 V1 contracts/source/tests and the legacy runtime. No agents,
-installs, external access, untrusted code/config/collection, operational cutover,
-image build, VM/container/worker provisioning, targets/providers, real-worker enablement,
-runtime/product integration, push, history/visibility change or deployment.
-P2 platform provisioning, P3 adversarial fixtures and P4 controlled Lab execution each
-require separately enumerated permissions and evidence. Offline success qualifies none.
+C32 (2026-11-07) approves the first integrated local product workflow in
+[the integration plan](docs/PRODUCT_INTEGRATION_PLAN.md#first-implementation-task-local-intake-to-approved-plan-journey):
+the four product modules, structured cart fixtures, actual M0/M1/M2-R and LangGraph,
+explicit reviews/persistence/restart and execution disabled. It authorizes focused and
+full offline verification, a fresh temporary CLI demonstration, accurate tracker/handoff
+updates and one reviewed local checkpoint including the preexisting readiness and
+integration documentation. [Product verification](docs/PRODUCT_WORKFLOW_VERIFICATION.md)
+owns actual behavior and limits. Stop after that verified commit; its permission is
+exhausted once created. No agents, installs, provider/target/generated execution,
+provisioning, CI workflow activation, push, history rewrite, deployment or later increments.
+
+C31's P1 checkpoint is `40fd04a069afc17ac16941f5f190a1b7b653e8e5`; its permission is
+exhausted. [M5 verification](docs/M5_VERIFICATION.md) owns P1 evidence and every P2 gate.
+[P2 readiness](docs/M5_P2_READINESS.md) remains HOLD. P2 provisioning, P3 adversarial
+fixtures and P4 controlled Lab execution each require separate permissions/evidence.
+No operational cutover or real-worker/profile qualification; preserve M0-M5 contracts,
+source/tests and the legacy runtime. Offline success qualifies no worker.
 
 C29 completed the offline M4 checkpoint at
 `d56859f2e4ff7ce6bd71a2662d65b8cfbd5deb5c`; its one-commit permission is exhausted.

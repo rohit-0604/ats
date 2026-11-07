@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "project_id": "346b212a-b9e1-4582-9ae2-989fc4296a4a",
+  "baseline_digest": "sha256:26c8b14dc0570039a85586a60851e11ec68a4f24c7bca14b141b8d040df48e07",
+  "scenarios": [
+    {
+      "scenario_id": "aa08c57c-1215-51b2-b3d2-635fa2fbcb23",
+      "criterion_id": "1b9502b5-23f7-5b70-a5a3-be2e50747f9c",
+      "scenario_key": "quantity-1",
+      "title": "Cart quantity 1",
+      "preconditions": [
+        "One SKU costs 1999 US cents; cart quantity is 1."
+      ],
+      "steps": [
+        "Set cart quantity to 1.",
+        "Check the approved criterion without changing its expected outcome."
+      ]
+    },
+    {
+      "scenario_id": "35a6a8bb-9e67-5715-861a-2f37c58e0aef",
+      "criterion_id": "1b9502b5-23f7-5b70-a5a3-be2e50747f9c",
+      "scenario_key": "quantity-2",
+      "title": "Cart quantity 2",
+      "preconditions": [
+        "One SKU costs 1999 US cents; cart quantity is 1."
+      ],
+      "steps": [
+        "Set cart quantity to 2.",
+        "Check the approved criterion without changing its expected outcome."
+      ]
+    },
+    {
+      "scenario_id": "bc01c73e-b6bd-5908-82bf-d703cd852b03",
+      "criterion_id": "1b9502b5-23f7-5b70-a5a3-be2e50747f9c",
+      "scenario_key": "quantity-5",
+      "title": "Cart quantity 5",
+      "preconditions": [
+        "One SKU costs 1999 US cents; cart quantity is 1."
+      ],
+      "steps": [
+        "Set cart quantity to 5.",
+        "Check the approved criterion without changing its expected outcome."
+      ]
+    },
+    {
+      "scenario_id": "1e45fe96-474e-5308-a462-17373d926f19",
+      "criterion_id": "b46f9a8e-d81c-560b-9376-00a963ad95c5",
+      "scenario_key": "quantity-0",
+      "title": "Cart quantity 0",
+      "preconditions": [
+        "The last valid cart quantity is 2 and subtotal is 3998 US cents."
+      ],
+      "steps": [
+        "Set cart quantity to 0.",
+        "Check the approved criterion without changing its expected outcome."
+      ]
+    },
+    {
+      "scenario_id": "6d8ab4f5-a1f2-5251-83e4-0d0874f4f47a",
+      "criterion_id": "b46f9a8e-d81c-560b-9376-00a963ad95c5",
+      "scenario_key": "quantity-6",
+      "title": "Cart quantity 6",
+      "preconditions": [
+        "The last valid cart quantity is 2 and subtotal is 3998 US cents."
+      ],
+      "steps": [
+        "Set cart quantity to 6.",
+        "Check the approved criterion without changing its expected outcome."
+      ]
+    }
+  ],
+  "dispositions": [
+    {
+      "criterion_id": "1b9502b5-23f7-5b70-a5a3-be2e50747f9c",
+      "status": "planned",
+      "reason": null
+    },
+    {
+      "criterion_id": "b46f9a8e-d81c-560b-9376-00a963ad95c5",
+      "status": "planned",
+      "reason": null
+    }
+  ]
+}

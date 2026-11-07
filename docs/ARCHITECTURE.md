@@ -242,6 +242,24 @@ and uncommitted. No live remote query, dependency install, application test exec
 provider/model invocation, generated compilation/execution or deployment was performed.
 Official documentation was accessed read-only; it does not qualify ATS adapters.
 
+## Integrated local product review workflow
+
+C32 adds [the product CLI](../app/product_cli.py) and a fixed
+[StateGraph](../app/core/product_workflow.py) over the existing M0/M1/M2-R services.
+Structured source/draft import, explicit baseline review, operator/fixture scenario
+proposals and whole-plan review share one bound project/workspace/thread. Checkpoints
+carry strict V1 references; stores remain the only review authority. Persisted exact
+review commands use existing request-id idempotency and sequence checks. Resume values
+cannot approve; status re-observes authority after revocation or selection changes.
+
+The [workspace adapter](../app/core/product_workspace.py) serializes local checkpoint
+writes with an OS lock, validates identities/contained immutable inputs and registers
+candidates idempotently. This introduces no new approval/effect ledger or legacy graph
+change. The handoff is generation pending and execution disabled, with no provider,
+browser, subprocess or M4/M5 activation. [Actual verification and operator commands](PRODUCT_WORKFLOW_VERIFICATION.md)
+own restart/concurrency/denial evidence and local trust limits; independent review,
+model quality, clean install, CI, real isolation and the complete working slice remain open.
+
 <a id="proposed-m5-isolated-worker-boundary"></a>
 ## Offline M5 P1 worker boundary
 

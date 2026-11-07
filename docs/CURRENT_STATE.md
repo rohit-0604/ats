@@ -1,7 +1,7 @@
 # Current state
 
 Status as of 2026-11-07; audit baseline 2026-10-22. This is the concise current summary.
-Verification counts below are recorded milestone evidence, **not new runs**.
+Milestone counts below are historical evidence; current product-run results are linked separately.
 
 | Implemented offline milestone | Verified evidence | Boundary |
 | --- | --- | --- |
@@ -12,6 +12,17 @@ Verification counts below are recorded milestone evidence, **not new runs**.
 | M3 - deterministic result reconciliation | [204 passed, 110.565 s](M3_VERIFICATION.md) | Includes unchanged prior 157 + 47 M3 methods; exact sets/retries/provenance, no trusted worker or execution authority |
 | M4 - lifecycle/admission/reservations | [279 passed, 210.154 s](M4_VERIFICATION.md) | Real-process authority guard proof first; synthetic-only ledger/attempts/budgets/recovery; includes all 204 prior + 75 M4 methods |
 | M5 P1 - offline worker bridge | [354 passed, 302.536 s](M5_VERIFICATION.md) | Includes unchanged 279 + 75 M5 methods; additive V2/conservation/actual-process ordering and data-only closure/fake protocol/evidence/M3/checkpoint checks. All real platform I/L evidence remains open |
+
+C32 implements the first **integrated local terminal workflow** over actual M0/M1/M2-R
+and LangGraph. It imports structured requirements, displays criteria/provenance, records
+explicit baseline and whole-plan decisions, persists five mapped cart scenarios, and
+recovers across process restart. Status ends **plan reviewed / generation pending /
+execution disabled**. [Product verification and commands](PRODUCT_WORKFLOW_VERIFICATION.md)
+record **38 focused tests** and **392 full-suite tests passed in 431.811 s**, zero
+failures/errors/skips, the actual CLI demonstration and limitations.
+Scenario candidates are supplied by fixtures/operators; agentic generation, package
+integration and all worker/Lab execution remain future work. P2 remains HOLD. This
+local review slice does not complete the working-product or initial-release gates.
 
 M0-M2 implementation checkpoint is `b94d76da1a09d6b3df220965c1c7f14884ca394c`.
 C20-C22 reviews/refactor are saved in local documentation checkpoint `569d839`.

@@ -1,0 +1,99 @@
+"""Local operator entry: python -B -m app.product_cli --help. No legacy imports."""
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+import sys
+
+from app.baseline_contracts import M0Error
+from app.plan_contracts import PlanError
+from app.review_contracts import ReviewError
+from app.product_contracts import ProductError
+from app.core.product_workspace import ProductWorkspace
+from app.core.product_workflow import ProductWorkflow
+
+
+class SafeParser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        # argparse normally echoes untrusted argument values into the terminal.
+        raise ProductError('INVALID_ARGUMENTS')
+
+
+def parser() -> argparse.ArgumentParser:
+    root = SafeParser(description='ATS local requirements and scenario review. Execution disabled.')
+    root.add_argument('--workspace', required=True, help='Explicit private local project directory')
+    actions = root.add_subparsers(dest='action', required=True)
+    init = actions.add_parser('init')
+    init.add_argument('--reviewer', required=True)
+    init.add_argument('--project-id')
+    imp = actions.add_parser('import-requirements', help='Also submits immutable child revisions')
+    imp.add_argument('--source', required=True)
+    imp.add_argument('--draft', required=True, help='Exact BaselineDraftV1 JSON')
+    proposal = actions.add_parser('submit-scenarios')
+    proposal.add_argument('--file', required=True, help='Exact ScenarioPlanDraftV1 JSON; fixture/operator candidate')
+    for name in ('review-baseline', 'review-plan'):
+        review = actions.add_parser(name, help='Explicit decision on a displayed exact subject and sequences')
+        review.add_argument('--subject', required=True)
+        review.add_argument('--decision', required=True, choices=('approve', 'reject', 'revoke'))
+        review.add_argument('--expected-sequence', required=True, type=int)
+        review.add_argument('--request-id', required=True, help='Stable UUID; reuse unchanged after a crash')
+        review.add_argument('--reason', required=True)
+        if name == 'review-plan':
+            review.add_argument('--expected-m0-sequence', type=int)
+    for name in ('status', 'inspect', 'resume', 'list', 'execute'):
+        actions.add_parser(name)
+    return root
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        args = parser().parse_args(argv)
+        if args.action == 'init':
+            workspace = ProductWorkspace.initialize(args.workspace, args.reviewer, args.project_id)
+            result = ProductWorkflow(workspace).status()
+        else:
+            workflow = ProductWorkflow(ProductWorkspace(args.workspace))
+            if args.action == 'import-requirements':
+                result = workflow.import_requirements(args.source, args.draft)
+            elif args.action == 'submit-scenarios':
+                result = workflow.submit_scenarios(args.file)
+            elif args.action.startswith('review-'):
+                kind = 'baseline' if args.action == 'review-baseline' else 'plan'
+                command = dict(schema_version=1, project_id=workflow.workspace.binding.project.project_id,
+                    subject_digest=args.subject, decision=args.decision, expected_sequence=args.expected_sequence,
+                    request_id=args.request_id)
+                if kind == 'baseline':
+                    command['reason'] = args.reason
+                else:
+                    command.update(kind='plan', note=args.reason, expected_m0_sequence=args.expected_m0_sequence)
+                result = workflow.review(kind, command)
+            elif args.action == 'resume':
+                result = workflow.resume()
+            elif args.action == 'list':
+                result = workflow.list_checkpoints()
+            else:
+                result = workflow.status(inspect=args.action == 'inspect')
+                if args.action == 'execute':
+                    result.update(outcome='execution_disabled', code='WORKER_UNQUALIFIED')
+                    print(json.dumps(result, ensure_ascii=True, sort_keys=True))
+                    return 3
+        # ASCII JSON escapes terminal controls, bidi/unicode and all untrusted text.
+        print(json.dumps(result, ensure_ascii=True, sort_keys=True))
+        return 0
+    except (ProductError, M0Error, PlanError, ReviewError) as exc:
+        print(json.dumps({'error': exc.as_dict()}, ensure_ascii=True, sort_keys=True))
+        return 2
+    except (OSError, ValueError):
+        print(json.dumps({'error': {'source': 'product', 'code': 'LOCAL_IO_FAILURE'}}))
+        return 2
+    except sqlite3.Error:
+        print(json.dumps({'error': {'source': 'product', 'code': 'CHECKPOINT_FAILURE'}}))
+        return 2
+    except (KeyboardInterrupt, EOFError):
+        print(json.dumps({'error': {'source': 'product', 'code': 'CANCELLED_NO_APPROVAL'}}))
+        return 130
+
+
+if __name__ == '__main__':
+    sys.exit(main())
