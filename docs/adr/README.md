@@ -1,5 +1,11 @@
 # Foundational architecture decision review
 
+The six ADRs remain **PROPOSED as full designs**. Exact approved milestone subsets and
+later C32/C33 local integration are recorded in the [decision/status register](../DECISIONS.md#foundational-adr-register-and-implementation-status).
+Their audit-era descriptions and the dated assessment below are historical context;
+[CURRENT_STATE](../CURRENT_STATE.md) owns today's implementation. Individual ADR text,
+decisions, alternatives and reconsideration triggers remain unchanged.
+
 M2 completion, 2026-10-25: the exact v2 artifact-package/mapping subset is now
 approved and [verified offline](../M2_VERIFICATION.md), alongside M0/M1. This supplies
 immutable byte subjects and declared mappings only. Whole-bundle review, result

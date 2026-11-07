@@ -1,24 +1,11 @@
 # ATS capability requirements register
 
-M4 delivery update, 2026-11-06 (C29): [offline verification](M4_VERIFICATION.md)
-adds guarded admission, issued synthetic attempts, finite budget holds, durable events
-and fake-only recovery/cancellation. This is scoped foundation evidence for
-EXEC/RECOVERY/EFFICIENCY/OBS/HITL/WORKFLOW; no entire CAP, real execution, professional
-UI, model quality or operational portability is qualified. All v3 requirement and
-acceptance text/IDs below remain unchanged; the roadmap retains due/blocked/deferred gates.
-
-M3 delivery update, 2026-11-04 (C26): the approved offline
-[M3 subsystem](M3_VERIFICATION.md) adds exact result reconciliation; it does not integrate
-the legacy runtime or establish trusted execution, model quality or business-criterion
-satisfaction. [Persistent delivery tracking](ROADMAP.md#persistent-capability-delivery-tracker)
-now records minimum/mature increments, evidence, dependencies, gates and deferral triggers
-for every CAP. CAP-REG v3, all CAP/acceptance IDs and obligations below are unchanged.
-
-C23 implementation status, 2026-10-25: [M2-R verification](M2R_VERIFICATION.md)
-records 157 passing offline tests (116 unchanged M0-M2 plus 41 M2-R methods). Exact
-local plan/package custody, separate durable decisions and fresh effective review now
-exist. Execution stays denied; all CAP obligations/version v3 remain unchanged. Dated
-review/status notes below are historical; no runtime effectiveness is implied.
+This register owns **product requirements and acceptance**, not the session handoff.
+[CURRENT_STATE](CURRENT_STATE.md) owns current implementation; the
+[19-owner delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker) owns scoped
+evidence, dependencies and due/blocked/deferred review triggers. Milestone verification
+records own historical counts. CAP-REG v3 and every requirement/acceptance ID remain
+unchanged by documentation consolidation; dated review notes below retain provenance.
 
 Architecture assurance update, 2026-10-25 (C21): **CAP-REG-2026-10-25-v3** adds
 CAP-FRAMEWORK and CAP-MODEL.A4/A5, preserving every V2 requirement/acceptance ID

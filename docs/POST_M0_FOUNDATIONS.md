@@ -1,5 +1,11 @@
 # Post-M0 foundation sequence
 
+**Historical sequencing assessment.** The dated recommendations/status updates below
+retain their original evidence and alternatives; they are not a current work queue.
+M0-M4 and M5 P1 have since been implemented offline, with C32/C33 local review integration.
+Use [CURRENT_STATE](CURRENT_STATE.md), [binding milestone references](README.md#level-2---task-specific-authorities)
+and [NEXT_STEPS](NEXT_STEPS.md); no later obligation is retired by this label.
+
 M2 completion update, 2026-10-25: the exact [M2 v2](M2_ARTIFACT_PACKAGES.md) package/
 mapping slice is now approved, implemented and [verified offline](M2_VERIFICATION.md).
 The decoder correction is separate from unchanged M0/M1. Durable review remains M2-R;

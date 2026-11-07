@@ -13,6 +13,15 @@ are not yet integrated. The following pipeline documentation describes the separ
 runtime, whose [open safety findings](docs/AUDIT_FINDINGS.md) preclude approved generated
 execution on the host. Its historical claims are not current product qualification.
 
+Start with the [documentation index](docs/README.md) for the source-of-truth hierarchy,
+[current state](docs/CURRENT_STATE.md) for supported behavior, and
+[next steps](docs/NEXT_STEPS.md) for the next proposed task.
+
+**Legacy reference below:** the setup, architecture, model lists, execution/reset commands
+and targets describe the separate v8 runtime. They are retained for provenance and source
+navigation, not validated setup/run instructions or release claims for the integrated
+product. Dated evidence and current safety boundaries take precedence over those claims.
+
 ---
 
 ## Table of Contents

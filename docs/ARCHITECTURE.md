@@ -1,5 +1,15 @@
 # Existing architecture
 
+For the supported product, start with [CURRENT_STATE](CURRENT_STATE.md) and the
+[integrated review workflow](#integrated-local-product-review-workflow) below.
+That fixed operator graph is separate from the [legacy runtime](#runtime-boundary).
+The C21 assessment is a dated source snapshot; later offline subsystem sections describe
+approved increments, and their test counts are historical. [Current verification](PRODUCT_PACKAGE_VERIFICATION.md)
+owns the latest product evidence, not the earlier assessment's disconnected-state claims.
+Hyper-V is [M5's conditional pilot candidate](M5_ISOLATED_WORKER.md#threat-model-and-platform-choice),
+not a required ATS backend; [P2 readiness](M5_P2_READINESS.md) remains a dated HOLD.
+No generated execution or provider calls are enabled by these architectural descriptions.
+
 ## Consolidated assurance review - 2026-10-25
 
 Revision **ATS-ARCH-ASSURANCE-2026-10-25-v1**, documentation-only under C21.
@@ -417,7 +427,8 @@ The full offline suite now has 78 tests: 48 unchanged M0 plus 30 M1 acceptance c
 
 ## Runtime boundary
 
-ATS is a local Python CLI. It uses direct HTTP/provider SDK calls, Python
+This section and the graph/state/tool descriptions below describe the separate legacy
+`main.py` runtime, not the integrated operator graph above. It uses direct HTTP/provider SDK calls, Python
 Playwright for discovery/authentication, and Node Playwright for generated tests.
 There is no product MCP integration, hosted upload API, worker isolation layer,
 or POM generation pipeline. Codex's development tools/instructions are separate

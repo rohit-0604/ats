@@ -8,6 +8,9 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 ## Accepted constraints
 
 These reflect explicit user direction, not approval of a new runtime architecture.
+Dated implementation/stop/commit grants below are historical; completed grants do not
+authorize another operation. [AGENTS](../AGENTS.md#current-authorization-boundary) and
+[NEXT_STEPS](NEXT_STEPS.md) identify the current bounded task.
 
 | ID | Status | Constraint |
 | --- | --- | --- |
@@ -44,6 +47,7 @@ These reflect explicit user direction, not approval of a new runtime architectur
 | C31 | APPROVED M5 P1 OFFLINE IMPLEMENTATION/ONE LOCAL CHECKPOINT 2026-11-07 | User explicitly approves M5-SPEC-2026-11-06-v1, D01..12 and AC-01..40 as staged obligations, including additive execution-lifecycle-v2 and successor-ledger design subject to conservation/compatibility and actual-process guard proof. P1 only: strict records, data-only closure, fake supervisor/custody/evidence/cancellation/recovery and unchanged M3 association; preserve M0-M4 V1 and legacy plus existing C30 edits. After full offline regression, document/CAP/security/inventory review, create one reviewed local checkpoint including that specification. No agents, installs, external access, operational cutover, image build, provisioning, generated/config/collection execution, targets/providers, real-worker enablement, P2-P4, unrelated product work, push or deployment. [Verification and P2 prerequisites](M5_VERIFICATION.md); stop after verified local checkpoint. |
 | C32 | APPROVED FIRST PRODUCT INTEGRATION/ONE LOCAL CHECKPOINT 2026-11-07 | User approves the first task in PRODUCT_INTEGRATION_PLAN: four product modules, real M0/M1/M2-R and fixed LangGraph flow, bounded structured cart fixtures, explicit baseline/whole-plan review, restart/replay, true blocked states and execution disabled. Requires independent integration tests, full existing offline suite, a fresh temporary CLI demonstration, tracker/handoff updates and a reviewed local commit including prior readiness/integration documents. No AI scenario generation, providers, targets, generated execution, installs, provisioning, CI workflow activation, push, deployment or later increments. Preserve all contracts and 19 CAP obligations; [actual product verification](PRODUCT_WORKFLOW_VERIFICATION.md). Stop after verified integration/local checkpoint. |
 | C33 | APPROVED INTEGRATED GENERATION CANDIDATE/PACKAGE REVIEW AND ONE LOCAL CHECKPOINT 2026-11-07 | User approves continuing the existing C32 project/plan/thread through bounded inert multi-file proposals, actual M2 package registration and M2-R whole-package inspection/review, compatible versioned cursors, explicit recovery and execution disabled. Prepare a narrow typed provider adapter without calls; preserve all M0-M5 contracts/safety and 19 CAP owners. Requires real-store/LangGraph tests, full existing suite/docs checks, separate-process existing-project and negative demonstrations, accurate source/evidence/handoff records, then one reviewed local commit if all pass. No LLM/providers, generated-code execution/transpile/import/collection, browser/worker activation, installs, Actions activation, provisioning, push, deployment or history rewrite. [Actual package integration evidence](PRODUCT_PACKAGE_VERIFICATION.md); stop at verified local checkpoint. |
+| C34 | APPROVED DOCUMENTATION CONSOLIDATION ONLY 2026-11-07 | User requested actual Git/source/reference inventory, every-document classification, source-of-truth navigation, correction of current summaries and safe documentation consolidation. Preserve binding M0-M5 contracts, acceptance/evidence, ADR decisions, F01-F17 and all 19 CAP owners. No application/test/dependency changes, provider calls, CI activation, generated execution, provisioning, deployment, commit or push. [Inventory and verification](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md); stop at reviewed documentation diff. |
 
 C11's local commit completed as `4a59405ef19f82fbee7c09e2edb3a28cfdf1fcee`.
 The intervening specification-only request did not reopen its Git authorization.
@@ -53,7 +57,8 @@ change independently; do not infer permission to push from tracking configuratio
 
 ## Foundational ADR register and implementation status
 
-**The six full ADRs remain PROPOSED. Only the exact M0, M1, M2, M2-R, M3 and M4 milestone scopes are approved and implemented offline.**
+**The six full ADRs remain PROPOSED. Exact M0-M4 and M5 P1 subsets are approved and
+implemented offline; C32/C33 add the separately approved local product review workflow.**
 Provisional acceptance of a direction is not acceptance of every schema, security
 assumption, migration or milestone. The ADRs are self-contained proposals; the
 [review index](adr/README.md) preserves criticism of earlier recommendations.
@@ -74,7 +79,7 @@ assumption, migration or milestone. The ADRs are self-contained proposals; the
 | [M3: deterministic result reconciliation](M3_RESULT_RECONCILIATION.md) | APPROVED AND IMPLEMENTED offline | Exact C26 data-only subset; [204 tests passed in 110.565 s](M3_VERIFICATION.md), no worker/provenance trust upgrade or runtime integration. |
 | [M4: lifecycle/admission/reservations](M4_LIFECYCLE_RESERVATIONS.md) | APPROVED AND IMPLEMENTED offline | Exact C29 ADR-02/06 subset; real-process guard feasibility, per-project ledger, finite fake-only reservations/recovery and all 40 acceptance families. [Verification](M4_VERIFICATION.md); M5 remains mandatory, no real dispatch authority. |
 | [M5: isolation/closure/trusted worker](M5_ISOLATED_WORKER.md) | APPROVED staged specification; P1 implemented offline | C31 subset: additive V2 ledger/guards and predecessor rehearsal, data-only closure, concrete fake supervisor, authenticated synthetic custody/evidence and unchanged M3/checkpoint linkage. [Verification](M5_VERIFICATION.md); P2-P4, operational cutover and real enablement remain unauthorized/unqualified. No V1 or legacy change. |
-| [Capability requirements register](CAPABILITY_REQUIREMENTS.md) | USER-REQUESTED REQUIREMENTS RECORDED; delivery deferred | CAP-REG-2026-10-25-v1 owns cross-cutting required behavior, current evidence and future acceptance; not approval of delivery implementations. |
+| [Capability requirements register](CAPABILITY_REQUIREMENTS.md) | USER-REQUESTED REQUIREMENTS RECORDED; delivery deferred | CAP-REG-2026-10-25-v3 owns cross-cutting required behavior, current evidence and future acceptance; not approval of delivery implementations. |
 | [Broader roadmap](ROADMAP.md) | PROPOSED | Retains D04-D07 and product/UI/lab/observability/evaluation/security/deployment work. |
 
 The previous first milestone, offline eligibility and result reconciliation, is
@@ -167,8 +172,10 @@ decisions remain at their delivery gates; Git publication needs separate approva
 - M0 product decisions are resolved under C13: the human CLI operator is the reviewer;
   exact v2 trust, review, identity, serialization, storage, import and CLI rules apply.
   M1 authority-bound scenario planning is now approved/implemented under C16. M2 bundle/
-  review specification was authorized by C18; C19 subsequently approved the exact M2 v2 package slice, now implemented/verified. M2-R v1 is explicitly approved under C23 for bounded offline implementation. Later lifecycle,
-  artifacts, eligibility, results and worker controls remain separately scoped.
+  review specification was authorized by C18; C19 approved the exact M2 v2 package slice.
+  M2-R/M3/M4 and M5 P1 subsequently gained their exact offline approvals; C32/C33
+  connect local review, not real effects. Remaining worker qualification and product
+  behavior stay separately scoped; the register above preserves each approval boundary.
   M0 approval does not authorize them or close any existing runtime finding.
 - Git destination is resolved: the initial private `rohit-0604/ats` is now intentionally
   public; C24 records the approved normal publication. Prior upstream provenance and

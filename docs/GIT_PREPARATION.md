@@ -1,5 +1,10 @@
 # Local Git preparation and publication gate
 
+**Historical Git provenance and publication evidence.** Observations and permission
+language below apply to their original checkpoints. Subsequent C24/C27 publication is
+recorded in [DECISIONS](DECISIONS.md#accepted-constraints); current Git state must be
+queried locally, and no past grant authorizes another commit/push or destructive reset.
+
 Prepared 2026-10-22; publication outcome recorded 2026-10-23. This records version-control work only. The application,
 prompts, dependency manifests, legacy documents, and open findings were preserved.
 Read [AGENTS](../AGENTS.md), [CURRENT_STATE](CURRENT_STATE.md), and

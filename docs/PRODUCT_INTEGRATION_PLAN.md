@@ -1,5 +1,11 @@
 # ATS product continuity: integration gaps and delivery plan
 
+**Historical P1 source snapshot and delivery proposal.** C32/C33 have since completed
+its intake/review and inert-package portions. Read [CURRENT_STATE](CURRENT_STATE.md)
+and [NEXT_STEPS](NEXT_STEPS.md) for supported behavior and the next proposed task.
+The original gap matrix, acceptance and evidence below are preserved at their original
+scope/date; completed recommendations are not instructions to repeat implementation.
+
 **ATS-INTEGRATION-2026-11-07-v1 — assessment/proposal only.** The next useful increment
 is one local operator journey through **requirements review and scenario approval**,
 followed by generation/package review on that same journey. Worker qualification is a

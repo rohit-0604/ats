@@ -1,25 +1,16 @@
 # Product and engineering roadmap
 
 **PROPOSED delivery unless separately authorized.** This document owns sequencing,
-workstream trade-offs and SC-01 acceptance; [CAP requirements](CAPABILITY_REQUIREMENTS.md)
-own cross-cutting obligations, [CURRENT_STATE](CURRENT_STATE.md) owns current verified
-status and [DECISIONS](DECISIONS.md) owns choices/authorization. No workstream or vendor
-is approved merely by being listed. M0/M1/M2 and the M2-R review subsystem are complete
-offline; see [M2-R verification](M2R_VERIFICATION.md).
-The [M3 reconciliation specification](M3_RESULT_RECONCILIATION.md), revision
-M3-SPEC-2026-11-04-v1, was approved under C26 and implemented offline;
-[204 tests passed](M3_VERIFICATION.md). Actual product integration remains the next
-delivery priority after the M4/M5 prerequisites; no runtime execution is authorized.
-[M4 v1](M4_LIFECYCLE_RESERVATIONS.md) was explicitly approved under C29 and implemented
-[offline](M4_VERIFICATION.md). M5 qualification and separately approved integration remain
-prerequisites to real execution; the first working-product gate is not delivered yet.
-[M5 specification v1](M5_ISOLATED_WORKER.md), C30/C31, is implemented for P1 offline only. [P1 verification](M5_VERIFICATION.md)
-owns its evidence; [P2 readiness](M5_P2_READINESS.md) remains HOLD. No real execution.
+workstream trade-offs, the [19-owner tracker](#persistent-capability-delivery-tracker),
+working-product/release gates and SC-01 acceptance. [CAP requirements](CAPABILITY_REQUIREMENTS.md)
+own cross-cutting scope; [CURRENT_STATE](CURRENT_STATE.md) owns implemented behavior;
+[DECISIONS](DECISIONS.md) owns choices/authorization. No workstream or vendor is approved
+merely by being listed. Completed C32/C33 product portions do not complete the working
+slice; M5 P2-P4 and real generation/execution remain separately gated.
 
-Load the relevant section through the [documentation index](README.md#level-2---task-specific-authorities).
+Load affected sections through the [documentation index](README.md#level-2---task-specific-authorities).
 The [prior preamble](history/CONTEXT_BEFORE_2026-10-25.md#roadmap-product-and-engineering-roadmap)
-preserves dated research, review/status and sequencing provenance; detailed workstream
-obligations remain below. Earlier research URLs do not imply a new research/execution cycle.
+retains historical provenance. Detailed workstream obligations below remain in force.
 
 ## Product definition and missing requirements
 
@@ -358,14 +349,18 @@ Trace identifiers such as `FR-*`, `NFR-*`, `AC-*`, and `ADR-*` into tests and ve
 
 For Codex, retain `AGENTS.md`; work in bounded changes with explicit acceptance criteria, reviewed diffs, and recorded failures. Add formatting/linting, incremental typing, offline unit/contract tests, then controlled integration tests. Establish clean dependency installation and browser provisioning before claiming reproducibility.
 
-CI should repeat verified local commands and preserve failures. Pin third-party actions and use least-privilege CI credentials when publishing is authorized.
+CI should repeat verified local commands and preserve failures. No GitHub Actions
+workflow exists in this checkout; activation remains unapproved; [its CI/execution assessment](PRODUCT_INTEGRATION_PLAN.md#github-actions-ci-first-execution-only-after-separate-qualification)
+distinguishes offline CI from any separately qualified generated-test worker. Pin
+third-party actions and use least-privilege CI credentials when publishing is authorized.
 
 Skills should encode proven repeated development workflows. MCP is justified when an external integration is needed; it is not a missing ATS runtime feature. Independent review is valuable at security and semantic boundaries, without requiring more runtime agents.
 
 ## POM, source understanding, memory and agentic expansion
 
-POM remains proposed. Generate small typed page/component objects, explicit fixtures
-and specs through the existing generator; keep criterion-specific assertions visible
+C33 supplies authored inert POM/fixture/spec candidates and review; live POM generation
+and runtime qualification remain proposed. Generate small typed page/component objects,
+explicit fixtures and specs through the bounded proposal path; keep criterion-specific assertions visible
 in specs or named helpers. Functions suffice for isolated actions. Avoid a universal
 base-page hierarchy. Multi-file manifests must include helper/fixture imports, validate
 paths and types, and bind approval to final bytes. A shared locator maintenance exercise
@@ -625,7 +620,8 @@ precede a hosted product only with honest, sanitized, separately approved eviden
 The owner must settle first-user/team scope, supported requirement classes and auth
 flows, criterion approval authority, outcome/coverage semantics, target mutations,
 worker technology, provider data/retention policy, budgets and release thresholds.
-The private GitHub destination was approved and created; that does not authorize a
-public showcase, license selection, deployment, live execution or subsequent pushes.
+The initially private GitHub destination was later intentionally published under C24/C27;
+[publication history](DECISIONS.md#accepted-constraints) grants no new showcase, license,
+deployment, live execution or push permission. No live remote state was queried here.
 No sandbox compatibility/performance benchmark or model-quality/cost result was produced
 by this handoff. Keep those claims unknown until an authorized experiment supplies evidence.

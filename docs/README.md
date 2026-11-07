@@ -1,31 +1,45 @@
 # ATS documentation index
 
-Read by task, not by directory. The three levels describe loading order, not a change
-to requirements or authority. Historical records cannot grant permission for new work.
-
 ## Level 1 - always-read context
 
-Start with [AGENTS](../AGENTS.md), [NEXT_STEPS](NEXT_STEPS.md) and
-[CURRENT_STATE](CURRENT_STATE.md). Establish the exact task and authorization, inspect
-local Git status, then retrieve only affected Level 2 sections. Recheck relevant source
-and tests before changing behavior; old observations are not substitutes for verification.
+Default navigation:
+[AGENTS](../AGENTS.md) -> **this index** -> [CURRENT_STATE](CURRENT_STATE.md) ->
+[ARCHITECTURE](ARCHITECTURE.md) -> [CAPABILITY_REQUIREMENTS](CAPABILITY_REQUIREMENTS.md) ->
+[NEXT_STEPS](NEXT_STEPS.md). Follow this order for orientation, then load only affected
+sections and references. Check Git status and the latest user scope before acting.
+
+| Question | Source of truth |
+| --- | --- |
+| Standing engineering/safety rules and latest scope | [AGENTS](../AGENTS.md); explicit current user instructions govern |
+| Supported implementation and limits | [CURRENT_STATE](CURRENT_STATE.md), verified against source/tests; operator commands in [package guide](PRODUCT_PACKAGE_VERIFICATION.md) |
+| Component boundaries and assurance | [ARCHITECTURE](ARCHITECTURE.md); its dated C21 assessment is historical, not the current product summary |
+| Product scope and acceptance | [CAPABILITY_REQUIREMENTS](CAPABILITY_REQUIREMENTS.md); milestone contracts below own exact schemas/ACs; [ROADMAP](ROADMAP.md) owns sequencing, delivery/release gates and SC-01 |
+| Decisions, permissions and security findings | [DECISIONS](DECISIONS.md) and [AUDIT_FINDINGS](AUDIT_FINDINGS.md); full ADRs remain PROPOSED beyond approved milestone subsets |
+| Active handoff and next proposed implementation | [NEXT_STEPS](NEXT_STEPS.md); a proposal is not implementation permission |
+| Historical results, plans and provenance | Level 3 below; dated claims/stop instructions apply to their original runs, never grant current authority |
+
+Implemented milestone specifications remain **binding references**, not obsolete plans.
+Verification records prove only the behavior/environment actually checked at their dates.
+Source/tests establish implementation; a failed safety gate cannot be overridden by a
+summary. [Every-document inventory and dependency map](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md)
+includes retained legacy documents and unresolved status/parity questions.
 
 ## Level 2 - task-specific authorities
 
 | Task / question | Authoritative material to load |
 | --- | --- |
-| Integrated local operator workflow | [Current package-review commands/evidence](PRODUCT_PACKAGE_VERIFICATION.md), [C32 first-flow evidence](PRODUCT_WORKFLOW_VERIFICATION.md); [assessment and delivery plan](PRODUCT_INTEGRATION_PLAN.md); actual M0/M1/M2-R stores and LangGraph, no generation/execution |
+| Integrated local operator workflow | [Current package-review commands/evidence](PRODUCT_PACKAGE_VERIFICATION.md), [C32 first-flow evidence](PRODUCT_WORKFLOW_VERIFICATION.md); [assessment and delivery plan](PRODUCT_INTEGRATION_PLAN.md); actual M0/M1/M2/M2-R stores and LangGraph; inert candidate import, provider calls/execution disabled |
 | Requirements and future acceptance | [CAP inventory/delivery map](CAPABILITY_REQUIREMENTS.md#coverage-inventory-and-delivery-map), then affected CAP sections and their domain-specific additions; do not copy the register into a milestone |
 | Milestone order / deferrals | [ROADMAP delivery order](ROADMAP.md#dependency-aware-delivery-order); read only relevant workstreams |
 | Baseline/oracle authority | [M0 specification](M0_VERSIONED_BASELINES.md), [exact V1 contracts](M0_CONTRACTS_V1.md), [M0 decisions/trade-offs](M0_DECISION_RATIONALE.md) |
 | Scenario planning | [M1 specification/contracts](M1_AUTHORITY_BOUND_PLANS.md); M0 interfaces it consumes |
 | Artifact bytes/mapping | [M2 specification/contracts](M2_ARTIFACT_PACKAGES.md); relevant M0/M1 subjects |
-| M2-R implemented review subsystem | [M2-R v1 contracts and acceptance](M2R_DURABLE_REVIEW.md), [completed scope](NEXT_STEPS.md#next-bounded-specification---unchanged-recommendation), relevant M0/M1/M2 contracts, CAP-HITL/EXEC/RECOVERY and ADR-03/06; [M2-R verification](M2R_VERIFICATION.md) records 157 passing offline tests; no runtime execution integration |
+| M2-R implemented review subsystem | [M2-R v1 contracts and acceptance](M2R_DURABLE_REVIEW.md), relevant M0/M1/M2 contracts, CAP-HITL/EXEC/RECOVERY and ADR-03/06; [M2-R verification](M2R_VERIFICATION.md) records 157 passing offline tests; no runtime execution integration |
 | M3 offline result reconciliation | [Approved M3 v1 specification](M3_RESULT_RECONCILIATION.md), [actual verification](M3_VERIFICATION.md), M2 exact inventory/M2-R trust limits, CAP-COVERAGE/FRAMEWORK/EXEC/OBS/RECOVERY, F05 and ATS-FIT. No trusted execution or legacy integration claim |
 | M4 offline lifecycle/admission/reservations | [Approved M4 v1](M4_LIFECYCLE_RESERVATIONS.md), [actual verification](M4_VERIFICATION.md), M0/M2-R authority and M3 identity, ADR-02/04/06 and affected CAP/tracker sections. Synthetic-only; no real execution, worker qualification or legacy integration |
-| M5 offline P1 worker/closure/evidence | [Approved M5 v1](M5_ISOLATED_WORKER.md), M5-D01..12 / AC-01..40; [P1 verification and P2 prerequisites](M5_VERIFICATION.md). Additive V2 ledger, data-only closure, fake supervisor/receipt/evidence/cancellation/checkpoint checks; actual platform/adversarial/Lab I/L evidence and execution enablement remain open |
+| M5 offline P1 worker/closure/evidence; P2 HOLD | [Approved M5 v1](M5_ISOLATED_WORKER.md), M5-D01..12 / AC-01..40; [P1 verification and P2 prerequisites](M5_VERIFICATION.md). Additive V2 ledger, data-only closure, fake supervisor/receipt/evidence/cancellation/checkpoint checks; [dated P2 feasibility/HOLD](M5_P2_READINESS.md); actual platform/adversarial/Lab I/L evidence and execution enablement remain open. Hyper-V is the conditional pilot, not a mandatory product backend |
 | Capability delivery and working-product gates | [Persistent tracker](ROADMAP.md#persistent-capability-delivery-tracker) owns minimum/mature increments, evidence, dependencies and deferral triggers; link through its CAP IDs to full obligations. [Working slice](ROADMAP.md#first-controlled-working-product-gate) and [initial release](ROADMAP.md#initial-product-release-gate) remain separate gates |
-| Runtime architecture / source boundaries | [Runtime boundary](ARCHITECTURE.md#runtime-boundary), [graph](ARCHITECTURE.md#graph-and-state), relevant offline subsystem section; inspect affected source/tests |
+| Runtime architecture / source boundaries | [Integrated operator graph](ARCHITECTURE.md#integrated-local-product-review-workflow), [separate legacy runtime](ARCHITECTURE.md#runtime-boundary) and [legacy graph](ARCHITECTURE.md#graph-and-state); relevant offline subsystem sections and affected source/tests |
 | Compatibility / fitness gates | [Framework constraints](ARCHITECTURE.md#framework-and-language-compatibility), [provider constraints](ARCHITECTURE.md#model-and-provider-interoperability), [coherence](ARCHITECTURE.md#integration-coherence-blockers-and-reconsideration), [ATS-FIT matrix](ARCHITECTURE.md#versioned-architecture-fitness-and-assurance-matrix) |
 | Findings and remedies | [F01-F17](AUDIT_FINDINGS.md); read relevant finding details and evidence labels, not just severity summaries |
 | Decisions / permissions | [Accepted constraints C01 onward](DECISIONS.md#accepted-constraints), [ADR status register](DECISIONS.md#foundational-adr-register-and-implementation-status), relevant recommendations/unresolved choices |
@@ -52,20 +66,32 @@ establish only the behavior and environment actually checked.
 
 ## Level 3 - historical evidence
 
-- [M0 verification](M0_VERIFICATION.md), [M1 verification](M1_VERIFICATION.md),
-  [M2 verification](M2_VERIFICATION.md), [M2-R verification](M2R_VERIFICATION.md): results, commands, failures and limits;
-  load applicable evidence when assessing or changing the corresponding milestone.
-- [Pre-refactor context archive](history/CONTEXT_BEFORE_2026-10-25.md): complete earlier
-  AGENTS/NEXT_STEPS/CURRENT_STATE and ROADMAP preamble, including superseded handoffs,
-  authorization history, API/environment observations and negative evidence.
-- [Foundation assessment](POST_M0_FOUNDATIONS.md), [domain review](DOMAIN_WORKFLOWS_REVIEW.md),
-  [architecture assurance](ARCHITECTURE.md#consolidated-assurance-review---2026-10-25),
-  [Git provenance](GIT_PREPARATION.md) and [decision research](DECISIONS.md#existing-research-references)
-  retain completed assessments, sources and trade-offs. Referenced proposed obligations
-  still apply through their authoritative owners; historical classification does not retire them.
-- [Refactor inventory and preservation verification](history/DOCUMENTATION_REFACTOR_2026-10-25.md)
-  records measurements, unchanged authorities and the limits of consolidation.
+- Milestone verification records: [M0](M0_VERIFICATION.md), [M1](M1_VERIFICATION.md),
+  [M2](M2_VERIFICATION.md), [M2-R](M2R_VERIFICATION.md), [M3](M3_VERIFICATION.md),
+  [M4](M4_VERIFICATION.md), [M5 P1](M5_VERIFICATION.md). Exact commands, results,
+  failures and limits remain intact. M5's unmet P2-P4 gates remain binding staged obligations.
+- Product evidence: [C32 first workflow](PRODUCT_WORKFLOW_VERIFICATION.md) is the older
+  checkpoint; [C33 package guide/verification](PRODUCT_PACKAGE_VERIFICATION.md) serves
+  current commands and dated 415-test evidence. Its next model scope remains a proposal.
+- [Original integration-gap assessment](PRODUCT_INTEGRATION_PLAN.md): source snapshot at
+  P1; C32/C33 completed its intake/review and inert-package portions. Remaining journey
+  requirements stay in the tracker. [GitHub Actions analysis](PRODUCT_INTEGRATION_PLAN.md#github-actions-ci-first-execution-only-after-separate-qualification)
+  separates proposed offline CI from unqualified generated-test execution; no workflow is activated.
+- [Foundation sequencing assessment](POST_M0_FOUNDATIONS.md), [domain review](DOMAIN_WORKFLOWS_REVIEW.md),
+  [C21 assurance](ARCHITECTURE.md#consolidated-assurance-review---2026-10-25),
+  [Git provenance/publication record](GIT_PREPARATION.md) and [research references](DECISIONS.md#existing-research-references)
+  preserve evidence and alternatives. Referenced acceptance/requirements continue through
+  their authoritative owners; historical classification does not retire obligations.
+- Archives: [pre-2026-10-25 context](history/CONTEXT_BEFORE_2026-10-25.md),
+  [2026-10-25 refactor verification](history/DOCUMENTATION_REFACTOR_2026-10-25.md),
+  [2026-11-07 consolidation inventory](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md).
+- Legacy references retained in place: [root README pipeline](../README.md#table-of-contents),
+  [v8 architecture DOCX](../ATS_v8_README_Architecture.docx),
+  [v8 setup DOCX](../ATS_v8_Setup_Guide%20%281%29.docx) and
+  [reset instructions](../RESET_INSTRUCTIONS.txt). The standalone legacy files have uncertain
+  parity with current source; they are not supported setup/reset procedures for the product
+  workspace. Reset commands can erase evidence; consult current rules, not those commands.
 
-Do not append another session history to Level 1. Keep current status in CURRENT_STATE,
-active scope/next action in NEXT_STEPS, standing rules in AGENTS, and dated evidence in
-the applicable verification/history record. Update only authorities whose facts changed.
+Keep current behavior in CURRENT_STATE, active scope/next action in NEXT_STEPS, standing
+rules in AGENTS and dated evidence in its verification/history record. Do not append
+milestone/session narratives to the entry points or copy contract obligations into them.

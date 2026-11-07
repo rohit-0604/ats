@@ -1,5 +1,9 @@
 # Integrated generation candidates and package review
 
+Current package operator guide plus **dated C33 verification evidence**. Its commit/stop
+instructions describe the completed checkpoint; [NEXT_STEPS](NEXT_STEPS.md) owns current
+scope. The proposed provider approval below has not been granted.
+
 2026-11-07; C33. Extends the [existing local operator journey](PRODUCT_WORKFLOW_VERIFICATION.md)
 on checkpoint `c1c949855b52f2c03c03ffba8823267abaa69371`. This increment continues the
 same project, requirements, reviewed plan and LangGraph thread through an inert file

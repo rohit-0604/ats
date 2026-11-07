@@ -2,13 +2,15 @@
 
 ## Start here
 
-1. Initially read only this file, [NEXT_STEPS](docs/NEXT_STEPS.md) and
-   [CURRENT_STATE](docs/CURRENT_STATE.md).
+1. Follow the default navigation path: this file -> [documentation index](docs/README.md)
+   -> [CURRENT_STATE](docs/CURRENT_STATE.md) -> [ARCHITECTURE](docs/ARCHITECTURE.md)
+   -> [CAPABILITY_REQUIREMENTS](docs/CAPABILITY_REQUIREMENTS.md)
+   -> [NEXT_STEPS](docs/NEXT_STEPS.md). Use the index to select affected sections;
+   do not load the entire documentation tree by default.
 2. Identify the exact task and latest authorized scope; historical approvals do not
    authorize new work. Check Git status and preserve existing edits.
-3. Use the [documentation index](docs/README.md) to retrieve affected CAP sections,
-   roadmap dependencies, applicable ADRs/contracts, architecture boundaries and findings.
-   Read those before changing their behavior; do not load the entire docs tree by default.
+3. Retrieve applicable contracts, roadmap dependencies, ADRs and findings through the
+   index. Read those before changing their behavior.
 4. Inspect affected source/tests and establish acceptance criteria before coding.
    Verify compatibility and applicable ATS-FIT gates; do not replace checks with assumptions.
 5. Update only authoritative documents whose actual status, requirements or decisions
@@ -101,7 +103,7 @@
   substantive fixes must exercise the failure and intended behavior; do not weaken
   assertions or suppress errors to pass checks. Documentation-only edits need
   document/link validation, not browser or LLM execution.
-- The offline M0-M4 suite exists; maintained legacy-runtime regression, lint/type
+- The offline foundation/product suite exists; maintained legacy-runtime regression, lint/type
   and CI gates remain unverified. npm test is a scaffold failure. Do not invent gates.
 - Do not run existing generated specs against external sites by default. Even
   main.py --help imports configuration that can create directories; inspect effects.
@@ -115,38 +117,27 @@
 
 ## Current authorization boundary
 
-C33 (2026-11-07) approves continuation of the existing product project from effective
-whole-plan review through bounded inert generation candidates, immutable M2 registration,
-file/mapping inspection, explicit M2-R whole-package review and persistent LangGraph
-recovery. Preserve V1 projects/checkpoints through an explicit additive V2 cursor; M0-M5
-contracts and safety guarantees stay unchanged. Prepare a typed provider boundary that
-always refuses calls. [Package verification](docs/PRODUCT_PACKAGE_VERIFICATION.md) owns
-actual evidence, operator recovery, scope and limits. It authorizes focused/full offline
-verification, separate-process temporary demonstrations, accurate tracker/handoff updates
-and one reviewed local checkpoint only after checks pass. Stop after hash/status
-verification; that single-commit permission is exhausted once created. No agents, LLM/
-provider calls, generated-code import/transpile/collection/execution, browser/targets,
-worker activation, installs, CI activation, provisioning, push, history rewrite or deployment.
-C32 completed the first product flow at `c1c949855b52f2c03c03ffba8823267abaa69371`;
-its permission is exhausted. [C32 evidence](docs/PRODUCT_WORKFLOW_VERIFICATION.md) remains
-historical; no subsequent increment is authorized by either completed checkpoint.
+The current user request authorizes **documentation maintenance only**: inventory,
+source/reference inspection, navigation and summary cleanup, historical labeling and
+scoped verification. No application/test/dependency/configuration changes, provider
+calls, CI activation, generated execution, provisioning, deployment, commit or push.
+Stop at the reviewed documentation diff. [NEXT_STEPS](docs/NEXT_STEPS.md) owns the next
+proposed product task; it does not authorize implementation.
 
-C31's P1 checkpoint is `40fd04a069afc17ac16941f5f190a1b7b653e8e5`; its permission is
-exhausted. [M5 verification](docs/M5_VERIFICATION.md) owns P1 evidence and every P2 gate.
-[P2 readiness](docs/M5_P2_READINESS.md) remains HOLD. P2 provisioning, P3 adversarial
-fixtures and P4 controlled Lab execution each require separate permissions/evidence.
-No operational cutover or real-worker/profile qualification; preserve M0-M5 contracts,
-source/tests and the legacy runtime. Offline success qualifies no worker.
-
-C29 completed the offline M4 checkpoint at
-`d56859f2e4ff7ce6bd71a2662d65b8cfbd5deb5c`; its one-commit permission is exhausted.
-[M4 verification](docs/M4_VERIFICATION.md) owns the recorded 279-test result and limits.
-M4 V1 remains synthetic-only, execution_authorized=false; it cannot become a real worker
-by changing a dispatcher/flag. All F01-F17 remain open on the legacy path. Required
-Lab/UI/generation-POM/OBS/EVAL workstreams stay separately scoped. C27's M3 publication
-to public rohit-0604/ats grants no further push permission.
-
-Authorization history remains in [DECISIONS](docs/DECISIONS.md#accepted-constraints);
+C31-C33 checkpoints are complete; their one-commit permissions are exhausted.
+[CURRENT_STATE](docs/CURRENT_STATE.md) identifies the latest product checkpoint and
+[package verification](docs/PRODUCT_PACKAGE_VERIFICATION.md) owns its actual evidence.
+[DECISIONS](docs/DECISIONS.md#accepted-constraints) preserves earlier scope grants and
+limitations. Dated stop/approval language in specifications, verification records and
 [older instructions](docs/history/CONTEXT_BEFORE_2026-10-25.md#agents-current-authorization-boundary)
-are historical evidence, not current permission. Explicit new user instructions govern
-future scope; completed milestone approvals never imply the next milestone's authority.
+is historical, not a current directive or permission.
+
+M0-M5 contracts remain binding within their approved subsets. M4 V1 is synthetic-only;
+M5 P1 uses a fake supervisor and synthetic worker evidence, with no operational cutover
+or real-worker qualification. [P2 readiness](docs/M5_P2_READINESS.md) remains a dated
+HOLD; [M5 verification](docs/M5_VERIFICATION.md#p2-approval-prerequisites) owns the phase
+gates. P2 provisioning, P3 adversarial fixtures and P4 owned-Lab execution each need
+separately enumerated permission and evidence. All F01-F17 remain open on the separate
+legacy runtime. Preserve all 19 capability owners and working-product/release gates.
+Explicit new user instructions govern future scope; completed approvals grant no new
+implementation, publication or infrastructure authority.
