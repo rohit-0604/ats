@@ -2,16 +2,24 @@
 
 ## Current scope and stop point
 
-C32 approves and implements the first integrated local product workflow: structured
-requirements -> explicit baseline review -> operator/fixture scenarios -> whole-plan
-review -> persistent generation handoff, using actual M0/M1/M2-R and LangGraph.
-[Operator commands and verification](PRODUCT_WORKFLOW_VERIFICATION.md) own actual results,
-crash/concurrency evidence and limits. Final regression: **392 tests passed in 431.811 s**,
-zero failures/errors/skips (354 unchanged + 38 product). Stop after the reviewed local checkpoint including
-the preserved [P2 readiness](M5_P2_READINESS.md) and
-[integration assessment](PRODUCT_INTEGRATION_PLAN.md). No push, provisioning, installation,
-provider/target/generated execution, CI workflow activation or deployment. P2 remains HOLD;
-P2/P3/P4 and all future increments require separate authorization.
+C33 implements the next bounded offline product increment in the **same project**:
+effective reviewed plan -> inert generation candidate -> immutable M2 package -> explicit
+whole-package M2-R review -> restart/recovery, with execution disabled. The
+[package operator guide and verification](PRODUCT_PACKAGE_VERIFICATION.md) own actual
+counts/commands, C32 checkpoint compatibility, negative cases and limits. Final full suite:
+**415 tests passed in 544.302 s**, zero failures/errors/skips (392 unchanged + 23 package).
+Stop after the
+reviewed local checkpoint and hash/status verification. No provider calls, generated-code
+execution/collection/type-checking, browsers/targets, worker activation, installations,
+CI activation, provisioning, push or deployment. The prepared provider adapter always denies.
+P2 remains HOLD; P2/P3/P4 and every subsequent increment require separate authority.
+
+C32's first integrated workflow checkpoint is
+`c1c949855b52f2c03c03ffba8823267abaa69371`; its one-commit permission is exhausted.
+[C32 evidence](PRODUCT_WORKFLOW_VERIFICATION.md) records historical 392 tests, now
+superseded for current suite status by the package verification record. Existing V1
+projects/cursors/checkpoints stay readable; explicit package selection adds V2 references
+without replacing identities, reviews or checkpoint history.
 
 C31's P1 checkpoint is `40fd04a069afc17ac16941f5f190a1b7b653e8e5`; its one-commit
 permission is exhausted. P1 [verification](M5_VERIFICATION.md) records **354 passed in
@@ -27,14 +35,14 @@ checkpoint; final verification records the tested command/count/duration and its
 
 ## Next action
 
-Request bounded approval to continue this same approved project/plan through inert
-maintainable generation proposals -> immutable M2 package -> explicit whole-package M2-R
-review, then separately qualified bounded provider support. The
-[minimum next integration](PRODUCT_WORKFLOW_VERIFICATION.md#limits-capability-reconciliation-and-next-increment)
-preserves exact criteria/scenarios and execution disabled; no unsafe legacy fallback.
-Model effects require approved data/budgets and versioned real accounting. Owned Lab,
-qualified execution, results/diagnosis, manual workflows, multi-framework support, routing,
-professional UI, OBS/EVAL and release obligations remain in the capability tracker.
+Request scoped approval for real **proposal-only** LLM scenario design/test generation
+on this same project, using the existing M1/M2 candidate schemas and separate human
+plan/package reviews. The [next authorization boundary](PRODUCT_PACKAGE_VERIFICATION.md#immediate-next-authorization-boundary)
+proposes exact provider/model/deployment/disclosure authorization, durable real usage
+reservation/reconciliation, finite attempts/tokens/cost/deadline and independently scored
+held-out quality acceptance. No synthetic metering or legacy generator fallback.
+Owned Lab, qualified execution, M3 evidence/results/diagnosis, manual workflows, other
+frameworks, adaptive routing, UI/HITL, OBS/EVAL and portability remain required.
 
 Worker readiness remains **HOLD** in the prior snapshot: capacity, management access,
 private encryption, exact security-qualified toolchain and real supervisor/transport
@@ -47,8 +55,9 @@ Due/completed P1 portions are V2 compatibility/conservation, real-process admiss
 ordering, fake protocol/receipt/evidence/stop/recovery and unchanged M3/checkpoint linkage.
 All I/L evidence remains open. **Blocked** real execution: exact qualified image/controls,
 independent review, operational activation and Lab authorization. **Completed** local
-structured intake/baseline/scenario review and restart; **deferred** Lab, generation/POM,
-professional UI, OBS/EVAL and real execution: review at the next generation scope and
+intake/baseline/scenario/package review and restart with inert POM candidates; **deferred**
+Lab, live generation/POM qualification, professional UI, OBS/EVAL and real execution:
+review at the next model/generation scope and
 P4/working-slice integration. Protected auth, manual lifecycle,
 model/provider, other framework/PORT profiles and public showcase retain their triggers.
 All 19 capabilities and remaining expansion/release obligations remain in the

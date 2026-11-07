@@ -13,6 +13,7 @@ from app.core.baseline_files import read_bounded
 from app.core import package_review_service as reviews
 from app.core.product_workspace import ProductWorkspace
 from app.plan_contracts import canonical_plan_bytes
+from app.artifact_contracts import canonical_artifact_bytes, decode_payload
 from app.product_contracts import ProductCursorV1, ProductError
 
 
@@ -66,21 +67,42 @@ def build_graph(workspace: ProductWorkspace) -> StateGraph:
     def plan_gate(state: ProductState) -> dict:
         cursor = checked(state)
         status = workspace.observe(cursor)
-        if status['stage'] != 'plan_reviewed':
+        if not status.get('plan_review', {}).get('plan_review_effective', False):
             interrupt({'stage': status['stage'], 'blockers': status['blockers']})
         return {}
 
     def plan_route(state: ProductState) -> str:
-        return 'handoff' if workspace.observe(checked(state))['stage'] == 'plan_reviewed' else 'plan_gate'
+        return 'handoff' if workspace.observe(checked(state)).get('plan_review', {}).get('plan_review_effective', False) else 'plan_gate'
 
     def handoff(state: ProductState) -> dict:
         # Handoff is a fresh observation only. No generation/execution side effect.
         workspace.observe(checked(state))
         return {}
 
+    def handoff_route(state: ProductState) -> str:
+        return 'package_intake' if workspace.package(checked(state)) else END
+
+    def package_intake(state: ProductState) -> dict:
+        cursor = checked(state)
+        package = workspace.package(cursor)
+        if package is None:
+            raise ProductError('PACKAGE_REQUIRED')
+        reviews.register_package(workspace.reviews, workspace.baseline, canonical_artifact_bytes(package))
+        return {}
+
+    def package_gate(state: ProductState) -> dict:
+        status = workspace.observe(checked(state))
+        if not status.get('package_review', {}).get('package_review_effective', False):
+            interrupt({'stage': status['stage'], 'blockers': status['blockers']})
+        return {}
+
+    def package_route(state: ProductState) -> str:
+        return END if workspace.observe(checked(state)).get('package_review', {}).get('package_review_effective', False) else 'package_gate'
+
     graph = StateGraph(ProductState)
     for name, node in (('intake', intake), ('apply_review', apply_review), ('baseline_gate', baseline_gate),
-                       ('proposal', proposal), ('plan_gate', plan_gate), ('handoff', handoff)):
+                       ('proposal', proposal), ('plan_gate', plan_gate), ('handoff', handoff),
+                       ('package_intake', package_intake), ('package_gate', package_gate)):
         graph.add_node(name, node)
     graph.add_edge(START, 'intake')
     graph.add_edge('intake', 'apply_review')
@@ -88,7 +110,9 @@ def build_graph(workspace: ProductWorkspace) -> StateGraph:
     graph.add_conditional_edges('baseline_gate', baseline_route)
     graph.add_conditional_edges('proposal', proposal_route)
     graph.add_conditional_edges('plan_gate', plan_route)
-    graph.add_edge('handoff', END)
+    graph.add_conditional_edges('handoff', handoff_route)
+    graph.add_edge('package_intake', 'package_gate')
+    graph.add_conditional_edges('package_gate', package_route)
     return graph
 
 
@@ -141,6 +165,39 @@ class ProductWorkflow:
             graph.invoke({'cursor': updated.model_dump(mode='json')}, self.config)
             return self.workspace.observe(self._cursor(graph))
 
+    def propose_generation(self, path: str) -> dict:
+        raw = read_bounded(path)
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None:
+                raise ProductError('REQUIREMENTS_REQUIRED')
+            updated = self.workspace.submit_package(cursor, raw)
+            graph.invoke({'cursor': updated.model_dump(mode='json')}, self.config)
+            return self.workspace.observe(self._cursor(graph))
+
+    def clear_review_request(self, request_id: str) -> dict:
+        """Explicitly discard failed orchestration intent; never undo a store decision."""
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            checkpoint = graph.get_state(self.config)
+            if (cursor is None or cursor.pending_request_id != request_id
+                    or not any(task.error for task in checkpoint.tasks)):
+                raise ProductError('FAILED_REQUEST_MISMATCH')
+            # Public histories reconcile whether a review actually committed. Clearing
+            # the checkpoint cannot cancel/relabel that decision or mint a fresh seq.
+            recorded = any(d.request_id == request_id for d in self.workspace.reviews.snapshot().decisions)
+            after = 0
+            while True:
+                page = self.workspace.baseline.history(cursor.project_id, after_sequence=after, limit=1000)
+                recorded = recorded or any(d.request_id == request_id for d in page.decisions)
+                if page.next_after_sequence is None:
+                    break
+                after = page.next_after_sequence
+            updated = cursor.model_copy(update={'pending_request_id': None})
+            graph.invoke({'cursor': updated.model_dump(mode='json')}, self.config)
+            return {**self.workspace.observe(self._cursor(graph)), 'cleared_request_id': request_id,
+                    'request_decision_recorded': recorded}
+
     def resume(self) -> dict:
         with self.session() as (graph, _):
             cursor = self._cursor(graph)
@@ -163,6 +220,10 @@ class ProductWorkflow:
                 else 'waiting' if checkpoint.next else 'complete' if cursor else 'not_started')
             status['checkpoint_blockers'] = ['CHECKPOINT_TASK_FAILED'] if status['checkpoint_state'] == 'recovery_required' else []
             status['pending_request_id'] = cursor.pending_request_id if cursor else None
+            status['cursor_schema_version'] = cursor.schema_version if cursor else None
+            if status['checkpoint_state'] == 'recovery_required' and cursor and cursor.pending_request_id:
+                status['recovery_action'] = {'command': 'clear-review-request', 'request_id': cursor.pending_request_id,
+                    'effect': 'Clear failed checkpoint request only; retained decisions are unchanged'}
             if inspect and cursor:
                 status['source'] = self.workspace.get(cursor.source_digest).decode('utf-8-sig')
                 status['baseline'] = self.workspace.baseline.inspect(cursor.project_id, cursor.baseline_digest).snapshot.model_dump(mode='json')
@@ -170,7 +231,35 @@ class ProductWorkflow:
                 status['plan'] = plan.model_dump(mode='json') if plan else None
                 status['baseline_history'] = self.workspace.baseline.history(cursor.project_id).model_dump(mode='json')
                 status['plan_history'] = self.workspace.reviews.inspect_history().model_dump(mode='json')
+                package = self.workspace.package(cursor)
+                if package:
+                    status['package'] = package.model_dump(mode='json')
+                    files = {f.path: f for f in package.manifest.files}
+                    status['candidate_files'] = [dict(path=p.path, role=files[p.path].role,
+                        digest=files[p.path].digest, size_bytes=files[p.path].size_bytes) for p in package.payloads]
             return status
+
+    def inspect_file(self, logical_path: str) -> dict:
+        # Select from the manifest; never turn a candidate logical path into a host
+        # filesystem path. JSON printing escapes terminal content in the CLI.
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            package = self.workspace.package(cursor) if cursor else None
+            if package is None:
+                raise ProductError('PACKAGE_REQUIRED')
+            payload = next((p for p in package.payloads if p.path == logical_path), None)
+            if payload is None:
+                raise ProductError('UNKNOWN_FILE')
+            file = next(f for f in package.manifest.files if f.path == logical_path)
+            raw = decode_payload(payload.content_base64)
+            try:
+                content = raw.decode('utf-8')
+            except UnicodeError:
+                content = None
+            return dict(package_digest=package.digest, file=file.model_dump(mode='json'),
+                content_utf8=content, content_base64=payload.content_base64,
+                assertions=[a.model_dump(mode='json') for t in package.manifest.tests
+                            for a in t.assertions if a.path == logical_path], execution='disabled')
 
     def list_checkpoints(self) -> dict:
         with self.session() as (_, saver):

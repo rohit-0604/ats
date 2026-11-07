@@ -255,8 +255,12 @@ cannot approve; status re-observes authority after revocation or selection chang
 The [workspace adapter](../app/core/product_workspace.py) serializes local checkpoint
 writes with an OS lock, validates identities/contained immutable inputs and registers
 candidates idempotently. This introduces no new approval/effect ledger or legacy graph
-change. The handoff is generation pending and execution disabled, with no provider,
-browser, subprocess or M4/M5 activation. [Actual verification and operator commands](PRODUCT_WORKFLOW_VERIFICATION.md)
+change. C33 extends that same graph with inert generation proposals, M2 immutable byte custody
+and M2-R whole-package review; execution stays disabled. Additive V2 cursors retain all
+V1 identity/checkpoint history. [Package integration evidence](PRODUCT_PACKAGE_VERIFICATION.md)
+owns exact compatibility, failed-request recovery and the typed disabled provider seam.
+Only immutable package content is memoized within a local operator lock; review authority
+is always re-observed. No provider/browser/subprocess or M4/M5 activation. [Actual verification and operator commands](PRODUCT_WORKFLOW_VERIFICATION.md)
 own restart/concurrency/denial evidence and local trust limits; independent review,
 model quality, clean install, CI, real isolation and the complete working slice remain open.
 

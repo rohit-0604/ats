@@ -1,5 +1,8 @@
 # First integrated product workflow - verification and operator guide
 
+Historical C32 record. [C33 package continuation](PRODUCT_PACKAGE_VERIFICATION.md) owns
+current package commands/results and supersedes this record's next-increment boundary.
+
 2026-11-07; C32. Implements the approved first task in the
 [integration plan](PRODUCT_INTEGRATION_PLAN.md#first-implementation-task-local-intake-to-approved-plan-journey).
 This is a functioning local terminal journey across M0/M1/M2-R and LangGraph. It ends

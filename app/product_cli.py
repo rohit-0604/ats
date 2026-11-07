@@ -8,6 +8,7 @@ import sys
 
 from app.baseline_contracts import M0Error
 from app.plan_contracts import PlanError
+from app.artifact_contracts import ArtifactError
 from app.review_contracts import ReviewError
 from app.product_contracts import ProductError
 from app.core.product_workspace import ProductWorkspace
@@ -32,14 +33,20 @@ def parser() -> argparse.ArgumentParser:
     imp.add_argument('--draft', required=True, help='Exact BaselineDraftV1 JSON')
     proposal = actions.add_parser('submit-scenarios')
     proposal.add_argument('--file', required=True, help='Exact ScenarioPlanDraftV1 JSON; fixture/operator candidate')
-    for name in ('review-baseline', 'review-plan'):
+    generation = actions.add_parser('propose-generation', help='Import inert ArtifactCandidateV1 JSON; no provider call')
+    generation.add_argument('--file', required=True)
+    inspect_file = actions.add_parser('inspect-file')
+    inspect_file.add_argument('--path', required=True, help='Exact logical manifest path; never opened on the host')
+    clear = actions.add_parser('clear-review-request', help='Clear a failed checkpoint intent; never undo a decision')
+    clear.add_argument('--request-id', required=True)
+    for name in ('review-baseline', 'review-plan', 'review-package'):
         review = actions.add_parser(name, help='Explicit decision on a displayed exact subject and sequences')
         review.add_argument('--subject', required=True)
         review.add_argument('--decision', required=True, choices=('approve', 'reject', 'revoke'))
         review.add_argument('--expected-sequence', required=True, type=int)
         review.add_argument('--request-id', required=True, help='Stable UUID; reuse unchanged after a crash')
         review.add_argument('--reason', required=True)
-        if name == 'review-plan':
+        if name != 'review-baseline':
             review.add_argument('--expected-m0-sequence', type=int)
     for name in ('status', 'inspect', 'resume', 'list', 'execute'):
         actions.add_parser(name)
@@ -58,15 +65,21 @@ def main(argv: list[str] | None = None) -> int:
                 result = workflow.import_requirements(args.source, args.draft)
             elif args.action == 'submit-scenarios':
                 result = workflow.submit_scenarios(args.file)
+            elif args.action == 'propose-generation':
+                result = workflow.propose_generation(args.file)
+            elif args.action == 'inspect-file':
+                result = workflow.inspect_file(args.path)
+            elif args.action == 'clear-review-request':
+                result = workflow.clear_review_request(args.request_id)
             elif args.action.startswith('review-'):
-                kind = 'baseline' if args.action == 'review-baseline' else 'plan'
+                kind = args.action.removeprefix('review-')
                 command = dict(schema_version=1, project_id=workflow.workspace.binding.project.project_id,
                     subject_digest=args.subject, decision=args.decision, expected_sequence=args.expected_sequence,
                     request_id=args.request_id)
                 if kind == 'baseline':
                     command['reason'] = args.reason
                 else:
-                    command.update(kind='plan', note=args.reason, expected_m0_sequence=args.expected_m0_sequence)
+                    command.update(kind=kind, note=args.reason, expected_m0_sequence=args.expected_m0_sequence)
                 result = workflow.review(kind, command)
             elif args.action == 'resume':
                 result = workflow.resume()
@@ -81,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
         # ASCII JSON escapes terminal controls, bidi/unicode and all untrusted text.
         print(json.dumps(result, ensure_ascii=True, sort_keys=True))
         return 0
-    except (ProductError, M0Error, PlanError, ReviewError) as exc:
+    except (ProductError, M0Error, PlanError, ArtifactError, ReviewError) as exc:
         print(json.dumps({'error': exc.as_dict()}, ensure_ascii=True, sort_keys=True))
         return 2
     except (OSError, ValueError):

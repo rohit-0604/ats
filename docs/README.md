@@ -14,7 +14,7 @@ and tests before changing behavior; old observations are not substitutes for ver
 
 | Task / question | Authoritative material to load |
 | --- | --- |
-| Integrated local operator workflow | [Commands, actual verification and limits](PRODUCT_WORKFLOW_VERIFICATION.md); [assessment and delivery plan](PRODUCT_INTEGRATION_PLAN.md); actual M0/M1/M2-R stores and LangGraph, no generation/execution |
+| Integrated local operator workflow | [Current package-review commands/evidence](PRODUCT_PACKAGE_VERIFICATION.md), [C32 first-flow evidence](PRODUCT_WORKFLOW_VERIFICATION.md); [assessment and delivery plan](PRODUCT_INTEGRATION_PLAN.md); actual M0/M1/M2-R stores and LangGraph, no generation/execution |
 | Requirements and future acceptance | [CAP inventory/delivery map](CAPABILITY_REQUIREMENTS.md#coverage-inventory-and-delivery-map), then affected CAP sections and their domain-specific additions; do not copy the register into a milestone |
 | Milestone order / deferrals | [ROADMAP delivery order](ROADMAP.md#dependency-aware-delivery-order); read only relevant workstreams |
 | Baseline/oracle authority | [M0 specification](M0_VERSIONED_BASELINES.md), [exact V1 contracts](M0_CONTRACTS_V1.md), [M0 decisions/trade-offs](M0_DECISION_RATIONALE.md) |

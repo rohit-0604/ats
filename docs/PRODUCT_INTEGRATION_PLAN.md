@@ -16,6 +16,11 @@ The [working-product gate](ROADMAP.md#first-controlled-working-product-gate) is 
 All [F01-F17](AUDIT_FINDINGS.md) remain open on the legacy path. Claims below distinguish
 source behavior, recorded offline evidence and proposed acceptance; no legacy runtime ran.
 
+C32 subsequently delivered the first operator path; C33 now connects that same project
+through inert generation candidates and package review. [Current evidence and next boundary](PRODUCT_PACKAGE_VERIFICATION.md)
+supersede completed portions of this historical assessment. Live models/execution and
+remaining capability obligations are still outstanding.
+
 ## Concrete journey and integration-gap matrix
 
 **Proposed owned Lab fixture, not an existing verified application:** `shop-cart-v1`,

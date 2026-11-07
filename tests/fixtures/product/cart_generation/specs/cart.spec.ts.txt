@@ -1,0 +1,50 @@
+import { test, expect } from '../fixtures/cart.fixture';
+
+// Inert authored fixture. IDs are substituted before M2 hashing; never collected here.
+test('Cart quantity 1', { annotation: { type: 'ats.test_id', description: '__ATS_quantity-1__' } }, async ({ cart }) => {
+  await cart.setQuantity(1);
+  // ASSERT_quantity-1_START
+  await expect(cart.quantity).toHaveValue('1');
+  await expect(cart.subtotalCents).toHaveText('1999');
+  // ASSERT_quantity-1_END
+});
+
+test('Cart quantity 2', { annotation: { type: 'ats.test_id', description: '__ATS_quantity-2__' } }, async ({ cart }) => {
+  await cart.setQuantity(2);
+  // ASSERT_quantity-2_START
+  await expect(cart.quantity).toHaveValue('2');
+  await expect(cart.subtotalCents).toHaveText('3998');
+  // ASSERT_quantity-2_END
+});
+
+test('Cart quantity 5', { annotation: { type: 'ats.test_id', description: '__ATS_quantity-5__' } }, async ({ cart }) => {
+  await cart.setQuantity(5);
+  // ASSERT_quantity-5_START
+  await expect(cart.quantity).toHaveValue('5');
+  await expect(cart.subtotalCents).toHaveText('9995');
+  // ASSERT_quantity-5_END
+});
+
+test('Cart quantity 0', { annotation: { type: 'ats.test_id', description: '__ATS_quantity-0__' } }, async ({ cart }) => {
+  await cart.setQuantity(2);
+  await expect(cart.subtotalCents).toHaveText('3998');
+  await cart.setQuantity(0);
+  // ASSERT_quantity-0_START
+  await expect(cart.validation).toBeVisible();
+  await expect(cart.validation).toHaveText(/\S/);
+  await expect(cart.quantity).toHaveValue('2');
+  await expect(cart.subtotalCents).toHaveText('3998');
+  // ASSERT_quantity-0_END
+});
+
+test('Cart quantity 6', { annotation: { type: 'ats.test_id', description: '__ATS_quantity-6__' } }, async ({ cart }) => {
+  await cart.setQuantity(2);
+  await expect(cart.subtotalCents).toHaveText('3998');
+  await cart.setQuantity(6);
+  // ASSERT_quantity-6_START
+  await expect(cart.validation).toBeVisible();
+  await expect(cart.validation).toHaveText(/\S/);
+  await expect(cart.quantity).toHaveValue('2');
+  await expect(cart.subtotalCents).toHaveText('3998');
+  // ASSERT_quantity-6_END
+});

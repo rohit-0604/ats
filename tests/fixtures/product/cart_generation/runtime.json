@@ -1,0 +1,10 @@
+{
+  "profile_id": "cart-playwright-ts-inert-v1",
+  "qualification": "unqualified-inert-proposal",
+  "node_major": 22,
+  "playwright_test": "1.58.2",
+  "compiler": "not-provisioned",
+  "browser": "not-provisioned",
+  "dependency_source": "existing-playwright_project-lock-bytes",
+  "install_status": "never-installed-or-executed-by-this-workflow"
+}

@@ -13,7 +13,9 @@ from app.baseline_contracts import (
     canonical_bytes, parse_json, validate_model,
 )
 from app.product_contracts import (
-    ProductBindingV1, ProductCursorV1, ProductError, ProductReviewRequestV1,
+    ProductBindingV1, ProductCursorV1, ProductCursorV2, ProductError,
+    ProductReviewRequestV1, ProductReviewRequestV2, parse_cursor,
+    parse_product_request, upgrade_cursor,
 )
 from app.core.baseline_files import read_bounded, validate_path, write_export
 from app.core.baseline_review import approval_blockers, freeze_baseline, validate_draft
@@ -21,6 +23,9 @@ from app.core.review_store import ReviewStore
 from app.core.package_review_store import PackageReviewStore
 from app.core import package_review_service as reviews
 from app.core.plan_service import prepare_plan
+from app.core.artifact_service import prepare_artifact
+from app.core.generation_proposal import GenerationInputV1, InertFileProposalAdapter
+from app.artifact_contracts import ArtifactPackageV1, canonical_artifact_bytes
 from app.plan_contracts import canonical_plan_bytes, parse_plan_draft
 from app.plan_contracts import ScenarioPlanV1
 from app.review_contracts import ReviewCommandV1 as PlanCommand
@@ -48,6 +53,7 @@ class ProductWorkspace:
         self.binding = validate_model(ProductBindingV1, parse_json(read_bounded(self.path('project.json'))))
         self.baseline = ReviewStore(self.path('baseline.sqlite3'))
         self.reviews = PackageReviewStore(self.path('reviews.sqlite3'))
+        self._package_cache: tuple[str, str, ArtifactPackageV1] | None = None
         self.verify()
 
     def path(self, name: str) -> Path:
@@ -108,8 +114,10 @@ class ProductWorkspace:
                 raise ProductError('WORKSPACE_BUSY') from None
             try:
                 self.verify()
+                self._package_cache = None
                 yield
             finally:
+                self._package_cache = None
                 lock.seek(0)
                 if os.name == 'nt':
                     msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
@@ -118,6 +126,11 @@ class ProductWorkspace:
 
     def put(self, raw: bytes) -> str:
         parse_json(raw)
+        return self._put_bytes(raw)
+
+    def _put_bytes(self, raw: bytes) -> str:
+        # Callers validate their own bounded wire schema first. M2's payload strings
+        # intentionally exceed M0 ordinary-string limits; never decode them as M0.
         digest = byte_digest(raw)
         path = self.path(digest[7:] + '.json')
         if path.exists():
@@ -142,7 +155,7 @@ class ProductWorkspace:
             baseline_digest=baseline, plan_input_digest=None, pending_request_id=None)
 
     def check_cursor(self, value: dict | ProductCursorV1) -> ProductCursorV1:
-        c = validate_model(ProductCursorV1, value)
+        c = parse_cursor(value)
         b = self.binding
         if (c.workspace_id, c.project_id, c.thread_id, c.review_store_id) != (
                 b.workspace_id, b.project.project_id, b.thread_id, b.review_store_id):
@@ -155,6 +168,10 @@ class ProductWorkspace:
         if c.plan_input_digest:
             draft = parse_plan_draft(self.get(c.plan_input_digest))
             if (draft.project_id, draft.baseline_digest) != (c.project_id, c.baseline_digest):
+                raise ProductError('SUBJECT_MISMATCH')
+        if isinstance(c, ProductCursorV2) and c.package_input_digest:
+            package = self.package(c)
+            if package is None or (package.manifest.project_id, package.manifest.baseline_digest) != (c.project_id, c.baseline_digest):
                 raise ProductError('SUBJECT_MISMATCH')
         return c
 
@@ -199,7 +216,8 @@ class ProductWorkspace:
         # must leave the usable previous selection intact. Graph replay repeats this
         # same exact idempotent insertion; there is no approval here.
         self.baseline.store_snapshot(snapshot)
-        return self.cursor(source_digest, snapshot.digest)
+        result = self.cursor(source_digest, snapshot.digest)
+        return upgrade_cursor(result) if isinstance(previous, ProductCursorV2) else result
 
     def _snapshot_reference(self, snapshot: BaselineSnapshotV1) -> None:
         path = self.path('baseline-' + snapshot.digest[7:] + '.json')
@@ -230,19 +248,65 @@ class ProductWorkspace:
         # Validate all references/dispositions through the actual public service.
         plan, _ = prepare_plan(self.baseline, draft)
         reviews.register_plan(self.reviews, self.baseline, canonical_plan_bytes(plan))
-        return cursor.model_copy(update={'plan_input_digest': self.put(raw), 'pending_request_id': None})
+        changes = {'plan_input_digest': self.put(raw), 'pending_request_id': None}
+        if isinstance(cursor, ProductCursorV2):
+            previous = self.plan(cursor)
+            if previous is None or previous.digest != plan.digest:
+                changes['package_input_digest'] = None
+        return cursor.model_copy(update=changes)
+
+    def package(self, cursor: ProductCursorV1) -> ArtifactPackageV1 | None:
+        if not isinstance(cursor, ProductCursorV2) or cursor.package_input_digest is None:
+            return None
+        plan = self.plan(cursor)
+        if plan is None:
+            raise ProductError('SCENARIO_PROPOSAL_REQUIRED')
+        raw = self.get(cursor.package_input_digest)  # Recheck immutable byte identity on every read.
+        key = cursor.package_input_digest, plan.digest
+        if self._package_cache is None or self._package_cache[:2] != key:
+            package = prepare_artifact(self.baseline, raw, plan)[0]
+            self._package_cache = (*key, package)
+        # Only immutable content is memoized within the operator lock. Effective
+        # reviews/assessment tokens are always freshly observed by M2-R.
+        return self._package_cache[2]
+
+    def submit_package(self, cursor: ProductCursorV1, raw: bytes) -> ProductCursorV2:
+        cursor = self.check_cursor(cursor)
+        plan = self.plan(cursor)
+        if plan is None:
+            raise ProductError('SCENARIO_PROPOSAL_REQUIRED')
+        if not reviews.assess_plan_review(self.reviews, self.baseline, plan.digest).plan_review_effective:
+            raise ProductError('PLAN_NOT_REVIEWED')
+        inputs = GenerationInputV1(schema_version=1, baseline=self.snapshot(cursor.baseline_digest), plan=plan)
+        candidate = InertFileProposalAdapter(raw).propose(inputs)
+        package, assessment = prepare_artifact(self.baseline, canonical_artifact_bytes(candidate), plan)
+        if assessment.disposition != 'ready_for_review_design':
+            raise ProductError('PACKAGE_INCOMPLETE')
+        # Registration grants no approval. Invalid/incomplete candidates never replace
+        # the selected checkpoint; successful replay retains the exact package bytes.
+        reviews.register_package(self.reviews, self.baseline, canonical_artifact_bytes(package))
+        reference = self._put_bytes(raw)
+        self._package_cache = (reference, plan.digest, package)
+        return upgrade_cursor(cursor).model_copy(update={
+            'package_input_digest': reference, 'pending_request_id': None})
+
+    def selected_subject(self, cursor: ProductCursorV1, kind: str) -> str | None:
+        if kind == 'baseline':
+            return cursor.baseline_digest
+        subject = self.plan(cursor) if kind == 'plan' else self.package(cursor)
+        return subject.digest if subject else None
 
     def request(self, cursor: ProductCursorV1, kind: str, command: dict) -> ProductCursorV1:
-        if kind not in ('baseline', 'plan'):
+        if kind not in ('baseline', 'plan', 'package'):
             raise ProductError('INVALID_INPUT')
         cursor = self.check_cursor(cursor)
         cls = BaselineCommand if kind == 'baseline' else PlanCommand
         cmd = validate_model(cls, command) if kind == 'baseline' else cls.model_validate(command)
-        plan = self.plan(cursor) if kind == 'plan' else None
-        selected = cursor.baseline_digest if kind == 'baseline' else plan.digest if plan else None
-        if cmd.project_id != cursor.project_id or cmd.subject_digest != selected or kind == 'plan' and cmd.kind != 'plan':
+        selected = self.selected_subject(cursor, kind)
+        if cmd.project_id != cursor.project_id or cmd.subject_digest != selected or kind != 'baseline' and cmd.kind != kind:
             raise ProductError('SUBJECT_MISMATCH')
-        ref = ProductReviewRequestV1(schema_version=1, workspace_id=cursor.workspace_id,
+        cls = ProductReviewRequestV2 if kind == 'package' else ProductReviewRequestV1
+        ref = cls(schema_version=2 if kind == 'package' else 1, workspace_id=cursor.workspace_id,
             project_id=cursor.project_id, thread_id=cursor.thread_id, review_store_id=cursor.review_store_id,
             kind=kind, command_digest=self.put(canonical_bytes(cmd)))
         path = self.path('request-' + cmd.request_id + '.json')
@@ -258,16 +322,16 @@ class ProductWorkspace:
         request_id = cursor.pending_request_id
         if request_id is None:
             return
-        ref = validate_model(ProductReviewRequestV1, parse_json(read_bounded(self.path('request-' + request_id + '.json'))))
+        ref = parse_product_request(parse_json(read_bounded(self.path('request-' + request_id + '.json'))))
         if (ref.workspace_id, ref.project_id, ref.thread_id, ref.review_store_id) != (
                 cursor.workspace_id, cursor.project_id, cursor.thread_id, cursor.review_store_id):
             raise ProductError('CURSOR_IDENTITY_MISMATCH')
         data = parse_json(self.get(ref.command_digest))
         cls = BaselineCommand if ref.kind == 'baseline' else PlanCommand
         cmd = validate_model(cls, data) if ref.kind == 'baseline' else cls.model_validate(data)
-        plan = self.plan(cursor) if ref.kind == 'plan' else None
-        expected = cursor.baseline_digest if ref.kind == 'baseline' else plan.digest if plan else None
-        if cmd.request_id != request_id or cmd.project_id != cursor.project_id or cmd.subject_digest != expected:
+        expected = self.selected_subject(cursor, ref.kind)
+        if (cmd.request_id != request_id or cmd.project_id != cursor.project_id or cmd.subject_digest != expected
+                or ref.kind != 'baseline' and cmd.kind != ref.kind):
             raise ProductError('SUBJECT_MISMATCH')
         if ref.kind == 'baseline':
             self.baseline.record_review(cmd, self.baseline.local_context(cursor.project_id))
@@ -292,6 +356,12 @@ class ProductWorkspace:
         # stores are not an atomic execution authorization boundary.
         if assessment:
             review = assessment.baseline_review
+        package = self.package(cursor)
+        package_review = reviews.assess_package_review(self.reviews, self.baseline, package.digest) if package else None
+        if package_review:
+            # Use the review envelope's own consistent parent observation.
+            assessment = package_review.plan_review
+            review = package_review.baseline_review
         active = review.status == 'approved' and review.active_digest == cursor.baseline_digest
         blockers = [v.code for v in approval_blockers(observation.snapshot)]
         if not active:
@@ -309,5 +379,13 @@ class ProductWorkspace:
         elif active:
             result['stage'] = 'scenarios_required'
             blockers.append('SCENARIO_PROPOSAL_REQUIRED')
+        if package_review:
+            result.update(package_digest=package.digest, package_review=package_review.model_dump(mode='json'),
+                generation='candidate_registered', static_validation='m2_inventory_only', closure_status='unverified')
+            blockers.extend(package_review.blockers)
+            if assessment.plan_review_effective:
+                result['stage'] = 'package_review_required' if package_review.raw_status == 'pending' else 'package_blocked'
+            if package_review.package_review_effective:
+                result.update(stage='package_reviewed', generation='candidate_reviewed')
         result['blockers'] = sorted(set(blockers))
         return result

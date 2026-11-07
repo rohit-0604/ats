@@ -115,16 +115,21 @@
 
 ## Current authorization boundary
 
-C32 (2026-11-07) approves the first integrated local product workflow in
-[the integration plan](docs/PRODUCT_INTEGRATION_PLAN.md#first-implementation-task-local-intake-to-approved-plan-journey):
-the four product modules, structured cart fixtures, actual M0/M1/M2-R and LangGraph,
-explicit reviews/persistence/restart and execution disabled. It authorizes focused and
-full offline verification, a fresh temporary CLI demonstration, accurate tracker/handoff
-updates and one reviewed local checkpoint including the preexisting readiness and
-integration documentation. [Product verification](docs/PRODUCT_WORKFLOW_VERIFICATION.md)
-owns actual behavior and limits. Stop after that verified commit; its permission is
-exhausted once created. No agents, installs, provider/target/generated execution,
-provisioning, CI workflow activation, push, history rewrite, deployment or later increments.
+C33 (2026-11-07) approves continuation of the existing product project from effective
+whole-plan review through bounded inert generation candidates, immutable M2 registration,
+file/mapping inspection, explicit M2-R whole-package review and persistent LangGraph
+recovery. Preserve V1 projects/checkpoints through an explicit additive V2 cursor; M0-M5
+contracts and safety guarantees stay unchanged. Prepare a typed provider boundary that
+always refuses calls. [Package verification](docs/PRODUCT_PACKAGE_VERIFICATION.md) owns
+actual evidence, operator recovery, scope and limits. It authorizes focused/full offline
+verification, separate-process temporary demonstrations, accurate tracker/handoff updates
+and one reviewed local checkpoint only after checks pass. Stop after hash/status
+verification; that single-commit permission is exhausted once created. No agents, LLM/
+provider calls, generated-code import/transpile/collection/execution, browser/targets,
+worker activation, installs, CI activation, provisioning, push, history rewrite or deployment.
+C32 completed the first product flow at `c1c949855b52f2c03c03ffba8823267abaa69371`;
+its permission is exhausted. [C32 evidence](docs/PRODUCT_WORKFLOW_VERIFICATION.md) remains
+historical; no subsequent increment is authorized by either completed checkpoint.
 
 C31's P1 checkpoint is `40fd04a069afc17ac16941f5f190a1b7b653e8e5`; its permission is
 exhausted. [M5 verification](docs/M5_VERIFICATION.md) owns P1 evidence and every P2 gate.

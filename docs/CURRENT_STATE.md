@@ -13,16 +13,19 @@ Milestone counts below are historical evidence; current product-run results are 
 | M4 - lifecycle/admission/reservations | [279 passed, 210.154 s](M4_VERIFICATION.md) | Real-process authority guard proof first; synthetic-only ledger/attempts/budgets/recovery; includes all 204 prior + 75 M4 methods |
 | M5 P1 - offline worker bridge | [354 passed, 302.536 s](M5_VERIFICATION.md) | Includes unchanged 279 + 75 M5 methods; additive V2/conservation/actual-process ordering and data-only closure/fake protocol/evidence/M3/checkpoint checks. All real platform I/L evidence remains open |
 
-C32 implements the first **integrated local terminal workflow** over actual M0/M1/M2-R
-and LangGraph. It imports structured requirements, displays criteria/provenance, records
-explicit baseline and whole-plan decisions, persists five mapped cart scenarios, and
-recovers across process restart. Status ends **plan reviewed / generation pending /
-execution disabled**. [Product verification and commands](PRODUCT_WORKFLOW_VERIFICATION.md)
-record **38 focused tests** and **392 full-suite tests passed in 431.811 s**, zero
-failures/errors/skips, the actual CLI demonstration and limitations.
-Scenario candidates are supplied by fixtures/operators; agentic generation, package
-integration and all worker/Lab execution remain future work. P2 remains HOLD. This
-local review slice does not complete the working-product or initial-release gates.
+C33 extends the **same integrated local operator project** from reviewed scenarios to
+inert multi-file POM/spec proposals, immutable M2 packages, explicit whole-package M2-R
+review, file/mapping inspection and restart/recovery. It preserves C32 V1 checkpoints and
+identities while explicit package selection adds a V2 cursor. [Current package verification](PRODUCT_PACKAGE_VERIFICATION.md)
+records **415 tests passed in 544.302 s**, zero failures/errors/skips (392 unchanged +
+23 new package tests), and separate-process evidence. Status ends **package reviewed /
+candidate reviewed / execution disabled**. Provider-backed generation is prepared but
+always disabled; no generated TypeScript/config was executed, collected or type checked.
+
+C32's historical [first-flow evidence](PRODUCT_WORKFLOW_VERIFICATION.md) records 392 tests
+at `c1c949855b52f2c03c03ffba8823267abaa69371`. Real AI generation/quality, Lab/worker
+execution, integrated M3 results/diagnosis and professional UI remain outstanding. P2
+remains HOLD. Static package review does not complete the working-product/release gates.
 
 M0-M2 implementation checkpoint is `b94d76da1a09d6b3df220965c1c7f14884ca394c`.
 C20-C22 reviews/refactor are saved in local documentation checkpoint `569d839`.

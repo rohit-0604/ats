@@ -2,12 +2,13 @@
 
 ATS is an agentic testing platform under development. Its verified integrated local
 workflow imports structured requirements, preserves criteria/provenance, records explicit
-baseline/scenario-plan reviews and recovers progress across restart. It currently stops
-at **plan reviewed / generation pending / execution disabled**.
+baseline/scenario-plan/package reviews and recovers progress across restart. The same
+project now accepts inert multi-file POM/spec proposals and stops at **package reviewed /
+candidate reviewed / execution disabled**.
 
-Use the [local product operator guide](docs/PRODUCT_WORKFLOW_VERIFICATION.md) for actual
+Use the [current package operator guide](docs/PRODUCT_PACKAGE_VERIFICATION.md) for actual
 commands, results and limits, or start with `python -B -m app.product_cli --help`.
-M0-M5 foundations remain in place; AI generation, qualified execution and results/diagnosis
+M0-M5 foundations remain in place; Provider-backed AI generation, qualified execution and results/diagnosis
 are not yet integrated. The following pipeline documentation describes the separate legacy
 runtime, whose [open safety findings](docs/AUDIT_FINDINGS.md) preclude approved generated
 execution on the host. Its historical claims are not current product qualification.

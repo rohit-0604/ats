@@ -129,6 +129,9 @@ deferred model, source, UI, worker or cloud integrations in this register.
   [complete](../app/llm/router.py#L153) implement configured task tiers and retries returning
   the first successful response. This is not verified adaptive suitability, quality-failure
   routing, capability discovery or per-attempt usage/cost enforcement. No provider was called.
+  C33 adds a [typed disabled proposal boundary](PRODUCT_PACKAGE_VERIFICATION.md), finite
+  proposed settings and explicit live-usage/disclosure/quality gates; no SDK call or live
+  metering is implemented.
 - **Delivery/dependencies:** MODEL, after CAP-EVAL/OBS policy fixtures and M4 reservation
   semantics; may design/evaluate offline first. CAP-EXT supplies adapter compatibility.
 - **Decision/trade-off:** compare an explicit task policy/curated catalog with a learned
@@ -261,8 +264,9 @@ records direct SDK vs compatible API vs optional gateway alternatives and curren
 - **Current evidence:** M0 and M2-R explicit offline reviews are verified; legacy review defaults/feedback
   are unsafe (F04/F11); [professional UI](ROADMAP.md#professional-ui-and-ux) is proposed.
   C32's [local operator workflow](PRODUCT_WORKFLOW_VERIFICATION.md) now demonstrates
-  explicit baseline/whole-plan review, true blocked states and restart; package/repair
-  surfaces and professional accessibility remain required.
+  explicit baseline/whole-plan review, true blocked states and restart. C33 now adds
+  [package/file inspection, whole-package review and failed-request recovery](PRODUCT_PACKAGE_VERIFICATION.md);
+  repair surfaces and professional accessibility remain required.
 - **Delivery/dependencies:** completed M2-R offline reviews and future M4 durable state/recovery,
   then private professional UI; M1 has a separate offline CLI and grants no plan approval.
 - **Decision/trade-off:** CLI/polling first vs streaming/full UI; adopt UI for demonstrated
@@ -484,7 +488,9 @@ effect recovery and data governance from disappearing between other workstreams.
 - **Invariants:** approved oracle preserved; final multi-file bundle/version/review includes
   helpers/configuration. No universal base-page hierarchy or artificial file-count target.
 - **Current evidence:** [inline generator](../app/agents/codegen_agent.py#L423) exists;
-  POM generation is absent, as [the roadmap records](ROADMAP.md#pom-source-understanding-memory-and-agentic-expansion).
+  C33 integrates [authored inert POM/fixture/spec candidates and whole-package review](PRODUCT_PACKAGE_VERIFICATION.md)
+  into the same product project. Live POM generation, executable correctness and shared-
+  locator/defect acceptance remain unqualified.
 - **Delivery/dependencies:** maintainable POM after M1/M2 and controlled evidence; CAP-EVAL.
 - **Decision/trade-off:** functions suffice for isolated actions; adopt objects where
   shared-locator maintenance benefits are demonstrated, defer generalization, reject
