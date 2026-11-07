@@ -33,7 +33,7 @@ class V2AuthorityFeasibility(unittest.TestCase):
                             child.get(.25)
                         with store.transaction() as connection:
                             connection.execute('UPDATE state SET content=?', (b'{"T":true}',))
-                        at_T = time.monotonic_ns()
+                        at_T = time.perf_counter_ns()
                         self.assertIsNone(child.p.poll())
                     except BaseException:
                         child.close()

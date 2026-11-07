@@ -254,6 +254,15 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+C35 extends this same graph with one fixed ai_proposal node and optional request
+references, not a second orchestrator or cursor migration. [Typed provider wire](../app/generation_contracts.py)
+and [offline proposal custody](../app/core/product_proposals.py) prepare/parse one Groq
+protocol with exact parent review tokens; fake results register through the existing
+workspace. All sends are disabled: M4 has no real model-effect admission authority and
+its synthetic accounting is unchanged. [Current operator/evidence record](PRODUCT_AI_PROPOSAL_VERIFICATION.md)
+owns bounds, semantic/replay limits and live-enablement prerequisites. The C32/C33
+foundation descriptions below remain implemented components of this same journey.
+
 C32 adds [the product CLI](../app/product_cli.py) and a fixed
 [StateGraph](../app/core/product_workflow.py) over the existing M0/M1/M2-R services.
 Structured source/draft import, explicit baseline review, operator/fixture scenario

@@ -60,7 +60,7 @@ class RecoveryAuthority(M5Harness):
                 with self.assertRaises(Empty):
                     child[0].get(.25)
             elif stage == 'committed':
-                at_T[0] = time.monotonic_ns()
+                at_T[0] = time.perf_counter_ns()
         with patch.object(self.store,'_checkpoint',barrier):
             self.launch(key)
         result = child[0].get()
@@ -100,7 +100,7 @@ class RecoveryAuthority(M5Harness):
                 with self.assertRaises(Empty):
                     child[0].get(.25)
             elif stage == 'committed':
-                at_T[0] = time.monotonic_ns()
+                at_T[0] = time.perf_counter_ns()
         with patch.object(self.store,'_checkpoint',barrier):
             self.launch(key)
         result = child[0].get()

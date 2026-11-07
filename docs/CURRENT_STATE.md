@@ -1,7 +1,9 @@
 # Current state
 
-As of 2026-11-07. Latest local product checkpoint, verified from Git:
-`fbf74bcf5e2eb1d0e5cc30e479be2b4408806928` (C33). This is an implementation summary;
+As of 2026-11-07. C35 extends the product from parent
+`9345ea4c0826acdceb5be3d2b3de587554dd9be2` (completed C34 documentation checkpoint).
+[Provider proposal verification](PRODUCT_AI_PROPOSAL_VERIFICATION.md) owns C35 results
+and limits; git log identifies its reviewed local checkpoint. This is an implementation summary;
 [specifications](README.md#level-2---task-specific-authorities) retain contract authority.
 
 ## Supported local workflow
@@ -13,10 +15,15 @@ proposal -> whole-plan review -> authored inert multi-file candidate -> immutabl
 package -> exact file/mapping inspection -> whole-package M2-R review -> restart/recovery.
 The same project/store/thread and C32 V1 checkpoints survive the additive V2 package cursor.
 
-The [package operator guide and C33 verification](PRODUCT_PACKAGE_VERIFICATION.md) own
-commands, negative/recovery cases and the latest recorded suite: **415 passed in
-544.302 s, zero failures/errors/skips**. This is prior checkpoint evidence, not a new
-run for documentation maintenance. [C32 verification](PRODUCT_WORKFLOW_VERIFICATION.md)
+C35 adds explicit scenario/automation AI proposal commands, typed Groq wire preparation
+and fake-response processing into the same M1/M2/M2-R review chain. Durable offline
+request/outcome/cancel references survive restart without live dispatch. Real provider
+inference remains disabled; a valid policy is not disclosure/spending authority.
+[Current provider commands/results](PRODUCT_AI_PROPOSAL_VERIFICATION.md) own actual C35
+verification: **442 tests passed in 1569.827 s**, zero failures/errors/skips (415 prior
+cases + 27 new proposal methods), after correcting the recorded Windows witness-clock
+failure without relaxing assertions. The [C33 package guide](PRODUCT_PACKAGE_VERIFICATION.md) retains historical
+**415 passed in 544.302 s**, zero failures/errors/skips. [C32 verification](PRODUCT_WORKFLOW_VERIFICATION.md)
 is the earlier intake-to-plan record. Static package review establishes byte custody and
 review state; it does not establish generated-test correctness or model quality.
 
@@ -24,7 +31,7 @@ review state; it does not establish generated-test correctness or model quality.
 
 | Surface | Current boundary |
 | --- | --- |
-| Product generation | Inert ArtifactCandidateV1 import only; [prepared provider adapter](../app/core/generation_proposal.py) always raises PROVIDER_GENERATION_DISABLED. No live model generation or quality evidence |
+| Product generation | Typed scenario/POM proposals through one [Groq protocol adapter](../app/core/generation_proposal.py); explicit fake-response dry-runs only. Live path reports LIVE_EFFECT_ADMISSION_UNAVAILABLE and four other approval/qualification blockers; no SDK call, key resolution or live quality evidence. Original inert import/disabled adapter remain compatible |
 | Product execution/results | execute always denies with WORKER_UNQUALIFIED; no integrated worker, owned Lab execution, M3 result journey or evidence-based diagnosis |
 | M0-M5 foundations | Approved offline services/contracts remain implemented. M3 consumes synthetic/untrusted result data; M4 V1 dispatch and M5 P1 worker evidence remain synthetic. Actual-process guard/replay tests do not qualify a real worker |
 | Worker backend | Hyper-V is a conditional pilot candidate, not a mandatory product dependency. [Dated P2 readiness](M5_P2_READINESS.md) remains HOLD; [P2-P4 prerequisites](M5_VERIFICATION.md#p2-approval-prerequisites) remain open |

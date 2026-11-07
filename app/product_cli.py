@@ -35,6 +35,16 @@ def parser() -> argparse.ArgumentParser:
     proposal.add_argument('--file', required=True, help='Exact ScenarioPlanDraftV1 JSON; fixture/operator candidate')
     generation = actions.add_parser('propose-generation', help='Import inert ArtifactCandidateV1 JSON; no provider call')
     generation.add_argument('--file', required=True)
+    for name in ('propose-scenarios-ai', 'propose-generation-ai'):
+        ai = actions.add_parser(name, help='Provider proposal preparation; live dispatch disabled')
+        ai.add_argument('--policy', required=True, help='Exact ProposalProviderPolicyV1 JSON; no credentials')
+        ai.add_argument('--request-id', required=True)
+        ai.add_argument('--dry-run-response', help='Explicit fake Groq response file; no network/SDK')
+    for name in ('inspect-scenario-proposal', 'inspect-ai-proposal'):
+        inspection = actions.add_parser(name)
+        inspection.add_argument('--request-id')
+    cancel_ai = actions.add_parser('cancel-ai-proposal')
+    cancel_ai.add_argument('--request-id', required=True)
     inspect_file = actions.add_parser('inspect-file')
     inspect_file.add_argument('--path', required=True, help='Exact logical manifest path; never opened on the host')
     clear = actions.add_parser('clear-review-request', help='Clear a failed checkpoint intent; never undo a decision')
@@ -67,6 +77,13 @@ def main(argv: list[str] | None = None) -> int:
                 result = workflow.submit_scenarios(args.file)
             elif args.action == 'propose-generation':
                 result = workflow.propose_generation(args.file)
+            elif args.action in ('propose-scenarios-ai', 'propose-generation-ai'):
+                task = 'scenarios' if args.action == 'propose-scenarios-ai' else 'automation'
+                result = workflow.propose_ai(task, args.policy, args.request_id, dry_run_response=args.dry_run_response)
+            elif args.action in ('inspect-scenario-proposal', 'inspect-ai-proposal'):
+                result = workflow.inspect_ai_proposal(args.request_id, scenarios_only=args.action == 'inspect-scenario-proposal')
+            elif args.action == 'cancel-ai-proposal':
+                result = workflow.cancel_ai_proposal(args.request_id)
             elif args.action == 'inspect-file':
                 result = workflow.inspect_file(args.path)
             elif args.action == 'clear-review-request':
@@ -93,6 +110,10 @@ def main(argv: list[str] | None = None) -> int:
                     return 3
         # ASCII JSON escapes terminal controls, bidi/unicode and all untrusted text.
         print(json.dumps(result, ensure_ascii=True, sort_keys=True))
+        if args.action in ('propose-scenarios-ai', 'propose-generation-ai'):
+            outcome = result['ai_proposal']['outcome']
+            if outcome and outcome['status'] != 'candidate':
+                return 3 if outcome['status'] == 'blocked' else 2
         return 0
     except (ProductError, M0Error, PlanError, ArtifactError, ReviewError) as exc:
         print(json.dumps({'error': exc.as_dict()}, ensure_ascii=True, sort_keys=True))

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
-from typing import TypedDict
+from typing import TypedDict, NotRequired
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
@@ -12,6 +12,8 @@ from langsmith.run_helpers import tracing_context
 from app.core.baseline_files import read_bounded
 from app.core import package_review_service as reviews
 from app.core.product_workspace import ProductWorkspace
+from app.core.product_proposals import ProductProposals
+from app.core.generation_proposal import LIVE_BLOCKERS, MAX_PROVIDER_RESPONSE
 from app.plan_contracts import canonical_plan_bytes
 from app.artifact_contracts import canonical_artifact_bytes, decode_payload
 from app.product_contracts import ProductCursorV1, ProductError
@@ -19,6 +21,8 @@ from app.product_contracts import ProductCursorV1, ProductError
 
 class ProductState(TypedDict):
     cursor: dict
+    ai_request_id: NotRequired[str | None]
+    last_proposal_id: NotRequired[str | None]
 
 
 def build_graph(workspace: ProductWorkspace) -> StateGraph:
@@ -46,6 +50,13 @@ def build_graph(workspace: ProductWorkspace) -> StateGraph:
             # A resume value is only a wake-up. It never becomes review input.
             interrupt({'stage': 'baseline_review_required', 'subject_digest': cursor.baseline_digest})
         return {}
+
+    def ai_proposal(state: ProductState) -> dict:
+        cursor = checked(state)
+        request_id = state.get('ai_request_id')
+        if request_id:
+            cursor = ProductProposals(workspace).apply(cursor, request_id)
+        return {'cursor': cursor.model_dump(mode='json'), 'ai_request_id': None}
 
     def baseline_route(state: ProductState) -> str:
         cursor = checked(state)
@@ -102,11 +113,12 @@ def build_graph(workspace: ProductWorkspace) -> StateGraph:
     graph = StateGraph(ProductState)
     for name, node in (('intake', intake), ('apply_review', apply_review), ('baseline_gate', baseline_gate),
                        ('proposal', proposal), ('plan_gate', plan_gate), ('handoff', handoff),
-                       ('package_intake', package_intake), ('package_gate', package_gate)):
+                       ('package_intake', package_intake), ('package_gate', package_gate), ('ai_proposal', ai_proposal)):
         graph.add_node(name, node)
     graph.add_edge(START, 'intake')
     graph.add_edge('intake', 'apply_review')
-    graph.add_edge('apply_review', 'baseline_gate')
+    graph.add_edge('apply_review', 'ai_proposal')
+    graph.add_edge('ai_proposal', 'baseline_gate')
     graph.add_conditional_edges('baseline_gate', baseline_route)
     graph.add_conditional_edges('proposal', proposal_route)
     graph.add_conditional_edges('plan_gate', plan_route)
@@ -140,7 +152,7 @@ class ProductWorkflow:
         source_raw, draft_raw = read_bounded(source), read_bounded(draft)
         with self.session() as (graph, _):
             cursor = self.workspace.import_cursor(source_raw, draft_raw, self._cursor(graph))
-            graph.invoke({'cursor': cursor.model_dump(mode='json')}, self.config)
+            graph.invoke({'cursor': cursor.model_dump(mode='json'), 'ai_request_id': None}, self.config)
             return self.workspace.observe(self._cursor(graph))
 
     def submit_scenarios(self, path: str) -> dict:
@@ -153,7 +165,7 @@ class ProductWorkflow:
             if review.status != 'approved' or review.active_digest != cursor.baseline_digest:
                 raise ProductError('BASELINE_NOT_ACTIVE')
             updated = self.workspace.submit_plan(cursor, raw)
-            graph.invoke({'cursor': updated.model_dump(mode='json')}, self.config)
+            graph.invoke({'cursor': updated.model_dump(mode='json'), 'ai_request_id': None}, self.config)
             return self.workspace.observe(self._cursor(graph))
 
     def review(self, kind: str, command: dict) -> dict:
@@ -162,7 +174,7 @@ class ProductWorkflow:
             if cursor is None:
                 raise ProductError('REQUIREMENTS_REQUIRED')
             updated = self.workspace.request(cursor, kind, command)
-            graph.invoke({'cursor': updated.model_dump(mode='json')}, self.config)
+            graph.invoke({'cursor': updated.model_dump(mode='json'), 'ai_request_id': None}, self.config)
             return self.workspace.observe(self._cursor(graph))
 
     def propose_generation(self, path: str) -> dict:
@@ -172,8 +184,44 @@ class ProductWorkflow:
             if cursor is None:
                 raise ProductError('REQUIREMENTS_REQUIRED')
             updated = self.workspace.submit_package(cursor, raw)
-            graph.invoke({'cursor': updated.model_dump(mode='json')}, self.config)
+            graph.invoke({'cursor': updated.model_dump(mode='json'), 'ai_request_id': None}, self.config)
             return self.workspace.observe(self._cursor(graph))
+
+    def propose_ai(self, task: str, policy_path: str, request_id: str, *, dry_run_response: str | None = None) -> dict:
+        policy = read_bounded(policy_path, 16384)
+        response = read_bounded(dry_run_response, MAX_PROVIDER_RESPONSE) if dry_run_response is not None else None
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None:
+                raise ProductError('REQUIREMENTS_REQUIRED')
+            checkpoint = graph.get_state(self.config)
+            if checkpoint.values.get('ai_request_id') or cursor.pending_request_id:
+                raise ProductError('AI_REQUEST_RECOVERY_REQUIRED')
+            service = ProductProposals(self.workspace)
+            request = service.prepare(cursor, task, policy, request_id, response)
+            graph.invoke({'cursor': cursor.model_dump(mode='json'), 'ai_request_id': request.request_id,
+                          'last_proposal_id': request.request_id}, self.config)
+            return {**self.workspace.observe(self._cursor(graph)), 'ai_proposal': service.inspect(request_id)}
+
+    def inspect_ai_proposal(self, request_id: str | None = None, *, scenarios_only: bool = False) -> dict:
+        with self.session() as (graph, _):
+            request_id = request_id or graph.get_state(self.config).values.get('last_proposal_id')
+            if request_id is None:
+                raise ProductError('AI_PROPOSAL_REQUIRED')
+            result = ProductProposals(self.workspace).inspect(request_id, include_candidate=True)
+            if scenarios_only and result['request']['task'] != 'scenarios':
+                raise ProductError('AI_PROPOSAL_TASK_MISMATCH')
+            return result
+
+    def cancel_ai_proposal(self, request_id: str) -> dict:
+        with self.session() as (graph, _):
+            service = ProductProposals(self.workspace)
+            service.cancel(request_id)
+            state = graph.get_state(self.config)
+            if state.values.get('ai_request_id') == request_id:
+                cursor = self._cursor(graph)
+                graph.invoke({'cursor': cursor.model_dump(mode='json'), 'ai_request_id': None}, self.config)
+            return {**self.workspace.observe(self._cursor(graph)), 'ai_proposal': service.inspect(request_id)}
 
     def clear_review_request(self, request_id: str) -> dict:
         """Explicitly discard failed orchestration intent; never undo a store decision."""
@@ -194,7 +242,7 @@ class ProductWorkflow:
                     break
                 after = page.next_after_sequence
             updated = cursor.model_copy(update={'pending_request_id': None})
-            graph.invoke({'cursor': updated.model_dump(mode='json')}, self.config)
+            graph.invoke({'cursor': updated.model_dump(mode='json'), 'ai_request_id': None}, self.config)
             return {**self.workspace.observe(self._cursor(graph)), 'cleared_request_id': request_id,
                     'request_decision_recorded': recorded}
 
@@ -221,6 +269,12 @@ class ProductWorkflow:
             status['checkpoint_blockers'] = ['CHECKPOINT_TASK_FAILED'] if status['checkpoint_state'] == 'recovery_required' else []
             status['pending_request_id'] = cursor.pending_request_id if cursor else None
             status['cursor_schema_version'] = cursor.schema_version if cursor else None
+            status['ai_generation'] = {'live_dispatch': 'disabled', 'blockers': list(LIVE_BLOCKERS)}
+            status['pending_ai_request_id'] = checkpoint.values.get('ai_request_id')
+            if checkpoint.values.get('last_proposal_id'):
+                status['ai_proposal'] = ProductProposals(self.workspace).inspect(checkpoint.values['last_proposal_id'])
+            if checkpoint.values.get('ai_request_id'):
+                status['ai_recovery_action'] = {'command': 'cancel-ai-proposal', 'request_id': checkpoint.values['ai_request_id']}
             if status['checkpoint_state'] == 'recovery_required' and cursor and cursor.pending_request_id:
                 status['recovery_action'] = {'command': 'clear-review-request', 'request_id': cursor.pending_request_id,
                     'effect': 'Clear failed checkpoint request only; retained decisions are unchanged'}

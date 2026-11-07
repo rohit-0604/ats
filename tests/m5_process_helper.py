@@ -44,10 +44,10 @@ if __name__ == '__main__':
             if stage == 'before_commit':
                 emit({'stage':'before_commit'})
                 assert sys.stdin.readline().strip() == 'commit'
-                emit({'stage':'enter_commit','time':time.monotonic_ns()})
+                emit({'stage':'enter_commit','time':time.perf_counter_ns()})
         store._checkpoint = barrier
         store.record_review(command,store.local_context())
-        emit({'stage':'committed','time':time.monotonic_ns()})
+        emit({'stage':'committed','time':time.perf_counter_ns()})
     elif config['operation'] in ('crash', 'race'):
         clock = FixtureClock()
         store = ExecutionLifecycleStore(root/'v2.sqlite3')

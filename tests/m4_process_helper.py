@@ -44,11 +44,11 @@ def revoke():
         if stage == 'before_commit':
             emit({'stage':'before_commit'})
             assert sys.stdin.readline().strip() == 'commit'
-            emit({'stage':'enter_commit','time':time.monotonic_ns()})
+            emit({'stage':'enter_commit','time':time.perf_counter_ns()})
     store._checkpoint = barrier
     try:
         store.record_review(command,context)
-        emit({'stage':'committed','time':time.monotonic_ns()})
+        emit({'stage':'committed','time':time.perf_counter_ns()})
     except Exception as exc:
         emit({'stage':'error','code':getattr(exc,'code',type(exc).__name__)})
 

@@ -117,20 +117,23 @@
 
 ## Current authorization boundary
 
-The current user request authorizes **documentation maintenance only**: inventory,
-source/reference inspection, navigation and summary cleanup, historical labeling and
-scoped verification. No application/test/dependency/configuration changes, provider
-calls, CI activation, generated execution, provisioning, deployment, commit or push.
-Stop at the reviewed documentation diff. [NEXT_STEPS](docs/NEXT_STEPS.md) owns the next
-proposed product task; it does not authorize implementation.
+C35 authorizes the smallest same-project scenario/POM provider-proposal integration
+and offline fake-response verification, preserving all M0-M5 contracts and human review.
+[Provider proposal verification](docs/PRODUCT_AI_PROPOSAL_VERIFICATION.md) owns exact
+commands, evidence, limits and first-live-call prerequisites. No durable live-effect
+admission contract exists: prepare/parse one provider only, keep all sends disabled,
+use explicit dry-run responses and never promote synthetic M4/journal data into live
+metering. No external LLM calls, credentials, disclosure, generated code/config
+execution, worker/target access, installs, CI activation, provisioning or deployment.
+After focused/full offline regressions, same-existing-project operator demonstration,
+exact inventory/secret/contract/CAP checks and accurate handoff, create one reviewed local
+checkpoint. Stop after hash/status verification; no push/history rewrite or next task.
 
-C31-C33 checkpoints are complete; their one-commit permissions are exhausted.
-[CURRENT_STATE](docs/CURRENT_STATE.md) identifies the latest product checkpoint and
-[package verification](docs/PRODUCT_PACKAGE_VERIFICATION.md) owns its actual evidence.
-[DECISIONS](docs/DECISIONS.md#accepted-constraints) preserves earlier scope grants and
-limitations. Dated stop/approval language in specifications, verification records and
-[older instructions](docs/history/CONTEXT_BEFORE_2026-10-25.md#agents-current-authorization-boundary)
-is historical, not a current directive or permission.
+C34 consolidation/finalization is complete at
+`9345ea4c0826acdceb5be3d2b3de587554dd9be2`; its one-commit permission is exhausted.
+C31-C33 are also complete. [DECISIONS](docs/DECISIONS.md#accepted-constraints) preserves
+past grants; dated instructions never authorize new work. Explicit latest user scope
+governs this C35 increment and subsequent approval boundaries.
 
 M0-M5 contracts remain binding within their approved subsets. M4 V1 is synthetic-only;
 M5 P1 uses a fake supervisor and synthetic worker evidence, with no operational cutover

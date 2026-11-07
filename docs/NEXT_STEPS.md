@@ -2,26 +2,26 @@
 
 ## Current scope and stop point
 
-Documentation consolidation only. Inspect and simplify navigation/current summaries;
-preserve exact contracts, acceptance IDs, decisions, findings, evidence and all 19 CAP
-owners. Stop at the reviewed documentation diff. No implementation, provider calls,
-generated execution, CI activation, provisioning, deployment, commit or push.
-The product checkpoint and supported behavior are in [CURRENT_STATE](CURRENT_STATE.md);
-completed C31-C33 grants do not authorize further work.
+C35 implements same-project typed scenario/POM proposal preparation and offline fake
+provider-response processing. [Verification/operator guide](PRODUCT_AI_PROPOSAL_VERIFICATION.md)
+owns actual results, replay/cancellation, semantic limits and source inventory. The
+implementation, prior-project demo and focused/full offline checks are complete. Save
+only the reviewed local checkpoint after final inventory checks, then stop at hash/status
+verification. This one-commit permission
+is exhausted once used. No provider call, credential/disclosure, generated execution,
+CI activation, provisioning, deployment or push; all live sends remain disabled.
+C34 is complete at `9345ea4c0826acdceb5be3d2b3de587554dd9be2`.
 
 ## Next action
 
-The next proposed product task is **bounded proposal-only model generation in the same
-operator project**, followed by the existing separate M1 plan/M2 package review gates.
-Reuse [generation_proposal.py](../app/core/generation_proposal.py),
-[product_workflow.py](../app/core/product_workflow.py),
-[product_workspace.py](../app/core/product_workspace.py) and
-[product_cli.py](../app/product_cli.py); preserve M0-M5 contracts and execution denial.
-Implementation requires a new scoped approval. The [exact proposed authorization and
-quality gates](PRODUCT_PACKAGE_VERIFICATION.md#immediate-next-authorization-boundary)
-cover provider/model/deployment/data disclosure, a secret handle, durable real usage
-reservation/reconciliation, finite attempts/tokens/cost/deadline and held-out evaluation.
-The current prepared adapter remains disabled; M4 synthetic accounting is not live metering.
+Before the first real model call, separately approve and implement the
+[exact live-enablement boundary](PRODUCT_AI_PROPOSAL_VERIFICATION.md#exact-boundary-before-the-first-real-model-call):
+versioned durable live-effect admission/settlement and actual project/run budgets,
+qualified one-shot transport/model/tokenizer/pricing, explicit data disclosure and
+secret-handle/deployment authority, independent review and a bounded first-call grant.
+The existing offline journal and M4 simulation are not live billing authority.
+No flag, configured key or resumed checkpoint can authorize a call. Preserve the same
+project/IDs and separate human plan/package reviews; execution stays disabled.
 
 Worker work is a separate blocked track: the [dated P2 HOLD and B1-B7 blockers](M5_P2_READINESS.md#6-fail-closed-blockers-and-exact-next-approval-scope)
 and [P2 prerequisites](M5_VERIFICATION.md#p2-approval-prerequisites) must close before
@@ -31,9 +31,9 @@ to proposal/review work. P3/P4, target access and operational cutover remain sep
 The [delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker) owns completed,
 due, blocked and deferred portions and review triggers for all 19 capabilities. The
 [working-product](ROADMAP.md#first-controlled-working-product-gate) and
-[release](ROADMAP.md#initial-product-release-gate) gates remain required. This maintenance
-changes neither their scope nor sequence. [The consolidation inventory](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md)
-records classifications, preservation checks and remaining ambiguity.
+[release](ROADMAP.md#initial-product-release-gate) gates remain required. This increment preserves
+their scope and sequence. [The prior C34 inventory](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md)
+retains dated maintenance evidence, classifications and remaining legacy-document ambiguity.
 
 <a id="next-bounded-specification---unchanged-recommendation"></a>
 ## Completed M2-R specification scope

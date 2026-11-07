@@ -28,6 +28,7 @@ includes retained legacy documents and unresolved status/parity questions.
 
 | Task / question | Authoritative material to load |
 | --- | --- |
+| Scenario/POM provider proposals | [C35 operator commands/evidence and exact live gate](PRODUCT_AI_PROPOSAL_VERIFICATION.md); fake responses only, no live-effect admission/SDK send; M0/M1/M2/M2-R contracts unchanged |
 | Integrated local operator workflow | [Current package-review commands/evidence](PRODUCT_PACKAGE_VERIFICATION.md), [C32 first-flow evidence](PRODUCT_WORKFLOW_VERIFICATION.md); [assessment and delivery plan](PRODUCT_INTEGRATION_PLAN.md); actual M0/M1/M2/M2-R stores and LangGraph; inert candidate import, provider calls/execution disabled |
 | Requirements and future acceptance | [CAP inventory/delivery map](CAPABILITY_REQUIREMENTS.md#coverage-inventory-and-delivery-map), then affected CAP sections and their domain-specific additions; do not copy the register into a milestone |
 | Milestone order / deferrals | [ROADMAP delivery order](ROADMAP.md#dependency-aware-delivery-order); read only relevant workstreams |
@@ -72,7 +73,8 @@ establish only the behavior and environment actually checked.
   failures and limits remain intact. M5's unmet P2-P4 gates remain binding staged obligations.
 - Product evidence: [C32 first workflow](PRODUCT_WORKFLOW_VERIFICATION.md) is the older
   checkpoint; [C33 package guide/verification](PRODUCT_PACKAGE_VERIFICATION.md) serves
-  current commands and dated 415-test evidence. Its next model scope remains a proposal.
+  package commands and dated 415-test evidence. [C35 proposal guide](PRODUCT_AI_PROPOSAL_VERIFICATION.md)
+  extends that same project with typed/fake provider processing; real dispatch remains blocked.
 - [Original integration-gap assessment](PRODUCT_INTEGRATION_PLAN.md): source snapshot at
   P1; C32/C33 completed its intake/review and inert-package portions. Remaining journey
   requirements stay in the tracker. [GitHub Actions analysis](PRODUCT_INTEGRATION_PLAN.md#github-actions-ci-first-execution-only-after-separate-qualification)

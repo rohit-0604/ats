@@ -61,7 +61,7 @@ class Recovery(LifecycleHarness):
                 child[0]=Child(self.a,'m2r');self.addCleanup(child[0].close)
                 self.assertEqual('before_commit',child[0].get()['stage']);child[0].commit()
         def committed(stage):
-            if stage=='committed':t[0]=time.monotonic_ns()
+            if stage=='committed':t[0]=time.perf_counter_ns()
         with patch.object(self.s,'_checkpoint',barrier),patch.object(self.store,'_checkpoint',committed):self.launch(key)
         result=child[0].get();self.assertEqual('committed',result['stage']);self.assertGreater(result['time'],t[0])
         self.assertEqual(1,self.s.dispatcher.calls)

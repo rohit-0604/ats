@@ -6,8 +6,10 @@ baseline/scenario-plan/package reviews and recovers progress across restart. The
 project now accepts inert multi-file POM/spec proposals and stops at **package reviewed /
 candidate reviewed / execution disabled**.
 
-Use the [current package operator guide](docs/PRODUCT_PACKAGE_VERIFICATION.md) for actual
-commands, results and limits, or start with `python -B -m app.product_cli --help`.
+Use the [provider proposal operator guide](docs/PRODUCT_AI_PROPOSAL_VERIFICATION.md) for
+same-project scenario/POM commands, explicit fake-response dry-runs and live-enablement
+blockers; the [package guide](docs/PRODUCT_PACKAGE_VERIFICATION.md) retains file/review
+commands. Start with `python -B -m app.product_cli --help`.
 M0-M5 foundations remain in place; Provider-backed AI generation, qualified execution and results/diagnosis
 are not yet integrated. The following pipeline documentation describes the separate legacy
 runtime, whose [open safety findings](docs/AUDIT_FINDINGS.md) preclude approved generated

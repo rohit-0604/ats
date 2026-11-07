@@ -118,7 +118,9 @@ deferred model, source, UI, worker or cloud integrations in this register.
   routing, capability discovery or per-attempt usage/cost enforcement. No provider was called.
   C33 adds a [typed disabled proposal boundary](PRODUCT_PACKAGE_VERIFICATION.md), finite
   proposed settings and explicit live-usage/disclosure/quality gates; no SDK call or live
-  metering is implemented.
+  metering is implemented. C35 adds [single-provider wire preparation, typed candidate
+  conversion and explicit fake-response workflow evidence](PRODUCT_AI_PROPOSAL_VERIFICATION.md);
+  real sends, credentials and project-wide live admission remain disabled/unqualified.
 - **Delivery/dependencies:** MODEL, after CAP-EVAL/OBS policy fixtures and M4 reservation
   semantics; may design/evaluate offline first. CAP-EXT supplies adapter compatibility.
 - **Decision/trade-off:** compare an explicit task policy/curated catalog with a learned
@@ -476,8 +478,10 @@ effect recovery and data governance from disappearing between other workstreams.
   helpers/configuration. No universal base-page hierarchy or artificial file-count target.
 - **Current evidence:** [inline generator](../app/agents/codegen_agent.py#L423) exists;
   C33 integrates [authored inert POM/fixture/spec candidates and whole-package review](PRODUCT_PACKAGE_VERIFICATION.md)
-  into the same product project. Live POM generation, executable correctness and shared-
-  locator/defect acceptance remain unqualified.
+  into the same product project. C35 processes typed fake provider POM responses through
+  that same review chain; [offline evidence](PRODUCT_AI_PROPOSAL_VERIFICATION.md) separates
+  byte/oracle-copy validation from semantic quality. Live POM generation, executable
+  correctness and shared-locator/defect acceptance remain unqualified.
 - **Delivery/dependencies:** maintainable POM after M1/M2 and controlled evidence; CAP-EVAL.
 - **Decision/trade-off:** functions suffice for isolated actions; adopt objects where
   shared-locator maintenance benefits are demonstrated, defer generalization, reject

@@ -76,7 +76,7 @@ class AuthorityGuardFeasibility(unittest.TestCase):
                     try:
                         marker.execute('CREATE TABLE launches(id INTEGER PRIMARY KEY)')
                         marker.execute('BEGIN IMMEDIATE');marker.execute('INSERT INTO launches VALUES(1)')
-                        marker.execute('COMMIT');at_T=time.monotonic_ns()
+                        marker.execute('COMMIT');at_T=time.perf_counter_ns()
                     finally:marker.close()
                     self.assertIsNone(child.p.poll())
                 result=child.get();self.assertEqual('committed',result['stage'])
