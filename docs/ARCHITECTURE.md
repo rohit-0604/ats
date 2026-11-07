@@ -242,6 +242,26 @@ and uncommitted. No live remote query, dependency install, application test exec
 provider/model invocation, generated compilation/execution or deployment was performed.
 Official documentation was accessed read-only; it does not qualify ATS adapters.
 
+<a id="proposed-m5-isolated-worker-boundary"></a>
+## Offline M5 P1 worker boundary
+
+[M5 v1](M5_ISOLATED_WORKER.md), approved by C31 for P1 only, has additive strict worker
+records and a distinct `0x41545335`/user_version=2 ledger. The execution service reuses
+M4's real M0-then-M2-R guards and pure budget vectors, with its own CAS/events, issued
+permits, synthetic receipt custody, uncertainty and versioned checkpoints. The only
+accepted transport is the concrete fake supervisor; real-worker enablement is absent.
+Read-only predecessor rehearsals preserve balances/history/counters and refuse contexts;
+no V1 conversion, concurrent operational authority or actual cutover is enabled.
+
+[Closure planning](../app/core/artifact_closure.py) parses inert inventory/JSON only.
+Compiler/config/import/collection checks and Linux materialization remain required I
+evidence. The bounded fake spool and [synthetic evidence store](../app/core/worker_evidence.py)
+exercise publication gaps, private references and retention policy; production pipe ACLs,
+keys, encrypted volume, VM controls and image are unqualified. M3 stays untrusted_import,
+execution_authorized=false and business support unverified. [Verification](M5_VERIFICATION.md)
+owns exact limits, tests and P2-P4 gates. All M0-M4 V1 and legacy source remain unchanged;
+full ADR-04/06 statuses and F01-F17 remain open beyond their approved offline subsets.
+
 ## Offline M4 lifecycle, admission and reservations
 
 C29 approved [M4 v1](M4_LIFECYCLE_RESERVATIONS.md), implemented as additive

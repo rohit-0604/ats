@@ -1,6 +1,6 @@
 # Current state
 
-Status as of 2026-11-06; audit baseline 2026-10-22. This is the concise current summary.
+Status as of 2026-11-07; audit baseline 2026-10-22. This is the concise current summary.
 Verification counts below are recorded milestone evidence, **not new runs**.
 
 | Implemented offline milestone | Verified evidence | Boundary |
@@ -11,6 +11,7 @@ Verification counts below are recorded milestone evidence, **not new runs**.
 | M2-R - durable plan/package review | [157 passed, 85.484 s](M2R_VERIFICATION.md) | Includes unchanged M0-M2 + 41 M2-R methods; explicit local review, no execution authority |
 | M3 - deterministic result reconciliation | [204 passed, 110.565 s](M3_VERIFICATION.md) | Includes unchanged prior 157 + 47 M3 methods; exact sets/retries/provenance, no trusted worker or execution authority |
 | M4 - lifecycle/admission/reservations | [279 passed, 210.154 s](M4_VERIFICATION.md) | Real-process authority guard proof first; synthetic-only ledger/attempts/budgets/recovery; includes all 204 prior + 75 M4 methods |
+| M5 P1 - offline worker bridge | [354 passed, 302.536 s](M5_VERIFICATION.md) | Includes unchanged 279 + 75 M5 methods; additive V2/conservation/actual-process ordering and data-only closure/fake protocol/evidence/M3/checkpoint checks. All real platform I/L evidence remains open |
 
 M0-M2 implementation checkpoint is `b94d76da1a09d6b3df220965c1c7f14884ca394c`.
 C20-C22 reviews/refactor are saved in local documentation checkpoint `569d839`.
@@ -25,7 +26,15 @@ matched that M3 commit, with a clean starting worktree/index. No source tests we
 C28 prepared [M4 v1](M4_LIFECYCLE_RESERVATIONS.md); C29 explicitly approved it and the
 mandatory guard gate, then bounded offline implementation and one reviewed local checkpoint.
 M4 is implemented; [verification](M4_VERIFICATION.md) records actual evidence and limits.
-Stop after the verified local checkpoint; no push or M5 work is authorized.
+C29's local checkpoint is `d56859f2e4ff7ce6bd71a2662d65b8cfbd5deb5c`; its commit
+permission is exhausted. C30 prepared [M5 v1](M5_ISOLATED_WORKER.md); C31 explicitly
+approves its staged specification and **P1 only**, including additive lifecycle V2 and
+one reviewed local checkpoint. P1 has strict offline contracts, a distinct ledger,
+data-only closure, concrete fake supervisor and bounded synthetic receipt/evidence/M3
+integration. [Verification](M5_VERIFICATION.md) owns actual results and the P2 checklist.
+The P1 parent is that M4 commit; C30's edits are retained. No live remote access or push.
+No operational cutover or real worker/profile is qualified. Linux/Hyper-V controls,
+image, transport, actual stop and I/L evidence remain unproven; M0-M4 V1 are unchanged.
 The [delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker) retains all 19 CAP
 owners, and the [working-product gate](ROADMAP.md#first-controlled-working-product-gate)
 prioritizes M0-M5 integration with separately scoped UI/Lab/generation/OBS/EVAL work.

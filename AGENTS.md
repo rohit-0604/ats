@@ -115,27 +115,27 @@
 
 ## Current authorization boundary
 
-The current request (C29, 2026-11-06) explicitly approves
-[M4-SPEC-2026-11-06-v1](docs/M4_LIFECYCLE_RESERVATIONS.md), M4-D01..12 and
-M4-AC-01..40 for bounded offline implementation/testing after the mandatory real-process
-authority-guard proof. That proof passed before substantive implementation. M4 is
-implemented offline; [verification](docs/M4_VERIFICATION.md) owns exact commands/results,
-corrections and limits. Preserve all M0-M3 contracts and the legacy runtime.
+C31 (2026-11-07) approves [M5-SPEC-2026-11-06-v1](docs/M5_ISOLATED_WORKER.md),
+M5-D01..12 and M5-AC-01..40 as staged obligations, for **P1 offline implementation only**,
+including additive lifecycle V2 and the successor-ledger design. It authorizes one
+reviewed local P1 checkpoint, including the preexisting C30 documentation, after full
+offline verification and inventory/security/link checks. Stop after that verified commit;
+its permission is exhausted once created. [M5 verification](docs/M5_VERIFICATION.md)
+owns actual results, O versus I/L boundaries and exact P2 prerequisites.
+Preserve completed M0-M4 V1 contracts/source/tests and the legacy runtime. No agents,
+installs, external access, untrusted code/config/collection, operational cutover,
+image build, VM/container/worker provisioning, targets/providers, real-worker enablement,
+runtime/product integration, push, history/visibility change or deployment.
+P2 platform provisioning, P3 adversarial fixtures and P4 controlled Lab execution each
+require separately enumerated permissions and evidence. Offline success qualifies none.
 
-After full verification, documentation, staged inventory and sensitive-content review,
-C29 authorizes **one reviewed local checkpoint**, subject
-`feat: implement offline M4 lifecycle and durable reservations`, parent
-`bf0011ac9587fedb82f8df214206a76e84c4f3cf`. If it exists, this commit authorization is
-exhausted. Stop after verifying its hash and Git status. No agents, installs,
-providers, targets/auth/crawl, real/generated execution, legacy integration, UI/cloud,
-M5 work, push, history/visibility change or deployment. All M4 effects are synthetic,
-execution_authorized remains false, and F01-F17 remain open.
-
-M5 specification is the next separately requested milestone: isolated worker,
-closure/materialization/collection, authenticated bounded evidence and actual cancellation
-qualification. Separately scoped Lab/UI/generation-POM/OBS/EVAL workstreams remain
-required; none is implemented or automatically authorized by M4. C27's publication
-of the M3 commit to public rohit-0604/ats is completed history, not new push permission.
+C29 completed the offline M4 checkpoint at
+`d56859f2e4ff7ce6bd71a2662d65b8cfbd5deb5c`; its one-commit permission is exhausted.
+[M4 verification](docs/M4_VERIFICATION.md) owns the recorded 279-test result and limits.
+M4 V1 remains synthetic-only, execution_authorized=false; it cannot become a real worker
+by changing a dispatcher/flag. All F01-F17 remain open on the legacy path. Required
+Lab/UI/generation-POM/OBS/EVAL workstreams stay separately scoped. C27's M3 publication
+to public rohit-0604/ats grants no further push permission.
 
 Authorization history remains in [DECISIONS](docs/DECISIONS.md#accepted-constraints);
 [older instructions](docs/history/CONTEXT_BEFORE_2026-10-25.md#agents-current-authorization-boundary)

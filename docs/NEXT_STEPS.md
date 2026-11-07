@@ -2,33 +2,41 @@
 
 ## Current scope and stop point
 
-C29 approved [M4 v1](M4_LIFECYCLE_RESERVATIONS.md), all 12 decisions and 40 acceptance
-families, the real-process feasibility gate, bounded offline implementation and one
-reviewed local checkpoint. M4 is implemented offline; [M4 verification](M4_VERIFICATION.md)
-owns exact results, corrections, limits and acceptance/CAP trace. M0-M3 source/contracts
-and legacy runtime remain unchanged. All execution is denied; fake receipts are synthetic.
+C31 approves [M5 v1](M5_ISOLATED_WORKER.md), its 12 decisions, 40 staged acceptance
+families and additive V2 successor design for **P1 offline implementation only**.
+P1 implementation and [verification](M5_VERIFICATION.md) are complete: **354 passed in
+302.536 s**, zero failures/errors/skips, preserving M0-M4 V1 and legacy. The single
+reviewed local checkpoint containing this handoff consumes C31's commit permission;
+stop after its hash/status verification. No additional commit is authorized by C31.
+No agents, installs, external access, operational cutover, image build, worker/VM/container
+provisioning, targets/providers, generated/config/collection execution, real worker,
+unrelated product integration, push, history/visibility change or deployment.
 
-Starting main/tracking ref was `bf0011ac9587fedb82f8df214206a76e84c4f3cf`.
-The seven existing M4 specification/handoff documentation changes were preserved.
-After final verification/staged safety review, create only the authorized local checkpoint,
-subject `feat: implement offline M4 lifecycle and durable reservations`, with that parent.
-Verify Git before retrying an interrupted commit; if this checkpoint exists, permission
-is exhausted. Stop after commit/hash/working-tree verification. No push, agents, installs,
-providers, targets/auth/crawl, generated execution, M5, UI/cloud integration or deployment.
+P1 parent is `d56859f2e4ff7ce6bd71a2662d65b8cfbd5deb5c`, the completed C29 checkpoint.
+C30's seven tracked documentation edits and untracked M5 specification were preserved
+and included in C31's reviewed inventory. Local origin/main remains the recorded
+`bf0011ac9587fedb82f8df214206a76e84c4f3cf`; no live remote access/publication in C31.
+Use `git log -1 --format=fuller` and `git status --short --branch` for the actual local
+checkpoint; final verification records the tested command/count/duration and its limits.
 
 ## Next action
 
-After the checkpoint, the exact next milestone is a **separately requested M5
-specification**: worker isolation, actual closure/materialization/collection qualification,
-profile/environment enforcement, trusted receipt/evidence chain and process cancellation/
-cleanup. M4's launch intent, unknown holds and local single-user contexts are not real
-execution permission. Do not connect the unsafe host runner or auto-resume old checkpoints.
+The next approval is **P2 trusted platform provisioning/qualification**, after every
+[named prerequisite](M5_VERIFICATION.md#p2-approval-prerequisites) has concrete reviewed
+values: host/resources/privileges, exact image/toolchain/build artifacts, managed resource
+scope, transport/network/resource controls, service identity/keys/evidence policy and
+independent reviewer/safe-probe plan. None is qualified by P1; do not invoke provisioning
+from this handoff. P3 adversarial fixtures and P4 exact owned-Lab execution require later,
+separate permission. M4 V1 and P1 V2 remain non-authorizing; no flag/dispatcher change,
+automatic cutover, unsafe host fallback or uncertain-effect redispatch is available.
 
-At this completion review: **due/completed offline** lifecycle/admission, reservations,
-finite usage, durable events, truthful backend review/cancel states and fixed stops;
-**blocked** real execution/trusted worker evidence by M5 and explicit target permission;
-**deferred** separately scoped owned Lab, minimal professional UI/HITL, generation/POM,
-basic OBS and EVAL fixtures, with review at M5 specification and working-slice integration.
+Due/completed P1 portions are V2 compatibility/conservation, real-process admission
+ordering, fake protocol/receipt/evidence/stop/recovery and unchanged M3/checkpoint linkage.
+All I/L evidence remains open. **Blocked** real execution: exact qualified image/controls,
+independent review, operational activation and Lab authorization. **Deferred** separately
+scoped Lab, minimal professional UI/HITL, requirements-to-generation/POM, basic OBS and
+EVAL integration: review at P4/working-slice integration. Protected auth, manual lifecycle,
+model/provider, other framework/PORT profiles and public showcase retain their triggers.
 All 19 capabilities and remaining expansion/release obligations remain in the
 [tracker](ROADMAP.md#persistent-capability-delivery-tracker). The
 [working-product gate](ROADMAP.md#first-controlled-working-product-gate) still requires
