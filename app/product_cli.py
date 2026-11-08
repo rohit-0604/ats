@@ -68,6 +68,26 @@ def parser() -> argparse.ArgumentParser:
     model_cost.add_argument('--request-id', required=True)
     model_cost.add_argument('--command-id', required=True)
     model_cost.add_argument('--receipt', required=True)
+    v2_init = actions.add_parser('init-operational-model-effects', help='Explicit V2 ledger; offline HTTP qualification only')
+    v2_init.add_argument('--budget', required=True)
+    v2_init.add_argument('--deployment', required=True, help='Exact ModelDeploymentV2; no live attestation/key')
+    v2_prepare = actions.add_parser('prepare-operational-scenario')
+    v2_prepare.add_argument('--policy', required=True)
+    v2_prepare.add_argument('--request-id', required=True)
+    v2_prepare.add_argument('--command-id', required=True)
+    for name in ('grant-operational-model-effect', 'cancel-operational-model-effect',
+                 'revoke-operational-model-effect', 'recover-operational-model-effect', 'inspect-operational-model-effect'):
+        action = actions.add_parser(name, help='V2 qualification authority only; real sends/key lookup disabled')
+        action.add_argument('--request-id', required=True)
+        if not name.startswith('inspect-'):
+            action.add_argument('--command-id', required=True)
+        if name.startswith('grant-'):
+            action.add_argument('--grant-id', required=True)
+            action.add_argument('--expires-at', required=True)
+            action.add_argument('--disclosure-digest', required=True)
+    v2_simulate = actions.add_parser('simulate-operational-scenario', help='V2 admission and fake HTTP, then pending M1 review')
+    v2_simulate.add_argument('--request-id', required=True)
+    v2_simulate.add_argument('--response', required=True)
     inspect_file = actions.add_parser('inspect-file')
     inspect_file.add_argument('--path', required=True, help='Exact logical manifest path; never opened on the host')
     clear = actions.add_parser('clear-review-request', help='Clear a failed checkpoint intent; never undo a decision')
@@ -96,6 +116,29 @@ def main(argv: list[str] | None = None) -> int:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':
                 result = workflow.import_requirements(args.source, args.draft)
+            elif args.action == 'init-operational-model-effects':
+                from app.core.model_effects import OperationalModelEffects, decode
+                from app.core.baseline_files import read_bounded
+                service = OperationalModelEffects.initialize(workflow.workspace, decode(read_bounded(args.budget, 16384)),
+                    deployment=decode(read_bounded(args.deployment, 16384)))
+                result = dict(store_id=service.store_id, domain=service.domain, live_dispatch='disabled')
+            elif args.action == 'prepare-operational-scenario':
+                result = workflow.prepare_model_effect(args.policy, args.request_id, args.command_id, operational=True)
+            elif args.action == 'simulate-operational-scenario':
+                result = workflow.simulate_model_effect(args.request_id, args.response, operational=True)
+            elif args.action in ('grant-operational-model-effect', 'cancel-operational-model-effect',
+                                 'revoke-operational-model-effect', 'recover-operational-model-effect',
+                                 'inspect-operational-model-effect'):
+                from app.core.model_effects import OperationalModelEffects
+                service = OperationalModelEffects(workflow.workspace)
+                context = service.operator_context()
+                if args.action.startswith('grant-'):
+                    service.grant(args.request_id, args.grant_id, args.expires_at, args.disclosure_digest, args.command_id, context)
+                elif args.action.startswith(('cancel-', 'revoke-')):
+                    service.stop(args.request_id, args.command_id, context, revoke=args.action.startswith('revoke-'))
+                elif args.action.startswith('recover-'):
+                    service.recover(args.request_id, args.command_id, context)
+                result = service.inspect(args.request_id)
             elif args.action == 'init-model-effects':
                 from app.core.model_effects import ModelEffects, decode
                 from app.core.baseline_files import read_bounded
@@ -162,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
             outcome = result['ai_proposal']['outcome']
             if outcome and outcome['status'] != 'candidate':
                 return 3 if outcome['status'] == 'blocked' else 2
-        if args.action == 'simulate-scenario-effect' and result['model_effect']['state']['status'] != 'candidate':
+        if args.action in ('simulate-scenario-effect', 'simulate-operational-scenario') and result['model_effect']['state']['status'] != 'candidate':
             return 2
         return 0
     except (ProductError, M0Error, PlanError, ArtifactError, ReviewError) as exc:

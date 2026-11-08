@@ -5,7 +5,7 @@ and HTTP claims are synthetic evidence, never live billing or disclosure authori
 """
 from typing import Annotated, Literal
 from pydantic import Field, StrictInt, model_validator
-from app.baseline_contracts import Digest, Timestamp, UUIDText, Version
+from app.baseline_contracts import Digest, Timestamp, UUIDText, Version, _tuples
 from app.generation_contracts import Amount, ProposalRecord, ProposalProviderPolicyV1
 from app.lifecycle_contracts import UsageV1
 
@@ -97,3 +97,70 @@ class ModelEventV1(ProposalRecord):
                   'response_persisted', 'usage_settled', 'admission_denied']
     code: Annotated[str, Field(pattern=r'^[A-Z][A-Z0-9_]{0,95}$')]
     recorded_at: Timestamp
+
+
+# V2 is an operational record family, not a promotion of a V1 balance. This
+# increment can issue qualification grants only. A reviewed live-deployment issuer
+# and conservative provider token qualification deliberately do not exist yet.
+class OperationalRecord(ProposalRecord):
+    @model_validator(mode='before')
+    @classmethod
+    def boundary(cls, value):
+        if isinstance(value, dict):
+            if ('schema_version' in value and (type(value['schema_version']) is not int
+                    or value['schema_version'] != 2)):
+                from app.generation_contracts import GenerationError
+                raise GenerationError('MODEL_DOMAIN_MISMATCH')
+            return _tuples(value)
+        return value
+
+
+class ModelBudgetV2(OperationalRecord, ModelBudgetV1):
+    schema_version: Literal[2]
+
+    @model_validator(mode='after')
+    def first_call_only(self):
+        c = self.caps
+        if (c.model_calls != 1 or c.input_tokens > 4096 or c.output_tokens > 2048
+                or c.runtime_ms > 30000 or c.cost_microunits > 10000):
+            from app.generation_contracts import GenerationError
+            raise GenerationError('INVALID_FIRST_CALL_BUDGET')
+        return self
+
+
+class ModelDeploymentV2(OperationalRecord):
+    schema_version: Literal[2]
+    deployment_id: UUIDText
+    environment_id: Literal['local-first-call']
+    provider_id: Literal['groq']
+    model_id: Literal['openai/gpt-oss-20b']
+    endpoint: Literal['https://api.groq.com/openai/v1/chat/completions']
+    secret_ref: UUIDText
+    # There is no caller-provided boolean or attestation which unlocks sends.
+    qualification: Literal['offline_http_only']
+    token_qualification: Literal['unqualified']
+
+
+class ModelRequestV2(OperationalRecord, ModelRequestV1):
+    schema_version: Literal[2]
+    deployment_digest: Digest
+    reasoning_effort: Literal['low']
+    include_reasoning: Literal[False]
+    completion_accounting: Literal['includes_reasoning_unqualified']
+
+
+class ModelGrantV2(OperationalRecord, ModelGrantV1):
+    schema_version: Literal[2]
+    domain: Literal['operational_model_effect_v2']
+    permission: Literal['offline_http_only'] = 'offline_http_only'
+
+
+class ModelUsageV2(ModelUsageV1):
+    provenance: Literal['operational_http_mock', 'unknown']
+    reasoning_tokens: Amount | None = None
+    completion_accounting: Literal['includes_reasoning_unqualified'] = 'includes_reasoning_unqualified'
+
+
+class ModelStateV2(OperationalRecord, ModelStateV1):
+    schema_version: Literal[2]
+    usage: ModelUsageV2 | None

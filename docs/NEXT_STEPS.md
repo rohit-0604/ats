@@ -2,12 +2,15 @@
 
 ## Current scope and stop point
 
-C36 implements additive model-effect-v1 admission/settlement, one-shot mock HTTP and
-same-project M1 proposal registration. [Verification/operator guide](PRODUCT_MODEL_EFFECT_VERIFICATION.md)
-owns exact contract/evidence, process demo and limits. Implementation, focused/full
-offline regressions (479 passed) and the exact-parent process demo are complete. Finish
-inventory review, save the one authorized local checkpoint and stop at verified
-hash/status and the first-live-call gate. That permission is exhausted once used.
+C37 implements the five reproduced defect fixes and narrow operational V2 boundary
+from C36 `008c5a71f51b0639a3b0b3178bd5d16cd09de52d` in the existing model-effect
+service and product graph. [Verification/operator guide](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c37-first-live-boundary-offline-qualification)
+owns exact semantics, tests, process demo and remaining limits. Focused verification,
+the 16-process exact-parent demonstration and the complete offline regression have
+passed: **506 tests in 851.635 s**, zero failures/errors/skips, with 131 source hashes
+unchanged. After staged security/inventory/CAP review,
+save the one authorized local checkpoint and stop at hash/status and separate independent
+review/first-request gates. That permission is exhausted once used.
 No real provider call, credential resolution/disclosure, live POM generation, generated
 execution, CI activation, provisioning, deployment or push. Operational sends always deny.
 C35 is complete at `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`;
@@ -17,11 +20,13 @@ C34 is complete at `9345ea4c0826acdceb5be3d2b3de587554dd9be2`.
 
 Before the first real model call, separately close the
 [current first-live-call gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#capability-assurance-and-first-live-call-gate):
-independent review, exact one-shot transport/model/tokenizer/context/reasoning/pricing
-qualification, explicit data disclosure/retention/access and secret-handle/deployment
-authority, reviewed operational domain/accounting transition and a bounded first-call
-grant. C36 demonstrates the admission/settlement mechanics with synthetic HTTP only;
-its grants/balances, the C35 journal and M4 simulation are not live billing authority.
+independent review of C37, exact one-shot transport/model/tokenizer/context/reasoning
+qualification, current account/pricing/data-retention approval and secret-handle/deployment
+authority. A separately authorized reviewed deployment-capability issuer and real resolver
+are still absent; a bounded first-call grant must come from that trusted boundary. V2
+currently issues offline_http_only grants; no supplied attestation can qualify input tokens
+or enable native HTTP. C36 V1 grants/balances, the C35 journal and M4 simulation remain
+synthetic; no synthetic invoice can settle V2's unknown billed-cost holds.
 No flag, configured key or resumed checkpoint can authorize a call. Preserve the same
 project/IDs and separate human plan/package reviews; execution stays disabled.
 

@@ -254,6 +254,16 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+C37 extends the same model-effect service with an identified operational V2 record
+family and fresh finite budget, preserving V1 qualification files/grants/balances.
+The V2 deployment/grant can authorize fake HTTP only. Registration uses an immutable
+claim committed before idempotent M1 selection; prior model revocation prevents the
+claim. Audit headroom, independent usage extraction, late-response quarantine and
+sanitized HTTP error evidence correct the C36 defects. A closed private native HTTP
+seam has no deployment-capability issuer or credential resolver; real sends remain
+denied. [Current contract, qualification and first-request gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c37-first-live-boundary-offline-qualification)
+owns exact semantics and limits. No second graph or M0-M5 migration is introduced.
+
 C36 adds [one versioned model-effect ledger and mock-only scenario transport](PRODUCT_MODEL_EFFECT_VERIFICATION.md)
 to this same workspace/node/thread. It directly reuses M4 budget arithmetic and review
 guards, with additive records and no M4/M5 schema/dispatcher migration. Atomic

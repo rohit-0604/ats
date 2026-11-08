@@ -1,9 +1,9 @@
 # Current state
 
-As of 2026-11-08. C36 extends the product from parent
-`ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142` (completed C35 checkpoint).
-[Model-effect verification](PRODUCT_MODEL_EFFECT_VERIFICATION.md) owns C36 results,
-contract and first-live-call limits; git log identifies its reviewed local checkpoint. This is an implementation summary;
+As of 2026-11-08. C37 extends the product from the completed C36 checkpoint
+`008c5a71f51b0639a3b0b3178bd5d16cd09de52d`.
+[Model-effect verification](PRODUCT_MODEL_EFFECT_VERIFICATION.md) owns C36 historical
+results and C37 contract, results and first-live-call limits. This is an implementation summary;
 [specifications](README.md#level-2---task-specific-authorities) retain contract authority.
 
 ## Supported local workflow
@@ -28,6 +28,17 @@ C36 verification passed **479 offline tests in 2848.566 s**, zero failures/error
 including all 442 prior cases and 37 new methods, with all 126 frozen source/test/fixture
 hashes unchanged. Its 14-process exact-parent fixture demo preserved 11 checkpoints and
 returned a scenario plan pending human review; actual provider calls remained zero.
+C37 corrects five reproduced custody/admission defects and adds an operational V2
+record family in the same service and graph. V2 has fresh budgets and exact deployment
+identity; its grants authorize offline HTTP only. V1 ledger records remain unchanged
+by V2 use. Registration claims, reserved audit headroom, baseline-independent accounting,
+late evidence and sanitized HTTP errors are covered by focused tests. The native HTTP
+seam has no reviewed deployment issuer or real credential resolver. The 16-process
+exact-C36 fixture demonstration preserves 11 checkpoints and V1 files, with the same
+project/thread/baseline and a pending M1 review after restart. Final C37 regression
+passed **506 tests in 851.635 s**, zero failures/errors/skips (479 prior + 27 new),
+with all **131 frozen source/test/fixture hashes unchanged**. The C36 result above
+remains historical. Real sends/key resolution and independent review remain unavailable/open.
 [Current provider commands/results](PRODUCT_AI_PROPOSAL_VERIFICATION.md) own actual C35
 verification: **442 tests passed in 1569.827 s**, zero failures/errors/skips (415 prior
 cases + 27 new proposal methods), after correcting the recorded Windows witness-clock
@@ -40,7 +51,7 @@ review state; it does not establish generated-test correctness or model quality.
 
 | Surface | Current boundary |
 | --- | --- |
-| Product generation | C35 typed scenario/POM dry-runs remain compatible. C36 adds [durable scenario admission and mock-only HTTP](PRODUCT_MODEL_EFFECT_VERIFICATION.md) in the same graph; real sends always deny LIVE_OPERATION_NOT_AUTHORIZED. No real key resolution, disclosure, live quality evidence or operational budget authority |
+| Product generation | C35 typed scenario/POM dry-runs remain compatible. C36/C37 add [durable scenario admission and V2 offline HTTP qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md) in the same graph; real sends always deny LIVE_OPERATION_NOT_AUTHORIZED. Operational authority structures are exercised with offline-only grants; no approved live deployment, key resolution, disclosure or live quality evidence |
 | Product execution/results | execute always denies with WORKER_UNQUALIFIED; no integrated worker, owned Lab execution, M3 result journey or evidence-based diagnosis |
 | M0-M5 foundations | Approved offline services/contracts remain implemented. M3 consumes synthetic/untrusted result data; M4 V1 dispatch and M5 P1 worker evidence remain synthetic. Actual-process guard/replay tests do not qualify a real worker |
 | Worker backend | Hyper-V is a conditional pilot candidate, not a mandatory product dependency. [Dated P2 readiness](M5_P2_READINESS.md) remains HOLD; [P2-P4 prerequisites](M5_VERIFICATION.md#p2-approval-prerequisites) remain open |

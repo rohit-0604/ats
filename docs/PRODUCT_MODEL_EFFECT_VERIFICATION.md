@@ -1,5 +1,296 @@
 # Durable scenario model-effect admission and offline qualification
 
+## C37 first-live-boundary offline qualification
+
+2026-11-08; parent `008c5a71f51b0639a3b0b3178bd5d16cd09de52d`.
+The latest user grant authorizes this bounded patch, offline verification and one
+reviewed local commit. **HOLD for real requests.** No key access/resolution/provisioning,
+external inference/disclosure, install, generated execution, CI activation, infrastructure,
+deployment or push is authorized. The C36 sections below are historical implementation
+evidence; this section supersedes their next-call ceilings and the five corrected behaviors.
+
+### Scope, version transition and authority
+
+The existing `ModelEffects` controller now supplies shared custody, arithmetic,
+M0/M2-R guards and lifecycle behavior to `OperationalModelEffects` in the **same source
+module**, workspace and LangGraph `ai_proposal` node. No second orchestrator or general
+provider framework was added. A direct adapter post would still omit durable admission;
+promoting V1's domain would turn synthetic grants/usage into real spending authority.
+The small V2 specialization avoids both, at the cost of explicit record types and a
+separate identified operational file. M0-M5/C35 contracts and original tests are unchanged.
+
+| Family | Files | Authority/accounting |
+| --- | --- | --- |
+| V1 model-effect-v1 | model-effects.sqlite3, model-effects.json | Original synthetic_http_qualification; old records/schema retained |
+| V2 model-effect-v2 | model-effects-v2.sqlite3, model-effects-v2.json | operational_model_effect_v2; fresh operator-initialized budget, exact deployment and **offline_http_only** grants |
+
+V2 initialization uses the existing workspace lock, exclusive creation and immutable
+metadata. One known V2 file/sidecar pair binds the complete workspace/project/thread/store
+identity, deployment UUID/digest, exact Groq model/endpoint and opaque secret reference.
+Every open checks file identity, application ID 0x41544D32, SQLite version 2 and rollback
+journal mode. An existing or orphaned pair cannot be reset/replenished/rotated. V2 never
+opens V1 for writing or imports its grants, receipts or balance. V1 is not live authority;
+there is only one operational model-budget ledger. Deletion/copy/rollback by a hostile
+same-user administrator remains outside this trusted local-process boundary.
+
+ModelBudgetV2 caps the whole project at one call, <=4096 input/2048 completion tokens,
+<=30000 ms and <=10000 micro-USD. Every run is one immutable request, with <=1 attempt
+and zero tool/execution/generation/retry counts. ModelRequestV2 binds the active approved
+M0 revision/approval sequence, prior selection, policy, deployment, exact wire and disclosure
+digests. ModelGrantV2 is issued only through a trusted local context/explicit command;
+its immutable request/disclosure identities and expiry are checked through launch commit.
+Atomic BEGIN IMMEDIATE reservations use the existing M4 arithmetic/authority guards.
+
+Launch consumes one attempt durably before the original acknowledged path reaches
+mock HTTP. Replays, unknown commit acknowledgments and restart cannot obtain send
+permission. A committed launch without a receipt is fenced uncertain; no automatic
+redispatch, retry, fallback, balance reset or escalation exists. Cancellation/revocation
+uses the ledger directly without operator.lock. V2 polls it during mocked HTTP, cancels
+local waiting and retains unknown input/completion/cost holds. This is not provider stop
+acknowledgment. Runtime is observed **local HTTP elapsed time**, not remote compute time.
+
+No reviewed live-deployment issuer exists. ModelDeploymentV2 accepts only
+offline_http_only / token_qualification=unqualified. Editing a flag, supplying a grant
+JSON or claiming a review cannot create live permission. `send()` always denies.
+The private native transport seam checks a single-use process capability in a registry
+with **no issuer**, before any resolver/client construction. The resolver itself denies
+CREDENTIAL_RESOLUTION_NOT_AUTHORIZED without reading environment/files. Even a forged
+private capability object is refused. These are trusted-process seals, not OS authentication.
+
+### Reproduced defects, corrections and linearization
+
+Before source changes, `tests/model_effect_defect_probe.py` observed all five defects
+against disposable C36 stores. It can repeat that historical proof by extracting the
+exact parent modules into a temporary import overlay; it never runs generated code.
+
+| Defect | Actual C36 observation | Correction and focused acceptance |
+| --- | --- | --- |
+| A Audit headroom | Launch consumed event 4096; cancellation then raised MODEL_LEDGER_LIMIT | Ordinary commands stop at event 3072. Up to 64 requests each have 16 dedicated successful closing-operation slots: cancel 2, revoke 2, recover 2, receipt 3, settlement 5, registration 2. Invalid/denied closing commands cannot consume this reserve; replay uses its original command ID. Tests exhaust admission and repeated cancellation, then persist receipt/usage. |
+| B Registration race | Grant revocation committed; candidate still selected | An immutable `registration` command claims the exact candidate. **Its SQLite COMMIT is the selection linearization point.** Fresh M0 guards and model cancellation/revocation observations precede commit. Separate-process barriers prove both orders and post-claim crash recovery. |
+| C Accounting coupled to authority | Valid 140/54 token usage and correlation became unknown after M0 revocation | Bounded envelope accounting is extracted before M0/content eligibility. Revocation blocks registration but retains available validated counts, provider correlation and response digest. |
+| D Late evidence/runtime | Stale owner raised with zero stored receipts; 60001 ms became 60000 | Bounded late body goes into immutable workspace custody; an immutable receipt command quarantines its digest, owner, usage and explicit overrun. No candidate/hold release follows. Actual elapsed/token overruns persist and fence further admission. |
+| E HTTP error evidence | 429 mapped to a code with no envelope/correlation evidence | Non-200 envelopes are bounded, hashed and reduced to status, strict correlation, allowlisted provider error code, byte count and completeness. Arbitrary messages/headers/exception text are discarded. Oversize errors retain only bounded sanitized evidence. |
+
+The final sanitizer also retains validated numeric usage/reasoning fields from error
+envelopes and safe alphanumeric req_ correlation IDs. A fake 429 probe showed that the
+initial sanitizer dropped both; the added regression proves their custody while
+arbitrary nested strings and secret sentinels remain absent from workspace bytes.
+
+After a registration claim, a later model cancel/revoke cannot erase it: the same local
+M1 registration may finish idempotently, including after a crash. A prior committed
+cancel/revoke prevents the claim. Registration rechecks selection and baseline, and the
+existing M1 service still enforces parent authority. The claim is never human approval;
+the plan remains pending explicit review. Model ledger locks are released before M1
+mutation, avoiding a new cross-store lock order. No V1 schema/table migration is needed:
+claims/quarantine use existing immutable commands/events and contained byte custody.
+
+The closing quota is finite; repeat the original command ID for replay. Already-exhausted
+historical stores cannot retroactively acquire capacity and require investigation, never
+a fresh balance. Disk-full/power-loss behavior is not qualified by event headroom tests.
+
+### HTTP profile, usage and exact proposed disclosure
+
+The closed native seam prepares httpx AsyncHTTPTransport with retries=0, TLS verification,
+trust_env=false, no redirects and no ambient proxy. It shares the fake exchange/parser
+with connect/write/pool 5 s, read 10 s and overall <=30 s. The exact POST endpoint is
+`https://api.groq.com/openai/v1/chat/completions`. Request <=16 KiB, response envelope
+<=64 KiB, content <=32 KiB, no compression, no streaming model output, tools or fallback.
+No SDK, tracing/export hook, Authorization header or credential lookup is used in any
+qualification request. Fake tests verify client settings and deny socket connects even
+with proxy/tracing/export environment settings present. Native TLS/DNS/egress, real
+credentials, provider cancellation and real deadlines remain unqualified.
+
+The fixed candidate is **openai/gpt-oss-20b**, JSON object mode with local strict schema
+and criterion/oracle checks, temperature 0, n=1, stream=false, max_completion_tokens=2048,
+reasoning_effort=low and include_reasoning=false. Excluding returned reasoning does not
+prove that reasoning computation/tokens are absent. Completion reservation includes any
+applicable reasoning; separately reported reasoning counts are observations within that
+completion count, never added twice. Their provider interpretation is **unqualified**.
+
+Official Groq pages were rechecked read-only on 2026-11-08:
+
+- [Model page](https://console.groq.com/docs/model/openai/gpt-oss-20b): 131072 context,
+  65536 maximum output, JSON modes, published paid rates USD 0.075 input / 0.30 output
+  per million tokens. The proposed 4096/2048 bounds estimate <=USD 0.0009216 before
+  upward micro-USD rounding (922 micro-USD). The ledger holds the full USD 0.01 ceiling.
+- [API reference](https://console.groq.com/docs/api-reference),
+  [reasoning](https://console.groq.com/docs/reasoning) and
+  [structured outputs](https://console.groq.com/docs/structured-outputs): JSON object
+  mode requires local schema validation; GPT-OSS supports low reasoning and
+  include_reasoning=false, not reasoning_format. Exact input framing and the chat
+  completion/reasoning usage interpretation still need evidence before admission.
+- [Rate limits](https://console.groq.com/docs/rate-limits): the public Free Plan lists
+  this model at 30 RPM, 1000 RPD, 8000 TPM and 200000 TPD. Actual organization limits,
+  model permission, plan and remaining quota were not inspected. Prefer a confirmed
+  Free account with no paid fallback; free is finite, not guaranteed availability.
+  [Provider spend limits](https://console.groq.com/docs/spend-limits) apply to paid plans.
+- [Data handling](https://console.groq.com/docs/your-data): inference content is not
+  retained by default, with reliability/abuse exceptions up to 30 days unless legally
+  required longer. All customers may enable ZDR. Account settings were not inspected;
+  usage metadata retention remains distinct from content. Operator approval must cover
+  the chosen settings and provider handling before disclosure.
+
+No tokenizer asset was installed/downloaded or invoked against Groq. A model name,
+character count, arbitrary supplied token JSON or local estimate cannot establish
+provider billing/context bounds. Real admission must reject this unqualified input;
+separate approval must cover pinned tokenizer/framing evidence or another demonstrably
+conservative bound, including reasoning. Caps must not be silently enlarged to fit.
+
+The proposed disclosure is the existing **synthetic cart** baseline: item unit price
+1999 US cents; valid integer quantities 1..5; quantity 2 subtotal 3998; invalid 0/6 shows
+validation and retains the last valid quantity/subtotal. It includes synthetic project,
+requirement and criterion IDs, source reference/excerpt/digest, exact expected outcomes,
+the unchanged system prompt, ScenarioProposalV1 JSON schema, task=scenarios,
+untrusted_plan=null and test_ids={}. It sends no real PDF, user source file, target URL,
+host path, thread/store identity, secret reference or key in the HTTP body. The source
+file is not separately uploaded. Exact body IDs come from the fixture baseline:
+project 346b212a-b9e1-4582-9ae2-989fc4296a4a; criteria
+1b9502b5-23f7-5b70-a5a3-be2e50747f9c and b46f9a8e-d81c-560b-9376-00a963ad95c5.
+
+| Canonical UTF-8 bytes | Count | SHA-256 (without sha256: prefix) |
+| --- | --- | --- |
+| System prompt | 887 | df9cbe6da2f3da4a261f66b464fa050b215d2e7ca90b9a32551050fdf0aa510c |
+| User message | 3615 | 4adf8091fe1093b350c2a77c3f79684052c7e1d6192756b0e0c3016f28604407 |
+| Scenario schema | 1729 | a7c59aac352a6ca53b25b358a14dee4349b419865856e6716c6bd36f364a8ed7 |
+| Complete wire body | 5185 | 95b8b6bf63b888e9821b5964f2498c3764eb339b83218759b82d4df585e760ab |
+
+These are **proposed fixture bytes, not approved live disclosure**. The actual existing
+project binding/active M0 digest/approval sequence must match its eventual request.
+Different baseline/IDs/prompt/schema/profile require a new disclosure subject/grant.
+Credential provisioning, separately authorized later, should map the approved opaque
+secret UUID to a dedicated private process variable `ATS_GROQ_FIRST_CALL_KEY`; never
+put the value in CLI arguments, grant JSON, Markdown, graph state, logs or commits.
+No such variable was read/provisioned here; the resolver remains a hard denial.
+
+ModelUsageV2 labels mock claims explicitly; unknown fields remain null. Raw eligible
+response custody precedes accounting/outcome, which precedes registration. Available
+input/completion/correlation survives invalid content, refusal, partial output, wrong
+model and revoked baseline. Actual observations above bounds persist as overruns and
+block more admission. Unknown billing is always held; V1 synthetic cost receipts are
+rejected by V2. No real invoice verification/release capability is claimed.
+
+### Reproduction, acceptance and results
+
+```powershell
+.venv/Scripts/python.exe -B tests/model_effect_defect_probe.py
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p test_model_effects.py -v
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p test_model_effect_boundary.py -v
+.venv/Scripts/python.exe -B tests/model_effect_boundary_demo.py
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+The unchanged 37-case model-effect suite passed in **40.208 s**. Initial V2 coverage
+passed **20 tests in 34.908 s**; expanded coverage passed **24 tests in 39.634 s**, zero
+failures/errors/skips. The total/reasoning overrun-fence addition passed **25 tests in
+41.460 s**. Self-review found that an inconsistent total/reasoning overrun could fit the
+vector fields and lose its displayed code after cancellation; immutable settlement
+results now retain an overrun fence. The first full run was deliberately interrupted
+for that correction and is not passing evidence. The final expanded regression,
+including unknown error-code/correlation redaction, was also interrupted for the
+non-200 numeric-usage/request-ID correction above. Both partial full runs establish no
+passing gate. The completed final regression passed **506 tests in 851.635 s**,
+zero failures/errors/skips: all 479 prior cases plus 27 new boundary methods. The
+outer runner elapsed time was 853.422 s. All **131 frozen app/test/fixture file hashes
+were unchanged** across execution. The historical 479 baseline
+is not a new C37 result. The historical reproduction overlay initially omitted the old
+product_workflow module, causing an ImportError; extracting that exact parent module
+fixed the harness and reproduced all original observations. No production assertion
+or preexisting test was changed to accommodate that harness failure.
+
+The final focused boundary run passed **27 tests in 54.191 s**, zero failures/errors/skips.
+Installed versions observed for this verification: httpx 0.28.1, Pydantic 2.12.5,
+LangGraph 1.1.1 and langgraph-checkpoint-sqlite 3.0.3. No dependency was installed.
+
+| Acceptance | New test_model_effect_boundary.py evidence |
+| --- | --- |
+| MB-01 Headroom and finite closing quotas | headroom_denies_new_launch; cancel_quota_cannot_consume_receipt_or_settlement_headroom |
+| MB-02 Both registration orders and replay | process_revocation_before/after_registration_claim; process_crashes_around_launch_receipt_and_registration |
+| MB-03 Independent accounting | usage_and_correlation_survive_baseline_revocation; oversized_content_retains_usage |
+| MB-04 Late custody and overruns | late_receipt_quarantine; actual_elapsed_and_token_overrun |
+| MB-05 Error security/limits | sanitized_http_error_evidence; oversized_success_and_error_envelopes |
+| MB-06 Budget/authority races | two_real_processes_race_for_one_v2_budget; actual_m0_revocation_waits_through_v2_launch_commit |
+| MB-07 Version/identity separation | v1_v2_requests_and_grant_documents; existing_v1_grants_receipts_and_balance_survive; singleton_v2 |
+| MB-08 Closed transport and credential boundary | live_sends_forged_permits; v2_fake_http_ignores_proxy_and_tracing; underpriced_or_wider_policy |
+| MB-09 Conservative cancellation/cost | process_cancellation_during_mock_http; missing_usage_never_becomes_zero; no_synthetic_grant_or_cost_receipt |
+| MB-10 Existing graph and human review | same_project_v2_pending_review_restart; exact-parent process demo; full regression |
+
+The demonstration uses **16 separate CLI processes** and an exact-C36 temporary project;
+it is a controlled continuation, not a claim to have accessed a user's operational
+workspace. It retains all 11 previous checkpoints and exact project.json/V1 files,
+then freezes V2 wire, issues an offline-only grant, reserves, commits one launch,
+processes one fake response, registers M1 pending human review and restarts/replays
+without another HTTP attempt. Claimed usage 140 input/54 completion tokens; billing
+unknown; 10000 micro-USD held. Separate denial checks record zero resolver invocations
+and no real sends. All execution remains disabled; no .ts files are executed/materialized.
+
+The new files are [V2 tests](../tests/test_model_effect_boundary.py),
+[process barriers](../tests/model_effect_boundary_process.py),
+[synthetic profile](../tests/model_effect_boundary_support.py),
+[demo](../tests/model_effect_boundary_demo.py) and
+[historical probe](../tests/model_effect_defect_probe.py). Implementation changes stay
+in [contracts](../app/model_effect_contracts.py), [existing model service](../app/core/model_effects.py),
+[existing transport](../app/core/groq_proposal_transport.py),
+[existing workflow](../app/core/product_workflow.py) and [CLI](../app/product_cli.py).
+No original test, fixture, dependency manifest, M0-M5 service/contract or legacy
+runtime/provider/prompt source was edited.
+
+The scoped document/security audit passed for the exact 19-path inventory: nine
+Markdown files, 486 links, all 125 prior anchors retained, 103 protected files unchanged,
+unchanged V1 model class definitions and all 19 capability owners. Secret-pattern and
+Python syntax checks passed; the untracked user Models_Apis.md was excluded without
+opening it. The audit harness initially used Windows cp1252 for the Unicode roadmap;
+explicit UTF-8 corrected that local checker error. The final staged inventory/hash,
+secret and whitespace checks are required again immediately before the local commit.
+
+The exact demo executes these explicit V2 CLI actions in the existing project:
+init-operational-model-effects --budget/--deployment; prepare-operational-scenario
+--policy/--request-id/--command-id; grant-operational-model-effect
+--request-id/--grant-id/--expires-at/--disclosure-digest/--command-id;
+simulate-operational-scenario --request-id/--response; inspect-operational-model-effect
+--request-id; resume. cancel/revoke/recover-operational-model-effect each take the
+same request and an explicit command ID. Input files use the exact V2 budget/deployment
+and unchanged ProposalProviderPolicyV1 types from the synthetic profile; they contain
+no key and cannot enable a real send. CLI has no live-send or real-settlement action.
+
+### Independent review and separate first-request authorization
+
+This patch and tests were written/reviewed by the same implementation agent. No
+independent reviewer attestation exists; **FIT-03 remains OPEN**. A separate engineer
+or security reviewer must inspect this exact diff, grant/credential/native transport
+boundary, audit arithmetic, registration interleavings and recovery, with recorded
+resolved/unresolved findings. Passing author tests cannot substitute for that review.
+
+Before one real call, all of these remain separate explicit gates:
+
+1. Independent review of the final checkpoint and any later live-deployment patch.
+2. Exact active existing project/baseline/approval sequence and prepared wire/schema/
+   policy/price digests; explicit synthetic-data disclosure and retention/ZDR approval.
+3. Verified account plan, model permission, quotas, current prices and <=USD 0.01
+   project/run cap; one request/attempt, no retries/fallback and expiry. No assumed free billing.
+4. Conservative exact provider input/context/completion/reasoning bounds. Current
+   token_qualification=unqualified must continue to deny real admission.
+5. Separately authorized implementation/review of the live-deployment capability issuer
+   and opaque-handle resolver, tied to the original durable launch/grant/epoch; no
+   caller-provided JSON/flag unlock. This must use the same identified V2 ledger and
+   conservation checks, with an explicit additive reviewed authorization record; never
+   flip immutable metadata, replace/reset the budget, or promote offline-only grants.
+   Provision a fresh private key only after that approval.
+6. Explicit operator authorization for that one exact request and credential/data/cost
+   scope. A model response never approves M1 or permits generated-code execution.
+
+Scoped CAP portions: MODEL/EXT V2 single-provider structure; RECOVERY claim/quota/crash
+custody; OBS/EFFICIENCY observed usage/overruns and retained unknown holds; DATA exact
+disclosure/handle binding; WORKFLOW/HITL same-project pending review. No full capability
+closes. FIT-01/02/06/07/08/11/13 receive scoped offline evidence; FIT-03 independent review,
+FIT-04/05 clean install/CI/types, FIT-09/10 quality, FIT-12 portability and FIT-14 professional
+UX remain open/unqualified. All 19 tracker owners, M0-M5, legacy F01-F17 and P2 HOLD remain.
+Other profiles/adaptive/manual/source-aware/UI/governance stay deferred for the next approved
+generation/UI increment and before release; PORT/SHOWCASE retain deployment/publication gates.
+
+Stop after one reviewed local checkpoint/hash/status. No push or real call is authorized.
+
+## C36 historical implementation and evidence
+
 2026-11-08, C36; parent `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`.
 The user approved bounded implementation, offline verification and one reviewed local
 commit. Real provider sends, real credential resolution, disclosure, generated-code

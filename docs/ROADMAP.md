@@ -538,6 +538,20 @@ PORT/SHOWCASE retain deployment/release/publication triggers. All 19 owners rema
 
 ### First controlled working-product gate
 
+C37 scoped completion: MODEL/EXT add operational V2 identities with fresh budgets and
+offline-only grants in the same service; RECOVERY corrects registration ordering,
+headroom and late evidence; OBS/EFFICIENCY preserve observed usage/overruns/errors;
+WORKFLOW/HITL retain same-project pending M1 review; DATA keeps disclosure/handle
+identities with no real key access. [Evidence and remaining first-call gates](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c37-first-live-boundary-offline-qualification)
+do not close a full CAP. **Due:** independent review of this patch, conservative exact
+provider token/reasoning bounds, current account/pricing/data approval, and a separately
+authorized deployment-capability issuer/resolver and one-call grant. **Blocked:** real
+sends/disclosure and the separate execution/results/DIAG/worker/Lab gates. **Deferred:**
+adaptive routing, other profiles, full manual/source-aware workflows, professional UI
+and governance because they are outside this first scenario boundary; next review is
+the next approved generation/UI scope and before release. PORT/SHOWCASE retain their
+deployment/publication triggers; all 19 owners remain required. P2 remains HOLD.
+
 [M4 offline implementation](M4_VERIFICATION.md) and local checkpoint are complete.
 [M5 v1](M5_ISOLATED_WORKER.md) is approved under C31 for P1 offline implementation only;
 [verification](M5_VERIFICATION.md) records the versioned bridge/fakes and all 19 owner

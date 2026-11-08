@@ -124,6 +124,10 @@ deferred model, source, UI, worker or cloud integrations in this register.
   C36 adds [versioned scenario admission/settlement and mock-only HTTP qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md)
   with atomic project/run budgets, exact grants and existing human review. Its synthetic
   domain cannot authorize real sends, disclosure or billing; operational qualification remains open.
+  C37 adds the [operational V2 structure with offline-only grants](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c37-first-live-boundary-offline-qualification),
+  exact first-call profile and corrected audit/registration/accounting custody.
+  Native transport, tokenizer, disclosure, independent review and live authorization
+  remain unqualified; synthetic balances cannot become live spending authority.
 - **Delivery/dependencies:** MODEL, after CAP-EVAL/OBS policy fixtures and M4 reservation
   semantics; may design/evaluate offline first. CAP-EXT supplies adapter compatibility.
 - **Decision/trade-off:** compare an explicit task policy/curated catalog with a learned

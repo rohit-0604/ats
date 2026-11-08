@@ -117,8 +117,20 @@
 
 ## Current authorization boundary
 
-C36 authorizes bounded implementation/offline verification of model-effect-v1 scenario
-admission/settlement and one reviewed local checkpoint after full scoped verification.
+C37 authorizes the bounded first-live-boundary implementation and offline verification
+from `008c5a71f51b0639a3b0b3178bd5d16cd09de52d`, correcting five reproduced defects,
+adding V2 operational records and a closed native Groq transport seam in the same
+workspace/service/graph. V2 grants remain offline_http_only; no reviewed live-deployment
+issuer or real credential resolver exists. Preserve V1 files/records and M0-M5. After
+the complete offline suite, same-project process demo and inventory/security/CAP review,
+one reviewed local commit is authorized. Stop at verified hash/status and separate
+independent-review/first-request authorization gates. No API-key access, resolution,
+disclosure, real sends, live POM generation, generated execution, installs, CI activation,
+infrastructure, deployment, push or subsequent task. The one-commit grant expires on use.
+
+C36 is complete at `008c5a71f51b0639a3b0b3178bd5d16cd09de52d`; its one local
+commit permission is exhausted. It authorized model-effect-v1 scenario admission,
+settlement and offline verification only.
 [Model-effect verification](docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md) owns the additive
 contract, commands, actual evidence and first-live-call gate. One workspace-bound ledger
 reuses compatible M4 budget/authority guards; M4/M5 dispatchers and all prior contracts
@@ -140,7 +152,7 @@ C34 consolidation/finalization is complete at
 `9345ea4c0826acdceb5be3d2b3de587554dd9be2`; its one-commit permission is exhausted.
 C31-C33 are also complete. [DECISIONS](docs/DECISIONS.md#accepted-constraints) preserves
 past grants; dated instructions never authorize new work. Explicit latest user scope
-governs this C36 increment and subsequent approval boundaries.
+governs this C37 increment and subsequent approval boundaries.
 
 M0-M5 contracts remain binding within their approved subsets. M4 V1 is synthetic-only;
 M5 P1 uses a fake supervisor and synthetic worker evidence, with no operational cutover
