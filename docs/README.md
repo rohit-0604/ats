@@ -28,7 +28,7 @@ includes retained legacy documents and unresolved status/parity questions.
 
 | Task / question | Authoritative material to load |
 | --- | --- |
-| Scenario/POM provider proposals | [C35 operator commands/evidence and exact live gate](PRODUCT_AI_PROPOSAL_VERIFICATION.md); fake responses only, no live-effect admission/SDK send; M0/M1/M2/M2-R contracts unchanged |
+| Scenario/POM provider proposals | [C35 dry-run commands/evidence](PRODUCT_AI_PROPOSAL_VERIFICATION.md); [C36 scenario model-effect contract, mock HTTP and current live gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md); real sends/key resolution disabled; M0-M5 contracts unchanged |
 | Integrated local operator workflow | [Current package-review commands/evidence](PRODUCT_PACKAGE_VERIFICATION.md), [C32 first-flow evidence](PRODUCT_WORKFLOW_VERIFICATION.md); [assessment and delivery plan](PRODUCT_INTEGRATION_PLAN.md); actual M0/M1/M2/M2-R stores and LangGraph; inert candidate import, provider calls/execution disabled |
 | Requirements and future acceptance | [CAP inventory/delivery map](CAPABILITY_REQUIREMENTS.md#coverage-inventory-and-delivery-map), then affected CAP sections and their domain-specific additions; do not copy the register into a milestone |
 | Milestone order / deferrals | [ROADMAP delivery order](ROADMAP.md#dependency-aware-delivery-order); read only relevant workstreams |

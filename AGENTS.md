@@ -117,23 +117,30 @@
 
 ## Current authorization boundary
 
-C35 authorizes the smallest same-project scenario/POM provider-proposal integration
-and offline fake-response verification, preserving all M0-M5 contracts and human review.
-[Provider proposal verification](docs/PRODUCT_AI_PROPOSAL_VERIFICATION.md) owns exact
-commands, evidence, limits and first-live-call prerequisites. No durable live-effect
-admission contract exists: prepare/parse one provider only, keep all sends disabled,
-use explicit dry-run responses and never promote synthetic M4/journal data into live
-metering. No external LLM calls, credentials, disclosure, generated code/config
-execution, worker/target access, installs, CI activation, provisioning or deployment.
-After focused/full offline regressions, same-existing-project operator demonstration,
-exact inventory/secret/contract/CAP checks and accurate handoff, create one reviewed local
-checkpoint. Stop after hash/status verification; no push/history rewrite or next task.
+C36 authorizes bounded implementation/offline verification of model-effect-v1 scenario
+admission/settlement and one reviewed local checkpoint after full scoped verification.
+[Model-effect verification](docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md) owns the additive
+contract, commands, actual evidence and first-live-call gate. One workspace-bound ledger
+reuses compatible M4 budget/authority guards; M4/M5 dispatchers and all prior contracts
+remain unchanged. Its synthetic HTTP qualification domain is never live metering or
+operational authority. All real sends/key resolution/disclosure remain disabled; supplied
+grants, flags or config cannot enable them. No live POM generation, generated execution,
+worker/target access, installs, CI activation, provisioning or deployment. Complete the
+same-project process demo, focused/full regressions, exact inventory/secret/contract/CAP
+checks and accurate handoff before the one local commit. Stop at verified hash/status
+and the first-live-call approval gate; no push/history rewrite or subsequent task.
+The reviewed C36 checkpoint consumes this one-commit grant; a new conversation does
+not renew it. Git log identifies the completed local checkpoint.
+
+C35 is complete at `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`; its one-commit
+permission is exhausted. [C35 evidence](docs/PRODUCT_AI_PROPOSAL_VERIFICATION.md) and
+all old dry-run/checkpoint formats remain binding for that offline path.
 
 C34 consolidation/finalization is complete at
 `9345ea4c0826acdceb5be3d2b3de587554dd9be2`; its one-commit permission is exhausted.
 C31-C33 are also complete. [DECISIONS](docs/DECISIONS.md#accepted-constraints) preserves
 past grants; dated instructions never authorize new work. Explicit latest user scope
-governs this C35 increment and subsequent approval boundaries.
+governs this C36 increment and subsequent approval boundaries.
 
 M0-M5 contracts remain binding within their approved subsets. M4 V1 is synthetic-only;
 M5 P1 uses a fake supervisor and synthetic worker evidence, with no operational cutover

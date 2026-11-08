@@ -23,6 +23,8 @@ class ProductState(TypedDict):
     cursor: dict
     ai_request_id: NotRequired[str | None]
     last_proposal_id: NotRequired[str | None]
+    model_effect_id: NotRequired[str | None]
+    last_model_effect_id: NotRequired[str | None]
 
 
 def build_graph(workspace: ProductWorkspace) -> StateGraph:
@@ -53,10 +55,13 @@ def build_graph(workspace: ProductWorkspace) -> StateGraph:
 
     def ai_proposal(state: ProductState) -> dict:
         cursor = checked(state)
+        if state.get('model_effect_id'):
+            from app.core.model_effects import ModelEffects
+            cursor = ModelEffects(workspace).register(cursor, state['model_effect_id'])
         request_id = state.get('ai_request_id')
         if request_id:
             cursor = ProductProposals(workspace).apply(cursor, request_id)
-        return {'cursor': cursor.model_dump(mode='json'), 'ai_request_id': None}
+        return {'cursor': cursor.model_dump(mode='json'), 'ai_request_id': None, 'model_effect_id': None}
 
     def baseline_route(state: ProductState) -> str:
         cursor = checked(state)
@@ -147,6 +152,37 @@ class ProductWorkflow:
     def _cursor(self, graph) -> ProductCursorV1 | None:
         state = graph.get_state(self.config)
         return self.workspace.check_cursor(state.values['cursor']) if state.values else None
+
+    def prepare_model_effect(self, policy_path: str, request_id: str, command_id: str) -> dict:
+        from app.core.model_effects import ModelEffects
+        from app.core.generation_proposal import decode_provider_json
+        policy = decode_provider_json(read_bounded(policy_path, 16384))
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None:
+                raise ProductError('REQUIREMENTS_REQUIRED')
+            service = ModelEffects(self.workspace)
+            service.prepare(cursor, policy, request_id, command_id, service.operator_context())
+            return service.inspect(request_id)
+
+    def simulate_model_effect(self, request_id: str, response_path: str) -> dict:
+        """Explicit fake HTTP response, never a provider/key or live fallback."""
+        import httpx
+        from app.core.model_effects import ModelEffects
+        raw = read_bounded(response_path, MAX_PROVIDER_RESPONSE)
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None:
+                raise ProductError('REQUIREMENTS_REQUIRED')
+            state = graph.get_state(self.config)
+            if cursor.pending_request_id or state.values.get('ai_request_id') or state.values.get('model_effect_id'):
+                raise ProductError('AI_REQUEST_RECOVERY_REQUIRED')
+            service = ModelEffects(self.workspace)
+            service.simulate(request_id, httpx.MockTransport(lambda request: httpx.Response(200, content=raw)),
+                             service.operator_context())
+            graph.invoke({'cursor': cursor.model_dump(mode='json'), 'ai_request_id': None,
+                'model_effect_id': request_id, 'last_model_effect_id': request_id}, self.config)
+            return {**self.workspace.observe(self._cursor(graph)), 'model_effect': service.inspect(request_id)}
 
     def import_requirements(self, source: str, draft: str) -> dict:
         source_raw, draft_raw = read_bounded(source), read_bounded(draft)
@@ -271,6 +307,9 @@ class ProductWorkflow:
             status['cursor_schema_version'] = cursor.schema_version if cursor else None
             status['ai_generation'] = {'live_dispatch': 'disabled', 'blockers': list(LIVE_BLOCKERS)}
             status['pending_ai_request_id'] = checkpoint.values.get('ai_request_id')
+            if checkpoint.values.get('last_model_effect_id'):
+                from app.core.model_effects import ModelEffects
+                status['model_effect'] = ModelEffects(self.workspace).inspect(checkpoint.values['last_model_effect_id'])
             if checkpoint.values.get('last_proposal_id'):
                 status['ai_proposal'] = ProductProposals(self.workspace).inspect(checkpoint.values['last_proposal_id'])
             if checkpoint.values.get('ai_request_id'):

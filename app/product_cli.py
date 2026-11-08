@@ -45,6 +45,29 @@ def parser() -> argparse.ArgumentParser:
         inspection.add_argument('--request-id')
     cancel_ai = actions.add_parser('cancel-ai-proposal')
     cancel_ai.add_argument('--request-id', required=True)
+    model_init = actions.add_parser('init-model-effects', help='Initialize one synthetic HTTP qualification ledger')
+    model_init.add_argument('--budget', required=True)
+    model_prepare = actions.add_parser('prepare-scenario-effect', help='Freeze exact scenario wire for explicit grant review')
+    model_prepare.add_argument('--policy', required=True)
+    model_prepare.add_argument('--request-id', required=True)
+    model_prepare.add_argument('--command-id', required=True)
+    for name in ('grant-model-effect', 'cancel-model-effect', 'revoke-model-effect', 'recover-model-effect'):
+        model = actions.add_parser(name, help='Local model-effect authority; real sends disabled')
+        model.add_argument('--request-id', required=True)
+        model.add_argument('--command-id', required=True)
+        if name == 'grant-model-effect':
+            model.add_argument('--grant-id', required=True)
+            model.add_argument('--expires-at', required=True)
+            model.add_argument('--disclosure-digest', required=True)
+    model_simulate = actions.add_parser('simulate-scenario-effect', help='One admitted fake HTTP response; no network/key')
+    model_simulate.add_argument('--request-id', required=True)
+    model_simulate.add_argument('--response', required=True)
+    model_inspect = actions.add_parser('inspect-model-effect')
+    model_inspect.add_argument('--request-id', required=True)
+    model_cost = actions.add_parser('settle-model-effect-cost', help='Explicit synthetic settlement evidence; never a real invoice')
+    model_cost.add_argument('--request-id', required=True)
+    model_cost.add_argument('--command-id', required=True)
+    model_cost.add_argument('--receipt', required=True)
     inspect_file = actions.add_parser('inspect-file')
     inspect_file.add_argument('--path', required=True, help='Exact logical manifest path; never opened on the host')
     clear = actions.add_parser('clear-review-request', help='Clear a failed checkpoint intent; never undo a decision')
@@ -73,6 +96,31 @@ def main(argv: list[str] | None = None) -> int:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':
                 result = workflow.import_requirements(args.source, args.draft)
+            elif args.action == 'init-model-effects':
+                from app.core.model_effects import ModelEffects, decode
+                from app.core.baseline_files import read_bounded
+                service = ModelEffects.initialize(workflow.workspace, decode(read_bounded(args.budget, 16384)))
+                result = dict(store_id=service.store_id, domain='synthetic_http_qualification', live_dispatch='disabled')
+            elif args.action == 'prepare-scenario-effect':
+                result = workflow.prepare_model_effect(args.policy, args.request_id, args.command_id)
+            elif args.action == 'simulate-scenario-effect':
+                result = workflow.simulate_model_effect(args.request_id, args.response)
+            elif args.action in ('grant-model-effect', 'cancel-model-effect', 'revoke-model-effect',
+                                  'recover-model-effect', 'inspect-model-effect', 'settle-model-effect-cost'):
+                from app.core.model_effects import ModelEffects
+                service = ModelEffects(workflow.workspace)
+                context = service.operator_context()
+                if args.action == 'grant-model-effect':
+                    service.grant(args.request_id, args.grant_id, args.expires_at, args.disclosure_digest,
+                                  args.command_id, context)
+                elif args.action in ('cancel-model-effect', 'revoke-model-effect'):
+                    service.stop(args.request_id, args.command_id, context, revoke=args.action == 'revoke-model-effect')
+                elif args.action == 'recover-model-effect':
+                    service.recover(args.request_id, args.command_id, context)
+                elif args.action == 'settle-model-effect-cost':
+                    from app.core.baseline_files import read_bounded
+                    service.settle_cost(args.request_id, read_bounded(args.receipt, 16384), args.command_id, context)
+                result = service.inspect(args.request_id)
             elif args.action == 'submit-scenarios':
                 result = workflow.submit_scenarios(args.file)
             elif args.action == 'propose-generation':
@@ -114,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
             outcome = result['ai_proposal']['outcome']
             if outcome and outcome['status'] != 'candidate':
                 return 3 if outcome['status'] == 'blocked' else 2
+        if args.action == 'simulate-scenario-effect' and result['model_effect']['state']['status'] != 'candidate':
+            return 2
         return 0
     except (ProductError, M0Error, PlanError, ArtifactError, ReviewError) as exc:
         print(json.dumps({'error': exc.as_dict()}, ensure_ascii=True, sort_keys=True))

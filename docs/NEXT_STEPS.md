@@ -2,24 +2,26 @@
 
 ## Current scope and stop point
 
-C35 implements same-project typed scenario/POM proposal preparation and offline fake
-provider-response processing. [Verification/operator guide](PRODUCT_AI_PROPOSAL_VERIFICATION.md)
-owns actual results, replay/cancellation, semantic limits and source inventory. The
-implementation, prior-project demo and focused/full offline checks are complete. Save
-only the reviewed local checkpoint after final inventory checks, then stop at hash/status
-verification. This one-commit permission
-is exhausted once used. No provider call, credential/disclosure, generated execution,
-CI activation, provisioning, deployment or push; all live sends remain disabled.
+C36 implements additive model-effect-v1 admission/settlement, one-shot mock HTTP and
+same-project M1 proposal registration. [Verification/operator guide](PRODUCT_MODEL_EFFECT_VERIFICATION.md)
+owns exact contract/evidence, process demo and limits. Implementation, focused/full
+offline regressions (479 passed) and the exact-parent process demo are complete. Finish
+inventory review, save the one authorized local checkpoint and stop at verified
+hash/status and the first-live-call gate. That permission is exhausted once used.
+No real provider call, credential resolution/disclosure, live POM generation, generated
+execution, CI activation, provisioning, deployment or push. Operational sends always deny.
+C35 is complete at `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`;
 C34 is complete at `9345ea4c0826acdceb5be3d2b3de587554dd9be2`.
 
 ## Next action
 
-Before the first real model call, separately approve and implement the
-[exact live-enablement boundary](PRODUCT_AI_PROPOSAL_VERIFICATION.md#exact-boundary-before-the-first-real-model-call):
-versioned durable live-effect admission/settlement and actual project/run budgets,
-qualified one-shot transport/model/tokenizer/pricing, explicit data disclosure and
-secret-handle/deployment authority, independent review and a bounded first-call grant.
-The existing offline journal and M4 simulation are not live billing authority.
+Before the first real model call, separately close the
+[current first-live-call gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#capability-assurance-and-first-live-call-gate):
+independent review, exact one-shot transport/model/tokenizer/context/reasoning/pricing
+qualification, explicit data disclosure/retention/access and secret-handle/deployment
+authority, reviewed operational domain/accounting transition and a bounded first-call
+grant. C36 demonstrates the admission/settlement mechanics with synthetic HTTP only;
+its grants/balances, the C35 journal and M4 simulation are not live billing authority.
 No flag, configured key or resumed checkpoint can authorize a call. Preserve the same
 project/IDs and separate human plan/package reviews; execution stays disabled.
 

@@ -1,9 +1,9 @@
 # Current state
 
-As of 2026-11-07. C35 extends the product from parent
-`9345ea4c0826acdceb5be3d2b3de587554dd9be2` (completed C34 documentation checkpoint).
-[Provider proposal verification](PRODUCT_AI_PROPOSAL_VERIFICATION.md) owns C35 results
-and limits; git log identifies its reviewed local checkpoint. This is an implementation summary;
+As of 2026-11-08. C36 extends the product from parent
+`ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142` (completed C35 checkpoint).
+[Model-effect verification](PRODUCT_MODEL_EFFECT_VERIFICATION.md) owns C36 results,
+contract and first-live-call limits; git log identifies its reviewed local checkpoint. This is an implementation summary;
 [specifications](README.md#level-2---task-specific-authorities) retain contract authority.
 
 ## Supported local workflow
@@ -19,6 +19,15 @@ C35 adds explicit scenario/automation AI proposal commands, typed Groq wire prep
 and fake-response processing into the same M1/M2/M2-R review chain. Durable offline
 request/outcome/cancel references survive restart without live dispatch. Real provider
 inference remains disabled; a valid policy is not disclosure/spending authority.
+C36 adds one workspace-bound versioned model-effect ledger with explicit synthetic
+grants, atomic project/run reservations, guarded launch, mock HTTP receipt/usage custody,
+uncertain recovery and cancellation/revocation independent of the graph operator lock.
+Its scenario candidate reaches the same M1 human review. Operational authorization is
+unavailable; synthetic grants/accounting cannot be promoted into real spending authority.
+C36 verification passed **479 offline tests in 2848.566 s**, zero failures/errors/skips,
+including all 442 prior cases and 37 new methods, with all 126 frozen source/test/fixture
+hashes unchanged. Its 14-process exact-parent fixture demo preserved 11 checkpoints and
+returned a scenario plan pending human review; actual provider calls remained zero.
 [Current provider commands/results](PRODUCT_AI_PROPOSAL_VERIFICATION.md) own actual C35
 verification: **442 tests passed in 1569.827 s**, zero failures/errors/skips (415 prior
 cases + 27 new proposal methods), after correcting the recorded Windows witness-clock
@@ -31,7 +40,7 @@ review state; it does not establish generated-test correctness or model quality.
 
 | Surface | Current boundary |
 | --- | --- |
-| Product generation | Typed scenario/POM proposals through one [Groq protocol adapter](../app/core/generation_proposal.py); explicit fake-response dry-runs only. Live path reports LIVE_EFFECT_ADMISSION_UNAVAILABLE and four other approval/qualification blockers; no SDK call, key resolution or live quality evidence. Original inert import/disabled adapter remain compatible |
+| Product generation | C35 typed scenario/POM dry-runs remain compatible. C36 adds [durable scenario admission and mock-only HTTP](PRODUCT_MODEL_EFFECT_VERIFICATION.md) in the same graph; real sends always deny LIVE_OPERATION_NOT_AUTHORIZED. No real key resolution, disclosure, live quality evidence or operational budget authority |
 | Product execution/results | execute always denies with WORKER_UNQUALIFIED; no integrated worker, owned Lab execution, M3 result journey or evidence-based diagnosis |
 | M0-M5 foundations | Approved offline services/contracts remain implemented. M3 consumes synthetic/untrusted result data; M4 V1 dispatch and M5 P1 worker evidence remain synthetic. Actual-process guard/replay tests do not qualify a real worker |
 | Worker backend | Hyper-V is a conditional pilot candidate, not a mandatory product dependency. [Dated P2 readiness](M5_P2_READINESS.md) remains HOLD; [P2-P4 prerequisites](M5_VERIFICATION.md#p2-approval-prerequisites) remain open |

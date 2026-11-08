@@ -244,6 +244,11 @@ reference availability is not a clean-install/transport/worker qualification cla
 
 ## Exact boundary before the first real model call
 
+Current follow-up: [C36 model-effect verification and first-live-call gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#capability-assurance-and-first-live-call-gate)
+implements additive admission/settlement mechanics and mock-only HTTP. The list below
+preserves C35's original prerequisites; it is not a claim that C36 is absent or that
+synthetic qualification grants authorize spending. Real sends remain disabled.
+
 The next required implementation/approval is **not a dispatch flag**:
 
 1. Review and approve a versioned durable live model-effect admission/settlement contract.

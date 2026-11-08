@@ -254,6 +254,14 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+C36 adds [one versioned model-effect ledger and mock-only scenario transport](PRODUCT_MODEL_EFFECT_VERIFICATION.md)
+to this same workspace/node/thread. It directly reuses M4 budget arithmetic and review
+guards, with additive records and no M4/M5 schema/dispatcher migration. Atomic
+project/run reservations precede launch commit; durable receipts/outcomes precede M1
+registration. Explicit cancellation/revocation reaches that ledger without operator.lock.
+The qualification domain never authorizes real sends, credentials or disclosure;
+operational authorization and independent review remain unavailable/open respectively.
+
 C35 extends this same graph with one fixed ai_proposal node and optional request
 references, not a second orchestrator or cursor migration. [Typed provider wire](../app/generation_contracts.py)
 and [offline proposal custody](../app/core/product_proposals.py) prepare/parse one Groq
