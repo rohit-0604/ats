@@ -1,9 +1,11 @@
 # Current state
 
-As of 2026-11-08. C37 extends the product from the completed C36 checkpoint
-`008c5a71f51b0639a3b0b3178bd5d16cd09de52d`.
-[Model-effect verification](PRODUCT_MODEL_EFFECT_VERIFICATION.md) owns C36 historical
-results and C37 contract, results and first-live-call limits. This is an implementation summary;
+As of 2026-11-08. C38 is an uncommitted working diff on completed C37 checkpoint
+`558ced62cb76e462cda456f6e1aadbe316ec70f9`.
+[Model-effect verification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification)
+owns current C38 results, including the bounded four-finding closure, and the separate
+first-operation gate; C36/C37 results
+below are historical. This is an implementation summary;
 [specifications](README.md#level-2---task-specific-authorities) retain contract authority.
 
 ## Supported local workflow
@@ -38,7 +40,32 @@ exact-C36 fixture demonstration preserves 11 checkpoints and V1 files, with the 
 project/thread/baseline and a pending M1 review after restart. Final C37 regression
 passed **506 tests in 851.635 s**, zero failures/errors/skips (479 prior + 27 new),
 with all **131 frozen source/test/fixture hashes unchanged**. The C36 result above
-remains historical. Real sends/key resolution and independent review remain unavailable/open.
+remains historical. C37 did not implement a live issuer or resolver.
+
+C38 completes a guarded one-call native path in that same V2 ledger, with a fresh typed
+allocation/authority, exact single-use grant and original-launch process capability.
+Fixture authority is distinct from live authority. The fixed-handle secret resolver is
+implemented but no real key lookup or live authority/grant is exercised here. Pinned
+local tokenizer/framing verification rejects unqualified input; genuine Groq assets and
+framing remain unavailable/unreviewed. Cancellation/deadline observation is isolated
+from HTTP waiting and bounded cleanup; contaminated bodies/correlation are rejected
+before hashing/custody. Native usage provenance and full unknown-cost holds survive
+recovery and ineligible output. The 18-process exact-C37 fixture demonstration preserves
+11 checkpoints and earlier V1/V2 records, ending at human M1 review with zero provider
+calls/key lookups. Focused C38 verification passed **27 tests in 85.240 s**; the final
+full regression passed **533 tests in 808.414 s**, zero failures/errors/skips, with all
+**137 frozen source/test hashes unchanged**. Those are pre-review-fix results.
+The bounded follow-up corrects nested JSON/Unicode credential containment, rejects
+ambient TLS key logging before lookup, fences/persists late receipts in their own
+transaction without consuming recovery quota, and preserves accounting for malformed
+error codes. New focused verification passed **10 tests in 22.173 s**; the unchanged
+C38 suite passed **27 in 77.095 s**, zero failures/errors/skips. The 18-process
+demonstration passed in **31.797 s**, retaining V1/V2 records and 11 checkpoints with
+zero provider calls/key lookups. The new full regression passed **543 tests in
+805.530 s**, zero failures/errors/skips, with all **138 frozen source/test hashes unchanged**.
+C38 authorizes no staging, commit or push. Independent
+security review, genuine token qualification and explicit first-operation approval remain
+open; the presence of a key cannot enable a send.
 [Current provider commands/results](PRODUCT_AI_PROPOSAL_VERIFICATION.md) own actual C35
 verification: **442 tests passed in 1569.827 s**, zero failures/errors/skips (415 prior
 cases + 27 new proposal methods), after correcting the recorded Windows witness-clock
@@ -51,7 +78,7 @@ review state; it does not establish generated-test correctness or model quality.
 
 | Surface | Current boundary |
 | --- | --- |
-| Product generation | C35 typed scenario/POM dry-runs remain compatible. C36/C37 add [durable scenario admission and V2 offline HTTP qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md) in the same graph; real sends always deny LIVE_OPERATION_NOT_AUTHORIZED. Operational authority structures are exercised with offline-only grants; no approved live deployment, key resolution, disclosure or live quality evidence |
+| Product generation | C35 typed scenario/POM dry-runs remain compatible. [C38 guarded native one-call path](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification) uses the same V2 ledger/graph. Only native fixture authority is exercised; live issuance requires separately qualified genuine token assets, account/data review and explicit operator authority/grant. No actual live authority, key resolution, disclosure or live quality evidence |
 | Product execution/results | execute always denies with WORKER_UNQUALIFIED; no integrated worker, owned Lab execution, M3 result journey or evidence-based diagnosis |
 | M0-M5 foundations | Approved offline services/contracts remain implemented. M3 consumes synthetic/untrusted result data; M4 V1 dispatch and M5 P1 worker evidence remain synthetic. Actual-process guard/replay tests do not qualify a real worker |
 | Worker backend | Hyper-V is a conditional pilot candidate, not a mandatory product dependency. [Dated P2 readiness](M5_P2_READINESS.md) remains HOLD; [P2-P4 prerequisites](M5_VERIFICATION.md#p2-approval-prerequisites) remain open |

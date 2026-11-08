@@ -88,6 +88,26 @@ def parser() -> argparse.ArgumentParser:
     v2_simulate = actions.add_parser('simulate-operational-scenario', help='V2 admission and fake HTTP, then pending M1 review')
     v2_simulate.add_argument('--request-id', required=True)
     v2_simulate.add_argument('--response', required=True)
+    native_prepare=actions.add_parser('prepare-native-scenario',help='Freeze native request with pinned local tokenizer/framing')
+    native_prepare.add_argument('--policy',required=True)
+    native_prepare.add_argument('--pins',required=True)
+    native_prepare.add_argument('--request-id',required=True)
+    native_prepare.add_argument('--command-id',required=True)
+    for name in ('authorize-fixture-model-deployment','authorize-live-model-deployment'):
+        issuer=actions.add_parser(name,help='Explicit trusted operator decision; never imports a grant document')
+        issuer.add_argument('--request-id',required=True)
+        issuer.add_argument('--authority-id',required=True)
+        issuer.add_argument('--budget',required=True)
+        issuer.add_argument('--review-evidence',required=True)
+        issuer.add_argument('--command-id',required=True)
+    native_grant=actions.add_parser('grant-native-model-effect')
+    for name in ('request-id','grant-id','expires-at','disclosure-digest','command-id'):
+        native_grant.add_argument('--'+name,required=True)
+    native_fake=actions.add_parser('simulate-native-scenario',help='Admitted native fixture exchange, no environment access/network')
+    native_fake.add_argument('--request-id',required=True)
+    native_fake.add_argument('--response',required=True)
+    native_send=actions.add_parser('send-native-scenario',help='Separate future operation; requires reviewed live authority and exact grant')
+    native_send.add_argument('--request-id',required=True)
     inspect_file = actions.add_parser('inspect-file')
     inspect_file.add_argument('--path', required=True, help='Exact logical manifest path; never opened on the host')
     clear = actions.add_parser('clear-review-request', help='Clear a failed checkpoint intent; never undo a decision')
@@ -116,6 +136,23 @@ def main(argv: list[str] | None = None) -> int:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':
                 result = workflow.import_requirements(args.source, args.draft)
+            elif args.action=='prepare-native-scenario':
+                result=workflow.prepare_native_scenario(args.policy,args.pins,args.request_id,args.command_id)
+            elif args.action in ('authorize-fixture-model-deployment','authorize-live-model-deployment','grant-native-model-effect'):
+                from app.core.model_effects import OperationalModelEffects,decode
+                from app.core.baseline_files import read_bounded
+                service=OperationalModelEffects(workflow.workspace);context=service.operator_context()
+                if args.action=='grant-native-model-effect':
+                    service.grant_native(args.request_id,args.grant_id,args.expires_at,args.disclosure_digest,args.command_id,context)
+                else:
+                    issuer=service.authorize_fixture_deployment if args.action=='authorize-fixture-model-deployment' else service.authorize_live_deployment
+                    issuer(args.request_id,args.authority_id,decode(read_bounded(args.budget,16384)),
+                        decode(read_bounded(args.review_evidence,16384)),args.command_id,context)
+                result=service.inspect(args.request_id)
+            elif args.action=='simulate-native-scenario':
+                result=workflow.simulate_native_scenario(args.request_id,args.response)
+            elif args.action=='send-native-scenario':
+                result=workflow.send_native_scenario(args.request_id)
             elif args.action == 'init-operational-model-effects':
                 from app.core.model_effects import OperationalModelEffects, decode
                 from app.core.baseline_files import read_bounded
@@ -205,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
             outcome = result['ai_proposal']['outcome']
             if outcome and outcome['status'] != 'candidate':
                 return 3 if outcome['status'] == 'blocked' else 2
-        if args.action in ('simulate-scenario-effect', 'simulate-operational-scenario') and result['model_effect']['state']['status'] != 'candidate':
+        if args.action in ('simulate-scenario-effect', 'simulate-operational-scenario','simulate-native-scenario','send-native-scenario') and result['model_effect']['state']['status'] != 'candidate':
             return 2
         return 0
     except (ProductError, M0Error, PlanError, ArtifactError, ReviewError) as exc:

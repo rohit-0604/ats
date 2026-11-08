@@ -1,7 +1,8 @@
-"""Model-only durable admission, integrated with the existing operator workspace.
+"""Model-only admission in the existing operator workspace.
 
-One identified model-effect-v1 ledger per workspace; no synthetic M4 migration and
-no operational dispatch authority. The cooperative local operator is trusted.
+V1 and V2 qualification remain synthetic. An additive V2 native authority has its
+own explicitly issued budget/grant; no historical permission/balance is promoted.
+The cooperative local operator is trusted; generated code never enters this process.
 """
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
@@ -9,6 +10,7 @@ from datetime import datetime, timezone
 import os
 import re
 import sqlite3
+import threading
 from uuid import UUID, uuid4, uuid5
 
 import httpx
@@ -28,6 +30,8 @@ from app.lifecycle_contracts import UsageV1, LifecycleError
 from app.model_effect_contracts import (
     ModelBudgetV1, ModelRequestV1, ModelGrantV1, ModelStateV1, ModelEventV1, ModelCostReceiptV1,
     ModelBudgetV2, ModelDeploymentV2, ModelRequestV2, ModelGrantV2, ModelStateV2,
+    ModelNativeRequestV2, ModelNativeGrantV2, ModelNativeStateV2, ModelNativeAuthorityV2,
+    ModelNativeBudgetV2, ModelNativeReviewV2,
 )
 
 APPLICATION_ID = 0x41544D31
@@ -39,6 +43,20 @@ BINDING_NAME = 'model-effects.json'
 CLOSING_QUOTAS = dict(cancel=2, revoke=2, recover=2, receipt=3, settle=5, registration=2)
 MAX_EVENTS = 4096
 ADMISSION_EVENTS = MAX_EVENTS - 64 * sum(CLOSING_QUOTAS.values())
+
+# Process capabilities are never serialized or recovered. The only producer is
+# the acknowledged original native launch below; lookup consumes one capability.
+_NATIVE_PERMITS = {}
+_NATIVE_PERMIT_LOCK = threading.Lock()
+
+
+def _take_native_permit(permit):
+    from app.core.groq_proposal_transport import _LivePermit
+    with _NATIVE_PERMIT_LOCK:
+        entry = _NATIVE_PERMITS.pop(permit,None) if type(permit) is _LivePermit else None
+    if entry is None:
+        raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
+    return entry
 
 
 def now():
@@ -149,7 +167,7 @@ class ModelEffects:
         return {}
 
     @contextmanager
-    def _open(self, write=False):
+    def _open(self, write=False, *, timeout=5):
         path = checked_path(self.path)
         if path.stat().st_size > 64 * 1024 * 1024:
             raise GenerationError('MODEL_LEDGER_LIMIT')
@@ -162,7 +180,7 @@ class ModelEffects:
                     or binding.get('file_identity') != file_identity(path)):
                 raise GenerationError('MODEL_STORE_IDENTITY_MISMATCH')
             con = sqlite3.connect(path.as_uri() + ('?mode=rw' if write else '?mode=ro'),
-                                  uri=True, isolation_level=None, timeout=5)
+                                  uri=True, isolation_level=None, timeout=timeout)
             if (con.execute('PRAGMA application_id').fetchone()[0] != self.application_id
                     or con.execute('PRAGMA user_version').fetchone()[0] != self.version
                     or con.execute('PRAGMA journal_mode').fetchone()[0] != 'delete'):
@@ -188,6 +206,16 @@ class ModelEffects:
 
     def _validate_metadata(self, data):
         pass
+
+    def _command_budget(self, con, budget, operation, request_id):
+        return budget
+
+    def _state_class(self, request):
+        return self.State
+
+    @classmethod
+    def _states_for_budget(cls, con, budget):
+        return [cls.State.model_validate(decode(row[0])) for row in con.execute('SELECT content FROM states')]
 
     def operator_context(self):
         return ModelOperator(self.store_id, self.binding_digest, self._seal)
@@ -234,6 +262,7 @@ class ModelEffects:
                         raise GenerationError('MODEL_COMMAND_CONFLICT')
                     con.execute('ROLLBACK')
                     return decode(old[1]), False
+                budget = self._command_budget(con, budget, operation, request_id)
                 stamp = now()
                 last_at = con.execute('SELECT last_at FROM control WHERE id=1').fetchone()[0]
                 if stamp < last_at:
@@ -370,13 +399,15 @@ class ModelEffects:
 
     @classmethod
     def _budget_states(cls, con, budget):
-        states = [cls.State.model_validate(decode(row[0])) for row in con.execute('SELECT content FROM states')]
+        states = cls._states_for_budget(con,budget)
+        request_ids = {state.request_id for state in states}
         total = sum_usage(vector for state in states for vector in (state.consumed, state.held))
         # Total/reasoning inconsistencies can overrun without either vector field
         # exceeding its cap. Immutable settlement evidence must survive a later
         # cancel changing the displayed state code.
-        evidence_overrun = any(decode(row[0]).get('resource_overrun') is True
-            for row in con.execute('SELECT result FROM commands'))
+        evidence_overrun = any(decode(row[1]).get('resource_overrun') is True
+            and decode(row[0]).get('request_id') in request_ids
+            for row in con.execute('SELECT content,result FROM commands'))
         if (evidence_overrun or any(any(getattr(state.consumed, k) > getattr(cls._request(con, state.request_id).reservation, k)
                 for k in UsageV1.model_fields) for state in states)
                 or any(getattr(total, key) > getattr(budget.caps, key) for key in UsageV1.model_fields)):
@@ -395,7 +426,7 @@ class ModelEffects:
                            sum_usage(s.held for s in states), request.reservation)
             # Run cap equals its single immutable request bound.
             reserve_vector(request.reservation, UsageV1(), UsageV1(), request.reservation)
-            state = self.State(schema_version=self.version, request_id=request_id, owner_epoch=0,
+            state = self._state_class(request)(schema_version=self.version, request_id=request_id, owner_epoch=0,
                 status='reserved', consumed=UsageV1(), held=request.reservation,
                 cancelled=False, code='MODEL_RESERVED', candidate_digest=None, usage=None)
             self._save(con, state)
@@ -488,7 +519,7 @@ class ModelEffects:
         return self._ok(self._command(command_id, 'settle', request_id,
             dict(synthetic_cost_evidence=receipt_digest), context, mutate)[0])
 
-    def _receipt(self, request_id, epoch, observation, context):
+    def _receipt(self, request_id, epoch, observation, context, *, late=False):
         if (type(observation.body) not in (bytes, type(None)) or observation.body is not None
                 and len(observation.body) > (65536 if self.version == 2 else 262144)
                 or type(observation.elapsed_ms) is not int or not 0 <= observation.elapsed_ms <= 10**12):
@@ -496,31 +527,50 @@ class ModelEffects:
         body_digest = self.workspace._put_bytes(observation.body) if observation.body is not None else None
         def mutate(con, budget, stamp):
             state = self._state(con, request_id)
-            if state is None or state.owner_epoch != epoch or state.status != 'launch_committed':
+            if isinstance(state,ModelNativeStateV2):
+                authority=self._native_authority(con)
+                expected='mock_native' if authority.domain=='fixture_native_once' else 'provider_reported'
+                if observation.provenance!=expected:raise GenerationError('NATIVE_PROVENANCE_MISMATCH')
+            if late or state is None or state.owner_epoch != epoch or state.status != 'launch_committed':
                 if state is None:
                     raise GenerationError('MODEL_STALE_OWNER')
                 # Bounded immutable command evidence quarantines late observations.
                 # It cannot select a candidate or release an unknown dimension.
                 request = self._request(con, request_id)
-                details, known, overrun = self._observed(request, observation.body, observation.elapsed_ms)
+                details, known, overrun = self._observed(request, observation.body, observation.elapsed_ms,
+                    provenance=observation.provenance)
                 consumed = UsageV1(**{k: max(getattr(state.consumed, k), known.get(k, 0))
                     for k in UsageV1.model_fields})
-                self._save(con, state.model_copy(update=dict(consumed=consumed,
-                    code='MODEL_RESOURCE_OVERRUN' if overrun else 'MODEL_LATE_RECEIPT_QUARANTINED')))
+                updates=dict(consumed=consumed,
+                    code='MODEL_RESOURCE_OVERRUN' if overrun else 'MODEL_LATE_RECEIPT_QUARANTINED')
+                if late and state.status in ('launch_committed','received'):
+                    # Fence within receipt custody, without a recovery-command slot.
+                    updates.update(status='uncertain',owner_epoch=state.owner_epoch+1)
+                self._save(con, state.model_copy(update=updates))
                 return dict(code='OK', request_id=request_id, quarantined=True,
                     resource_overrun=overrun, evidence_digest=body_digest, usage=details), 'response_persisted'
             con.execute('INSERT INTO receipts VALUES(?,?,?,?)',
                 (request_id, observation.body, observation.code, observation.elapsed_ms))
-            self._save(con, state.model_copy(update=dict(status='received', code=observation.code)))
+            updates = dict(status='received', code=observation.code)
+            if isinstance(state,ModelNativeStateV2):
+                authority = self._native_authority(con)
+                expected = 'mock_native' if authority.domain == 'fixture_native_once' else 'provider_reported'
+                if observation.provenance != expected:
+                    raise GenerationError('NATIVE_PROVENANCE_MISMATCH')
+                updates['transport_provenance'] = observation.provenance
+            self._save(con, state.model_copy(update=updates))
             return dict(code='OK', request_id=request_id), 'response_persisted'
-        result = self._ok(self._command(str(uuid5(UUID(request_id), 'receipt:'+str(epoch))), 'receipt', request_id,
-            dict(owner_epoch=epoch, digest=body_digest, code=observation.code,
-                 elapsed=observation.elapsed_ms), context, mutate)[0])
+        seed = 'receipt:'+str(epoch)+(':late' if late else '')
+        arguments=dict(owner_epoch=epoch,digest=body_digest,code=observation.code,elapsed=observation.elapsed_ms)
+        if observation.provenance in ('mock_native','provider_reported'):
+            arguments.update(provenance=observation.provenance,response_bytes=observation.response_bytes)
+        result = self._ok(self._command(str(uuid5(UUID(request_id), seed)), 'receipt', request_id,
+            arguments, context, mutate)[0])
         if result.get('quarantined'):
             raise GenerationError('MODEL_STALE_OWNER')
         self._checkpoint('response_persisted')
 
-    def _observed(self, request, body, elapsed):
+    def _observed(self, request, body, elapsed, *, provenance=None):
         """Accounting evidence is independent of model content and M0 eligibility."""
         data = {}
         if body is not None:
@@ -553,6 +603,9 @@ class ModelEffects:
             extra = value.get('completion_tokens_details')
             reasoning = extra.get('reasoning_tokens') if isinstance(extra, dict) else None
             details['reasoning_tokens'] = reasoning if type(reasoning) is int and 0 <= reasoning <= 10**12 else None
+        if isinstance(request,ModelNativeRequestV2):
+            details['provenance'] = provenance if value and provenance in ('mock_native','provider_reported') else 'unknown'
+            details['completion_accounting'] = 'completion_includes_reasoning_v1'
         overrun = (any(getattr(request.reservation, k) < n for k, n in known.items())
             or total is not None and total > request.policy.max_total_tokens
             or estimated is not None and estimated > request.policy.max_cost_microusd
@@ -569,7 +622,8 @@ class ModelEffects:
             return
         body, code, elapsed = receipt
         candidate = None
-        details, known, overrun = self._observed(request, body, elapsed)
+        details, known, overrun = self._observed(request, body, elapsed,
+            provenance=getattr(state,'transport_provenance',None))
         status = 'uncertain' if body is None else 'failed'
         try:
             if body is not None and code == 'HTTP_RESPONSE_RECEIVED':
@@ -679,10 +733,11 @@ class ModelEffects:
 
 
 class OperationalModelEffects(ModelEffects):
-    """Single V2 operational authority structure; offline qualification grants only.
+    """One identified V2 ledger, retaining all existing qualification records.
 
-    V1 files are neither opened for writing nor used as spending/grant authority.
-    No public live-deployment initializer/issuer exists in this increment.
+    A single native allocation is explicitly issued and scope-bound. Fixture-native
+    authority can use mock HTTP/fake resolution only; live authority requires the
+    separately reviewed operator decision and reviewed pinned local assets.
     """
     version = 2
     family = 'model-effect-v2'
@@ -702,6 +757,192 @@ class OperationalModelEffects(ModelEffects):
             raise GenerationError('MODEL_DEPLOYMENT_MISMATCH')
         self.deployment = deployment
         self.deployment_digest = data['deployment_digest']
+
+    @classmethod
+    def _request(cls, con, request_id):
+        row=con.execute('SELECT content FROM requests WHERE request_id=?',(identity(request_id),)).fetchone()
+        if row is None:raise GenerationError('MODEL_REQUEST_REQUIRED')
+        value=decode(row[0])
+        request=(ModelNativeRequestV2 if value.get('admission')=='native_once' else ModelRequestV2).model_validate(value)
+        if request.request_id!=request_id:raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
+        return request
+
+    @classmethod
+    def _state(cls, con, request_id):
+        row=con.execute('SELECT content FROM states WHERE request_id=?',(request_id,)).fetchone()
+        if row is None:return None
+        value=decode(row[0])
+        return (ModelNativeStateV2 if value.get('admission')=='native_once' else ModelStateV2).model_validate(value)
+
+    def _state_class(self, request):
+        return ModelNativeStateV2 if isinstance(request,ModelNativeRequestV2) else ModelStateV2
+
+    @classmethod
+    def _states_for_budget(cls, con, budget):
+        native=isinstance(budget,ModelNativeBudgetV2)
+        values=[decode(row[0]) for row in con.execute('SELECT content FROM states')]
+        return [(ModelNativeStateV2 if native else ModelStateV2).model_validate(value)
+            for value in values if (value.get('admission')=='native_once')==native]
+
+    @staticmethod
+    def _native_authority(con, *, required=True):
+        records=[]
+        for command,result in con.execute('SELECT content,result FROM commands'):
+            if decode(command)['operation']=='native_authority':
+                result=decode(result)
+                if result['code']=='OK':records.append(ModelNativeAuthorityV2.model_validate(result['authority']))
+        if len(records)>1:raise GenerationError('NATIVE_AUTHORITY_CONFLICT')
+        if not records and required:raise GenerationError('NATIVE_AUTHORITY_REQUIRED')
+        return records[0] if records else None
+
+    def _command_budget(self, con, budget, operation, request_id):
+        row=con.execute('SELECT content FROM requests WHERE request_id=?',(request_id,)).fetchone()
+        if row and decode(row[0]).get('admission')=='native_once' and operation not in ('prepare_native','native_authority'):
+            authority=self._native_authority(con,required=operation not in CLOSING_QUOTAS)
+            if authority is not None:return authority.budget
+        return budget
+
+    def _verify_input_bound(self, request):
+        from app.core.groq_input_bound import PinnedGroqInputBound
+        proof=PinnedGroqInputBound(self.workspace,request.input_bound.pins).bound(self.workspace.get(request.wire_digest))
+        if proof!=request.input_bound or proof.input_tokens_upper>request.policy.max_input_tokens:
+            raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
+
+    def prepare_native(self, cursor, policy, pins, request_id, command_id, context):
+        self._operator(context)
+        from app.core.product_proposals import ProductProposals
+        from app.core.groq_input_bound import PinnedGroqInputBound
+        request_id=identity(request_id);cursor=self.workspace.check_cursor(cursor)
+        baseline,_,token,_=ProductProposals(self.workspace)._parent(cursor,'scenarios')
+        policy=ProposalProviderPolicyV1.model_validate(policy)
+        wire,extra=self._prepare_wire(policy,baseline)
+        bound=PinnedGroqInputBound(self.workspace,pins).bound(wire)
+        if bound.input_tokens_upper>policy.max_input_tokens:
+            raise GenerationError('PROVIDER_INPUT_TOKEN_LIMIT')
+        extra['completion_accounting']='completion_includes_reasoning_v1'
+        digest=self.workspace._put_bytes(wire)
+        request=ModelNativeRequestV2(schema_version=2,request_id=request_id,run_id=request_id,
+            binding_digest=self.binding_digest,baseline_digest=baseline.digest,baseline_approval_sequence=token,
+            prior_plan_input_digest=cursor.plan_input_digest,policy=policy,wire_digest=digest,
+            disclosure_digest=proposal_digest(proposal_bytes(dict(wire_digest=digest,policy=policy.model_dump(mode='json'),
+                input_bound=bound.model_dump(mode='json'),admission='native_once'))),input_bound=bound,
+            reservation=UsageV1(model_calls=1,input_tokens=policy.max_input_tokens,output_tokens=policy.max_output_tokens,
+                runtime_ms=policy.deadline_seconds*1000,cost_microunits=policy.max_cost_microusd),**extra)
+        def mutate(con,budget,stamp):
+            old=con.execute('SELECT content FROM requests WHERE request_id=?',(request_id,)).fetchone()
+            if old and old[0]!=proposal_bytes(request):raise GenerationError('MODEL_REQUEST_CONFLICT')
+            if not old:
+                if con.execute('SELECT count(*) FROM requests').fetchone()[0]>=64:raise GenerationError('MODEL_LEDGER_LIMIT')
+                con.execute('INSERT INTO requests VALUES(?,?)',(request_id,proposal_bytes(request)))
+            return dict(code='OK',request_id=request_id),'request_prepared'
+        self._ok(self._command(command_id,'prepare_native',request_id,request.model_dump(mode='json'),context,mutate)[0])
+        return request
+
+    def authorize_fixture_deployment(self, request_id, authority_id, budget, review, command_id, context):
+        return self._authorize_native(request_id,authority_id,budget,review,command_id,context,'fixture_native_once')
+
+    def authorize_live_deployment(self, request_id, authority_id, budget, review, command_id, context):
+        """Explicit future trusted-operator action; not invoked by C38 qualification.
+
+        Review/account/data evidence and local asset pins must have been separately
+        approved. JSON alone has no authority; this requires this process's operator.
+        """
+        return self._authorize_native(request_id,authority_id,budget,review,command_id,context,'live_native_once')
+
+    def _authorize_native(self, request_id, authority_id, budget, review, command_id, context, domain):
+        self._operator(context)
+        budget=ModelNativeBudgetV2.model_validate(budget);review=ModelNativeReviewV2.model_validate(review)
+        authority_id=identity(authority_id)
+        def mutate(con,ignored,stamp):
+            request=self._request(con,request_id)
+            if not isinstance(request,ModelNativeRequestV2):raise GenerationError('MODEL_DOMAIN_MISMATCH')
+            self._parent(request);self._verify_input_bound(request)
+            if self._native_authority(con,required=False) is not None:raise GenerationError('NATIVE_AUTHORITY_EXISTS')
+            if domain=='live_native_once' and request.input_bound.pins.provenance!='reviewed_local_assets':
+                raise GenerationError('LIVE_TOKEN_QUALIFICATION_REQUIRED')
+            if domain=='fixture_native_once' and request.input_bound.pins.provenance!='synthetic_fixture':
+                raise GenerationError('MODEL_DOMAIN_MISMATCH')
+            if budget.expires_at<=stamp:raise GenerationError('MODEL_AUTHORITY_EXPIRED')
+            reserve_vector(budget.caps,UsageV1(),UsageV1(),request.reservation)
+            authority=ModelNativeAuthorityV2(schema_version=2,authority_id=authority_id,domain=domain,
+                workspace_id=self.workspace.binding.workspace_id,project_id=self.workspace.binding.project.project_id,
+                store_id=self.store_id,binding_digest=self.binding_digest,deployment_digest=self.deployment_digest,
+                request_id=request_id,request_digest=proposal_digest(proposal_bytes(request)),
+                baseline_digest=request.baseline_digest,baseline_approval_sequence=request.baseline_approval_sequence,
+                wire_digest=request.wire_digest,disclosure_digest=request.disclosure_digest,
+                policy_digest=proposal_digest(proposal_bytes(request.policy)),input_bound_digest=proposal_digest(proposal_bytes(request.input_bound)),
+                secret_ref=request.policy.secret_ref,budget=budget,review=review)
+            return dict(code='OK',request_id=request_id,authority=authority.model_dump(mode='json')),'grant_issued'
+        with authority_guards(self.workspace.baseline,self.workspace.reviews,self.path):
+            return self._ok(self._command(command_id,'native_authority',request_id,
+                dict(authority_id=authority_id,budget=budget.model_dump(mode='json'),review=review.model_dump(mode='json'),domain=domain),context,mutate)[0])
+
+    def _check_native_authority(self, con, request, stamp):
+        authority=self._native_authority(con)
+        if (authority.store_id!=self.store_id or authority.binding_digest!=self.binding_digest
+                or authority.workspace_id!=self.workspace.binding.workspace_id
+                or authority.project_id!=self.workspace.binding.project.project_id
+                or authority.deployment_digest!=self.deployment_digest or authority.request_id!=request.request_id
+                or authority.request_digest!=proposal_digest(proposal_bytes(request))
+                or authority.wire_digest!=request.wire_digest or authority.disclosure_digest!=request.disclosure_digest
+                or authority.policy_digest!=proposal_digest(proposal_bytes(request.policy))
+                or authority.input_bound_digest!=proposal_digest(proposal_bytes(request.input_bound))
+                or authority.secret_ref!=request.policy.secret_ref
+                or authority.baseline_digest!=request.baseline_digest
+                or authority.baseline_approval_sequence!=request.baseline_approval_sequence):
+            raise GenerationError('NATIVE_AUTHORITY_IDENTITY_MISMATCH')
+        if authority.budget.expires_at<=stamp:raise GenerationError('MODEL_AUTHORITY_EXPIRED')
+        return authority
+
+    def grant_native(self, request_id, grant_id, expires_at, disclosure_digest, command_id, context):
+        self._operator(context);grant_id=identity(grant_id)
+        def mutate(con,budget,stamp):
+            request=self._request(con,request_id)
+            if not isinstance(request,ModelNativeRequestV2):raise GenerationError('MODEL_DOMAIN_MISMATCH')
+            self._parent(request);self._verify_input_bound(request)
+            authority=self._check_native_authority(con,request,stamp)
+            grant=ModelNativeGrantV2(schema_version=2,grant_id=grant_id,request_id=request_id,
+                request_digest=proposal_digest(proposal_bytes(request)),disclosure_digest=disclosure_digest,
+                expires_at=expires_at,domain=self.domain,authority_digest=proposal_digest(proposal_bytes(authority)))
+            if disclosure_digest!=request.disclosure_digest:raise GenerationError('MODEL_DISCLOSURE_MISMATCH')
+            if not stamp<expires_at<=budget.expires_at:raise GenerationError('MODEL_AUTHORITY_EXPIRED')
+            old=con.execute('SELECT content FROM grants WHERE request_id=?',(request_id,)).fetchone()
+            if old and old[0]!=proposal_bytes(grant):raise GenerationError('MODEL_GRANT_CONFLICT')
+            if not old:
+                if con.execute('SELECT 1 FROM grants WHERE grant_id=?',(grant_id,)).fetchone():raise GenerationError('MODEL_GRANT_CONFLICT')
+                con.execute('INSERT INTO grants VALUES(?,?,?,0)',(request_id,grant_id,proposal_bytes(grant)))
+            return dict(code='OK',request_id=request_id),'grant_issued'
+        with authority_guards(self.workspace.baseline,self.workspace.reviews,self.path):
+            return self._ok(self._command(command_id,'grant_native',request_id,
+                dict(grant_id=grant_id,expires_at=expires_at,disclosure_digest=disclosure_digest),context,mutate)[0])
+
+    def grant(self, request_id, grant_id, expires_at, disclosure_digest, command_id, context):
+        self._operator(context)
+        with self._open() as con:request=self._request(con,request_id)
+        if isinstance(request,ModelNativeRequestV2):raise GenerationError('NATIVE_GRANT_REQUIRED')
+        return super().grant(request_id,grant_id,expires_at,disclosure_digest,command_id,context)
+
+    def simulate(self, request_id, transport, context):
+        self._operator(context)
+        with self._open() as con:request=self._request(con,request_id)
+        if isinstance(request,ModelNativeRequestV2):raise GenerationError('NATIVE_ADMISSION_REQUIRED')
+        return super().simulate(request_id,transport,context)
+
+    def _grant(self, con, request, stamp, budget):
+        if not isinstance(request,ModelNativeRequestV2):return super()._grant(con,request,stamp,budget)
+        authority=self._check_native_authority(con,request,stamp)
+        self._verify_input_bound(request)
+        row=con.execute('SELECT content,revoked FROM grants WHERE request_id=?',(request.request_id,)).fetchone()
+        if row is None:raise GenerationError('MODEL_GRANT_REQUIRED')
+        grant=ModelNativeGrantV2.model_validate(decode(row[0]))
+        if row[1]:raise GenerationError('MODEL_GRANT_REVOKED')
+        if con.execute('SELECT 1 FROM cancellations WHERE request_id=?',(request.request_id,)).fetchone():
+            raise GenerationError('MODEL_CANCEL_REQUESTED')
+        if grant.expires_at<=stamp:raise GenerationError('MODEL_AUTHORITY_EXPIRED')
+        if (grant.request_digest!=proposal_digest(proposal_bytes(request)) or grant.disclosure_digest!=request.disclosure_digest
+                or grant.authority_digest!=proposal_digest(proposal_bytes(authority)) or grant.owner_epoch!=0):
+            raise GenerationError('MODEL_GRANT_IDENTITY_MISMATCH')
+        return grant
 
     def _prepare_wire(self, policy, baseline):
         d = self.deployment
@@ -731,14 +972,20 @@ class OperationalModelEffects(ModelEffects):
         if (proposal_digest(wire) != request.wire_digest or len(wire) > 16384
                 or request.deployment_digest != self.deployment_digest):
             raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
-        def cancelled():
-            with self._open() as con:
-                state = self._state(con, request.request_id)
-                row = con.execute('SELECT revoked FROM grants WHERE request_id=?', (request.request_id,)).fetchone()
-                return state is None or state.cancelled or row is None or bool(row[0])
+        if isinstance(request,ModelNativeRequestV2):raise GenerationError('NATIVE_ADMISSION_REQUIRED')
+        def cancelled():return self._cancelled_fast(request.request_id)
         return GroqOneShotTransport().simulate(request.policy, wire, transport,
             connect_seconds=5, read_seconds=10, overall_seconds=request.policy.deadline_seconds,
             envelope_limit=65536, cancelled=cancelled)
+
+    def _cancelled_fast(self, request_id, *, owner_epoch=None):
+        # Executed by the independent poller, not by the HTTP event loop. A busy
+        # authority store is uncertainty, not permission to continue waiting/sending.
+        with self._open(timeout=0) as con:
+            state=self._state(con,request_id)
+            row=con.execute('SELECT revoked FROM grants WHERE request_id=?',(request_id,)).fetchone()
+            return (state is None or state.cancelled or row is None or bool(row[0])
+                or owner_epoch is not None and (state.owner_epoch!=owner_epoch or state.status!='launch_committed'))
 
     def settle_cost(self, *args, **kwargs):
         # Synthetic receipts must never release an operational balance. Unknown
@@ -746,14 +993,72 @@ class OperationalModelEffects(ModelEffects):
         raise GenerationError('OPERATIONAL_COST_EVIDENCE_UNQUALIFIED')
 
     def send(self, request_id, context):
+        """Future explicit operator action; no caller-owned transport/resolver."""
+        return self._run_native(request_id,context,'live_native_once',None,None)
+
+    def simulate_native(self, request_id, transport, resolver, context):
+        from app.core.groq_proposal_transport import FixtureSecretResolver
+        if type(transport) is not httpx.MockTransport or type(resolver) is not FixtureSecretResolver:
+            raise GenerationError('NATIVE_FIXTURE_REQUIRED')
+        return self._run_native(request_id,context,'fixture_native_once',transport,resolver)
+
+    def _run_native(self, request_id, context, domain, transport, resolver):
         self._operator(context)
-        # No grant/config can bypass missing independent review, token/framing
-        # bounds, account/data authorization, or the unavailable deployment issuer.
-        raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
+        with self._open() as con:
+            request=self._request(con,request_id)
+            if not isinstance(request,ModelNativeRequestV2):raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
+            authority=self._native_authority(con)
+            if authority.domain!=domain:raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
+            state=self._state(con,request_id)
+        if state and state.status=='received':
+            self._finish(request_id,context)
+        elif state and state.status!='reserved':
+            if state.status=='launch_committed':self.recover(request_id,str(uuid4()),context)
+        else:
+            if state is None:self.reserve(request_id,str(uuid4()),context)
+            result,original=self.launch(request_id,str(uuid5(UUID(request_id),'native-launch')),context)
+            if original:
+                self._checkpoint('native_launch_acknowledged')
+                wire=self.workspace.get(request.wire_digest)
+                with self._open() as con:
+                    grant=ModelNativeGrantV2.model_validate(decode(con.execute(
+                        'SELECT content FROM grants WHERE request_id=?',(request_id,)).fetchone()[0]))
+                def late(observation):
+                    try:self._receipt(request_id,result['owner_epoch'],observation,context,late=True)
+                    except GenerationError as error:
+                        if error.code!='MODEL_STALE_OWNER':raise
+                    self._checkpoint('late_evidence_persisted')
+                from app.core.groq_proposal_transport import _LivePermit
+                permit=_LivePermit()
+                entry=dict(request_id=request_id,request_digest=proposal_digest(proposal_bytes(request)),
+                    store_id=self.store_id,binding_digest=self.binding_digest,owner_epoch=result['owner_epoch'],
+                    authority_digest=proposal_digest(proposal_bytes(authority)),grant_digest=proposal_digest(proposal_bytes(grant)),
+                    wire_digest=request.wire_digest,policy_digest=proposal_digest(proposal_bytes(request.policy)),
+                    secret_ref=request.policy.secret_ref,domain=domain,transport=transport,resolver=resolver,
+                    expires_at=min(authority.budget.expires_at,grant.expires_at),
+                    cancelled=lambda:self._cancelled_fast(request_id,owner_epoch=result['owner_epoch']),late_receipt=late)
+                with _NATIVE_PERMIT_LOCK:_NATIVE_PERMITS[permit]=entry
+                self._checkpoint('native_permit_issued')
+                observation=GroqOneShotTransport()._send_admitted(permit,request.policy,wire,request.policy.secret_ref)
+                try:self._receipt(request_id,result['owner_epoch'],observation,context)
+                except GenerationError as error:
+                    if error.code!='MODEL_STALE_OWNER':raise
+                self._finish(request_id,context)
+            else:
+                self.recover(request_id,str(uuid4()),context)
+        return self.inspect(request_id)
 
     def inspect(self, request_id):
         result = super().inspect(request_id)
         result.update(deployment=self.deployment.model_dump(mode='json'),
             deployment_digest=self.deployment_digest, token_qualification='unqualified',
             grant_permission='offline_http_only')
+        if result['request'].get('admission')=='native_once':
+            with self._open() as con:authority=self._native_authority(con,required=False)
+            result.update(native_authority=authority.model_dump(mode='json') if authority else None,
+                grant_permission='native_once',token_qualification=result['request']['input_bound']['pins']['provenance'])
+            result['qualification_budget']=result['project_budget']
+            result['project_budget']=authority.budget.model_dump(mode='json') if authority else None
+            if authority and authority.domain=='live_native_once':
+                result['live_dispatch']='explicit_operator_action_only'
         return result

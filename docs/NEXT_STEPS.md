@@ -2,31 +2,36 @@
 
 ## Current scope and stop point
 
-C37 implements the five reproduced defect fixes and narrow operational V2 boundary
-from C36 `008c5a71f51b0639a3b0b3178bd5d16cd09de52d` in the existing model-effect
-service and product graph. [Verification/operator guide](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c37-first-live-boundary-offline-qualification)
-owns exact semantics, tests, process demo and remaining limits. Focused verification,
-the 16-process exact-parent demonstration and the complete offline regression have
-passed: **506 tests in 851.635 s**, zero failures/errors/skips, with 131 source hashes
-unchanged. After staged security/inventory/CAP review,
-save the one authorized local checkpoint and stop at hash/status and separate independent
-review/first-request gates. That permission is exhausted once used.
+C38 completes the one-call native boundary as an uncommitted working diff on C37
+`558ced62cb76e462cda456f6e1aadbe316ec70f9` in the existing model-effect service,
+V2 ledger and product graph. [Verification/operator guide](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification)
+owns exact semantics, tests, process demonstration and remaining limits. The current
+follow-up corrects only the four reproduced C38 review findings. Focused checks passed
+**10 new regressions in 22.173 s** and **27 existing C38 cases in 77.095 s**. The new
+full regression passed **543 tests in 805.530 s**, zero failures/errors/skips, with all
+**138 frozen source/test hashes unchanged**. The 18-process demo passed in 31.797 s,
+and scoped security/inventory/reference checks pass with an empty index;
+the previous 533-test/137-hash result is historical. Stop after this bounded closure
+and handoff; do not initiate C39 or another self-review cycle. **No staging, commit or push.**
+C37's one-commit permission was consumed at the checkpoint above.
 No real provider call, credential resolution/disclosure, live POM generation, generated
-execution, CI activation, provisioning, deployment or push. Operational sends always deny.
+execution, CI activation, provisioning or deployment. No live deployment authority or
+real-call grant is issued during C38; fixture authority cannot authorize a live send.
 C35 is complete at `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`;
 C34 is complete at `9345ea4c0826acdceb5be3d2b3de587554dd9be2`.
 
 ## Next action
 
 Before the first real model call, separately close the
-[current first-live-call gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#capability-assurance-and-first-live-call-gate):
-independent review of C37, exact one-shot transport/model/tokenizer/context/reasoning
-qualification, current account/pricing/data-retention approval and secret-handle/deployment
-authority. A separately authorized reviewed deployment-capability issuer and real resolver
-are still absent; a bounded first-call grant must come from that trusted boundary. V2
-currently issues offline_http_only grants; no supplied attestation can qualify input tokens
-or enable native HTTP. C36 V1 grants/balances, the C35 journal and M4 simulation remain
-synthetic; no synthetic invoice can settle V2's unknown billed-cost holds.
+[current first-operation gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-independent-review-and-first-operation-gate):
+independent security review of the C38 diff; genuine pinned Groq tokenizer and conservative
+framing qualification; current exact account/model/quota/pricing/data-handling approval;
+and separately authorized credential provisioning, live deployment issuance, exact native
+grant and one explicit send. Issuer/resolver code is implemented, but those approvals,
+genuine assets and real-key use are absent. Supplied JSON/review digests are evidence
+inputs, not self-issued authority. V1 grants/balances, old V2 offline_http_only grants,
+the C35 journal and M4 simulation stay synthetic. No synthetic invoice can settle native
+unknown billed-cost holds, and native authority cannot reset/replenish an allocation.
 No flag, configured key or resumed checkpoint can authorize a call. Preserve the same
 project/IDs and separate human plan/package reviews; execution stays disabled.
 

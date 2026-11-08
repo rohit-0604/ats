@@ -538,6 +538,23 @@ PORT/SHOWCASE retain deployment/release/publication triggers. All 19 owners rema
 
 ### First controlled working-product gate
 
+C38 scoped completion: MODEL/EXT add the native single-use issuer/resolver/usage path
+in the existing V2 ledger; RECOVERY retains fencing, claim ordering and late custody;
+OBS/EFFICIENCY add isolated HTTP deadline observation and bounded cleanup; DATA rejects
+credential echoes before custody; WORKFLOW/HITL retain same-project pending human review.
+[C38 evidence and first-operation gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-independent-review-and-first-operation-gate)
+complete no full CAP. **Due:** independent human/security review (FIT-03 remains open),
+genuine pinned tokenizer/framing qualification, account/model/quota/pricing/data approval
+and separately authorized secret provisioning, live deployment, exact grant and one send.
+**Blocked:** real sends/disclosure by those gates; EXEC/AUTHENV/LAB/M3/DIAG by separate
+worker/Lab qualification. **Deferred:** adaptive routing, other profiles, full manual
+and source-aware workflows, professional UI and governance because they are outside
+this one-call boundary; review at the next approved generation/UI scope and before
+release. PORT/SHOWCASE retain named deployment/publication triggers. All 19 owners,
+minimum/mature increments and release gates remain required. Hyper-V P2 remains HOLD.
+The following C37 reconciliation is historical; its issuer/resolver implementation
+gap is addressed by C38, without closing operational authorization or qualification.
+
 C37 scoped completion: MODEL/EXT add operational V2 identities with fresh budgets and
 offline-only grants in the same service; RECOVERY corrects registration ordering,
 headroom and late evidence; OBS/EFFICIENCY preserve observed usage/overruns/errors;

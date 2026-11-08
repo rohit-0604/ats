@@ -1,7 +1,7 @@
-"""Additive model-effect-v1 contracts. Operational authorization is unavailable.
+"""Compatible model-effect records, including explicit V2 native authority variants.
 
-This family never changes the M4/M5 or C35 wire formats. Qualification allocations
-and HTTP claims are synthetic evidence, never live billing or disclosure authority.
+M4/M5/C35 and prior V1/V2 qualification schemas remain unchanged. Qualification
+allocations and HTTP claims are never live spending or disclosure authority.
 """
 from typing import Annotated, Literal
 from pydantic import Field, StrictInt, model_validator
@@ -99,9 +99,8 @@ class ModelEventV1(ProposalRecord):
     recorded_at: Timestamp
 
 
-# V2 is an operational record family, not a promotion of a V1 balance. This
-# increment can issue qualification grants only. A reviewed live-deployment issuer
-# and conservative provider token qualification deliberately do not exist yet.
+# Original V2 qualification records stay exact. Native variants below have explicit
+# discriminators and a separately issued allocation; existing metadata is not flipped.
 class OperationalRecord(ProposalRecord):
     @model_validator(mode='before')
     @classmethod
@@ -164,3 +163,79 @@ class ModelUsageV2(ModelUsageV1):
 class ModelStateV2(OperationalRecord, ModelStateV1):
     schema_version: Literal[2]
     usage: ModelUsageV2 | None
+
+
+class ModelTokenizerPinsV2(OperationalRecord):
+    schema_version: Literal[2]
+    model_id: Literal['openai/gpt-oss-20b']
+    provenance: Literal['reviewed_local_assets', 'synthetic_fixture']
+    revision: Annotated[str, Field(pattern=r'^[a-f0-9]{40}$')]
+    tokenizer_digest: Digest
+    framing_digest: Digest
+
+
+class ModelInputBoundV2(OperationalRecord):
+    schema_version: Literal[2]
+    wire_digest: Digest
+    pins: ModelTokenizerPinsV2
+    input_tokens_upper: Annotated[StrictInt, Field(ge=1, le=4096)]
+    framing_evidence_digest: Digest
+
+
+class ModelNativeBudgetV2(ModelBudgetV2):
+    accounting_domain: Literal['native_once'] = 'native_once'
+
+
+class ModelNativeRequestV2(ModelRequestV2):
+    admission: Literal['native_once'] = 'native_once'
+    completion_accounting: Literal['completion_includes_reasoning_v1'] = 'completion_includes_reasoning_v1'
+    input_bound: ModelInputBoundV2
+
+
+class ModelNativeReviewV2(OperationalRecord):
+    schema_version: Literal[2]
+    independent_review_digest: Digest
+    operator_approval_digest: Digest
+    account_evidence_digest: Digest
+    data_handling_digest: Digest
+
+
+class ModelNativeAuthorityV2(OperationalRecord):
+    schema_version: Literal[2]
+    authority_id: UUIDText
+    domain: Literal['fixture_native_once', 'live_native_once']
+    workspace_id: UUIDText
+    project_id: UUIDText
+    store_id: UUIDText
+    binding_digest: Digest
+    deployment_digest: Digest
+    request_id: UUIDText
+    request_digest: Digest
+    baseline_digest: Digest
+    baseline_approval_sequence: Annotated[StrictInt, Field(ge=1)]
+    wire_digest: Digest
+    disclosure_digest: Digest
+    policy_digest: Digest
+    input_bound_digest: Digest
+    secret_ref: UUIDText
+    credential_handle: Literal['ATS_GROQ_FIRST_CALL_KEY'] = 'ATS_GROQ_FIRST_CALL_KEY'
+    owner_epoch: Literal[0] = 0
+    budget: ModelNativeBudgetV2
+    review: ModelNativeReviewV2
+
+
+class ModelNativeGrantV2(ModelGrantV2):
+    permission: Literal['native_once'] = 'native_once'
+    authority_digest: Digest
+    owner_epoch: Literal[0] = 0
+
+
+class ModelNativeUsageV2(ModelUsageV2):
+    provenance: Literal['mock_native', 'provider_reported', 'unknown']
+    completion_accounting: Literal['completion_includes_reasoning_v1'] = 'completion_includes_reasoning_v1'
+
+
+class ModelNativeStateV2(ModelStateV2):
+    admission: Literal['native_once'] = 'native_once'
+    usage: ModelNativeUsageV2 | None
+    transport_provenance: Literal['mock_native', 'provider_reported', 'unknown'] = 'unknown'

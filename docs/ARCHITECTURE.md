@@ -254,6 +254,20 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+C38 completes the native one-call specialization in this existing V2 ledger/service.
+Additive typed native request/usage/authority/grant records use the immutable command
+log and existing reservations, fencing, receipts and registration claims. A single
+fresh native allocation never imports old qualification balances or grants. Fixture
+and live authority are distinct; live issuance rejects fixture token assets. Only an
+acknowledged original launch creates a one-use process capability permitting the fixed
+credential-handle lookup. No live authority/key use occurs in this increment. Pinned
+local BPE/framing assets are revalidated through launch; genuine provider framing remains
+unqualified. HTTP waiting has its own monotonic deadline and bounded cleanup, with a
+separate nonblocking cancellation observer and sanitized late-response quarantine.
+Credential echo is rejected before hashing/custody. The same ai_proposal node returns
+native fixture proposals to pending M1 review. [Current C38 semantics and gates](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification)
+supersede the historical C37 closed-seam description below; M0-M5 remain unchanged.
+
 C37 extends the same model-effect service with an identified operational V2 record
 family and fresh finite budget, preserving V1 qualification files/grants/balances.
 The V2 deployment/grant can authorize fake HTTP only. Registration uses an immutable

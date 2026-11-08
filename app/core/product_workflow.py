@@ -193,6 +193,44 @@ class ProductWorkflow:
                 key: request_id, 'last_'+key: request_id}, self.config)
             return {**self.workspace.observe(self._cursor(graph)), 'model_effect': service.inspect(request_id)}
 
+    def prepare_native_scenario(self, policy_path, pins_path, request_id, command_id):
+        from app.core.model_effects import OperationalModelEffects, decode
+        policy=decode(read_bounded(policy_path,16384));pins=decode(read_bounded(pins_path,16384))
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            service=OperationalModelEffects(self.workspace)
+            service.prepare_native(cursor,policy,pins,request_id,command_id,service.operator_context())
+            return service.inspect(request_id)
+
+    def simulate_native_scenario(self, request_id, response_path):
+        return self._native_scenario(request_id,read_bounded(response_path,65536))
+
+    def send_native_scenario(self, request_id):
+        """Separate future explicit operator action, never a graph resume effect."""
+        return self._native_scenario(request_id,None)
+
+    def _native_scenario(self, request_id, fake_response):
+        import httpx
+        from app.core.model_effects import OperationalModelEffects
+        from app.core.groq_proposal_transport import FixtureSecretResolver
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            values=graph.get_state(self.config).values
+            if (cursor.pending_request_id or values.get('ai_request_id') or values.get('model_effect_id')
+                    or values.get('operational_model_effect_id')):
+                raise ProductError('AI_REQUEST_RECOVERY_REQUIRED')
+            service=OperationalModelEffects(self.workspace);context=service.operator_context()
+            if fake_response is None:
+                service.send(request_id,context)
+            else:
+                service.simulate_native(request_id,httpx.MockTransport(lambda _:httpx.Response(200,content=fake_response)),
+                    FixtureSecretResolver('ATS_FIXTURE_CREDENTIAL_ONLY_2026'),context)
+            graph.invoke(dict(cursor=cursor.model_dump(mode='json'),ai_request_id=None,
+                operational_model_effect_id=request_id,last_operational_model_effect_id=request_id),self.config)
+            return {**self.workspace.observe(self._cursor(graph)),'model_effect':service.inspect(request_id)}
+
     def import_requirements(self, source: str, draft: str) -> dict:
         source_raw, draft_raw = read_bounded(source), read_bounded(draft)
         with self.session() as (graph, _):

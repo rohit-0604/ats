@@ -117,32 +117,40 @@
 
 ## Current authorization boundary
 
-C37 authorizes the bounded first-live-boundary implementation and offline verification
-from `008c5a71f51b0639a3b0b3178bd5d16cd09de52d`, correcting five reproduced defects,
-adding V2 operational records and a closed native Groq transport seam in the same
-workspace/service/graph. V2 grants remain offline_http_only; no reviewed live-deployment
-issuer or real credential resolver exists. Preserve V1 files/records and M0-M5. After
-the complete offline suite, same-project process demo and inventory/security/CAP review,
-one reviewed local commit is authorized. Stop at verified hash/status and separate
-independent-review/first-request authorization gates. No API-key access, resolution,
-disclosure, real sends, live POM generation, generated execution, installs, CI activation,
-infrastructure, deployment, push or subsequent task. The one-commit grant expires on use.
+The current C38 follow-up authorizes correction of only four reproduced findings:
+nested credential containment, ambient TLS key logging, late custody after recovery
+quota exhaustion, and malformed HTTP-200 error accounting. Add permanent regressions,
+run focused checks, one frozen full regression and the existing process demonstration,
+then update affected verification/status documents and stop. Preserve the existing
+V2 design, V1 records, graph and all prior contracts. This does not authorize C39,
+another architecture/review cycle, actual credentials/model calls, staging, commit or push.
+
+C38 authorizes a bounded implementation and offline-verification working diff from
+`558ced62cb76e462cda456f6e1aadbe316ec70f9`: correct blocking deadline observation
+and pre-custody credential echo, complete the one-call native issuer/resolver/accounting
+path in the existing V2 ledger and graph, and verify with fake HTTP/keys, local fixtures,
+real-process races, the frozen full suite and an exact-parent continuation demonstration.
+Preserve V1/V2 qualification records and M0-M5. Synthetic grants/budgets never authorize
+live sends. Live admission requires separately reviewed genuine tokenizer/framing assets,
+explicit live deployment authority and an exact single-use grant; none is issued here.
+Do not read ATS_GROQ_FIRST_CALL_KEY or Models_Apis.md. No real inference, credential
+provisioning/resolution, disclosure, live POM, generated execution, installs, CI activation,
+infrastructure, deployment, staging, commit or push is authorized. Stop at the reviewed
+working diff and the separate independent-review/first-operation gate in
+[C38 verification](docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification).
+
+C37 is complete at `558ced62cb76e462cda456f6e1aadbe316ec70f9`; its one local
+commit permission is exhausted. Its offline-only V2 grants/records remain qualification
+evidence. The C36 authorization and results below are historical, not a renewed grant.
 
 C36 is complete at `008c5a71f51b0639a3b0b3178bd5d16cd09de52d`; its one local
 commit permission is exhausted. It authorized model-effect-v1 scenario admission,
 settlement and offline verification only.
 [Model-effect verification](docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md) owns the additive
-contract, commands, actual evidence and first-live-call gate. One workspace-bound ledger
-reuses compatible M4 budget/authority guards; M4/M5 dispatchers and all prior contracts
-remain unchanged. Its synthetic HTTP qualification domain is never live metering or
-operational authority. All real sends/key resolution/disclosure remain disabled; supplied
-grants, flags or config cannot enable them. No live POM generation, generated execution,
-worker/target access, installs, CI activation, provisioning or deployment. Complete the
-same-project process demo, focused/full regressions, exact inventory/secret/contract/CAP
-checks and accurate handoff before the one local commit. Stop at verified hash/status
-and the first-live-call approval gate; no push/history rewrite or subsequent task.
-The reviewed C36 checkpoint consumes this one-commit grant; a new conversation does
-not renew it. Git log identifies the completed local checkpoint.
+contract, commands, actual evidence and first-operation gate. C36's synthetic domain
+remains qualification evidence, never live metering or operational authority. Its reviewed
+checkpoint consumed its one-commit grant; a new conversation does not renew it. Current
+C38 scope above governs this working diff and leaves M4/M5 dispatchers unchanged.
 
 C35 is complete at `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`; its one-commit
 permission is exhausted. [C35 evidence](docs/PRODUCT_AI_PROPOSAL_VERIFICATION.md) and
@@ -152,7 +160,7 @@ C34 consolidation/finalization is complete at
 `9345ea4c0826acdceb5be3d2b3de587554dd9be2`; its one-commit permission is exhausted.
 C31-C33 are also complete. [DECISIONS](docs/DECISIONS.md#accepted-constraints) preserves
 past grants; dated instructions never authorize new work. Explicit latest user scope
-governs this C37 increment and subsequent approval boundaries.
+governs this C38 increment and subsequent approval boundaries.
 
 M0-M5 contracts remain binding within their approved subsets. M4 V1 is synthetic-only;
 M5 P1 uses a fake supervisor and synthetic worker evidence, with no operational cutover

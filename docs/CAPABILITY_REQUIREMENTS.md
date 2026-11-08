@@ -128,6 +128,12 @@ deferred model, source, UI, worker or cloud integrations in this register.
   exact first-call profile and corrected audit/registration/accounting custody.
   Native transport, tokenizer, disclosure, independent review and live authorization
   remain unqualified; synthetic balances cannot become live spending authority.
+  C38 adds the [guarded one-call native issuer/resolver/accounting path and offline evidence](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification)
+  in that ledger, including pre-custody echo rejection and independent HTTP deadline
+  observation. Native fixture authority cannot authorize live sends; pinned genuine
+  tokenizer/framing qualification, independent review, account/data approval and an
+  explicit first-operation grant remain due. This completes no adaptive routing or
+  full CAP-MODEL acceptance, provider quality or real billing qualification.
 - **Delivery/dependencies:** MODEL, after CAP-EVAL/OBS policy fixtures and M4 reservation
   semantics; may design/evaluate offline first. CAP-EXT supplies adapter compatibility.
 - **Decision/trade-off:** compare an explicit task policy/curated catalog with a learned

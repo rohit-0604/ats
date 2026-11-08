@@ -1,5 +1,339 @@
 # Durable scenario model-effect admission and offline qualification
 
+## C38 one-call native boundary offline qualification
+
+### C38 review-finding closure
+
+2026-11-08; same unstaged C38 working diff on `558ced62cb76e462cda456f6e1aadbe316ec70f9`.
+The latest user scope authorizes correction of **only four reproduced findings**, with
+permanent tests and bounded offline verification. No C39, architecture phase or further
+self-review cycle is initiated. No staging/commit/push, actual credential resolution,
+external inference/disclosure, install, infrastructure or generated-code execution.
+The original C38 implementation evidence below is historical where superseded here.
+
+Before changes, the six external review assertions reproduced **four failures / two
+passes in 6.853 s**: nested JSON credential persistence, ambient TLS key logging, lost
+late receipts after recovery quota exhaustion, and lost HTTP-200 error accounting.
+The passing controls covered revocation-before-launch and reasoning-overrun replay.
+The generic HTTPX constructor in the original TLS probe demonstrates the dependency
+behavior; the permanent regression below tests ATS's corrected native factory using
+the actual HTTPX constructor and checks its verified SSLContext.
+
+| Finding | Minimal correction | Permanent test_c38_review_fixes.py coverage |
+| --- | --- | --- |
+| Credential containment | Decode JSON string tokens through bounded envelope/content layers before custody, including malformed surrounding JSON, Unicode and URL representations. Raw substring matching remains an initial check. Limit depth to 8, 20000 distinct strings and 512 KiB total inspected UTF-8 bytes; unsupported work fails closed. Contamination retains only safe validated usage/status/correlation, never the raw body or its hash. | Nested scenario title cannot persist/register; malformed/nested/error/correlation variants; safe accounting retained; clean Unicode and bounded unsupported representations. |
+| TLS key logging | Reject nonempty SSLKEYLOGFILE before SSL initialization/credential lookup. Build an explicit certificate/hostname-verifying CA context, require keylog_filename=None, and pass that context to the actual native HTTPX transport. Unsafe initialization has a fixed safe code and never resolves a credential. | Actual native constructor/context, no ambient key-log file, unsafe environment and unsafe context deny before lookup/HTTP. No TLS handshake/network qualification is claimed. |
+| Late custody | Remove the prerequisite recovery command. The existing late receipt transaction atomically fences a launch_committed/received owner, quarantines bounded evidence and persists observed accounting using the existing receipt quota/command identity. Recovery quotas, audit limits and unknown-cost holds remain unchanged. | Exhausted recovery quota still permits late custody; receipt replay is idempotent; active owner epoch is fenced; no redispatch or candidate selection. |
+| Malformed errors | Type-check error.code before lookup. Unknown/list/dict/numeric/null values map to a fixed safe code while independently validated usage and correlation survive; invalid body correlation may fall back to a valid safe header. | Malformed and unknown HTTP-200 error codes retain 321/123/444 counts and header identity; arbitrary messages are absent from custody. |
+
+Only **seven paths** change in this follow-up: app/core/groq_proposal_transport.py,
+app/core/model_effects.py, tests/test_c38_review_fixes.py, AGENTS.md,
+docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md, docs/CURRENT_STATE.md and docs/NEXT_STEPS.md.
+The rest of the existing C38 diff is retained. Complete C38 inventory is **21 paths**
+(six source, six fixture/test, nine documents); the original 20-path table below plus
+the new permanent test file. All prior tests, contracts, graph/CLI integration, dependency
+manifests, synthetic V1/V2 records and all 19 capability owners retain their scope.
+
+```powershell
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p test_c38_review_fixes.py -v
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p test_native_model_effect.py -v
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p 'test_*.py' -v
+.venv/Scripts/python.exe -B tests/native_model_demo.py
+```
+
+Focused results: **10 new tests in 22.173 s**, and **27 unchanged C38 tests in 77.095 s**,
+zero failures/errors/skips. The initial new-test run had one harness error: the test
+expected a null plan_digest, but the no-plan response omits that field. The corrected
+assertions require scenarios_required, no plan_digest, and no selected plan in the
+persisted cursor/workspace. No existing assertion or product bound was weakened.
+The complete offline regression passed **543 tests in 805.530 s**, zero failures,
+errors or skips: all 533 previous cases plus 10 permanent review-fix methods. Outer
+runner elapsed **807.343 s**, exit 0. All **138 frozen source/test/fixture SHA-256
+hashes remained unchanged**; exactly one complete frozen full run was performed.
+The unchanged **18-process** exact-C37 demonstration passed in **31.797 s**,
+exit 0 and empty stderr: all 11 prior checkpoints, exact V1 bytes and V2 qualification
+rows/identity survive; the proposal remains pending M1 human review, cost hold 10000
+micro-USD, and real provider requests/key lookups remain zero. Local ignored evidence
+is under `tmp/c38-review-fixes-20261108T115938Z/`.
+
+The exact working-diff audit passes for 21 paths, nine Markdown files, 499 links,
+132 preserved prior anchors, 153 unchanged protected files, 14 unchanged original V1/V2
+model definitions and all 19 capability owners. SHA comparison against this follow-up's
+starting snapshot limits new changes to the seven paths above. The staged inventory is
+empty (zero staged files to scan); the exact working inventory passes the bounded secret
+pattern and Python AST checks. Original newline style and git diff --check pass.
+Models_Apis.md is excluded without opening it. The audit is repeated after recording
+the completed full-suite result; no staging is required or authorized. All four
+findings have permanent passing regressions. **GO for this bounded code correction;
+HOLD for a real request** under the existing first-operation prerequisites below.
+
+The author correction and regression results do not satisfy FIT-03 independent review.
+**HOLD for a real request:** genuine Groq tokenizer/framing and clean dependency/profile
+qualification, independent human/security review, exact account/quota/pricing/data approval,
+credential provisioning and explicit live deployment/grant/send authorization remain open.
+The local USD 0.01 hold is not an external provider invoice cap. P2 stays HOLD; M0-M5,
+legacy F01-F17 and the 19-owner tracker/release obligations are unchanged. Existing C38
+CAP/FIT traceability below applies; no full capability/gate is newly closed here.
+
+### C38 original implementation evidence
+
+2026-11-08; uncommitted working diff on C37
+`558ced62cb76e462cda456f6e1aadbe316ec70f9`. C38 authorizes implementation and
+offline verification only, with **no staging, commit or push**. No real provider
+request, key access/provisioning, disclosure, generated execution, install, CI activation,
+infrastructure or deployment occurs. **GO for separate review of this diff; HOLD for
+the first live operation.** The C37/C36 sections below retain historical evidence and
+anchors; their missing-issuer/always-denied descriptions are superseded here.
+
+### Corrections and additive native authority
+
+Before implementation, disposable C37 fixtures reproduced a 1000 ms HTTP deadline
+returning after **1672 ms** while a SQLite writer blocked cancellation observation,
+and an HTTP-200 error envelope retaining a fake credential marker at the receipt
+boundary. The C37 issuer, real resolver and provider-reported usage path were absent.
+These are reproduced defects/gaps, separate from untested real provider behavior.
+
+Final self-review also reproduced HTTPcore DEBUG recording an echoed fake credential
+in response-header trace output before ATS filtering. Native dispatch now refuses
+unsafe client logging **before lookup** (HTTPX INFO or HTTPcore DEBUG, including child
+loggers), with PROVIDER_CLIENT_LOGGING_UNSAFE and full unknown-cost holds. It does
+not mute/reconfigure host logging. Keep client logging configuration fixed and quiet
+during the one operation; dynamic hostile host instrumentation is outside this local
+process trust boundary. The initial full run was interrupted for this correction and
+is not passing evidence; final qualification uses the corrected frozen source.
+
+| Item | Implemented C38 behavior and evidence |
+| --- | --- |
+| Deadline/cancellation | HTTP worker, cancellation observer and reporting wait are separate. Ledger observation uses SQLite timeout=0; the HTTP event loop does no ledger work. The caller uses a monotonic deadline and at most 100 ms cleanup wait, without joining cancellation-resistant cleanup or the poller. Late sanitized evidence is quarantined by the ledger. |
+| Pre-custody secret filtering | Bounded body and correlation are checked against the resolved fake/live credential before hashing or custody, including HTTP 200, errors, malformed JSON, content and Unicode/URL escaped echoes. Contamination retains only safe status/byte count/category. Exception text and arbitrary provider messages never enter evidence. |
+| Native issuance | Typed native request/input proof, singleton authority/allocation, grant, usage and state variants extend V2. Explicit trusted operator issuance binds the complete subject; fixture_native_once and live_native_once remain distinct. |
+| Original launch only | Existing atomic reservation/launch COMMIT consumes the attempt. Only its acknowledged original caller obtains an opaque, one-use registered process capability. Consumption precedes lookup; unknown acknowledgments/restart/replay cannot issue another capability. |
+| Accounting/selection | Native mock/provider/unknown provenance is explicit. Accounting precedes eligibility; overruns persist, unknown billing remains fully held, stale/late output cannot select a candidate. Existing registration claim COMMIT and M1 human review remain binding. |
+
+This extends **the same model-effects-v2.sqlite3 file and command/event log**, with no
+new orchestrator, database, schema reset or metadata rewrite. Original V1 and V2
+qualification records/types retain their bytes/meaning. Native variants are explicitly
+discriminated (`admission=native_once`, native authority domain and grant permission).
+One fresh ModelNativeBudgetV2 allocation is issued per store, once, for its exact
+request. Qualification balances/receipts/grants never fund it. A fixture allocation
+cannot be promoted, replenished or replaced by live authority. Use a separately
+identified approved operational workspace for eventual live use; never reset this
+fixture workspace to manufacture budget. Old C37 binaries do not understand native
+variants and fail closed; no downgrade writer compatibility is claimed.
+
+Authority binds workspace/project/thread binding, store/deployment digest, exact
+request/baseline approval sequence, wire/disclosure/policy/input-proof digests,
+secret reference, fixed handle, epoch 0, finite budget/expiry and review/account/data
+evidence digests. The deployment digest fixes Groq/model/endpoint. Native grants bind
+that authority, request/disclosure, epoch and expiry; revocation uses the existing
+ledger independently of operator.lock. Assets/parent/grant are rechecked through
+launch commit. Recovery fences the owner and never retries an uncertain launch.
+Grant JSON, a key, graph resume or a config flag cannot issue a process capability.
+
+A direct post or a new ledger would omit/repeat existing admission and recovery;
+changing synthetic qualification metadata would misrepresent historical authority.
+The additive specialization reuses those mechanisms, at the cost of explicit native
+variants and one additional budget namespace inside V2. Fresh independent allocations
+require their own trusted issuance, never automatic renewal. The local operator seal
+is cooperative process authority, not OS authentication or hostile-database rollback
+protection. Review digests record a trusted operator decision; they cannot prove a
+human performed the review. FIT-03 remains open.
+
+### Token qualification, transport and disclosure
+
+[Pinned input qualification](../app/core/groq_input_bound.py) reads only the identified
+workspace's groq-tokenizer.json (<=32 MiB) and groq-framing.json (<=16 KiB). Pins bind
+the exact hashes, 40-hex revision, model and fixture/reviewed provenance. The installed
+tokenizers BPE loader reads data, with padding/truncation disabled and lossless
+content round-trip checks; no hub/download, auth-cache lookup, remote code or template
+execution occurs. Exact two-message system/user content counts plus the reviewed
+fixed/per-message framing bound are recomputed, not accepted as supplied counts.
+The proof binds exact wire and framing evidence and is checked again at issuance,
+reservation and launch. Fixture assets cannot qualify live issuance. The fixture
+count **1214** is synthetic BPE evidence, **not a Groq token estimate**. Genuine model
+assets/revision and conservative Groq framing remain unqualified and were not obtained.
+If an approved genuine implementation cannot bound this payload at <=4096, admission
+must fail; do not widen caps. Independent review must establish provider compatibility
+and framing conservatism rather than trusting the provenance label.
+
+The fixed future request uses openai/gpt-oss-20b and exactly
+`https://api.groq.com/openai/v1/chat/completions`: one attempt, <=4096 input tokens,
+<=2048 completion tokens including reasoning, <=16 KiB request, <=64 KiB envelope,
+<=32 KiB content, <=30 s HTTP deadline and <=10000 micro-USD reservation. Temperature
+0, n=1, stream=false, reasoning_effort=low, include_reasoning=false and JSON object mode
+with local strict scenario schema/criterion validation are unchanged. No tools, model
+fallback, retry, redirect, ambient proxy, compression or tracing export is enabled.
+TLS verification is explicit; connect/write/pool <=5 s and read inactivity <=10 s
+also respect remaining HTTP time. Fake tests verify settings, including socket denial.
+
+HTTP elapsed time is observed truthfully, including cleanup; no overrun is clamped.
+The deadline bounds the HTTP reporting wait subject to scheduling plus 100 ms cleanup,
+not the whole CLI admission/accounting operation or remote computation. Pinned asset
+loading precedes HTTP timing; durable reconciliation may wait for SQLite afterwards.
+Native TLS/DNS/egress, OS scheduling, disk-full/power-loss behavior, provider cancellation
+and external stop acknowledgment remain unqualified. Late persistence failure emits
+only MODEL_LATE_RECEIPT_UNAVAILABLE; unknown holds remain conservative.
+
+The fixed resolver handle is ATS_GROQ_FIRST_CALL_KEY. Its sole real process-environment
+lookup is reachable only through a consumed live capability and one-use resolver nonce;
+there is no raw-key argument, dotenv scanning or caller-selected path. No actual lookup
+or live authority/grant occurred here. Fixture resolution uses fake credentials only.
+Provider counts have `provider_reported` provenance, not verified billing. The declared
+completion accounting includes reasoning once; a reasoning breakdown is not added again.
+Missing/inconsistent usage stays unknown/overrun as appropriate; the full unknown-cost
+hold cannot be released by a synthetic invoice.
+
+Official sources were rechecked read-only on 2026-11-08:
+[Groq model](https://console.groq.com/docs/model/openai/gpt-oss-20b) lists 131072 context,
+65536 maximum completion and USD 0.075/0.30 per million input/output tokens;
+[Groq usage type](https://github.com/groq/groq-python/blob/main/src/groq/types/completion_usage.py)
+places reasoning in the completion breakdown. The bounded paid-rate estimate remains
+USD 0.0009216, rounded upward to 922 micro-USD, with 10000 micro-USD held. That local
+reservation is **not an external invoice cap**. [HTTPX timeout documentation](https://www.python-httpx.org/advanced/timeouts/)
+distinguishes inactivity timeouts from the overall deadline. The C37 official
+[rate-limit/data-handling review](#http-profile-usage-and-exact-proposed-disclosure)
+remains dated public evidence, not account eligibility/quota/settings confirmation;
+reconfirm all of it for the eventual operation. Free is finite, with no paid fallback.
+[HTTPX logging documentation](https://www.python-httpx.org/logging/) also confirms raw
+response-header DEBUG traces; the installed HTTPcore Trace fixture reproduced this
+without networking or real credentials.
+
+The [exact synthetic cart disclosure and byte table](#http-profile-usage-and-exact-proposed-disclosure)
+are unchanged: unit price 1999 cents; quantities 1..5; quantity 2 subtotal 3998;
+invalid 0/6 validates and retains last valid quantity/subtotal. Only the approved
+synthetic baseline/IDs/source evidence/oracles, prompt, scenario schema and task data
+are body inputs. Complete canonical UTF-8 wire is **5185 bytes**, SHA-256
+`95b8b6bf63b888e9821b5964f2498c3764eb339b83218759b82d4df585e760ab`.
+Prompt 887 bytes, user message 3615 bytes and schema 1729 bytes retain the C37 digests.
+These are proposed fixture bytes, not approved live disclosure. Recompute the actual
+subject and native disclosure digest with qualified pins before approval; different
+project/IDs/assets/policy/prompt/schema require a fresh exact grant. No private source,
+host path, thread/store identity, key or secret reference is added to the body.
+
+### Source inventory and offline acceptance
+
+The exact C38 inventory is 20 paths (six source, five new fixture/test, nine documents):
+
+| Purpose | Paths |
+| --- | --- |
+| Source | app/core/groq_input_bound.py; app/core/groq_proposal_transport.py; app/core/model_effects.py; app/core/product_workflow.py; app/model_effect_contracts.py; app/product_cli.py |
+| New verification | tests/native_model_support.py; tests/native_model_process.py; tests/native_cli_process.py; tests/native_model_demo.py; tests/test_native_model_effect.py |
+| Authoritative documentation | AGENTS.md; docs/ARCHITECTURE.md; docs/CAPABILITY_REQUIREMENTS.md; docs/CURRENT_STATE.md; docs/DECISIONS.md; docs/NEXT_STEPS.md; docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md; docs/README.md; docs/ROADMAP.md |
+
+All preexisting tests/fixtures, dependency manifests, prompts, legacy provider/runtime,
+M0-M5 services/contracts remain unchanged. The unrelated untracked Models_Apis.md is
+excluded without opening it. No generated TypeScript is materialized/executed.
+
+```powershell
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p test_model_effects.py -v
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p test_model_effect_boundary.py -v
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p test_native_model_effect.py -v
+.venv/Scripts/python.exe -B tests/native_model_demo.py
+.venv/Scripts/python.exe -B -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+The unchanged C36 suite passed **37 tests in 43.561 s** and the unchanged C37 suite
+**27 in 55.837 s**, zero failures/errors/skips. Final focused C38 coverage passed
+**27 tests in 85.240 s**, zero failures/errors/skips. The corrected final full suite
+passed **533 tests in 808.414 s**, zero failures/errors/skips: all 506 previous cases
+plus 27 C38 methods. Outer runner elapsed **810.203 s**, exit 0. All **137 frozen
+source/test/fixture SHA-256 hashes were unchanged**. The interrupted pre-logging-fix
+run is not a passing gate. Local ignored evidence is retained in
+`tmp/c38-native-20261108T064641Z/`: full-suite.log, result.json, source-hashes.json,
+focused-result.json, demo.json, client-logging-probe.json and document-security-audit.json.
+
+Observed environment: Python 3.11.9, httpx 0.28.1, httpcore 1.0.9, Pydantic 2.12.5,
+tokenizers 0.22.2, LangGraph 1.1.1, SQLite checkpointer 3.0.3 and LangSmith 0.7.16.
+No dependency was installed or manifest changed. tokenizers is present in this existing
+environment, not a newly established direct lock/clean-install guarantee; missing assets
+or loader fail closed. FIT-04 remains open before operational qualification.
+
+The scoped final-diff audit passes: **20 paths / nine Markdown files / 499 links**,
+all **132** prior anchors retained, **153** protected source/test/specification files
+unchanged, all **14** original V1/V2 model class definitions unchanged and all **19**
+capability owners retained. Python AST, bounded secret-pattern and whitespace checks
+pass. This scan is not proof about arbitrary secret-like free text. HEAD remains the
+C37 checkpoint; the index is empty. Models_Apis.md was never opened or staged.
+
+| Acceptance | test_native_model_effect.py / process evidence |
+| --- | --- |
+| C38-01 Deadline and bounded cleanup | SQLite writer: HTTP observation 93 ms, end-to-end operation 1828 ms with 1.6 s contention; the blocked observer cannot stall HTTP. Resistant cleanup: original HTTP wait <=1200 ms for 1000 ms deadline, end-to-end 1313 ms; late elapsed 1406 ms retained as overrun with unknown holds, no selection. |
+| C38-02 Pre-custody redaction | HTTP 200/non-200, content, correlation, malformed/escaped echoes and timeout/local/GenerationError text/code fake secret cases; contaminated bytes/digests absent from custody. |
+| C38-03 Authority/lookup | Forged context/JSON, fixture-to-live, old qualification commands, singleton replacement, expiry, cancellation, replay, stale epoch and wire mismatch deny; no real-key lookup. |
+| C38-04 Tokens and usage | Exact 4096 passes and 4097 fails within request-byte cap; asset mutation and tokenizer truncation fail safely; completion/reasoning overruns, revoked-baseline accounting and missing usage retain truthful holds. |
+| C38-05 Transport | TLS/proxy/tracing settings, 200/500 envelope cap, content cap, partial response, redirect, timeout and safe error correlation; no retry. Unsafe HTTPcore DEBUG/HTTPX INFO configuration denies before credential lookup/HTTP without muting host logging. |
+| C38-06 Actual processes | Two callers compete for one grant/reservation; M0 writer waits through launch COMMIT; both registration/revocation orders; independent inflight cancel; crashes before/after launch/capability/receipt/claim/registration. |
+| C38-07 Compatibility/product | Old V2 qualification spent balance and rows stay distinct; exact-parent process demo preserves V1/V2 identity/checkpoints and pending human review. |
+
+Early new-test runs failed on an overbroad environment mock intercepting Pydantic's
+unrelated plugin setting, an end-to-end timing assertion that included admission/custody,
+and a token-overflow fixture that first exceeded the byte cap. The fixtures were corrected
+to guard only the fixed credential name, measure HTTP separately while asserting actual
+overrun/holds, and test exact 4096/4097 tokens within 16 KiB. No preexisting assertion,
+production bound or error was weakened/suppressed. Expanded 25-case verification passed
+in 79.210 s, then 26 cases in 81.346 s before the logging correction and final 27-case
+run. Final source/test hashes are checked around
+the full regression, and documentation/inventory/security checks run on the final diff.
+The documentation checker initially assumed CRLF; the actual HEAD files use LF.
+Original newline style was restored and the scoped link/security/whitespace audit rerun.
+
+The 18-process demo extracts exact C37 modules to a temporary overlay, creates an
+approved synthetic cart project, then continues that same workspace/thread with native
+fixture authority, exact grant, one fake credential/HTTP exchange, durable usage and M1
+registration pending human review. It restarts/replays without another attempt and
+denies send-native-scenario. It preserves all **11** old checkpoints, exact V1 bytes,
+V2 sidecar/metadata identity and every previous qualification row. It retains **10000
+micro-USD** unknown billing hold. Every CLI child rejects socket.connect and the real
+credential lookup. Real provider calls, real key lookups and real grants: **zero**.
+The final rerun passed in **30.531 s**, exit 0, empty stderr. This is a controlled
+exact-parent continuation, not access to a user's live workspace.
+
+### C38 independent review and first-operation gate
+
+The implementer's review and fixtures are **not independent FIT-03 review**. A separate
+human/security reviewer must inspect the exact final diff and evidence, especially:
+
+- Native authority singleton/domain separation, complete subject/expiry/epoch binding,
+  original-launch capability issuance/consumption, no bypass through old commands.
+- Project/run reservations, overrun fences, unknown-cost holds, both revocation orders,
+  crash/replay and late-receipt custody/registration semantics.
+- Credential lookup reachability and pre-custody echo/exception filtering; fixed endpoint,
+  TLS/proxy/retry/tracing settings, client logging denial and cancellation/deadline
+  scope/cleanup limitations. Client logging stays quiet/fixed throughout the operation.
+- Genuine tokenizer revision/hashes, exact content encoding, conservative provider framing,
+  completion/reasoning interpretation and the <=4096 bound for actual approved bytes.
+- Same-project continuation, unchanged oracle/requirements, M1 pending review, V1/V2/M0-M5
+  preservation and truthful limitations. Reject synthetic review digests as review proof.
+
+Before exactly one real operation, the operator must separately approve all of:
+
+1. The reviewed C38 diff and real operational workspace/project/store/deployment/baseline
+   approval subject; no fixture allocation/grant promotion or budget reset.
+2. Genuine local tokenizer/framing assets and evidence, exact policy/request/prompt/schema/
+   wire/native disclosure digests and the synthetic cart data; input <=4096 verified.
+3. The exact Groq organization/key permissions, Free eligibility/remaining finite quota,
+   openai/gpt-oss-20b availability, current rates/usage interpretation, no paid fallback,
+   data retention/ZDR/location/metadata handling and USD 0.01 unknown-cost hold semantics.
+4. Dedicated private credential provisioning to ATS_GROQ_FIRST_CALL_KEY under the existing
+   opaque secret UUID, never pasted into source, args, JSON, logs, docs or Git. No such
+   provisioning/read is authorized by C38.
+5. One explicit authorize-live-model-deployment action with genuine review/account/data
+   evidence and fresh finite native allocation, then grant-native-model-effect for that
+   exact request/disclosure/expiry, then **one** explicit send-native-scenario action.
+   Replay cannot resend; uncertain completion stays fenced/held for investigation.
+6. Human M1 plan review after validation. This is not approval for live POM generation,
+   generated-code execution, worker/Lab operations, publication or later calls.
+
+Scoped CAP/FIT reconciliation is recorded in the [delivery tracker](ROADMAP.md#first-controlled-working-product-gate).
+FIT-01 traceability and FIT-02 contract invariants have the scoped acceptance matrix,
+preserved definitions and regression evidence above. FIT-06/07 security/adversarial and
+FIT-08/11 integration/recovery have fake/process evidence only. FIT-13 uses the final
+document/link/inventory audit. FIT-03 remains open; FIT-04/05 clean install/lint/types/CI,
+FIT-09/10 quality/defect detection and FIT-12/14 portability/UX gain no qualification.
+All 19 owners and release gates remain required; P2 is HOLD and legacy
+F01-F17 remain open. No live quality, real metering, worker qualification or full CAP
+completion follows from the offline tests. Stop with the working diff ready for review.
+
 ## C37 first-live-boundary offline qualification
 
 2026-11-08; parent `008c5a71f51b0639a3b0b3178bd5d16cd09de52d`.
