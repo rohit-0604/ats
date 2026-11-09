@@ -141,12 +141,19 @@ class ScopedDiscoveryTests(unittest.TestCase):
   reference=self.project.record['scope_ref'];path=self.project.workspace.path(reference[7:]+'.json')
   path.write_bytes(path.read_bytes()+b' ')
   self.deny('INPUT_INTEGRITY_ERROR',self.project.run);self.assertEqual([],self.app.hits)
-  real=ROOT/'tmp/enterprise-20261109/realworld-project'
-  if real.exists():
-   real_flow=ProductWorkflow(ProductWorkspace(real))
-   self.deny('BASELINE_NOT_ACTIVE',lambda:real_flow.review_fixture_discovery(
-    str(ROOT/'examples/realworld/article-ownership/onboarding.proposed.json'),str(self.project.root/'scope.json'),
-    'sha256:'+'0'*64,str(uuid4())))
+  # The operator's real M0 can legitimately become approved. Keep this negative
+  # case independent of ignored local data, and exercise it on fresh clones too.
+  example=ROOT/'examples/realworld/article-ownership'
+  draft=json.loads((example/'baseline.draft.json').read_bytes())
+  real_flow=ProductWorkflow(ProductWorkspace.initialize(self.project.root/'pending-realworld',
+   'Controlled pending-baseline fixture',draft['project_id']))
+  imported=real_flow.import_requirements(str(example/'source-pack.json'),str(example/'baseline.draft.json'))
+  self.assertEqual('baseline_review_required',imported['stage'])
+  self.assertEqual(0,imported['baseline_review']['project_sequence'])
+  self.deny('BASELINE_NOT_ACTIVE',lambda:real_flow.review_fixture_discovery(
+   str(example/'onboarding.proposed.json'),str(self.project.root/'scope.json'),
+   'sha256:'+'0'*64,str(uuid4())))
+  self.assertEqual([],self.app.hits)
 
  def test_sequence_change_fences_old_review_and_midrun_revoke_stops_later_get(self):
   self.project.review();record=self.project.record

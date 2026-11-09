@@ -44,6 +44,12 @@ def parser() -> argparse.ArgumentParser:
     discovery_review.add_argument('--scope', required=True)
     discovery_review.add_argument('--expected-digest', required=True)
     discovery_review.add_argument('--review-id', required=True)
+    api_review=actions.add_parser('review-application-api',help='Exact owned-loopback API operator admission; never accepts a fixture review')
+    for argument in ('onboarding','scope','source-onboarding','setup-receipt','expected-digest','review-id'):
+        api_review.add_argument('--'+argument,required=True)
+    api_prepare=actions.add_parser('prepare-application-api',help='Propose exact read-only API scope from source and setup receipt; no authority')
+    for argument in ('source-onboarding','setup-receipt','onboarding-out','scope-out'):
+        api_prepare.add_argument('--'+argument,required=True)
     coverage=actions.add_parser('register-scenario-coverage',help='Immutable baseline-bound inventory; no review decision')
     coverage.add_argument('--inventory',required=True)
     coverage.add_argument('--mapping',help='Explicit case/scenario IDs for a prior plan, never title matching')
@@ -161,6 +167,14 @@ def main(argv: list[str] | None = None) -> int:
                 result = workflow.inspect_application(args.file)
             elif args.action == 'review-fixture-discovery':
                 result = workflow.review_fixture_discovery(args.onboarding, args.scope, args.expected_digest, args.review_id)
+            elif args.action == 'review-application-api':
+                result=workflow.review_application_api(args.onboarding,args.scope,args.source_onboarding,args.setup_receipt,args.expected_digest,args.review_id)
+            elif args.action == 'prepare-application-api':
+                from app.core.baseline_files import write_export
+                from app.baseline_contracts import canonical_bytes
+                result=workflow.prepare_application_api(args.source_onboarding,args.setup_receipt)
+                write_export(args.onboarding_out,canonical_bytes(result.pop('onboarding')))
+                write_export(args.scope_out,canonical_bytes(result.pop('scope')))
             elif args.action=='register-scenario-coverage':
                 result=workflow.register_scenario_coverage(args.inventory,args.mapping)
             elif args.action=='prepare-native-scenario':

@@ -117,7 +117,33 @@
 
 ## Current authorization boundary
 
-Latest 2026-11-09 scope is checkpoint/handoff only: verify the completed static-loopback
+Latest scope is checkpoint-only: no development, Docker debugging, test reruns,
+model calls or resource changes. One LOCAL reviewed source/test/docs/evidence commit
+is authorized; the commit containing [this handoff](docs/CHECKPOINT_2026-11-10_REALWORLD.md)
+consumes that grant. No push. Preserve stopped resources, all prior data and failures.
+A revised independently reviewed topology and new exact setup approval are required
+before host-side observation; no silent normal-bridge/host-network workaround.
+
+Latest RealWorld implementation: exact nine-criterion M0 is approved at sequence 1,
+seven selected/two unselected preserved. The user authorized the exact API-only
+[setup packet](docs/REALWORLD_LOCAL_SETUP.md), digest
+`5994356522f14f3df1e667292bdd78dcb2327cabd981c4aa4c570fa9e6c6bfe3`.
+The pinned API image built and server listened internally, but the approved internal
+Docker network did not publish the configured host loopback port. Zero application
+HTTP requests/seed attempts/API admissions occurred. The container is stopped;
+empty dataset/volumes and all evidence remain. No automatic restart/reset/egress
+network workaround. [Actual verification](docs/REALWORLD_INTEGRATION_VERIFICATION.md)
+and [narrow continuation packet](docs/REALWORLD_NETWORK_BLOCKER.md) own current state.
+The additive exact-route Token/username API profile is implemented and tested with
+controlled real HTTP/child processes; fixture authority cannot promote to it.
+Full integration: 640 executed, two failures (not a clean pass); unchanged isolated
+scoped module 24 passed. Resolve qualification before SPA/release. No authentic
+API/browser observation yet; SPA remains unqualified. FIT-03 remains OPEN.
+Preserve M0-M5, graph, all 19 owners, cart call/unknown hold/pending plans. No model calls, generated execution, deployment, push or Models_Apis/provider
+credential access. Only the checkpoint commit described above is authorized. New target topology requires an amended exact setup approval.
+The completed scopes below are historical and confer no renewed authority.
+
+Completed 2026-11-09 scope was checkpoint/handoff only: verify the completed static-loopback
 increment, preserve prior evidence/state, and create one reviewed LOCAL Git commit.
 The commit containing [the handoff](docs/CHECKPOINT_2026-11-09.md) consumes that grant;
 it does not authorize another commit, push or further implementation. Read the handoff

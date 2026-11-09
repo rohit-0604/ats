@@ -1,6 +1,41 @@
 # Next steps and session handoff
 
+Checkpoint-only stop: the user authorized one LOCAL commit containing the reviewed
+implementation and nonsecret evidence. [Fresh-session handoff](CHECKPOINT_2026-11-10_REALWORLD.md)
+records exact resources, failures and gates. No further development, Docker debugging,
+resource changes or test reruns in this session. A revised, independently reviewed
+network topology is required before host-side ATS observation. No normal-bridge/host
+network workaround. The commit containing this handoff consumes the local commit grant.
+
 ## Current scope and stop point
+
+RealWorld M0 is approved at sequence 1; execution disabled. Exact API-only setup
+was authorized and the pinned image built. Its server listened inside the container,
+but the approved internal network did not publish host port 43000. The container is
+stopped; SQLite is empty, no seed/session exists, all volumes/evidence preserved.
+Zero application HTTP requests or owned API admissions; no authentic observation.
+The new Token/username API profile is implemented and locally tested. Full integration
+ran 640 tests with two failures; unchanged isolated scoped module 24 passed. Preserve
+both results; resolve qualification before SPA/release. [Current verification](REALWORLD_INTEGRATION_VERIFICATION.md).
+Cart M1 decisions remain pending; consumed call/unknown hold and prior evidence survive.
+Only the explicit local checkpoint commit is authorized; no push. Older text below is historical.
+
+<a id="next-action"></a>
+### Exact next action and approval boundary
+
+Follow the [narrow ingress continuation packet](REALWORLD_NETWORK_BLOCKER.md): prepare and independently review
+one exact revised local ingress topology while keeping target
+outbound access disabled. Preserve ATS exact-route/actor/claim/deadline enforcement.
+Do not restart the exclusive-create bootstrap on its existing dataset, reset volumes,
+attach an egress network or switch to a public demo. Prepare a new exact setup closure
+and obtain explicit approval before creating/starting the amended target or seeding.
+After actual seed receipts, use the implemented `prepare-application-api` and
+`review-application-api` commands for legitimate exact API admission, then one bounded
+identity/article observation and no-send replay. No UI/ownership-denial proof is
+implied. SPA asset/transport/M5 qualification follows successful authentic API evidence.
+No inference, POM or generated execution begins at this stop point.
+
+### Prior checkpoint
 
 The final 2026-11-09 task is complete at the LOCAL commit containing
 [the checkpoint handoff](CHECKPOINT_2026-11-09.md), parent
@@ -25,7 +60,7 @@ infrastructure/deployment or push occurred. Only the separately authorized local
 checkpoint stages and commits the reviewed implementation/documentation; runtime
 stores, credentials, authentication state and unrelated temporary files stay excluded.
 
-## Next action
+## Prior checkpoint next action (M0 decision now superseded)
 
 The explicit scoped crawler entry now exists for **static loopback fixtures**. Do
 not promote its fixture review into live authority. Use the [RealWorld packet](REALWORLD_DISCOVERY_OPERATION.md):

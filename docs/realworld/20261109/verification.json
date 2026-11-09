@@ -1,0 +1,62 @@
+{
+  "all_19_owner_rows_unchanged": true,
+  "authentic_application_observations": 0,
+  "bounded_secret_pattern_scan": "no matches",
+  "cart_plans": "pending",
+  "earlier_failed_runs_recorded": "adapter binding 1 error; sandbox 21 failure entries; operator-workspace test dependency 1 failure",
+  "execution": "disabled",
+  "explicitly_authorized_realworld_m0_runtime_changes": [
+    "tmp/enterprise-20261109/realworld-project/baseline.sqlite3",
+    "tmp/enterprise-20261109/realworld-project/checkpoints.sqlite3"
+  ],
+  "files": {
+    "app/core/realworld_api.py": "402ef44a5cbf747653d14ba3dc79504594927cf11d3806bfb1ddae6b335904aa",
+    "examples/realworld/article-ownership/local-setup/.dockerignore": "af23bf309a379407d1b68ca3611e6ff85478852351951f80d1c67973299944cd",
+    "examples/realworld/article-ownership/local-setup/Containerfile.api": "de302f8de5dfc5eef1098951c91451d9b9221f32a3d13981a57dad40ae4050a5",
+    "examples/realworld/article-ownership/local-setup/entry.mjs": "bb4dde0a0e7e8ad5d077b1f39a709ed8a0273a5f924be8a7458f160fad1959fb",
+    "examples/realworld/article-ownership/local-setup/seed.mjs": "fa3a732094bc45f22ef099493c082792ccf8343414c6f08675db8b43ea56f518",
+    "examples/realworld/article-ownership/local-setup/setup.proposed.json": "023881420fd3a9f9a7dd2f4c9a0aa1d14823baf3ccfb4b04b295a5781b21fe48",
+    "examples/realworld/article-ownership/local-setup/state.mjs": "1915beca0f00713b84c13cc892e029eeebc4e9a01c20b297f8c2c6fdf5cce2ed",
+    "tests/realworld_setup_probe.mjs": "b6b318fa17c78a9d6ea628b9fa3d738f0e55bb13670dfc00a1ae18318dc3e6c3",
+    "tests/test_realworld_api.py": "37757526c1a476ed626bc8530df19c5659465a7135181cd7bd1878a58f9e2f80",
+    "tests/test_realworld_setup.py": "f76ab992172ba6c6ad8af6ea1da3e2f447532426bea1060117e7ad5fb36b04df",
+    "tests/test_scoped_discovery.py": "2671109b88db31f1f95fe55e7bfc7e6f9eb37670e4ad73ed742df57f7e27d5e1"
+  },
+  "final_errors": 0,
+  "final_failures": 0,
+  "final_skips": 0,
+  "fit03": "OPEN",
+  "focused_final_tests": 61,
+  "head": "0e247ce4c90aa68d80281daa6f1a94224f0c63b9",
+  "independent_human_security_review": false,
+  "index_empty": true,
+  "intentional_checkpoint_change": [
+    "tests/test_scoped_discovery.py"
+  ],
+  "json_files_checked": 6,
+  "live_api_admission": false,
+  "markdown_local_links_checked": 385,
+  "native_calls_consumed": 1,
+  "new_full_regression_runs": 0,
+  "prior_cart_and_immutable_evidence_unchanged": 87,
+  "prior_cart_realworld_files_checked": 89,
+  "raw_credential_source_accessed": false,
+  "realworld_m0": "approved",
+  "realworld_sequence": 1,
+  "realworld_stage": "scenarios_required",
+  "schema_version": 1,
+  "source_test_example_checkpoint_files": 158,
+  "target_provisioned": false,
+  "target_setup_authorized": false,
+  "tracked_changes": [
+    "AGENTS.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CURRENT_STATE.md",
+    "docs/NEXT_STEPS.md",
+    "docs/README.md",
+    "docs/ROADMAP.md",
+    "tests/test_scoped_discovery.py"
+  ],
+  "unchanged_checkpoint_files": 157,
+  "unknown_cost_hold_microusd": 10000
+}

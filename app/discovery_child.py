@@ -138,20 +138,24 @@ class Observation:
                 body.extend(chunk); self.bytes += len(chunk)
                 if len(body) > self.scope.max_response_bytes or self.bytes > self.scope.max_total_bytes:
                     raise ProductError('DISCOVERY_RESPONSE_BUDGET')
-            if contains_private(bytes(body), list(self.sessions.values())):
-                raise ProductError('DISCOVERY_PRIVATE_BODY_DENIED')
             content_type = response.getheader('Content-Type', '').split(';')[0].strip().lower()
-            if rule.classification == 'document':
-                if content_type != 'text/html': raise ProductError('DISCOVERY_CONTENT_TYPE_DENIED')
-                StaticHTMLGuard().feed(bytes(body).decode('utf-8', 'strict'))
-                value = bytes(body)
-            else:
-                if content_type != 'application/json': raise ProductError('DISCOVERY_AUTHENTICATION_CHALLENGE')
-                value = json.loads(bytes(body))
+            value = self.decode_public_body(rule, bytes(body), content_type)
             self.event('http', rule.actor_ref, rule.rule_id, 'READ_OBSERVED', status=200)
             return value
         finally:
             connection.close()
+
+    def decode_public_body(self, rule, body, content_type):
+        if contains_private(body, list(self.sessions.values())):
+            raise ProductError('DISCOVERY_PRIVATE_BODY_DENIED')
+        if rule.classification == 'document':
+            if content_type != 'text/html': raise ProductError('DISCOVERY_CONTENT_TYPE_DENIED')
+            StaticHTMLGuard().feed(body.decode('utf-8', 'strict'))
+            value = body
+        else:
+            if content_type != 'application/json': raise ProductError('DISCOVERY_AUTHENTICATION_CHALLENGE')
+            value = json.loads(body)
+        return value
 
     def verify(self, actor_ref):
         actor = self.actors[actor_ref]

@@ -1,0 +1,1 @@
+{"elapsed_seconds": 108.265, "exit_code": 0, "log_sha256": "f1d78d9974e5222b668533c73d71f9af1eb617ff4aca331f122b9111abc22ffd", "original_full_result": "640 executed; 2 timing-sensitive failures, preserved; not a clean full pass", "same_172_source_hashes": true, "test_seconds": 106.766, "tests": 24}

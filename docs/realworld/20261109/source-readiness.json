@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-09",
+  "method": "Read-only GitHub connector at exact pinned commits; local version checks; public image tag metadata only. No upstream code/install/test/target execution.",
+  "api_commit": "428056b3bed0655c0c8bcd0d85739fe33a0748dd",
+  "ui_commit": "d426ec804f7d035c374aa4a1b48ecdb05a03eb02",
+  "spec_commit": "25588846c314b15a5e427ffe816e6b4af7be68c7",
+  "files": [
+    {
+      "key": "ui-package",
+      "git_blob_sha": "fbc1302cd7416251d97830162544ceb3712f3c90",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/package.json"
+    },
+    {
+      "key": "ui-readme",
+      "git_blob_sha": "dc3c5daafb4c2f8fc9ac8b2ea587fb117e8a52fb",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/README.md"
+    },
+    {
+      "key": "api-package",
+      "git_blob_sha": "819ad38f119a67daac3efa661b542a4176e1f5f0",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/package.json"
+    },
+    {
+      "key": "api-readme",
+      "git_blob_sha": "5126b10de1e52fc765eca875dec87bdb22e92ad4",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/README.md"
+    },
+    {
+      "key": "api-nitro",
+      "git_blob_sha": "fbfd3de73851b34f8cd381fad728556ed7ca05eb",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/nitro.config.ts"
+    },
+    {
+      "key": "api-prisma-config",
+      "git_blob_sha": "d37a9e45958db4288c6307bfd0e07ac0ff208914",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/prisma.config.ts"
+    },
+    {
+      "key": "api-schema",
+      "git_blob_sha": "8c7e1d3dfd1374ee61521eda3a3f3ae71b4af2da",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/prisma/schema.prisma"
+    },
+    {
+      "key": "api-db",
+      "git_blob_sha": "0acd9851680ea09cd0a48c3e6c34438ef0204f54",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/utils/prisma.ts"
+    },
+    {
+      "key": "api-identity",
+      "git_blob_sha": "1898a5a32078bcb790fa31326d958d14b5bd7ca7",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/routes/api/user/index.get.ts"
+    },
+    {
+      "key": "api-auth",
+      "git_blob_sha": "b3141c8b0554ded8ae44d999c71af3f786ddb09c",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/utils/verify-token.ts"
+    },
+    {
+      "key": "api-token",
+      "git_blob_sha": "4dd6ba52f32e69036ae4a8e2e1b5a5ddc7e44115",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/utils/generate-token.ts"
+    },
+    {
+      "key": "api-handler",
+      "git_blob_sha": "34f423ba2728f0df5d1a3bff7483286bb97bb7e5",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/auth-event-handler.ts"
+    },
+    {
+      "key": "api-read",
+      "git_blob_sha": "319f49e6e9e0331a4df98536fef6fb85224b9931",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/routes/api/articles/[slug]/index.get.ts"
+    },
+    {
+      "key": "api-create",
+      "git_blob_sha": "37bf7d70af9a298b7a5cdb17630231c1bf16e3f7",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/routes/api/articles/index.post.ts"
+    },
+    {
+      "key": "api-register",
+      "git_blob_sha": "47e813d8ec76b06c4ecf6b462281013ca265fc8a",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/routes/api/users/index.post.ts"
+    },
+    {
+      "key": "api-clean",
+      "git_blob_sha": "887669bf69ab7290896c2f06bbc539a147fbd96e",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/routes/api/articles/[slug]/index.delete.ts"
+    },
+    {
+      "key": "ui-config",
+      "git_blob_sha": "73081d770cd98d57d592f692632e131caf30851a",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/src/app/app.config.ts"
+    },
+    {
+      "key": "ui-api",
+      "git_blob_sha": "32160a1ee8d2c3395efefe438cf629f8fd59421e",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/src/app/core/interceptors/api.interceptor.ts"
+    },
+    {
+      "key": "ui-token",
+      "git_blob_sha": "40d5943150029ba5f29e926e6f925f77c9cb7c82",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/src/app/core/interceptors/token.interceptor.ts"
+    },
+    {
+      "key": "ui-index",
+      "git_blob_sha": "4c801f80d76b753575f992b2310d362578029fc9",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/src/index.html"
+    },
+    {
+      "key": "ui-angular",
+      "git_blob_sha": "f67bfcdf55ce9d8de87a13f0f51770764e396cb9",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/angular.json"
+    },
+    {
+      "key": "api-ci",
+      "git_blob_sha": "c84cc4e607582ca645678ae104ffcd8bb137d81f",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/.github/workflows/test-hurl.yml"
+    },
+    {
+      "key": "ui-ci",
+      "git_blob_sha": "f16222bb31f7fced86d29a55a935e9a9574955c7",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/.github/workflows/playwright.yml"
+    },
+    {
+      "key": "api-lock",
+      "git_blob_sha": "b4ab7f1d23fcc3499b4bf9fa8188ad36312f20fb",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/bun.lock"
+    },
+    {
+      "key": "ui-lock",
+      "git_blob_sha": "288bfa25c116c3fbdb5dda829a134bbe60bdc862",
+      "url": "https://github.com/realworld-apps/angular-realworld-example-app/blob/d426ec804f7d035c374aa4a1b48ecdb05a03eb02/bun.lock"
+    },
+    {
+      "key": "api-make",
+      "git_blob_sha": "c67be233eb05a77d953892f2cd6561d086649ad7",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/Makefile"
+    },
+    {
+      "key": "api-mapper",
+      "git_blob_sha": "b0eb88a1c8615932585420367e92e681574d18a7",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/utils/article.mapper.ts"
+    },
+    {
+      "key": "api-author",
+      "git_blob_sha": "aa079ae207cc079803312ca5dd34e3e0f8dd61bc",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/utils/author.mapper.ts"
+    },
+    {
+      "key": "api-user-schema",
+      "git_blob_sha": "185826bec2be3a31186e0d284befd5c0c243c2bd",
+      "url": "https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app/blob/428056b3bed0655c0c8bcd0d85739fe33a0748dd/server/schemas/user.schema.ts"
+    }
+  ],
+  "locked_versions": {
+    "angular": "21.2.12",
+    "angular_build": "21.2.10",
+    "typescript": "5.9.3",
+    "nitropack": "2.13.1",
+    "prisma": "7.4.2",
+    "prisma_adapter_libsql": "7.4.2",
+    "libsql_client": "0.17.0"
+  },
+  "local_environment": {
+    "node": "22.17.0",
+    "npm": "11.11.0",
+    "bun_on_path": false,
+    "docker_executable": true,
+    "docker_linux_engine": "unavailable; named pipe not found; not started",
+    "docker_cli": "29.9.2"
+  },
+  "image_metadata": {
+    "bun": {
+      "tag": "oven/bun:1.4.4-debian",
+      "index_digest": "sha256:93d5032fe06d163427822dc1598f420363759bb18155c9cc90eb1be05a64a19e",
+      "linux_amd64_digest": "sha256:b740c3f5600e6360684f240d31c67ffb759def968bfa98ed98c4cce970707735",
+      "source": "https://hub.docker.com/v2/repositories/oven/bun/tags/1.4.4-debian"
+    },
+    "node": {
+      "tag": "node:22.23.4-bookworm-slim",
+      "index_digest": "sha256:5ec23b7c622b00547753bc6ffd78085dd868a68aeb41c8e0a1418f033e13d96d",
+      "linux_amd64_digest": "sha256:aaa4b5baf1ecff3b283486bb1f90405cdda225a3e6f79660d2c559fa510a7292",
+      "source": "https://hub.docker.com/v2/repositories/library/node/tags/22.23.4-bookworm-slim",
+      "official_image_definition": "https://github.com/nodejs/docker-node/blob/main/22/bookworm-slim/Dockerfile",
+      "official_definition_git_blob": "d856aa33dc8998a56ed2dfa1a17e9e87a11e280e"
+    }
+  },
+  "builds_executed": 0,
+  "targets_started": 0,
+  "authentic_application_observations": 0
+}

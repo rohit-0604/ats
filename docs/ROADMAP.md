@@ -538,6 +538,20 @@ PORT/SHOWCASE retain deployment/release/publication triggers. All 19 owners rema
 
 ### First controlled working-product gate
 
+2026-11-10 RealWorld continuation: **completed** exact human M0 approval (sequence 1,
+nine criteria, seven selected/two unselected), pinned API build, additive exact-review
+Token/username API observation profile and controlled real HTTP/child/replay tests.
+AUTHENV/EXT gain source-backed observation; DATA/OBS/RECOVERY gain private projections,
+attributable custody and replay guards; WORKFLOW/HITL retain explicit authority.
+[Verification](REALWORLD_INTEGRATION_VERIFICATION.md) records 640 executed with two
+failures, plus unchanged isolated 24-pass; no clean full/release claim. **Blocked:**
+approved internal-network target lacks host ingress, so no seed/authentic observation/
+API admission. Target stopped empty. **Due:** independently reviewed ingress topology, amended exact
+setup approval, original bounded seed/API observation; cart M1 review. **Deferred:**
+SPA until authentic API success plus asset/transport/M5 qualification; scenario/POM/
+execution remain at M1/M2/M2-R/M5. All 19 owner rows/requirements unchanged; no full
+CAP closes. FIT-03 and other open proof remain. No human audit fabricated.
+
 2026-11-09 current increment: [static authenticated fixture discovery](SCOPED_DISCOVERY_VERIFICATION.md)
 demonstrates exact fixture review, verified identities, pinned HTTP/offline Chromium,
 DOM/API projections, immutable evidence and no-send restart/replay. Completed portions:

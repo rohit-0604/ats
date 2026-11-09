@@ -1,0 +1,106 @@
+{
+  "client_config": "new task-only empty auth config; explicit Linux named pipe; no ambient proxies or provider environment",
+  "container": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "id": "0cd51adc9427bd84852df561aa8636cbbf9d85e498bee5953b7268064223d40e",
+    "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+    "memory": 1073741824,
+    "mounts": [
+      {
+        "Destination": "/ats-private",
+        "Driver": "local",
+        "Mode": "z",
+        "Name": "ats-rw20261109a-private",
+        "Propagation": "",
+        "RW": true,
+        "Source": "/var/lib/docker/volumes/ats-rw20261109a-private/_data",
+        "Type": "volume"
+      },
+      {
+        "Destination": "/data",
+        "Driver": "local",
+        "Mode": "z",
+        "Name": "ats-rw20261109a-data",
+        "Propagation": "",
+        "RW": true,
+        "Source": "/var/lib/docker/volumes/ats-rw20261109a-data/_data",
+        "Type": "volume"
+      }
+    ],
+    "nano_cpus": 2000000000,
+    "networks": {
+      "ats-rw20261109a-net": {
+        "Aliases": null,
+        "DNSNames": null,
+        "DriverOpts": null,
+        "EndpointID": "",
+        "Gateway": "",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "GwPriority": 0,
+        "IPAMConfig": null,
+        "IPAddress": "",
+        "IPPrefixLen": 0,
+        "IPv6Gateway": "",
+        "Links": null,
+        "MacAddress": "",
+        "NetworkID": ""
+      }
+    },
+    "pids": 128,
+    "ports": {
+      "3000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "43000"
+        }
+      ]
+    },
+    "privileged": false,
+    "read_only": true,
+    "restart": {
+      "MaximumRetryCount": 0,
+      "Name": "no"
+    },
+    "security_options": [
+      "no-new-privileges:true"
+    ],
+    "status": "created",
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,size=64m"
+    },
+    "user": "1000:1000"
+  },
+  "container_id": "0cd51adc9427bd84852df561aa8636cbbf9d85e498bee5953b7268064223d40e",
+  "containment_checked": true,
+  "environment_names": [
+    "PATH",
+    "NODE_VERSION",
+    "YARN_VERSION",
+    "DATABASE_URL",
+    "HOST",
+    "PORT"
+  ],
+  "image_digest": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+  "network": {
+    "driver": "bridge",
+    "internal": true,
+    "ipv6": false,
+    "options": {
+      "com.docker.network.enable_ipv4": "true",
+      "com.docker.network.enable_ipv6": "false"
+    }
+  },
+  "network_id": "3e46c851693e750433d5f39b1fbcf3e17fe2dd0bd1840706ff654c464906cbb4",
+  "private_setup_executed": false,
+  "schema_version": 1,
+  "setup_review_digest": "sha256:5994356522f14f3df1e667292bdd78dcb2327cabd981c4aa4c570fa9e6c6bfe3",
+  "target_requests": 0,
+  "target_started": false,
+  "volumes": [
+    "ats-rw20261109a-data",
+    "ats-rw20261109a-private"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "commit": "25588846c314b15a5e427ffe816e6b4af7be68c7",
+  "method": "Read-only exact pinned Hurl/E2E file inspection; Git blob IDs match the original source pack; no suite executed",
+  "files": [
+    {
+      "path": "specs/api/hurl/auth.hurl",
+      "git_blob_sha": "67fd19933c4ca4af97c156207694d2676fec160b",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/auth.hurl"
+    },
+    {
+      "path": "specs/api/hurl/articles.hurl",
+      "git_blob_sha": "7404e183916a30c7073772f6d06ed8a82be0df5a",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/articles.hurl"
+    },
+    {
+      "path": "specs/api/hurl/errors_articles.hurl",
+      "git_blob_sha": "8015063e2d53779468f46e86790cda12cc01db82",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/errors_articles.hurl"
+    },
+    {
+      "path": "specs/api/hurl/errors_authorization.hurl",
+      "git_blob_sha": "c37231b9322034161d99c5e9bb3be075e4843ab5",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/errors_authorization.hurl"
+    },
+    {
+      "path": "specs/e2e/articles.spec.ts",
+      "git_blob_sha": "519dd098dfe8752a5af6b756d766aa05af489ecb",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/e2e/articles.spec.ts"
+    }
+  ],
+  "source_status": "Assistant paraphrases of official behavior; approved M0 expectations unchanged",
+  "inferred_additions": [
+    "Retain original body after denied update",
+    "Article survives denied deletion",
+    "Nonempty path-safe captured slug and no title-derived slug prediction"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "actual": {
+    "actual_ports": {
+      "3000/tcp": []
+    },
+    "configured_ports": {
+      "3000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "43000"
+        }
+      ]
+    },
+    "id": "0cd51adc9427bd84852df561aa8636cbbf9d85e498bee5953b7268064223d40e",
+    "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+    "name": "/ats-rw20261109a-api",
+    "network_mode": "ats-rw20261109a-net",
+    "started_at": "2026-11-09T18:28:03.252966063Z",
+    "status": "running"
+  },
+  "application_http_requests": 0,
+  "ats_api_admissions": 0,
+  "conclusion": "Configured loopback port mapping was not materialized on the internal Docker network; host observation is unavailable.",
+  "controls": {
+    "cap_eff": "0000000000000000",
+    "database_mode": "600",
+    "database_uid": 1000,
+    "default_ipv4_route": false,
+    "no_new_privs": "1",
+    "private_mode": "700",
+    "private_read": false,
+    "private_uid": 2000,
+    "root_error": "EROFS",
+    "root_write": false,
+    "uid": 1000
+  },
+  "empty_dataset": {
+    "database_bytes_exported": false,
+    "integrity": "ok",
+    "kind": "readonly_dataset_observation",
+    "sqlite_serialized_sha256": "12b05ef9adbf72ed056614da8d81080e9d9f36fca8c0db7c78e708936e8f4b1d",
+    "table_counts": {
+      "Article": 0,
+      "Comment": 0,
+      "Tag": 0,
+      "User": 0
+    }
+  },
+  "generated_tests_executed": false,
+  "host_tcp_connect": false,
+  "internal_listener": "SERVER_LISTENING",
+  "network": {
+    "driver": "bridge",
+    "internal": true,
+    "ipv6": false
+  },
+  "no_network_expansion": true,
+  "no_reset": true,
+  "private_state": {
+    "seed_claim_exists": false,
+    "sessions_exist": false
+  },
+  "seed_attempts": 0,
+  "status": "blocked_before_http_setup"
+}

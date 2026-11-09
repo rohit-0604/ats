@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "setup_review_digest": "sha256:5994356522f14f3df1e667292bdd78dcb2327cabd981c4aa4c570fa9e6c6bfe3",
+  "user_reply": "do the best possible implementation",
+  "reply_context": "Response to explicit exact API-only setup authorization question; applies to the displayed 11-file packet and eight setup requests only. ATS discovery admission and Angular remain separate.",
+  "interpretation": "Proceed with the presented bounded local setup, not blanket external/AI/deployment authority",
+  "m0_sequence_verified": 1,
+  "file_hashes_verified": 11,
+  "fit03": "OPEN",
+  "independent_human_security_audit": false,
+  "provider_model_calls_authorized": false,
+  "git_publication_authorized": false
+}

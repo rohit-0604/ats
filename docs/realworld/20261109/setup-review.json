@@ -1,0 +1,26 @@
+{
+  "payload": {
+    "schema_version": 1,
+    "run_id": "rw20261109a",
+    "baseline_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+    "m0_sequence": 1,
+    "files": {
+      "examples/realworld/article-ownership/local-setup/Containerfile.api": "de302f8de5dfc5eef1098951c91451d9b9221f32a3d13981a57dad40ae4050a5",
+      "examples/realworld/article-ownership/local-setup/.dockerignore": "af23bf309a379407d1b68ca3611e6ff85478852351951f80d1c67973299944cd",
+      "examples/realworld/article-ownership/local-setup/entry.mjs": "bb4dde0a0e7e8ad5d077b1f39a709ed8a0273a5f924be8a7458f160fad1959fb",
+      "examples/realworld/article-ownership/local-setup/seed.mjs": "fa3a732094bc45f22ef099493c082792ccf8343414c6f08675db8b43ea56f518",
+      "examples/realworld/article-ownership/local-setup/state.mjs": "1915beca0f00713b84c13cc892e029eeebc4e9a01c20b297f8c2c6fdf5cce2ed",
+      "examples/realworld/article-ownership/local-setup/setup.proposed.json": "023881420fd3a9f9a7dd2f4c9a0aa1d14823baf3ccfb4b04b295a5781b21fe48",
+      "docs/REALWORLD_LOCAL_SETUP.md": "749d6aa415e8983de71b1adb4061d8479ac810b885663c3626b1052361ebb8bf",
+      "docs/realworld/20261109/api-source-tree.json": "da8fd9604ca34eef3d7d06d9ff64eb8f8951281b24c0a6ea57bf06510db8d950",
+      "docs/realworld/20261109/source-readiness.json": "cc8fdf024e1341b65adc33cbdbb6da408c7c4c1a81dba6c1c2df7b8be964be77",
+      "docs/realworld/20261109/m0-approval.json": "129fd7bef06801227847ace38edd4c6fb6a9a87deb0c841c62bce1d294b912d5",
+      "docs/realworld/20261109/baseline-source-check.json": "fe0914307d8834edaa65d58d8c3200fba9fe3fac68a50e1c69aac06897999cb4"
+    },
+    "scope": "API-only target setup; no ATS live admission or Angular/browser/generated-code/model operation"
+  },
+  "review_digest": "sha256:5994356522f14f3df1e667292bdd78dcb2327cabd981c4aa4c570fa9e6c6bfe3",
+  "authorization": "REQUIRED_NOT_GIVEN",
+  "executed": false,
+  "digest_method": "SHA-256 of UTF-8 JSON payload, sorted keys, separators comma/colon"
+}

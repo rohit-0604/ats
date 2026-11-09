@@ -1,0 +1,14 @@
+*
+!api/
+!api/**
+!tooling/
+!tooling/entry.mjs
+!tooling/seed.mjs
+!tooling/state.mjs
+!tooling/setup.proposed.json
+api/.git
+api/.env
+api/.env.*
+api/node_modules
+api/*.db
+api/*.db-*

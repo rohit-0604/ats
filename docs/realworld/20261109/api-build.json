@@ -1,0 +1,13 @@
+{
+  "api_commit": "428056b3bed0655c0c8bcd0d85739fe33a0748dd",
+  "elapsed_seconds": 168.578,
+  "exit_code": 0,
+  "image_built": true,
+  "image_id": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+  "log_local_path": "C:\\Users\\rohit\\Desktop\\ATS\\ats\\tmp\\realworld-integration-20261109\\build.log",
+  "log_sha256": "3147cb297e7961ce09103e538c5264e00dac07f14bcd5255708a283c300ecef9",
+  "private_setup_executed": false,
+  "schema_version": 1,
+  "setup_review_digest": "sha256:5994356522f14f3df1e667292bdd78dcb2327cabd981c4aa4c570fa9e6c6bfe3",
+  "target_requests": 0
+}

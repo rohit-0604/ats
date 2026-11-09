@@ -254,6 +254,16 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+The [RealWorld continuation](REALWORLD_INTEGRATION_VERIFICATION.md) records explicit
+M0 approval and an additive owned-loopback API profile. Exact onboarding/scope/setup
+receipt/M0 sequence bind operator review and durable pre-resolution claim; a fixed
+child reuses numeric-loopback HTTP enforcement with Token/username identity, private
+response handling, immutable projections and no-send replay. No browser/JS/route
+expansion or M0-M5/cursor/graph/ledger migration. Controlled real HTTP tests pass;
+actual target image built but its approved internal network did not publish host
+localhost ingress. Target stopped empty, no application HTTP/API admission. Broader
+full regression has two unresolved failures; no authentic/SPA/release qualification.
+
 The [scoped discovery increment](SCOPED_DISCOVERY_VERIFICATION.md) adds a fixture-only
 entry in the existing product with an adjacent static observer, exact-review contracts and a fixed private-IPC
 child. Existing M0 guards and workspace immutable custody fence reads/results; no

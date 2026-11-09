@@ -259,6 +259,32 @@ class ProductWorkflow:
             return review_fixture(self.workspace, cursor, read_bounded(onboarding_path),
                 read_bounded(scope_path), expected_digest, review_id)
 
+    def review_application_api(self,onboarding_path,scope_path,source_path,receipt_path,expected_digest,review_id):
+        from app.core.application_api_discovery import review_application_api
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None: raise ProductError('REQUIREMENTS_REQUIRED')
+            return review_application_api(self.workspace,cursor,read_bounded(onboarding_path),read_bounded(scope_path),
+                read_bounded(source_path),read_bounded(receipt_path),expected_digest,review_id)
+
+    def prepare_application_api(self,source_path,receipt_path):
+        from app.core.application_api_discovery import prepare_view
+        from app.baseline_contracts import parse_json
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None: raise ProductError('REQUIREMENTS_REQUIRED')
+            current=self.workspace.baseline.inspect(cursor.project_id,cursor.baseline_digest)
+            if current.review.status!='approved' or current.review.active_digest!=cursor.baseline_digest:
+                raise ProductError('BASELINE_NOT_ACTIVE')
+            return prepare_view(parse_json(read_bounded(source_path)),parse_json(read_bounded(receipt_path)),current.snapshot)
+
+    def discover_application_api(self,review_id,session_resolver):
+        from app.core.application_api_discovery import discover_application_api
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None: raise ProductError('REQUIREMENTS_REQUIRED')
+            return discover_application_api(self.workspace,cursor,review_id,session_resolver)
+
     def discover_fixture(self, review_id, session_resolver):
         from app.core.scoped_discovery import discover_fixture
         with self.session() as (graph, _):

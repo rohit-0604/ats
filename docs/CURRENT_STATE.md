@@ -1,5 +1,33 @@
 # Current state
 
+Checkpoint-only stop: the user authorized one LOCAL commit containing the reviewed
+implementation and nonsecret evidence. [Fresh-session handoff](CHECKPOINT_2026-11-10_REALWORLD.md)
+records exact resources, failures and gates. No further development, Docker debugging,
+resource changes or test reruns in this session. A revised, independently reviewed
+network topology is required before host-side ATS observation. No normal-bridge/host
+network workaround. The commit containing this handoff consumes the local commit grant.
+
+2026-11-10 RealWorld continuation from HEAD
+`0e247ce4c90aa68d80281daa6f1a94224f0c63b9`: [M0](realworld/20261109/m0-approval.json)
+is approved at sequence 1, seven selected/two unselected, execution disabled.
+The user authorized the exact API-only setup. Its pinned image built and server
+listened internally, but Docker did not publish the requested localhost port on the
+approved internal network. **Zero application HTTP requests/seed attempts/owned API
+admissions.** The exact target is stopped; SQLite is empty/integrity-ok, no sessions
+exist, and volumes/network/image survive. No authentic API or browser result.
+
+The new exact-review Token/username API profile is implemented with finite exact-route
+reads, private projections, immutable custody and no-send replay. Thirteen focused
+API tests passed with controlled real HTTP/children. Frozen integration ran 640 tests
+with two failures, zero errors/skips; the same affected 24-test module then passed
+unchanged in isolation. This is not a clean full qualification. [Current evidence and
+restrictions](REALWORLD_INTEGRATION_VERIFICATION.md); [next narrow ingress task](REALWORLD_NETWORK_BLOCKER.md).
+All prior cart call/hold/pending plans/evidence survive. No provider keys, model calls,
+Angular build/rendering, generated execution or push. Only this checkpoint commit is authorized. FIT-03 remains
+OPEN. Original setup packet/older verification below are dated provenance; current
+implementation does not satisfy the old 158-file fingerprint set. The new integration
+run binds 172 source/test/example files without modifying them during verification.
+
 As of the 2026-11-09 [local checkpoint](CHECKPOINT_2026-11-09.md). The checkpoint is
 the commit containing that handoff, parent C38
 `6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`; resolve its exact hash with

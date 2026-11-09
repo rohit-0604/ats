@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "code": "AUTHORIZED_SETUP_STOPPED",
+  "container_id": "0cd51adc9427bd84852df561aa8636cbbf9d85e498bee5953b7268064223d40e",
+  "phase": "container_start",
+  "seed_attempted": false,
+  "unknown_mutation_possible": false
+}

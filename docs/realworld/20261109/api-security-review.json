@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviewer": "Separate read-only Codex reviewer first_call_security_review",
+  "scope": "Owned-loopback RealWorld API admission/claim/audience/custody/token-return/replay path only",
+  "verdict": "Scoped GO; no reproduced operational blocker",
+  "independent_human_security_audit": false,
+  "fit03": "OPEN",
+  "independent_probe": {
+    "seconds": 1.441,
+    "kind": "Pure identity-then-article token-return privacy probe",
+    "network_calls": 0,
+    "operator_state_accessed": false,
+    "private_credentials_accessed": false,
+    "newly_signed_token_remained_private": true,
+    "request_token_unchanged": true,
+    "later_echo_denied": true
+  },
+  "finding": {
+    "issue": "Receipt boolean schema_version accepted as integer one",
+    "authority_bypass": false,
+    "correction": "Explicit integer type check before receipt admission",
+    "permanent_regression": "test_receipt_boolean_version_cannot_be_treated_as_integer_v1",
+    "verification": "All 13 focused API tests passed in 37.828 seconds after receipt bindings were made internally consistent"
+  },
+  "operational_authority_issued_by_review": false,
+  "source_fingerprints": {
+    "app/application_api_contracts.py": "e65e11e1c0718aad66ba443a3c1bcc225a0886f92bf8d47d1d4aeb1e70aff0f2",
+    "app/core/application_api_discovery.py": "159a47822e54ea869bcafaa374b0fad97237c6c87fa314c49a99803041968f87",
+    "app/application_api_child.py": "0c0c5258e73ef9532c685e205773e3949adfaad3bbd0ed4557eacff0b064c103",
+    "app/core/realworld_api.py": "b826786b95e291f10da6d113b62d57d6eab1c2fb1c969f6b3d5c14edc9d776a9",
+    "app/discovery_child.py": "7a2bb9be096c75b4966b2e476d4fb6467c0b4aabf5afbb610d703484ae96818f",
+    "app/core/product_workflow.py": "a86b96bdba9abb0a55c14e9b187b6b286d4c8e894fb10cb5324989e12c302866",
+    "app/product_cli.py": "644095b800924959dbafbb93955136e2580a1a3db866a24e57a36003d82a436b",
+    "tests/test_application_api_discovery.py": "44cc4a14f59ff5de3881c0dce662534508bdc6b49f5eac1bafb6f538233280a2"
+  }
+}

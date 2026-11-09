@@ -1,0 +1,12 @@
+{
+  "container_id": "0cd51adc9427bd84852df561aa8636cbbf9d85e498bee5953b7268064223d40e",
+  "container_removed": false,
+  "docker_desktop_stopped": false,
+  "network_preserved": true,
+  "state": {
+    "exit_code": 2,
+    "finished_at": "2026-11-09T18:36:41.87456579Z",
+    "status": "exited"
+  },
+  "volumes_preserved": true
+}
