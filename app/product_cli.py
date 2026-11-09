@@ -33,6 +33,20 @@ def parser() -> argparse.ArgumentParser:
     imp.add_argument('--draft', required=True, help='Exact BaselineDraftV1 JSON')
     proposal = actions.add_parser('submit-scenarios')
     proposal.add_argument('--file', required=True, help='Exact ScenarioPlanDraftV1 JSON; fixture/operator candidate')
+    design=actions.add_parser('design-scenario-coverage',help='Source-witnessed decomposition and explicitly operator-authored candidate; no model call')
+    design.add_argument('--facts',required=True)
+    design.add_argument('--inventory-out',required=True)
+    design.add_argument('--operator-candidate-out',required=True)
+    application = actions.add_parser('inspect-application', help='Offline proposed onboarding/journey scope; no network or authority')
+    application.add_argument('--file', required=True)
+    discovery_review = actions.add_parser('review-fixture-discovery', help='Explicit exact-digest local fixture review; never a live grant')
+    discovery_review.add_argument('--onboarding', required=True)
+    discovery_review.add_argument('--scope', required=True)
+    discovery_review.add_argument('--expected-digest', required=True)
+    discovery_review.add_argument('--review-id', required=True)
+    coverage=actions.add_parser('register-scenario-coverage',help='Immutable baseline-bound inventory; no review decision')
+    coverage.add_argument('--inventory',required=True)
+    coverage.add_argument('--mapping',help='Explicit case/scenario IDs for a prior plan, never title matching')
     generation = actions.add_parser('propose-generation', help='Import inert ArtifactCandidateV1 JSON; no provider call')
     generation.add_argument('--file', required=True)
     for name in ('propose-scenarios-ai', 'propose-generation-ai'):
@@ -136,6 +150,19 @@ def main(argv: list[str] | None = None) -> int:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':
                 result = workflow.import_requirements(args.source, args.draft)
+            elif args.action=='design-scenario-coverage':
+                from app.core.baseline_files import write_export
+                from app.core.generation_proposal import proposal_bytes
+                result=workflow.design_scenario_coverage(args.facts)
+                write_export(args.inventory_out,proposal_bytes(result.pop('inventory')))
+                write_export(args.operator_candidate_out,proposal_bytes(result.pop('operator_candidate')))
+                result.update(inventory_path=args.inventory_out,operator_candidate_path=args.operator_candidate_out)
+            elif args.action == 'inspect-application':
+                result = workflow.inspect_application(args.file)
+            elif args.action == 'review-fixture-discovery':
+                result = workflow.review_fixture_discovery(args.onboarding, args.scope, args.expected_digest, args.review_id)
+            elif args.action=='register-scenario-coverage':
+                result=workflow.register_scenario_coverage(args.inventory,args.mapping)
             elif args.action=='prepare-native-scenario':
                 result=workflow.prepare_native_scenario(args.policy,args.pins,args.request_id,args.command_id)
             elif args.action in ('authorize-fixture-model-deployment','authorize-live-model-deployment','grant-native-model-effect'):

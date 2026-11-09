@@ -1,12 +1,63 @@
 # Current state
 
-As of 2026-11-08. C38 is an uncommitted working diff on completed C37 checkpoint
-`558ced62cb76e462cda456f6e1aadbe316ec70f9`.
-[Model-effect verification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification)
-owns current C38 results, including the bounded four-finding closure, and the separate
-first-operation gate; C36/C37 results
-below are historical. This is an implementation summary;
-[specifications](README.md#level-2---task-specific-authorities) retain contract authority.
+As of the 2026-11-09 [local checkpoint](CHECKPOINT_2026-11-09.md). The checkpoint is
+the commit containing that handoff, parent C38
+`6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`; resolve its exact hash with
+`git log -1 --format=%H -- docs/CHECKPOINT_2026-11-09.md` and verify actual HEAD/status.
+Earlier edits/data are preserved. The recorded **604-test** regression and its **158
+unchanged source/test/example fingerprints** were verified without rerunning tests;
+the [durable evidence bundle](discovery/20261109/qualified/regression/README.md)
+preserves inventories, summaries and complete passing logs. Historical verification
+records retain their original pre-checkpoint HEAD/index observations.
+[Scoped discovery qualification](SCOPED_DISCOVERY_VERIFICATION.md) is the latest slice.
+Existing product entry and adjacent scoped adapter consume exact fixture review, verify private role-
+bound identities, permit only pinned loopback GETs, render static documents in
+separate offline Chromium contexts and export immutable projections. Actual operator
+run: ten GETs, two contexts/two DOM/two API observations, zero mutations/sentinel
+requests; restart/replay sends nothing. No application JS/subresources, live grant,
+OS-isolation claim or M0-M5/cursor/graph/ledger migration. The [RealWorld operation](REALWORLD_DISCOVERY_OPERATION.md)
+is prepared but HOLD; its pending M0, functional predecessors, unresolved state and
+SPA/live qualification still block it. Native/cart state remains unchanged.
+
+[Enterprise fit and RealWorld evidence](ENTERPRISE_READINESS.md) records the preceding
+assessment. The existing product CLI also inspects [standalone proposed onboarding](APPLICATION_ONBOARDING.md):
+exact baseline/criteria, environment/origins, actor handles, predecessor journeys,
+route/action phases and finite discovery limits. This is offline input/selection,
+not runtime permission, session verification or a new crawler/provider/storage system.
+Actual RealWorld import has nine proposed requirements/criteria pending M0 review;
+four selected predecessor journeys contain sixteen proposed steps/seven criteria,
+with two unselected criteria visible. Repeated inspection changes no store bytes;
+restart stays pending. No RealWorld model/browser/POM/execution result exists.
+Legacy auth/discovery remains unsafe; operational M5 is unqualified and guest-only.
+No persisted M0-M5/cursor/graph/ledger schema or dependencies changed.
+
+The earlier
+[Scenario quality verification](SCENARIO_QUALITY_VERIFICATION.md) owns the current
+source-linked numeric inventory, covered-wire preview/validation, product review
+prerequisite and actual operator-authored revision. Existing M0-M5/store/cursor
+contracts, graph nodes/edges, provider/ledger and dependencies are unchanged.
+
+The current selected M1 plan is the **operator-authored** revision
+`31d9db02300767a29440956e9b62371a7eb8dc488a34fb1c2c3b5ecc1a976e8d`.
+It explicitly covers all five authored cart cases and unit-price invariance, with
+UI/DOM unresolved. Original and revised subjects are both pending human review;
+no approval/rejection was issued. The original real model result remains 2/5 and
+unchanged. No new model call or new measured AI-quality result occurred.
+
+The current native issuer is a consumed singleton and cannot legitimately allocate
+another call. The user-authorized operator fallback was used, without reset,
+replenishment, new workspace or hold release. Actual CLI continuation/restart/replay
+preserved 26 prior checkpoints, native ledger/M0 bytes and 35 prior evidence/binding
+files; one old call and its 10000 micro-USD hold remain. The fresh 6931-byte covered
+wire is a local preview only. Credential values/files were not accessed in this increment.
+
+The new profile checks explicit case IDs and verbatim case expectations; it rejects
+missing/weakened/unreviewed cases before product approval or resumed approval. It
+supports operator-declared simple integer/linear-total/retention rules with conservative
+numeric witnesses, not arbitrary natural-language semantics. Other projects retain
+legacy contracts until an inventory is explicitly registered; human review remains
+authority. FIT-03 stays OPEN and broader CAP/working-product/release gates remain.
+No POM, generated execution, infrastructure, deployment or Git publication is authorized.
 
 ## Supported local workflow
 
@@ -19,8 +70,9 @@ The same project/store/thread and C32 V1 checkpoints survive the additive V2 pac
 
 C35 adds explicit scenario/automation AI proposal commands, typed Groq wire preparation
 and fake-response processing into the same M1/M2/M2-R review chain. Durable offline
-request/outcome/cancel references survive restart without live dispatch. Real provider
-inference remains disabled; a valid policy is not disclosure/spending authority.
+request/outcome/cancel references survive restart without live dispatch. These C35
+commands remain offline; the separate native experiment above used explicit authority.
+A valid policy alone is not disclosure/spending authority.
 C36 adds one workspace-bound versioned model-effect ledger with explicit synthetic
 grants, atomic project/run reservations, guarded launch, mock HTTP receipt/usage custody,
 uncertain recovery and cancellation/revocation independent of the graph operator lock.
@@ -63,9 +115,15 @@ C38 suite passed **27 in 77.095 s**, zero failures/errors/skips. The 18-process
 demonstration passed in **31.797 s**, retaining V1/V2 records and 11 checkpoints with
 zero provider calls/key lookups. The new full regression passed **543 tests in
 805.530 s**, zero failures/errors/skips, with all **138 frozen source/test hashes unchanged**.
-C38 authorizes no staging, commit or push. Independent
-security review, genuine token qualification and explicit first-operation approval remain
-open; the presence of a key cannot enable a send.
+C38's original scope authorized no Git publication. A separately delegated Codex reviewer
+has now found no reproduced blocker for the exact first-call packet; genuine pinned
+tokenizer data and scoped conservative framing were independently checked. This is no
+human audit or universal provider qualification. That preparation initially stopped
+with no credential handle or actual human sign-off. The latest explicit trusted-helper
+permission, Free/no-paid attestation and narrow experimental human-review exception
+subsequently allowed the one real operation summarized above. FIT-03 remains OPEN.
+Six pre-inference evaluation cases are preserved; only the cart case has one actual
+response, with 2/5 authored behaviors covered. No further call or automatic approval.
 [Current provider commands/results](PRODUCT_AI_PROPOSAL_VERIFICATION.md) own actual C35
 verification: **442 tests passed in 1569.827 s**, zero failures/errors/skips (415 prior
 cases + 27 new proposal methods), after correcting the recorded Windows witness-clock
@@ -78,7 +136,7 @@ review state; it does not establish generated-test correctness or model quality.
 
 | Surface | Current boundary |
 | --- | --- |
-| Product generation | C35 typed scenario/POM dry-runs remain compatible. [C38 guarded native one-call path](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification) uses the same V2 ledger/graph. Only native fixture authority is exercised; live issuance requires separately qualified genuine token assets, account/data review and explicit operator authority/grant. No actual live authority, key resolution, disclosure or live quality evidence |
+| Product generation | C35 typed dry-runs remain compatible. [One explicit real Groq operation](first-call/ACTUAL_RESULT.md) used the existing V2 ledger/graph and process-only credential launcher; two actual scenarios are pending M1 review, with 2/5 authored behavior coverage and revision recommended. Its one-use grant is consumed. FIT-03 OPEN; no further calls/POM or production-quality claim |
 | Product execution/results | execute always denies with WORKER_UNQUALIFIED; no integrated worker, owned Lab execution, M3 result journey or evidence-based diagnosis |
 | M0-M5 foundations | Approved offline services/contracts remain implemented. M3 consumes synthetic/untrusted result data; M4 V1 dispatch and M5 P1 worker evidence remain synthetic. Actual-process guard/replay tests do not qualify a real worker |
 | Worker backend | Hyper-V is a conditional pilot candidate, not a mandatory product dependency. [Dated P2 readiness](M5_P2_READINESS.md) remains HOLD; [P2-P4 prerequisites](M5_VERIFICATION.md#p2-approval-prerequisites) remain open |

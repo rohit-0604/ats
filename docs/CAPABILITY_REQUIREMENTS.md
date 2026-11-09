@@ -134,6 +134,11 @@ deferred model, source, UI, worker or cloud integrations in this register.
   tokenizer/framing qualification, independent review, account/data approval and an
   explicit first-operation grant remain due. This completes no adaptive routing or
   full CAP-MODEL acceptance, provider quality or real billing qualification.
+  The separately authorized [first real Groq experiment](first-call/ACTUAL_RESULT.md)
+  now supplies one actual response and pending M1 review through that native path.
+  Independent semantic assessment finds 2/5 authored behaviors; no general quality,
+  billing, production or full CAP qualification. Its one-use grant is consumed;
+  FIT-03 stays OPEN under the explicit narrow experimental human-review exception.
 - **Delivery/dependencies:** MODEL, after CAP-EVAL/OBS policy fixtures and M4 reservation
   semantics; may design/evaluate offline first. CAP-EXT supplies adapter compatibility.
 - **Decision/trade-off:** compare an explicit task policy/curated catalog with a learned
@@ -220,7 +225,11 @@ records direct SDK vs compatible API vs optional gateway alternatives and curren
   as a separate offline subsystem and remains disconnected from the legacy runtime.
   C32 now connects M0/M1/M2-R through the separate local product CLI/StateGraph for
   structured intake and exact reviewed plans; [verified scope](PRODUCT_WORKFLOW_VERIFICATION.md).
-  Generation/execution/results and broader capability-driven modes remain outstanding.
+  [Application onboarding](APPLICATION_ONBOARDING.md) now validates standalone A/B/C
+  proposed input and deterministic journey/predecessor selection; [actual RealWorld
+  ingestion/inspection](ENTERPRISE_READINESS.md) remains pending review with no target
+  effects. Optional context digests are not source/log/trace/CI integration. Broader
+  generation/execution/results and capability-driven runtime modes remain outstanding.
 - **Delivery/dependencies:** M1-M5 foundations then source-aware expansion, CAP-EXT and
   CAP-DATA; state/recovery semantics owned by M4/ADR-06, not redefined here.
 - **Decision/trade-off:** one modular workflow with explicit branches vs another agent
@@ -597,7 +606,15 @@ effect recovery and data governance from disappearing between other workstreams.
   [crawler](../app/core/route_crawler.py#L306) provide actual partial plumbing;
   F02/F09/F10 remain open. [Domain review](DOMAIN_WORKFLOWS_REVIEW.md) classifies exact
   implemented/defective/unverified guarantees and official research. This requirement
-  does not claim any live provider/auth/session test has passed.
+  does not claim any live provider/auth/session test has passed. [Current enterprise
+  assessment](ENTERPRISE_READINESS.md) refreshes the source findings. Standalone
+  onboarding adds declared actor/session handles, origins, phases and finite limits;
+  it performs no session resolution or runtime scope enforcement. M5 remains the
+  guest/full-surface subset, not authority for the proposed multi-user scoped workflow.
+  The later [scoped discovery profile](SCOPED_DISCOVERY_VERIFICATION.md) demonstrates
+  role/subject-bound synthetic sessions, exact fixture scope, guarded numeric-loopback
+  reads and separate offline Chromium contexts, with original-claim evidence/replay.
+  It disables app-JS/subresources and supplies no live/RealWorld/OS-isolation qualification.
 - **Delivery/dependencies:** AUTHENV contract/fake-fixture design before any protected
   discovery/execution integration; identity/data/target permissions with CAP-EXEC/DATA,
   finite effects with CAP-RECOVERY/M4 and real adapters inside the M5 boundary. No need
@@ -686,7 +703,11 @@ effect recovery and data governance from disappearing between other workstreams.
   attestation and trusted automated evidence retain different provenance.
 - **Current evidence:** M1/M2 counts prove structural inventory/mapping, not semantic
   coverage. [Legacy report](../app/core/evaluator_engine.py#L400) and F05 remain defective;
-  proposed M3 is not implemented. Product benchmarks have not been run.
+  [M3](M3_VERIFICATION.md) owns offline reconciliation, not real execution evidence.
+  [2026-11-09 scenario planning](SCENARIO_QUALITY_VERIFICATION.md) adds one bounded,
+  source-witnessed numeric decision inventory and explicit product review checks.
+  The operator-authored revision covers 5/5 authored cart obligations; the original
+  real-model sample remains 2/5. No new model benchmark or full CAP acceptance follows.
 - **Delivery/dependencies:** COVERAGE policy/fixture specification before new reported
   metrics; MANUAL for cases/campaigns, M3 for automated set reconciliation, CAP-EVAL/LAB
   for adequacy/defect sensitivity. No new runtime parser or measurement code in this review.

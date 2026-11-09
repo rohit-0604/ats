@@ -254,6 +254,38 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+The [scoped discovery increment](SCOPED_DISCOVERY_VERIFICATION.md) adds a fixture-only
+entry in the existing product with an adjacent static observer, exact-review contracts and a fixed private-IPC
+child. Existing M0 guards and workspace immutable custody fence reads/results; no
+new ledger, live issuer, graph/cursor or M0-M5 migration. The static-loopback profile
+disables application JS and subresources; it is not OS/live-network qualification.
+The legacy crawler remains byte-exact under M2/M2-R protection; the scoped adapter
+reuses its selector model/precedence without importing its unsafe dependencies. The [RealWorld
+operation](REALWORLD_DISCOVERY_OPERATION.md) remains HOLD.
+
+The [enterprise increment](ENTERPRISE_READINESS.md) adds standalone typed
+[onboarding/journey input](APPLICATION_ONBOARDING.md) and offline inspection within
+the same product CLI/M0 workspace. It validates proposed scope and predecessor closure,
+never issues authority or opens a target. Existing graph nodes/edges, cursor/store and
+M0-M5/ledger contracts are unchanged. The M5 `ExecutionEnvironmentV2` guest/account-null/
+full-reachable-surface subset cannot represent scoped multi-user execution; it remains
+unchanged and unqualified for that use. New declarations are not a migration/grant.
+
+The [scenario-quality increment](SCENARIO_QUALITY_VERIFICATION.md) adds one data-only
+numeric decomposition/checking module and immutable baseline/case mappings within the
+existing workspace. Product review/status/replayed approval consult that profile;
+legacy M0-M5/cursor/store contracts and graph nodes/edges remain unchanged. A new
+explicit covered-wire preview preserves old request preparation and issues no authority.
+The current five-case revision is operator-authored, pending human review; no live
+reevaluation was possible through the consumed native singleton.
+
+The separately authorized [first real Groq experiment](first-call/ACTUAL_RESULT.md)
+uses a secret-free local credential launcher outside this fixed graph. It parses
+one unambiguous local Groq credential and injects only the existing handle into a
+fixed trusted child; no new issuer, transport or review authority is introduced.
+The existing V2 path returned two real scenarios to pending M1 review. One call is
+consumed; FIT-03 remains OPEN and quality assessment recommends revision.
+
 C38 completes the native one-call specialization in this existing V2 ledger/service.
 Additive typed native request/usage/authority/grant records use the immutable command
 log and existing reservations, fencing, receipts and registration claims. A single

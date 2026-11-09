@@ -1,0 +1,1 @@
+{"accounting_domain":"native_once","caps":{"cost_microunits":10000,"execution_attempts":0,"generation_attempts":0,"input_tokens":4096,"model_calls":1,"output_tokens":2048,"retry_attempts":0,"runtime_ms":30000,"tool_calls":0},"expires_at":"2026-11-08T16:13:35.331287Z","schema_version":2}

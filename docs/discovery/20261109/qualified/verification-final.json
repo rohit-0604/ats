@@ -1,0 +1,93 @@
+{
+  "all_other_starting_files_unchanged": true,
+  "bounded_key_pattern_scan": "no matches",
+  "capability_owner_rows_preserved": 19,
+  "cart_original_and_revision_review": "pending",
+  "credential_source": "not read; ignored and untracked",
+  "dependency_check": "pip check: no broken requirements found",
+  "fit03": "OPEN",
+  "fixture_contexts": 2,
+  "fixture_forbidden_requests": 0,
+  "fixture_mutations": 0,
+  "fixture_replay_network_requests": 0,
+  "fixture_requests": 10,
+  "fixture_result": "completed",
+  "focused_evidence": [
+    {
+      "seconds": "98.332",
+      "tests": 22
+    },
+    {
+      "seconds": "2.053",
+      "tests": 1
+    },
+    {
+      "seconds": "4.577",
+      "tests": 2
+    },
+    {
+      "seconds": "5.105",
+      "tests": 2
+    },
+    {
+      "seconds": "2.059",
+      "tests": 1
+    },
+    {
+      "seconds": "2.471",
+      "tests": 1
+    }
+  ],
+  "frozen_files_unchanged": 158,
+  "frozen_manifest_sha256": "b7661b467c76f0c25f18ee4dd8f945c062a86493a56393c509a2adb6549892b5",
+  "full_inventory_sha256": "8beaa99f70140a36a62b85837a14b734c8d5098652070ee11395b4c82046b67c",
+  "full_log_sha256": [
+    "dccd64ba02527052964e55e945fcfbb92aa50e93e26a17bdef696968544dc61e",
+    "dc86da0b779967a67a51e672728076ac3dc4630b76adf733314f1d6546e20b9e"
+  ],
+  "full_regression": {
+    "all_frozen_hashes_unchanged": true,
+    "complete_inventory_once": true,
+    "elapsed_seconds": 572.917,
+    "errors": 0,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "failures": 0,
+    "frozen_files": 158,
+    "skips": 0,
+    "tests": 604
+  },
+  "head": "6a12a3e3ca559fe51b61d27be4636b917b1aa1f1",
+  "index_empty": true,
+  "json_files_checked": 63,
+  "legacy_crawler_bytes_unchanged": true,
+  "live_discovery_grants": 0,
+  "local_links_checked": 618,
+  "markdown_files_checked": 22,
+  "native_calls_consumed": 1,
+  "new_model_calls": 0,
+  "previous_frozen_runs": "first interrupted for audience correction; second completed604 with two protected-source failures; both preserved and not counted as passed",
+  "prior_cart_realworld_runtime_and_evidence_files_unchanged": 89,
+  "prior_files_intentionally_updated": [
+    "AGENTS.md",
+    "app/core/product_workflow.py",
+    "app/product_cli.py",
+    "docs/APPLICATION_ONBOARDING.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CAPABILITY_REQUIREMENTS.md",
+    "docs/CURRENT_STATE.md",
+    "docs/DECISIONS.md",
+    "docs/ENTERPRISE_READINESS.md",
+    "docs/NEXT_STEPS.md",
+    "docs/README.md",
+    "docs/ROADMAP.md"
+  ],
+  "qualification": "static loopback only; no OS/live-network/SPA qualification",
+  "realworld_provisioned": false,
+  "realworld_review": "pending",
+  "realworld_review_sequence": 0,
+  "starting_files": 303,
+  "unknown_cost_hold_microusd": 10000
+}

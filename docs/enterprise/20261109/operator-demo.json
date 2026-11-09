@@ -1,0 +1,255 @@
+{
+  "actual_browser_requests": 0,
+  "actual_model_calls": 0,
+  "baseline_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+  "baseline_review": "pending",
+  "criteria_imported": 9,
+  "decisions_issued": 0,
+  "execution": "disabled",
+  "inspection": {
+    "application_ref": "realworld-conduit",
+    "baseline_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+    "blockers": [
+      "BASELINE_REVIEW_REQUIRED",
+      "ENVIRONMENT_SETUP_UNVERIFIED",
+      "FUNCTIONAL_ACTION_APPROVAL_REQUIRED",
+      "NETWORK_ENFORCEMENT_UNQUALIFIED",
+      "RESOURCE_STATE_UNRESOLVED",
+      "SESSION_NOT_VERIFIED",
+      "TARGET_SCOPE_APPROVAL_REQUIRED",
+      "UI_API_OBSERVATION_REQUIRED",
+      "WORKER_UNQUALIFIED"
+    ],
+    "declared_origins": [
+      {
+        "origin": "https://conduit-ui.ats.invalid:443",
+        "target_ref": "ui"
+      },
+      {
+        "origin": "https://conduit-api.ats.invalid:443",
+        "target_ref": "api"
+      }
+    ],
+    "discovery_limits": {
+      "depth": 3,
+      "interactions": 12,
+      "pages": 6,
+      "seconds": 120
+    },
+    "execution_authorized": false,
+    "missing_predecessor_requirement_ids": [],
+    "mode": "black_box",
+    "model_call_authorized": false,
+    "network_requests": 0,
+    "onboarding_digest": "sha256:094db4a4bef824d93953f92980b3872f06008615018a5e60808cae59fbb108df",
+    "ordered_journeys": [
+      "sign-in",
+      "create-article",
+      "ownership",
+      "cleanup"
+    ],
+    "proposed_steps": [
+      {
+        "action": "navigate",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/login",
+        "phase": "exploration",
+        "step_id": "author-login-page",
+        "target_ref": "ui"
+      },
+      {
+        "action": "authenticate",
+        "actor_ref": "author",
+        "method": "POST",
+        "path_template": "/api/users/login",
+        "phase": "functional_test",
+        "step_id": "author-login",
+        "target_ref": "api"
+      },
+      {
+        "action": "observe",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/api/user",
+        "phase": "functional_test",
+        "step_id": "author-identity",
+        "target_ref": "api"
+      },
+      {
+        "action": "authenticate",
+        "actor_ref": "other_member",
+        "method": "POST",
+        "path_template": "/api/users/login",
+        "phase": "functional_test",
+        "step_id": "other-login",
+        "target_ref": "api"
+      },
+      {
+        "action": "observe",
+        "actor_ref": "other_member",
+        "method": "GET",
+        "path_template": "/api/user",
+        "phase": "functional_test",
+        "step_id": "other-identity",
+        "target_ref": "api"
+      },
+      {
+        "action": "navigate",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/editor",
+        "phase": "exploration",
+        "step_id": "editor-page",
+        "target_ref": "ui"
+      },
+      {
+        "action": "create",
+        "actor_ref": "author",
+        "method": "POST",
+        "path_template": "/api/articles",
+        "phase": "functional_test",
+        "step_id": "create-article",
+        "target_ref": "api"
+      },
+      {
+        "action": "navigate",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/article/{slug}",
+        "phase": "exploration",
+        "step_id": "created-article-page",
+        "target_ref": "ui"
+      },
+      {
+        "action": "observe",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/api/articles/{slug}",
+        "phase": "exploration",
+        "step_id": "created-article-api",
+        "target_ref": "api"
+      },
+      {
+        "action": "navigate",
+        "actor_ref": "other_member",
+        "method": "GET",
+        "path_template": "/article/{slug}",
+        "phase": "exploration",
+        "step_id": "other-article-page",
+        "target_ref": "ui"
+      },
+      {
+        "action": "update",
+        "actor_ref": "other_member",
+        "method": "PUT",
+        "path_template": "/api/articles/{slug}",
+        "phase": "functional_test",
+        "step_id": "other-update-denied",
+        "target_ref": "api"
+      },
+      {
+        "action": "observe",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/api/articles/{slug}",
+        "phase": "functional_test",
+        "step_id": "body-retained",
+        "target_ref": "api"
+      },
+      {
+        "action": "delete",
+        "actor_ref": "other_member",
+        "method": "DELETE",
+        "path_template": "/api/articles/{slug}",
+        "phase": "functional_test",
+        "step_id": "other-delete-denied",
+        "target_ref": "api"
+      },
+      {
+        "action": "observe",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/api/articles/{slug}",
+        "phase": "functional_test",
+        "step_id": "article-survives",
+        "target_ref": "api"
+      },
+      {
+        "action": "delete",
+        "actor_ref": "author",
+        "method": "DELETE",
+        "path_template": "/api/articles/{slug}",
+        "phase": "functional_test",
+        "step_id": "owner-delete",
+        "target_ref": "api"
+      },
+      {
+        "action": "observe",
+        "actor_ref": "author",
+        "method": "GET",
+        "path_template": "/api/articles/{slug}",
+        "phase": "functional_test",
+        "step_id": "deleted-article-404",
+        "target_ref": "api"
+      }
+    ],
+    "requirement_authority": "M0 only; observations never define or approve business requirements",
+    "runtime_authorized": false,
+    "scope_status": "proposed",
+    "selected_criterion_ids": [
+      "03f871eb-a016-5ccd-981f-5d89d1fbdd1d",
+      "260d2679-6b64-5fef-8a8f-bc14a5c6e9b2",
+      "382a758e-2699-58db-a63b-20bd85495a81",
+      "b4baa717-bcd2-5eb9-9682-1065dc14125e",
+      "d3ceb4e9-e3f5-5367-9755-a3b622e6c2c2",
+      "e1fbfac3-4d23-5b35-950a-f12cd36501e0",
+      "e69a906f-9f8e-59d6-a0ac-da7e34d39bac"
+    ],
+    "session_verification": "not performed",
+    "unresolved_resource_names": [
+      "slug"
+    ],
+    "unselected_criterion_ids": [
+      "6196f4eb-8afe-5a22-8f79-239ea10f9db3",
+      "63d1e9ec-009b-592e-91e5-066db6e452cb"
+    ]
+  },
+  "inspection_store_bytes_unchanged": true,
+  "model_ledger_created": false,
+  "network_guard": "socket.connect and real provider-key lookup denied in every CLI child",
+  "prior_cart_runtime_and_evidence_files_unchanged": 79,
+  "project_id": "d9991deb-b1c3-5713-8cce-6aa1a78bdc4b",
+  "repeated_inspection_identical": true,
+  "requirements_imported": 9,
+  "restart_stage": "baseline_review_required",
+  "review_sequence": 0,
+  "source_provenance": "assistant-authored extraction from pinned official spec/suites; proposed, not human-approved",
+  "steps": [
+    {
+      "command": "init",
+      "stage": "requirements_pending"
+    },
+    {
+      "command": "import-requirements",
+      "stage": "baseline_review_required"
+    },
+    {
+      "command": "inspect-application",
+      "stage": null
+    },
+    {
+      "command": "inspect-application",
+      "stage": null
+    },
+    {
+      "command": "resume",
+      "stage": "baseline_review_required"
+    },
+    {
+      "command": "status",
+      "stage": "baseline_review_required"
+    }
+  ],
+  "thread_id": "f5b76f31-5241-460f-9501-2e6119e58b38"
+}

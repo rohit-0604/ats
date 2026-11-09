@@ -240,6 +240,52 @@ class ProductWorkspace:
             return None
         return prepare_plan(self.baseline, parse_plan_draft(self.get(cursor.plan_input_digest)))[0]
 
+    def scenario_coverage(self, cursor: ProductCursorV1, plan: ScenarioPlanV1 | None=None) -> dict | None:
+        from app.core.scenario_coverage import CoverageBindingV1, CoverageMappingV1, assess_coverage
+        binding_path=self.path('coverage-inventory-'+cursor.baseline_digest[7:]+'.json')
+        if not binding_path.exists():return None
+        binding=CoverageBindingV1.model_validate(parse_json(read_bounded(binding_path)))
+        if (binding.project_id,binding.baseline_digest)!=(cursor.project_id,cursor.baseline_digest):
+            raise ProductError('COVERAGE_BASELINE_MISMATCH')
+        plan=plan or self.plan(cursor)
+        if plan is None:return None
+        map_path=self.path('coverage-map-'+plan.digest[7:]+'.json')
+        mapping=CoverageMappingV1.model_validate(parse_json(read_bounded(map_path))) if map_path.exists() else None
+        return assess_coverage(plan,parse_json(self.get(binding.inventory_digest)),self.snapshot(cursor.baseline_digest),mapping)
+
+    def register_scenario_coverage(self, cursor: ProductCursorV1, inventory: object, mapping: object | None=None) -> None:
+        from app.core.scenario_coverage import CoverageBindingV1, CoverageMappingV1, validate_inventory, assess_coverage
+        from app.core.generation_proposal import proposal_bytes, proposal_digest
+        cursor=self.check_cursor(cursor)
+        observation=self.baseline.inspect(cursor.project_id,cursor.baseline_digest)
+        if observation.review.status!='approved' or observation.review.active_digest!=cursor.baseline_digest:
+            raise ProductError('BASELINE_NOT_ACTIVE')
+        inventory=validate_inventory(inventory,observation.snapshot)
+        binding=CoverageBindingV1(schema_version=1,project_id=cursor.project_id,
+            baseline_digest=cursor.baseline_digest,inventory_digest=proposal_digest(proposal_bytes(inventory)))
+        path=self.path('coverage-inventory-'+cursor.baseline_digest[7:]+'.json')
+        if path.exists() and read_bounded(path)!=proposal_bytes(binding):
+            raise ProductError('COVERAGE_INVENTORY_CONFLICT')
+        plan=self.plan(cursor)
+        if not path.exists() and plan and reviews.assess_plan_review(self.reviews,self.baseline,plan.digest).plan_review_effective:
+            raise ProductError('PLAN_ALREADY_REVIEWED')
+        map_path=None
+        if mapping is not None:
+            if plan is None:raise ProductError('SCENARIO_PROPOSAL_REQUIRED')
+            mapping=CoverageMappingV1.model_validate(mapping)
+            assess_coverage(plan,inventory,observation.snapshot,mapping)
+            map_path=self.path('coverage-map-'+plan.digest[7:]+'.json')
+            if map_path.exists() and read_bounded(map_path)!=proposal_bytes(mapping):
+                raise ProductError('COVERAGE_MAPPING_CONFLICT')
+        self.put(proposal_bytes(inventory))
+        if not path.exists():write_export(path,proposal_bytes(binding))
+        if map_path is not None and not map_path.exists():write_export(map_path,proposal_bytes(mapping))
+
+    def require_scenario_coverage(self, cursor: ProductCursorV1) -> None:
+        coverage=self.scenario_coverage(cursor)
+        if coverage is not None and not coverage['approval_eligible']:
+            raise ProductError('SCENARIO_COVERAGE_INCOMPLETE')
+
     def submit_plan(self, cursor: ProductCursorV1, raw: bytes) -> ProductCursorV1:
         cursor = self.check_cursor(cursor)
         draft = parse_plan_draft(raw)
@@ -272,6 +318,7 @@ class ProductWorkspace:
 
     def submit_package(self, cursor: ProductCursorV1, raw: bytes) -> ProductCursorV2:
         cursor = self.check_cursor(cursor)
+        self.require_scenario_coverage(cursor)
         plan = self.plan(cursor)
         if plan is None:
             raise ProductError('SCENARIO_PROPOSAL_REQUIRED')
@@ -305,6 +352,7 @@ class ProductWorkspace:
         selected = self.selected_subject(cursor, kind)
         if cmd.project_id != cursor.project_id or cmd.subject_digest != selected or kind != 'baseline' and cmd.kind != kind:
             raise ProductError('SUBJECT_MISMATCH')
+        if kind=='plan' and cmd.decision=='approve':self.require_scenario_coverage(cursor)
         cls = ProductReviewRequestV2 if kind == 'package' else ProductReviewRequestV1
         ref = cls(schema_version=2 if kind == 'package' else 1, workspace_id=cursor.workspace_id,
             project_id=cursor.project_id, thread_id=cursor.thread_id, review_store_id=cursor.review_store_id,
@@ -336,6 +384,7 @@ class ProductWorkspace:
         if ref.kind == 'baseline':
             self.baseline.record_review(cmd, self.baseline.local_context(cursor.project_id))
         else:
+            if ref.kind=='plan' and cmd.decision=='approve':self.require_scenario_coverage(cursor)
             reviews.record_review(self.reviews, cmd, self.reviews.local_context(), self.baseline)
 
     def observe(self, cursor: ProductCursorV1 | None) -> dict:
@@ -387,5 +436,12 @@ class ProductWorkspace:
                 result['stage'] = 'package_review_required' if package_review.raw_status == 'pending' else 'package_blocked'
             if package_review.package_review_effective:
                 result.update(stage='package_reviewed', generation='candidate_reviewed')
+        coverage=self.scenario_coverage(cursor,plan) if plan else None
+        if coverage is not None:
+            result['scenario_coverage']=coverage
+            if not coverage['approval_eligible']:
+                blockers.append('SCENARIO_COVERAGE_INCOMPLETE')
+                if assessment and assessment.plan_review_effective:
+                    result.update(stage='plan_blocked',generation='blocked')
         result['blockers'] = sorted(set(blockers))
         return result

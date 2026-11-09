@@ -251,6 +251,59 @@ class ProductWorkflow:
             graph.invoke({'cursor': updated.model_dump(mode='json'), 'ai_request_id': None}, self.config)
             return self.workspace.observe(self._cursor(graph))
 
+    def review_fixture_discovery(self, onboarding_path, scope_path, expected_digest, review_id):
+        from app.core.scoped_discovery import review_fixture
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None: raise ProductError('REQUIREMENTS_REQUIRED')
+            return review_fixture(self.workspace, cursor, read_bounded(onboarding_path),
+                read_bounded(scope_path), expected_digest, review_id)
+
+    def discover_fixture(self, review_id, session_resolver):
+        from app.core.scoped_discovery import discover_fixture
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None: raise ProductError('REQUIREMENTS_REQUIRED')
+            return discover_fixture(self.workspace, cursor, review_id, session_resolver)
+
+    def inspect_application(self, onboarding_path: str) -> dict:
+        from app.core.application_scope import inspect_application
+        from app.baseline_contracts import parse_json
+        value = parse_json(read_bounded(onboarding_path))
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None:
+                raise ProductError('REQUIREMENTS_REQUIRED')
+            observation = self.workspace.baseline.inspect(cursor.project_id, cursor.baseline_digest)
+            active = observation.review.status == 'approved' and observation.review.active_digest == cursor.baseline_digest
+            return inspect_application(value, observation.snapshot, baseline_active=active)
+
+    def design_scenario_coverage(self, facts_path: str) -> dict:
+        from app.core.scenario_coverage import plan_integer_coverage, operator_revision
+        from app.core.generation_proposal import decode_provider_json, proposal_digest, proposal_bytes
+        facts=decode_provider_json(read_bounded(facts_path))
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            observation=self.workspace.baseline.inspect(cursor.project_id,cursor.baseline_digest)
+            if observation.review.status!='approved' or observation.review.active_digest!=cursor.baseline_digest:
+                raise ProductError('BASELINE_NOT_ACTIVE')
+            inventory=plan_integer_coverage(facts,observation.snapshot)
+            candidate=operator_revision(inventory,observation.snapshot)
+            return dict(provenance='operator_authored',model_generated=False,
+                inventory=inventory.model_dump(mode='json'),operator_candidate=candidate.model_dump(mode='json'),
+                inventory_digest=proposal_digest(proposal_bytes(inventory)))
+
+    def register_scenario_coverage(self, inventory_path: str, mapping_path: str | None=None) -> dict:
+        from app.core.generation_proposal import decode_provider_json
+        inventory=decode_provider_json(read_bounded(inventory_path))
+        mapping=decode_provider_json(read_bounded(mapping_path)) if mapping_path else None
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            self.workspace.register_scenario_coverage(cursor,inventory,mapping)
+            return self.workspace.observe(cursor)
+
     def review(self, kind: str, command: dict) -> dict:
         with self.session() as (graph, _):
             cursor = self._cursor(graph)

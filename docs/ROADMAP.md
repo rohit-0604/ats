@@ -538,6 +538,75 @@ PORT/SHOWCASE retain deployment/release/publication triggers. All 19 owners rema
 
 ### First controlled working-product gate
 
+2026-11-09 current increment: [static authenticated fixture discovery](SCOPED_DISCOVERY_VERIFICATION.md)
+demonstrates exact fixture review, verified identities, pinned HTTP/offline Chromium,
+DOM/API projections, immutable evidence and no-send restart/replay. Completed portions:
+AUTHENV/WORKFLOW fixture scope/identity; DATA/OBS private IPC/projection/denial custody;
+RECOVERY original claim/sequence/expiry/deadline fencing; EXT crawler/custody reuse.
+Due: human RealWorld M0/scope and cart M1 decisions. Blocked: owned target setup/live
+grant, SPA/assets/HTTPS/session qualification, generated execution/M5 and further native
+inference allocation. Deferred: other transport/identity profiles at next approved
+discovery increment; model/POM/results/diagnosis/UI at existing vertical gates.
+[Operation packet](REALWORLD_DISCOVERY_OPERATION.md) is prepared, not authorized.
+All 19 owner rows/obligations remain; no full CAP/working-product/release acceptance
+closes. FIT-03 remains OPEN despite scoped Codex review.
+
+2026-11-09 earlier increment: [enterprise fit/RealWorld onboarding](ENTERPRISE_READINESS.md)
+adds offline exact-source import and proposed journey/predecessor/actor/route/action
+inspection. Completed portions: WORKFLOW/AUTHENV input and selection; DATA nonsecret
+handles; LAB/EVAL pinned target data/independent expectations; OBS truthful blockers.
+Due: human RealWorld M0/scope review, separate cart M1 decision. Blocked: actual
+discovery by absent scoped network/session enforcement and target permission; live
+inference by singleton V2 allocation; generated execution by unqualified guest-only M5.
+Deferred: bounded crawler/session continuation at next approved discovery increment;
+broader IdP/tenant/profile support after first target qualification; POM/results/
+diagnosis/UI at existing vertical gates. No full CAP, working-product or release
+acceptance closes; all 19 owner rows/obligations and triggers remain unchanged.
+
+2026-11-09 earlier scoped increment: [source-linked decision inventory and M1 revision](SCENARIO_QUALITY_VERIFICATION.md)
+add explicit numeric boundaries/invariants, covered-wire preparation/checks and product
+approval/replay prerequisites. The authorized operator-authored revision has 5/5
+authored behaviors and remains pending human review; original AI evidence stays 2/5.
+No new live call or AI-quality claim. Completed scoped portions: COVERAGE/WORKFLOW
+decomposition; MODEL/EXT preview/validation; HITL/RECOVERY review/replay guard; EVAL/OBS
+honest provenance and comparison. Due: human plan decision. Blocked: live reevaluation
+by the actual singleton allocation limit, POM by review/separate scope, execution by
+worker/target authority. Deferred: other design profiles until requested/qualified,
+live prompt evaluation until legitimate further allocation support, and remaining
+POM/Lab/results/diagnosis/UI to their vertical increments. Review at the next approved
+generation/domain increment and before release. All 19 owners and full requirements
+remain; this closes no full capability or working-product/release gate.
+
+Latest 2026-11-08 increment: [one real Groq response reached existing M1 review](first-call/ACTUAL_RESULT.md)
+through explicit M0/native issuance/grant/transport and a process-only credential
+launcher. One call/receipt is consumed; two scenarios remain pending review. EVAL
+records actual insufficiency (2/5 authored behaviors, missing 1/5/6 and UI assumptions),
+not model-quality acceptance. MODEL/EXT/WORKFLOW/HITL/OBS/DATA/RECOVERY gain this scoped
+real-operation evidence; no full CAP is closed. Due next: revise/review the plan, then
+the [bounded native automation/M2/M2-R task](POM_GENERATION_NEXT.md) under new scope/grant.
+Blocked: more inference/POM before explicit review and authorization; execution/results
+by worker/target gates. FIT-03 remains OPEN under the explicitly allowed narrow human-
+review exception. All 19 owners and named deferral/release triggers remain required.
+Earlier preparation/C38 records below retain historical evidence.
+
+2026-11-08 product-delivery direction: deliver successive working increments A real
+scenarios/M1, B real multi-file POM/M2/M2-R, C qualified isolated worker/owned Lab,
+D real results/M3/diagnosis and E usable operator UI, through existing services/graph.
+[The exact first-call packet](FIRST_REAL_SCENARIO.md) prepares A from observed C38
+checkpoint `6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`: genuine tokenizer data,
+independently checked scoped framing, separate Codex security review, six pre-inference
+evaluation cases and an operator workspace pending baseline review. Completed now:
+that bounded preparation, not real generation or model-quality acceptance. Due: explicit
+one-call baseline/disclosure/account/privacy/credential/authority approval and actual
+output assessment. Blocked: sends by that gate; execution/results by separate worker/
+target authorization. Deferred: B-E operational behavior until each successive vertical
+increment, and adaptive/provider/profile expansion until measured need and explicit
+qualification. Review these at the next real-generation/UI increment and before release;
+PORT/SHOWCASE keep their named triggers. All 19 owners and full acceptance obligations
+remain required. Do not restart offline foundations or make worker provisioning a
+prerequisite for scenario generation. The Lab is a validation target, not the product's
+entire target scope. Historical C38/C37 reconciliation follows.
+
 C38 scoped completion: MODEL/EXT add the native single-use issuer/resolver/usage path
 in the existing V2 ledger; RECOVERY retains fencing, claim ordering and late custody;
 OBS/EFFICIENCY add isolated HTTP deadline observation and bounded cleanup; DATA rejects

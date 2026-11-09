@@ -1,5 +1,26 @@
 # Durable scenario model-effect admission and offline qualification
 
+Latest operation, 2026-11-08: [the first real Groq scenario response](first-call/ACTUAL_RESULT.md)
+was admitted through this existing V2 service and graph after explicit operator
+credential-setup/one-call authorization and a narrow human-review exception. FIT-03
+remains OPEN. One native attempt/receipt produced two scenarios pending M1 review;
+semantic assessment covers 2/5 authored behaviors, recommending revision. No automatic
+approval or additional call occurred. The secret-free launcher adds no issuer/transport
+bypass or persisted-contract change. Earlier preparation/stop records below are
+historical; actual call/usage/replay evidence lives with the linked result.
+
+Current first-operation status, 2026-11-08: actual C38 HEAD is
+`6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`. The user's product-delivery direction
+authorizes the [exact one-call packet](FIRST_REAL_SCENARIO.md), with genuine public
+tokenizer data, scoped conservative framing, a separately delegated Codex security
+review and pre-inference evaluation labels. These are current preparation/review
+records; the C38 implementation/run narratives below are historical, including their
+then-uncommitted Git state and absent assets/review. No application/contract changed
+in this preparation. No actual call, baseline approval, credential configuration or
+live grant was issued. The packet owns the remaining consolidated operator decision;
+the first-operation invariants below remain binding. Independent agent review is not
+a human audit, universal provider qualification or full FIT-03 acceptance.
+
 ## C38 one-call native boundary offline qualification
 
 ### C38 review-finding closure

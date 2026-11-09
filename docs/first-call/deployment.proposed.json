@@ -1,0 +1,1 @@
+{"deployment_id":"7f195002-3a1f-4741-b837-98b599beaabc","endpoint":"https://api.groq.com/openai/v1/chat/completions","environment_id":"local-first-call","model_id":"openai/gpt-oss-20b","provider_id":"groq","qualification":"offline_http_only","schema_version":2,"secret_ref":"5cffe278-7fc8-400e-a1b9-95a149efb8b4","token_qualification":"unqualified"}

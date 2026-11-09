@@ -2,38 +2,62 @@
 
 ## Current scope and stop point
 
-C38 completes the one-call native boundary as an uncommitted working diff on C37
-`558ced62cb76e462cda456f6e1aadbe316ec70f9` in the existing model-effect service,
-V2 ledger and product graph. [Verification/operator guide](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-one-call-native-boundary-offline-qualification)
-owns exact semantics, tests, process demonstration and remaining limits. The current
-follow-up corrects only the four reproduced C38 review findings. Focused checks passed
-**10 new regressions in 22.173 s** and **27 existing C38 cases in 77.095 s**. The new
-full regression passed **543 tests in 805.530 s**, zero failures/errors/skips, with all
-**138 frozen source/test hashes unchanged**. The 18-process demo passed in 31.797 s,
-and scoped security/inventory/reference checks pass with an empty index;
-the previous 533-test/137-hash result is historical. Stop after this bounded closure
-and handoff; do not initiate C39 or another self-review cycle. **No staging, commit or push.**
-C37's one-commit permission was consumed at the checkpoint above.
-No real provider call, credential resolution/disclosure, live POM generation, generated
-execution, CI activation, provisioning or deployment. No live deployment authority or
-real-call grant is issued during C38; fixture authority cannot authorize a live send.
-C35 is complete at `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`;
-C34 is complete at `9345ea4c0826acdceb5be3d2b3de587554dd9be2`.
+The final 2026-11-09 task is complete at the LOCAL commit containing
+[the checkpoint handoff](CHECKPOINT_2026-11-09.md), parent
+`6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`. Resolve it with
+`git log -1 --format=%H -- docs/CHECKPOINT_2026-11-09.md`; verify actual HEAD and Git
+status before new work. Its one-commit permission is exhausted; no push or subsequent
+implementation is authorized by this handoff. Recorded 604-test evidence and all 158
+source/test/example fingerprints were reverified without a suite rerun and are
+[preserved in Git](discovery/20261109/qualified/regression/README.md).
+
+The completed increment delivers [actual static-loopback discovery](SCOPED_DISCOVERY_VERIFICATION.md) and a
+[blocked RealWorld operation packet](REALWORLD_DISCOVERY_OPERATION.md). Two verified
+fixture members/context-separated DOM/API observations reached immutable evidence
+and safe restart/replay. The preceding [enterprise onboarding](ENTERPRISE_READINESS.md)
+remains implemented.
+Existing M0 ingestion and new `inspect-application` demonstrate exact-source intake,
+predecessor/actor/route/phase selection and visible missing runtime prerequisites.
+The RealWorld M0 proposal and onboarding scope remain pending/proposed. All prior
+cart data and its original response/revision survive. No RealWorld/cart review decision,
+new model allocation/call/reset/hold release, RealWorld setup/browser access, POM, generated run,
+infrastructure/deployment or push occurred. Only the separately authorized local
+checkpoint stages and commits the reviewed implementation/documentation; runtime
+stores, credentials, authentication state and unrelated temporary files stay excluded.
 
 ## Next action
 
-Before the first real model call, separately close the
-[current first-operation gate](PRODUCT_MODEL_EFFECT_VERIFICATION.md#c38-independent-review-and-first-operation-gate):
-independent security review of the C38 diff; genuine pinned Groq tokenizer and conservative
-framing qualification; current exact account/model/quota/pricing/data-handling approval;
-and separately authorized credential provisioning, live deployment issuance, exact native
-grant and one explicit send. Issuer/resolver code is implemented, but those approvals,
-genuine assets and real-key use are absent. Supplied JSON/review digests are evidence
-inputs, not self-issued authority. V1 grants/balances, old V2 offline_http_only grants,
-the C35 journal and M4 simulation stay synthetic. No synthetic invoice can settle native
-unknown billed-cost holds, and native authority cannot reset/replenish an allocation.
-No flag, configured key or resumed checkpoint can authorize a call. Preserve the same
-project/IDs and separate human plan/package reviews; execution stays disabled.
+The explicit scoped crawler entry now exists for **static loopback fixtures**. Do
+not promote its fixture review into live authority. Use the [RealWorld packet](REALWORLD_DISCOVERY_OPERATION.md):
+first review exact M0/scope and separately authorize disposable setup, concrete owned
+origins/build/reset/accounts/article receipt and a finite read-only operation. The
+smallest first real-target operation can verify identity/read the exact article API
+while UI remains unresolved; rendered Angular observation additionally needs qualified
+app-JS/assets/session/HTTPS behavior and a legitimate live grant. Static-shell success
+is not that result. Never silently drop functional predecessors or guess slugs to
+bypass preparation. M5's guest/full-surface subset remains unchanged and cannot
+authorize generated multi-user execution. No provisioning, public-demo access,
+live grant or real-target operation is authorized here.
+
+The separate cart decision remains: explicit human review of selected operator-authored plan
+`31d9db02300767a29440956e9b62371a7eb8dc488a34fb1c2c3b5ecc1a976e8d`.
+[Complete case inventory](scenario-quality/coverage-inventory-20261109.json) and
+[exact candidate](scenario-quality/operator-revision-20261109.json) cover quantities
+1/2/5, invalid 0/6, retained state and unit-price invariance. UI/DOM remains unresolved.
+The original model plan `e5eb42f5...ef9844` stays pending and unchanged, at 2/5.
+The new candidate has 5/5 explicit authored obligations; this is not a new model score.
+
+After a human decision, any [POM implementation](POM_GENERATION_NEXT.md) still needs
+its own bounded scope/grounding. The narrow missing live capability is additional
+explicitly authorized finite task allocations in the existing V2 service that preserve
+spent allocations and aggregate unknown holds. Do not fabricate a grant, reset the
+singleton, release the old hold, replace the workspace or start a broad lifecycle design.
+The new covered-wire preview is finite and synthetic, but was never admitted or sent.
+FIT-03 remains OPEN; no human audit is claimed.
+
+Preserve A -> B -> C -> D -> E: actual scenarios/M1; real multi-file POM/M2/M2-R;
+qualified isolated worker/owned Lab; real results/M3/diagnosis; usable operator UI.
+All 19 owners, M0-M5 and existing release/deferral triggers remain binding.
 
 Worker work is a separate blocked track: the [dated P2 HOLD and B1-B7 blockers](M5_P2_READINESS.md#6-fail-closed-blockers-and-exact-next-approval-scope)
 and [P2 prerequisites](M5_VERIFICATION.md#p2-approval-prerequisites) must close before

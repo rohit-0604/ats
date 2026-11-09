@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from typing import Annotated, Literal
-from pydantic import Field, StrictInt, model_validator
+from pydantic import Field, StrictInt, StrictStr, model_validator
 from app.baseline_contracts import (
     Digest, FrozenV1, M0Error, ProjectRecordV1, UUIDText, Version, validate_model,
 )
@@ -15,6 +15,72 @@ class ProductError(Exception):
 
     def as_dict(self) -> dict[str, str]:
         return {'source': 'product', 'code': self.code, 'message': str(self)}
+
+
+# Explicit, nonsecret planning input. These records never issue runtime authority
+# and are not added to any existing persisted M0-M5, cursor or ledger schema.
+ScopeName = Annotated[StrictStr, Field(pattern=r'^[a-z][a-z0-9_-]{0,63}$')]
+
+
+class ApplicationTargetV1(FrozenV1):
+    target_ref: ScopeName
+    origin: Annotated[StrictStr, Field(max_length=256)]
+
+
+class ApplicationActorV1(FrozenV1):
+    actor_ref: ScopeName
+    application_role: ScopeName
+    identity_ref: UUIDText | None
+    session_ref: UUIDText | None
+
+
+class ApplicationStepV1(FrozenV1):
+    step_id: ScopeName
+    target_ref: ScopeName
+    path_template: Annotated[StrictStr, Field(min_length=1, max_length=512)]
+    method: Literal['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+    action: Literal['navigate', 'observe', 'authenticate', 'create', 'update', 'delete']
+    actor_ref: ScopeName
+    phase: Literal['exploration', 'functional_test']
+
+
+class ApplicationJourneyV1(FrozenV1):
+    journey_id: ScopeName
+    criterion_ids: Annotated[tuple[UUIDText, ...], Field(min_length=1, max_length=64)]
+    predecessor_ids: Annotated[tuple[ScopeName, ...], Field(max_length=16)]
+    steps: Annotated[tuple[ApplicationStepV1, ...], Field(max_length=64)]
+
+
+class ApplicationDiscoveryLimitsV1(FrozenV1):
+    pages: Annotated[StrictInt, Field(ge=1, le=100)]
+    depth: Annotated[StrictInt, Field(ge=0, le=10)]
+    interactions: Annotated[StrictInt, Field(ge=0, le=100)]
+    seconds: Annotated[StrictInt, Field(ge=1, le=600)]
+
+
+class ApplicationContextV1(FrozenV1):
+    kind: Literal['source', 'logs', 'traces', 'ci']
+    content_digest: Digest
+
+
+class ApplicationOnboardingV1(FrozenV1):
+    schema_version: Version
+    project_id: UUIDText
+    baseline_digest: Digest
+    application_ref: ScopeName
+    mode: Literal['design', 'black_box', 'integrated']
+    environment_kind: Literal['local', 'staging', 'production']
+    environment_ref: ScopeName
+    build_digest: Digest | None
+    dataset_digest: Digest | None
+    reset_policy_digest: Digest | None
+    scope_status: Literal['proposed']
+    targets: Annotated[tuple[ApplicationTargetV1, ...], Field(max_length=16)]
+    actors: Annotated[tuple[ApplicationActorV1, ...], Field(max_length=16)]
+    journeys: Annotated[tuple[ApplicationJourneyV1, ...], Field(min_length=1, max_length=64)]
+    selected_journey_ids: Annotated[tuple[ScopeName, ...], Field(min_length=1, max_length=16)]
+    discovery_limits: ApplicationDiscoveryLimitsV1
+    optional_context: Annotated[tuple[ApplicationContextV1, ...], Field(max_length=16)]
 
 
 class ProductBindingV1(FrozenV1):

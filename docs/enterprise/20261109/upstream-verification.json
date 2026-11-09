@@ -1,0 +1,83 @@
+{
+  "verified_on": "2026-11-09",
+  "method": "read-only GitHub connector; no target requests or suite execution",
+  "upstream_repository": "realworld-apps/realworld",
+  "commit": "25588846c314b15a5e427ffe816e6b4af7be68c7",
+  "files": [
+    {
+      "path": "specs/api/openapi.yml",
+      "git_blob_sha": "22886bb583ba47c0b3fb91fefd238212b7a41653",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/openapi.yml"
+    },
+    {
+      "path": "specs/api/hurl/auth.hurl",
+      "git_blob_sha": "67fd19933c4ca4af97c156207694d2676fec160b",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/auth.hurl"
+    },
+    {
+      "path": "specs/api/hurl/articles.hurl",
+      "git_blob_sha": "7404e183916a30c7073772f6d06ed8a82be0df5a",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/articles.hurl"
+    },
+    {
+      "path": "specs/api/hurl/errors_authorization.hurl",
+      "git_blob_sha": "c37231b9322034161d99c5e9bb3be075e4843ab5",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/errors_authorization.hurl"
+    },
+    {
+      "path": "specs/api/hurl/errors_articles.hurl",
+      "git_blob_sha": "8015063e2d53779468f46e86790cda12cc01db82",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/errors_articles.hurl"
+    },
+    {
+      "path": "specs/api/README.md",
+      "git_blob_sha": "4defbaf1a2ead880082850435cfeb4db70a2757b",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/README.md"
+    },
+    {
+      "path": "specs/e2e/articles.spec.ts",
+      "git_blob_sha": "519dd098dfe8752a5af6b756d766aa05af489ecb",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/e2e/articles.spec.ts"
+    },
+    {
+      "path": "specs/e2e/SELECTORS.md",
+      "git_blob_sha": "307812bae148fc1c8e6b848f5fee56a09f7bf2f5",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/e2e/SELECTORS.md"
+    },
+    {
+      "path": "specs/e2e/playwright.base.ts",
+      "git_blob_sha": "334dbc1c5c64cd0c55b9fafb4c933bd095d8b725",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/e2e/playwright.base.ts"
+    },
+    {
+      "path": "docs/src/content/docs/specifications/frontend/routing.md",
+      "git_blob_sha": "f7f0d97094d99a66f6192a4c4b5f8bbaac3207b3",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/docs/src/content/docs/specifications/frontend/routing.md"
+    },
+    {
+      "path": "docs/src/content/docs/specifications/frontend/api.md",
+      "git_blob_sha": "00c541da99893cfeacbda22fe18da39154861612",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/docs/src/content/docs/specifications/frontend/api.md"
+    },
+    {
+      "path": "docs/src/content/docs/specifications/frontend/tests.md",
+      "git_blob_sha": "9ee657852f435905d4d89318cbc47e78119782e2",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/docs/src/content/docs/specifications/frontend/tests.md"
+    }
+  ],
+  "implementation_candidates": [
+    {
+      "repository": "realworld-apps/angular-realworld-example-app",
+      "commit": "d426ec804f7d035c374aa4a1b48ecdb05a03eb02",
+      "date": "2026-11-02T22:13:19Z",
+      "readme_blob_sha": "dc3c5daafb4c2f8fc9ac8b2ea587fb117e8a52fb"
+    },
+    {
+      "repository": "realworld-apps/nitro-prisma-zod-realworld-example-app",
+      "commit": "428056b3bed0655c0c8bcd0d85739fe33a0748dd",
+      "date": "2026-11-02T22:42:20Z",
+      "readme_blob_sha": "5126b10de1e52fc765eca875dec87bdb22e92ad4"
+    }
+  ],
+  "qualification": "Spec and README verification only; no builds, setup, conformance, security or production-readiness attestation"
+}

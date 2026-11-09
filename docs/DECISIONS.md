@@ -7,6 +7,49 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+Latest scope, 2026-11-09: user authorizes scoped authenticated discovery implementation
+and actual local-fixture/browser qualification, then a narrow RealWorld packet.
+[Evidence](SCOPED_DISCOVERY_VERIFICATION.md): exact fixture review, private sessions,
+per-send M0 guards, pinned loopback HTTP/offline static browser, immutable original
+claim/outcome and no-resend replay. Disable unqualified transports; no OS/live safety
+or enabled app-JS claim. Existing authority/custody, graph, M0-M5 and 19 owners remain.
+[RealWorld packet](REALWORLD_DISCOVERY_OPERATION.md) is HOLD; its pending baseline
+is not approved. No RealWorld setup/public demo, live grant, generated run, inference,
+deployment, staging, commit or push. Scoped Codex review does not close FIT-03.
+
+Earlier scope, 2026-11-09: user authorizes enterprise fit/gap assessment, minimum A/B/C
+onboarding input, source-backed self-hosted RealWorld workflow selection and the
+smallest justified safe implementation. [Result](ENTERPRISE_READINESS.md): standalone
+proposed input and deterministic offline journey inspection reuse existing M0/product
+CLI; no new crawler, orchestrator, provider, budget, storage or persisted migration.
+No target setup/access, session provisioning, browser tests, model call, POM, generated
+execution, infrastructure or Git publication. M5 guest/full-surface qualification is
+not silently widened. RealWorld baseline/scope and the previous cart M1 decision
+remain separate human gates. Original consumed native authority/unknown hold stay intact.
+
+Earlier scope, 2026-11-09: user authorizes a small reusable coverage-planning step,
+source-grounded case/invariant checks, independent evaluation and an improved M1
+candidate, preserving the original. A fresh real call is conditional on legitimate
+new finite allocation without reset or hold deletion. The existing singleton cannot
+provide it, so the explicit operator-authored fallback is used. [Actual comparison](SCENARIO_QUALITY_VERIFICATION.md)
+records 5/5 explicit operator cases, original AI2/5, both pending and no new model call.
+Stop for human plan review; no approval/rejection, POM, generated execution,
+infrastructure/deployment or Git publication. No new orchestration, budget, storage
+or provider subsystem; existing immutable workspace files and review services are reused.
+
+Latest exact-operation authorization, 2026-11-08: user permits trusted local-only
+Models_Apis.md parsing without secret emission, ephemeral fixed-handle child injection,
+and one existing Groq synthetic-cart operation. Free/no-paid account attestation,
+disclosure acceptance and a narrow experimental human-review exception are confirmed;
+FIT-03 remains OPEN. [The one call completed](first-call/ACTUAL_RESULT.md) and is consumed;
+two actual scenarios await M1 review, with revision recommended by independent assessment.
+No retry, second call, fallback, paid escalation, generated execution, automatic plan
+approval, infrastructure/deployment, staging/commit/push or POM dispatch is authorized.
+The original credential source stays unchanged, ignored and untracked; no key enters
+context/source/arguments/logs/Git or persistent environment/.env configuration. This
+latest instruction supersedes the earlier no-file-read/absent-handle and human-review
+blocks for this one experiment only, not full-system review or later operations.
+
 These reflect explicit user direction, not approval of a new runtime architecture.
 Dated implementation/stop/commit grants below are historical; completed grants do not
 authorize another operation. [AGENTS](../AGENTS.md#current-authorization-boundary) and
@@ -56,7 +99,16 @@ authorize another operation. [AGENTS](../AGENTS.md#current-authorization-boundar
 C35 completed at `ed884cfdc8fec61f0e5c9ae6b309b7d5d9752142`; C36 completed at
 `008c5a71f51b0639a3b0b3178bd5d16cd09de52d`. Both commit grants are exhausted.
 C37 completed at `558ced62cb76e462cda456f6e1aadbe316ec70f9`; its commit grant is
-also exhausted. C38 grants only the bounded working-diff/offline scope above.
+also exhausted. Actual C38 checkpoint is now
+`6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`; the table's working-diff grant is historical.
+The latest 2026-11-08 user direction authorizes concrete working-product preparation
+through existing services, with [one reviewed first real scenario packet](FIRST_REAL_SCENARIO.md)
+and A-E vertical delivery. The user separately delegated reviewer selection; a read-only
+Codex security reviewer checked the exact code/request without credentials/network/sends.
+No real operation, raw-key access/provisioning, generated host execution, infrastructure,
+deployment, staging, commit or push is authorized. Free-tier attestation is account
+evidence only. Stop at the exact operation/credential/disclosure approval; do not infer
+authority from this preparation, model output, an available key or old qualification grants.
 
 C34 was subsequently explicitly authorized for finalization/one local documentation
 commit, completed at `9345ea4c0826acdceb5be3d2b3de587554dd9be2` after scoped checks;

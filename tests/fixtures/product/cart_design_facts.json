@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "project_id": "346b212a-b9e1-4582-9ae2-989fc4296a4a",
+  "baseline_digest": "sha256:26c8b14dc0570039a85586a60851e11ec68a4f24c7bca14b141b8d040df48e07",
+  "rule": "bounded_integer_linear_total_and_retain",
+  "valid_criterion_id": "1b9502b5-23f7-5b70-a5a3-be2e50747f9c",
+  "invalid_criterion_id": "b46f9a8e-d81c-560b-9376-00a963ad95c5",
+  "invariant_requirement_id": "66958326-c44f-57b0-a838-18180d8dfe1b",
+  "input_field": "quantity",
+  "unit_field": "unit_price_cents",
+  "total_field": "subtotal_cents",
+  "minimum": 1,
+  "maximum": 5,
+  "representative_values": [2],
+  "invalid_values": [0, 6],
+  "unit_value": 1999,
+  "retained_input": 2,
+  "retained_total": 3998
+}

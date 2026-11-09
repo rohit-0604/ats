@@ -1,0 +1,964 @@
+{
+  "schema_version": 1,
+  "scope": "One authorized local checkpoint only; no implementation/test execution/publication",
+  "parent_commit": "6a12a3e3ca559fe51b61d27be4636b917b1aa1f1",
+  "inventory_excludes_itself": "docs/checkpoints/20261109/reviewed-files.json",
+  "file_count_excluding_manifest": 117,
+  "checks": {
+    "recorded_tests": 604,
+    "new_test_runs": 0,
+    "frozen_source_test_example_files": 158,
+    "prior_cart_realworld_files_unchanged": 89,
+    "provider_key_patterns": "no matches",
+    "literal_credential_pattern_exception": "One intentionally invalid credential-URL fixture in tests/test_application_onboarding.py:111; synthetic placeholders only",
+    "raw_credential_sources_accessed": false,
+    "private_auth_state_included": false,
+    "unrelated_files_included": false,
+    "all_19_owners_preserved": true,
+    "staged_whitespace": {
+      "default_exit": 2,
+      "crlf_trailing_whitespace_reports": 1659,
+      "cr_at_eol_exit": 2,
+      "remaining_warning": "tests/test_scoped_discovery.py:289 new blank line at EOF",
+      "resolution": "Preserve frozen bytes and explicitly record warning; no source/test reformatting."
+    }
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 17159,
+      "sha256": "49e2f413aafc4f6a435abdd467daef2e9a79d501c4a4eabcf2ce96e68f932ef2",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "app/core/application_scope.py",
+      "bytes": 7843,
+      "sha256": "97a366dd91e7896634b8ba54ac80edc852103e9d61fc7a2f2699dd9081af70d2",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/core/generation_proposal.py",
+      "bytes": 18832,
+      "sha256": "2ab4d94b5ca70c92c6614bf8bdf025632fb3587d85c99130e48844f4af6d684e",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/core/product_workflow.py",
+      "bytes": 27550,
+      "sha256": "32751badbe98af8f807f9b1452eebe7f50d27566fcef36c6f92270e7693cc7b8",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/core/product_workspace.py",
+      "bytes": 25245,
+      "sha256": "418d0497e39b126ce267f8b115665854eea6395902ece042d3881a0f79c2c869",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/core/scenario_coverage.py",
+      "bytes": 12879,
+      "sha256": "ad16c996509595a5c357dbd7ee2ea61e9d98818782de9e335ebb6a5830edc8b3",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/core/scoped_discovery.py",
+      "bytes": 14793,
+      "sha256": "3fb81e19575c727b1cf0b38cc9ba76ca1c84aead135306df8038e02a2fe3f75f",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/credential_launcher.py",
+      "bytes": 7226,
+      "sha256": "8f0a5e614c06d424ef313be48493e10980552c9356660e7f097485fe666d170c",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/discovery_child.py",
+      "bytes": 16579,
+      "sha256": "f9fda1e57bd823cba01df9190eb15ce262cf819a56d01f162b06cb6b712ecdb6",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/discovery_contracts.py",
+      "bytes": 3917,
+      "sha256": "152b9e15a290ae2e9034e5cd4769613f2e0e346b62f3978281efb323d683f154",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/product_cli.py",
+      "bytes": 20055,
+      "sha256": "4e2fad6be5ecd2d89a13451730fce9d2223595a1cf7f81b58eeded9dd65685f9",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "app/product_contracts.py",
+      "bytes": 6556,
+      "sha256": "1b70e8d2562e16c8bafe7fb0bb655c17d39dec7c6d7d40b20cb7855707264b90",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "docs/APPLICATION_ONBOARDING.md",
+      "bytes": 8410,
+      "sha256": "e6c673d94a66b366cc776d88103c5c1b124c66db23cae30b96e895d1d2a8ca9e",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 52712,
+      "sha256": "de2926d49a3bd37d29f6cbaeeca61ff33b76f35b4944bb819640ac5f715f5c3f",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/CAPABILITY_REQUIREMENTS.md",
+      "bytes": 62830,
+      "sha256": "13f65d09c88439622131ea9de7a9d232808f5fd646599ac5329d6e0d29b69299",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/CHECKPOINT_2026-11-09.md",
+      "bytes": 7568,
+      "sha256": "b141fbfd88a832284d7077e5ba8bbdd432fcb87cbae86a3be0c39592256f7b5c",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "bytes": 14094,
+      "sha256": "a7d72e1040f176b9ccf5c35eb8d0e8cbc04a8ffc33d1a70a6a58bcca34e8e2b7",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "bytes": 44257,
+      "sha256": "960313e273016662a0949857e41a0459a57c2577162034f280a62ba54c2ec388",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/ENTERPRISE_READINESS.md",
+      "bytes": 17195,
+      "sha256": "17cdbbaf5edb702b1717459a2ab4d307b282e92965f318c652f913d2eecc21a3",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/FIRST_REAL_SCENARIO.md",
+      "bytes": 16419,
+      "sha256": "bae49ba58ed3b0ba93d859cc05631e976fc2010836676ba874bf6dd0b693aee3",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/NEXT_STEPS.md",
+      "bytes": 7437,
+      "sha256": "ad35cf66b5a24a19705d9cdd7738a0bcb00f20f333b8232cca306ffc15333ae4",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/POM_GENERATION_NEXT.md",
+      "bytes": 3887,
+      "sha256": "38fac483125dd082d9274f04ec85eb2ae9ad5118a7d9481d6334722fda1c4b8e",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md",
+      "bytes": 72323,
+      "sha256": "25fc31caa84093631d1ee1b3df341d6a1a6fdd48e6c75a9548c98360b5242840",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 13847,
+      "sha256": "728c639176bdce95945ba29a74064cec933038ce31160ec3c8719366cf4118b0",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/REALWORLD_DISCOVERY_OPERATION.md",
+      "bytes": 6224,
+      "sha256": "81cc95271974ba3ad59c86b06c25f537f27caf91ff7e8e0a921efdfe54607543",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 72495,
+      "sha256": "ca23e0aa5b31ff1e1075f438d6ad0de04c983c19fa0b224701c2e9b090ae80b1",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/SCENARIO_QUALITY_VERIFICATION.md",
+      "bytes": 14262,
+      "sha256": "7a62b28b8c793bf6dd492e0ab8b54fa4c5945c12a19cacbfd441645e0c735af5",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/SCOPED_DISCOVERY_VERIFICATION.md",
+      "bytes": 18581,
+      "sha256": "497f1bce35f4a39b9b4958e69d4bca7ac138b14cd185cb7d28b4db401d436222",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/discovery/20261109/final/fixture-onboarding.json",
+      "bytes": 1797,
+      "sha256": "df9b02f81d0717494946023fb3d9a9899097629ef10020ae4451d63b00203959",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/final/fixture-result.json",
+      "bytes": 3375,
+      "sha256": "1c1b45897f182eed4b921b10a260ebe4be142741e270004bc09f1cd0224ca71a",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/final/fixture-review.json",
+      "bytes": 661,
+      "sha256": "c3cf6969e9cc4ca2cb6d12ba8311d5d8ae511d0758e8e14d64abbedf8e9d2aff",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/final/fixture-scope.json",
+      "bytes": 2634,
+      "sha256": "d9ce3c4efb9745c5e62bdc8036fb76196e675127c4c3311f7acc8da5074397e2",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/final/operator-demo.json",
+      "bytes": 2098,
+      "sha256": "6c676fcecffb04c44a85c9b40dbc0040631f487bcf239a347bdb993b00b542de",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/fixture-onboarding.json",
+      "bytes": 1797,
+      "sha256": "8544d0263448f4ba1c68bb4df59ce275c3dcb4078877bca9aedad04ddbd49845",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/fixture-result.json",
+      "bytes": 3375,
+      "sha256": "1bb1a4e672245f35bf1322eca2835b8dd00167496bf919f42df5ea82465dc31d",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/fixture-review.json",
+      "bytes": 661,
+      "sha256": "44a64054263069faf037040a967126c196317c185a37f5e35d4aa5ea990042d3",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/fixture-scope.json",
+      "bytes": 2634,
+      "sha256": "134443a7c3ef96b6f4a6ffb0ff777ebfede4f9ba1067da9e9ae70cb972e8c984",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/operator-demo.json",
+      "bytes": 2092,
+      "sha256": "0cd0527a673ec25bc5f3d167d9d2111eba31abd75e27cfe4a92d804386a4955c",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved synthetic historical fixture export; not the final qualification. No private session values."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/fixture-onboarding.json",
+      "bytes": 1797,
+      "sha256": "677be4c7df3a1826a31676b90bc44bbc219cebb27d0c84b75dbfa2e55118b103",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/fixture-result.json",
+      "bytes": 3375,
+      "sha256": "de5543d0a33d7e5807bbc04dc59b04c45b2108318330128fb3fd70f7db11a69b",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/fixture-review.json",
+      "bytes": 661,
+      "sha256": "c6da164442f0804b321bcc0787405f000e10abc10b265d28f34f7721df80cde1",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/fixture-scope.json",
+      "bytes": 2634,
+      "sha256": "20635e3a64e40512c231029ba8eda61b95d4188a34fef14534439dcf1012b293",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/operator-demo.json",
+      "bytes": 2518,
+      "sha256": "49dbf7a8e1add6f562cbb6a73c942aa725ce1de4316653b6e57d799ad016ec33",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/README.md",
+      "bytes": 2961,
+      "sha256": "3c28db365ad6f2cccc497334f68bb8fadb4052c6d28411fa96a078b93da57e06",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/complete-inventory.json",
+      "bytes": 58915,
+      "sha256": "8beaa99f70140a36a62b85837a14b734c8d5098652070ee11395b4c82046b67c",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/frozen-source-hashes.json",
+      "bytes": 16188,
+      "sha256": "b7661b467c76f0c25f18ee4dd8f945c062a86493a56393c509a2adb6549892b5",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/run_qualification_regression.py.txt",
+      "bytes": 3051,
+      "sha256": "102d29957ce50c94e0c6ba5a7a669140b83e3ae395e0e83bf1a7cc722f17b452",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/run_unittest_shard.py.txt",
+      "bytes": 665,
+      "sha256": "d46df15e903ee87ff34ae916431736dc5afed3061a09ea234f99e9162906bf99",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/shard-0-inventory.json",
+      "bytes": 29248,
+      "sha256": "e2486f87e91fd2fa41b223b37a47450a7a28b61f6ac02428b4c53fa5d745548a",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/shard-0-summary.json",
+      "bytes": 74,
+      "sha256": "73d087f1af5169b0fb74218ae6fed19632a5f16e80bfca27af28df78722a4d8e",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/shard-0.log.txt",
+      "bytes": 48139,
+      "sha256": "dccd64ba02527052964e55e945fcfbb92aa50e93e26a17bdef696968544dc61e",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/shard-1-inventory.json",
+      "bytes": 27852,
+      "sha256": "8c1e01c09046c3c2aa1229efaecc796be313c27c6fd8276a5c386392b07897cd",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/shard-1-summary.json",
+      "bytes": 74,
+      "sha256": "73d087f1af5169b0fb74218ae6fed19632a5f16e80bfca27af28df78722a4d8e",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/shard-1.log.txt",
+      "bytes": 46556,
+      "sha256": "dc86da0b779967a67a51e672728076ac3dc4630b76adf733314f1d6546e20b9e",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/regression/summary.json",
+      "bytes": 195,
+      "sha256": "a77d3f3c8d3c877f744e3da5ba0db5be68fe7774d83f79896b5e72099ed57125",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed recorded evidence or archived driver text; copied bytes verified; logs scanned; no runtime/session state."
+    },
+    {
+      "path": "docs/discovery/20261109/qualified/verification-final.json",
+      "bytes": 2804,
+      "sha256": "7f977b4b68e50ad608b05e0603ceeff884f4d20f5c1b361a594bcf56b2f9da64",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/discovery/20261109/realworld-operation.proposed.json",
+      "bytes": 2873,
+      "sha256": "e9f829c7336eb8b47a3dd2571c9dc9a6c013b0cda406df2fd229a37e3b2c05ff",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/enterprise/20261109/operator-demo.json",
+      "bytes": 7657,
+      "sha256": "66faa33dc076aa0a58b3fd8b3bea050a1d5eb50b94ac6e59bcd58563452bc4d6",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/enterprise/20261109/upstream-verification.json",
+      "bytes": 4160,
+      "sha256": "4887894968c38dfb1de27ea9c01d6d0d4fd2f9150bd0ad6d1c17f4fab3df61ce",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/enterprise/20261109/verification-final.json",
+      "bytes": 1907,
+      "sha256": "fda284b07837a693c6f1cd009db3c0db56d29914d82563b149c29fa1c71c5c64",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/first-call/ACTUAL_RESULT.md",
+      "bytes": 10849,
+      "sha256": "a5c4e58c44ec4af991d862e88ba52523c38e567a316653c8dc4ebe0858e97ecb",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/CREDENTIAL_LAUNCHER_REVIEW.md",
+      "bytes": 1785,
+      "sha256": "d9c57c07cca39e9cf7609e64123e98dae0c71a9fd7f6f29630b43d4cb32e5127",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/OPERATION_PREFLIGHT.md",
+      "bytes": 3036,
+      "sha256": "2d08597b6a51e035230e99e439ae56046c8d0fe2f1c2547f7095564793b511e8",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/SECURITY_REVIEW.md",
+      "bytes": 3847,
+      "sha256": "93e23ba83fc5ecf884a4e55646ac52d9cacbb0bb6623d7bc2b2873f5a8a946df",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/account-attestation-20261108.json",
+      "bytes": 407,
+      "sha256": "244e05d868d61eda7cc01116bf6f3c4dfb7890d2b31ff5a162a466bc18c58b3f",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/account-evidence.json",
+      "bytes": 596,
+      "sha256": "3e71c1b0d263f2002a40270b54b6b5306dc256d09ca3c76c535c80c89b613880",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/actual-plan-20261108.json",
+      "bytes": 1280,
+      "sha256": "e5eb42f545a44cc49b3e7ae33cc3e09bc847f54ef5b116e23583ffb008ef9844",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/actual-result-20261108.json",
+      "bytes": 5156,
+      "sha256": "392db6e6b06786346fbb644bdf9cfae8d9571e5b37474e4250b5a33b10c2fecd",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/baseline.proposed.json",
+      "bytes": 1789,
+      "sha256": "25b2fb467e3d78fd09a3ae89645033c4ade0f94bc6e904d22a8975c1cb5bbe9e",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/credential-containment-audit-20261108.json",
+      "bytes": 612,
+      "sha256": "ed8986a800e04c6f17900d712b927435f3195e2a2ace38a9b8b517a90cf794f8",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/deployment.proposed.json",
+      "bytes": 349,
+      "sha256": "1f8cca64367d681915f3f3d41be036f67b8a0c46e74a73d6bf7587f4d2906896",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/disclosure-consent-20261108.json",
+      "bytes": 620,
+      "sha256": "c721246098a7d769335fe14b3c2bff0521a45d051f9c7ee2a92a0c87d3faae01",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/evaluation-set.json",
+      "bytes": 6362,
+      "sha256": "1753f97840a48b402f107ce078758774078ffc9bb74c6e9c8e6b6659bb296ac8",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/experiment-review-evidence-20261108.json",
+      "bytes": 634,
+      "sha256": "b2ca6bfcd49bdef32b0237cd8599cac1ba172898ff848bde269e245c7f195ce3",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/framing-evidence.proposed.json",
+      "bytes": 1242,
+      "sha256": "1cf91a09e018bc6935c1136378e85de52b92ebf5ff603553e2ad54f94d0fcfbe",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/groq-framing.proposed.json",
+      "bytes": 226,
+      "sha256": "7af47b5b853dc583e8bd64e854124b858208f6b630fe561458c6b754ba5110ce",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/input-bound.proposed.json",
+      "bytes": 569,
+      "sha256": "df5d1a7b8219b57e85576777307594023781777b9e3c8813ef4705a68fa711bd",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/issued-operation-20261108.json",
+      "bytes": 12084,
+      "sha256": "07f2ba655b7db30327129ff110f104b7bf4a029dc9d676a29b3921822dbe3086",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/native-budget-20261108.json",
+      "bytes": 287,
+      "sha256": "3f1d8366770e6e752e5694b3b30bb8fbaa6b95cdc0fc09fdcd3b6e2226e0178f",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/native-disclosure.proposed.json",
+      "bytes": 1343,
+      "sha256": "bec61d15ff0a7277927cfb78053b7a00da5651422dbaf4be948bf4e7e44332fb",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/native-review-20261108.json",
+      "bytes": 420,
+      "sha256": "a808a6da1bfaa2dfa7e37c9f464a8de11bc54f1ba55ea27c42a7311ad5906cfe",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/operation-ids-20261108.json",
+      "bytes": 448,
+      "sha256": "a2d6025e37a11277c21ec224327eb6d07ee77cbb6cb502c232c1e67a129f90dd",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/operation-preflight-20261108.json",
+      "bytes": 2945,
+      "sha256": "9bdce5d68eb2950308d1166a268bbf9c2a64461e7089cdf713fe3e65e26ee1bf",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/operator-authorization-20261108.json",
+      "bytes": 2336,
+      "sha256": "2a76277c51edb7318f71616bffcbfbc9583737a402735a1ec1e8a698367a6c53",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/policy.proposed.json",
+      "bytes": 634,
+      "sha256": "13fe9dc046e4ce97545b8b3ec332ec68925fa7c1dceb23f7c46329c5db94bbf3",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/price-evidence.json",
+      "bytes": 416,
+      "sha256": "56ca6738de6e4e1cd656feffa3effd28ab1fa81691c119612f14792eb7e2bb0f",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/quality-assessment-20261108.json",
+      "bytes": 2535,
+      "sha256": "ccda0e50131d91d69f9d250fde35e31609504e8932079ceb8943a4e846389226",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/reference-framing-check.json",
+      "bytes": 738,
+      "sha256": "eb8ebcaf3a16192bda6e00df067df24c33d912015a431edb06f0794f1344da11",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/regression-evidence-20261108.json",
+      "bytes": 1564,
+      "sha256": "17c89a35828d8e71342b6b3350430d0be9abce0320ca3bb81b86c7885957ebe6",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/replay-evidence-20261108.json",
+      "bytes": 659,
+      "sha256": "478e0b8ba83e272790651b4bc756445c9df622aa4acd907604e94749e7123ff9",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/review-packet.json",
+      "bytes": 2472,
+      "sha256": "2f8d1fac2e60307fd1ca0ac9d290e6f70876cc85fe6f8e67ea4a5406d91b1fc8",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/scenario-request.json",
+      "bytes": 5185,
+      "sha256": "95b8b6bf63b888e9821b5964f2498c3764eb339b83218759b82d4df585e760ab",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/first-call/tokenizer-pins.proposed.json",
+      "bytes": 327,
+      "sha256": "738941f5d98a9942a986832b17c9b5e31f63e5c313546c6ef86fa2a0483ad52c",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Preserved reviewed synthetic-cart result, consumed-operation metadata or historical preflight; JSON/Markdown checked; no credential values or authentication state."
+    },
+    {
+      "path": "docs/scenario-quality/INDEPENDENT_REVIEW.md",
+      "bytes": 3139,
+      "sha256": "1a954c627871e8c13fa1b7c4260ec22488998a82a9be254c0ce37377f3757270",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "docs/scenario-quality/comparison-20261109.json",
+      "bytes": 4106,
+      "sha256": "4a30e7e139a10bcaee1b44a8c37c0a84ff71814957b685ba73f6bcab4be1b296",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/coverage-inventory-20261109.json",
+      "bytes": 3924,
+      "sha256": "ab4b0327679ae05e2bc08188ac9a295cc405bcb61233208414ffa463750ced47",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/covered-preview-observation-20261109.json",
+      "bytes": 205,
+      "sha256": "b8e57cbe3b04cb4f55a058ce796b9bc8c4e3e537f5c2f5e3d4422c0a6cb6050f",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/covered-request-preview-20261109.json",
+      "bytes": 6931,
+      "sha256": "2189ce361288c74823476d9072416d40fb29fab585fe60511a86f4f1804b069e",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/operator-revision-20261109.json",
+      "bytes": 2664,
+      "sha256": "cdfa757cdfbd44acd8dc40d87e50d30283b447847556dc19ceab8a889259f52e",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/operator-workflow-20261109.json",
+      "bytes": 3607,
+      "sha256": "ee1fee3fcc50688f4dad318c46c45cad3d8bc1b55310cd346816d05e8ee00ec2",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/original-case-mapping-20261109.json",
+      "bytes": 372,
+      "sha256": "e2d0fde30e719363f82d05e784f0443dc9834d4c762438811436149e4616e6fc",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/original-profile-assessment-20261109.json",
+      "bytes": 2469,
+      "sha256": "9c0721b8555e467f22969c6d18624d2caa526e73f9f2610436a7c98fa7b0bdf7",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "docs/scenario-quality/verification-final-20261109.json",
+      "bytes": 1408,
+      "sha256": "e6736e7e11205e2a92c249b9f3659983362bd0706ddb858b1ef5b087e0c05788",
+      "classification": "documented-synthetic-or-proposed-evidence",
+      "review": "reviewed",
+      "basis": "Reviewed nonsecret synthetic observation/assessment or nonexecutable RealWorld proposal; parsed JSON; original evidence retained."
+    },
+    {
+      "path": "examples/realworld/article-ownership/README.md",
+      "bytes": 7062,
+      "sha256": "1e5a08baa675b7d80d3282680126bf3b8428b9b8f2f323db56a97dccfd3a0618",
+      "classification": "supporting-documentation",
+      "review": "reviewed",
+      "basis": "Reviewed supporting product, security, scope or handoff documentation; local links and provenance checked."
+    },
+    {
+      "path": "examples/realworld/article-ownership/baseline.draft.json",
+      "bytes": 13037,
+      "sha256": "ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+      "classification": "frozen-tested-fixture",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "examples/realworld/article-ownership/independent-expectations.json",
+      "bytes": 3353,
+      "sha256": "5b6673f03e87ec1aec908a24d14aee6412a3fc9e78f3600cc050c964e38f6033",
+      "classification": "frozen-tested-fixture",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "examples/realworld/article-ownership/onboarding.proposed.json",
+      "bytes": 4825,
+      "sha256": "094db4a4bef824d93953f92980b3872f06008615018a5e60808cae59fbb108df",
+      "classification": "frozen-tested-fixture",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "examples/realworld/article-ownership/source-pack.json",
+      "bytes": 7772,
+      "sha256": "441770c1d526287f34748a5ad2f4f253b9a7775ab777effaee10ffcb8616b167",
+      "classification": "frozen-tested-fixture",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "examples/realworld/article-ownership/synthetic-data.json",
+      "bytes": 590,
+      "sha256": "18d7c4cb0341ceb72facdb8adb746da1f1a3119af3d7b410ca7ff01bcd90e1b3",
+      "classification": "frozen-tested-fixture",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/discovery_browser_probe.py",
+      "bytes": 500,
+      "sha256": "00e8ee71a2d562ca890dfa7c449f87b6deec346aec515cfa8f0e3127598107da",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/discovery_fixture_process.py",
+      "bytes": 1135,
+      "sha256": "d0acda2464a12e9d08bba13a56f6dbf729aec6f9c1760a8819c99e14344b0ce2",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/discovery_fixture_support.py",
+      "bytes": 11942,
+      "sha256": "36a669b7682c7ee7bd902ca497239d5b52f23cd4caebdeeb2b66917cbcb91a96",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/fixtures/product/cart_design_facts.json",
+      "bytes": 694,
+      "sha256": "453cd50d9b6b9465cf9c2c74ce9d872618abfba5d58866e62077f0642735019f",
+      "classification": "frozen-tested-fixture",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/test_application_onboarding.py",
+      "bytes": 10683,
+      "sha256": "a9a8cdb0db52ff1335a363b8e827f744df8ae12d7fb210d8b2ab4f43d8260493",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/test_credential_launcher.py",
+      "bytes": 5521,
+      "sha256": "ae09b891f470bb7c539cac06d47af1a3f73487981386de935800e8d8e4394c7f",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/test_scenario_coverage.py",
+      "bytes": 13776,
+      "sha256": "98ce3ae07043cda76d403db0afc9785d82d971d77290319fef70692aa052b5e7",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    },
+    {
+      "path": "tests/test_scoped_discovery.py",
+      "bytes": 19208,
+      "sha256": "17cf7716ec923f5f836d355f493d0b3cb0a691a4829b223b7785fdbfed359e63",
+      "classification": "frozen-tested-source",
+      "review": "reviewed",
+      "basis": "Matches immutable 604-test source/test/example inventory; affected implementation, tests and compatibility diff reviewed."
+    }
+  ]
+}

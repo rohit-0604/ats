@@ -1,0 +1,39 @@
+{
+  "bounded_key_pattern_scan": "no matches",
+  "capability_owner_rows_preserved": 19,
+  "credential_source": "not read; ignored and untracked",
+  "dependency_check": "pip check: no broken requirements found",
+  "execution": "disabled",
+  "focused_regression": {
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "test_seconds": 8.158,
+    "tests": 13
+  },
+  "frozen_files_unchanged": 143,
+  "full_regression": {
+    "errors": 0,
+    "failures": 0,
+    "frozen_manifest_sha256": "759a5b874713be7aabab363a1b359c210501f18238bbd95840c32ec1d0dce2e2",
+    "log_sha256": "60064591119538e36a8ed4f33ff9f117c0b07b22bffad1e29dbc0ccd3b47e767",
+    "skips": 0,
+    "test_seconds": 814.897,
+    "tests": 566,
+    "wall_seconds": 816.594
+  },
+  "head": "6a12a3e3ca559fe51b61d27be4636b917b1aa1f1",
+  "index_empty": true,
+  "json_files_parsed": 38,
+  "local_links_checked": 523,
+  "markdown_files_checked": 17,
+  "native_calls_consumed": 1,
+  "native_ledger_sha256_at_final_check": "8fe6babcdf1b2f412d10bf5afaef063a21c46b18361133f148c741c0e71bb80e",
+  "new_model_calls": 0,
+  "original_review": "pending",
+  "protected_evidence_files_unchanged": 35,
+  "revised_review": "pending",
+  "scope": "Final checks before this record creation; no model request or human plan decision",
+  "selected_plan_digest": "sha256:31d9db02300767a29440956e9b62371a7eb8dc488a34fb1c2c3b5ecc1a976e8d",
+  "unknown_cost_hold_microusd": 10000
+}

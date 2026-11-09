@@ -1,0 +1,36 @@
+"""Complete ordinary unittest inventory, split by module into two isolated processes."""
+from pathlib import Path
+import hashlib,json,subprocess,sys,time,unittest
+root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(root));where=Path(__file__).parent/'qualification-regression';where.mkdir(exist_ok=False)
+source_names=subprocess.check_output(['git','ls-files','--','app','tests','examples'],cwd=root,text=True).splitlines()
+source_names+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','app','tests','examples'],cwd=root,text=True).splitlines();source_names=tuple(sorted(set(source_names)))
+def snapshot():return {n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in source_names}
+before=snapshot();(where/'frozen-source-hashes.json').write_text(json.dumps(before,sort_keys=True),encoding='utf-8')
+def flatten(suite):
+ for item in suite:
+  if isinstance(item,unittest.TestSuite):yield from flatten(item)
+  else:yield item.id()
+ids=sorted(flatten(unittest.defaultTestLoader.discover(str(root/'tests'),pattern='test_*.py')))
+assert len(ids)==len(set(ids))==604
+(where/'complete-inventory.json').write_text(json.dumps(ids,indent=2),encoding='utf-8')
+groups={}
+for name in ids:groups.setdefault(name.split('.')[0],[]).append(name)
+shards=[[],[]]
+for group in sorted(groups.values(),key=lambda values:(-len(values),values[0])):
+ min(shards,key=len).extend(group)
+assert not set(shards[0])&set(shards[1]) and set(shards[0]+shards[1])==set(ids)
+started=time.perf_counter();children=[];streams=[]
+for index,test_names in enumerate(shards):
+ manifest=where/f'shard-{index}-inventory.json';manifest.write_text(json.dumps(sorted(test_names)),encoding='utf-8')
+ log=(where/f'shard-{index}.log').open('xb');streams.append(log)
+ child=subprocess.Popen([sys.executable,'-u','-B',str(Path(__file__).parent/'run_unittest_shard.py'),str(manifest),str(where/f'shard-{index}-summary.json')],cwd=root,stdout=log,stderr=subprocess.STDOUT)
+ children.append(child)
+print(json.dumps(dict(frozen_files=len(before),inventory_tests=len(ids),shard_counts=[len(s) for s in shards],status='started')),flush=True)
+codes=[child.wait() for child in children]
+for stream in streams:stream.close()
+summaries=[json.loads((where/f'shard-{i}-summary.json').read_bytes()) for i in range(2)]
+summary=dict(exit_codes=codes,tests=sum(s['tests'] for s in summaries),failures=sum(s['failures'] for s in summaries),errors=sum(s['errors'] for s in summaries),skips=sum(s['skips'] for s in summaries),elapsed_seconds=round(time.perf_counter()-started,3),frozen_files=len(before),all_frozen_hashes_unchanged=before==snapshot(),complete_inventory_once=True)
+(where/'summary.json').write_text(json.dumps(summary,sort_keys=True),encoding='utf-8')
+for i in range(2):print((where/f'shard-{i}.log').read_text(encoding='utf-8',errors='replace')[-850:],flush=True)
+print(json.dumps(summary,sort_keys=True),flush=True)
+sys.exit(0 if codes==[0,0] and summary['all_frozen_hashes_unchanged'] and summary['tests']==604 else 1)

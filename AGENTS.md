@@ -117,7 +117,77 @@
 
 ## Current authorization boundary
 
-The current C38 follow-up authorizes correction of only four reproduced findings:
+Latest 2026-11-09 scope is checkpoint/handoff only: verify the completed static-loopback
+increment, preserve prior evidence/state, and create one reviewed LOCAL Git commit.
+The commit containing [the handoff](docs/CHECKPOINT_2026-11-09.md) consumes that grant;
+it does not authorize another commit, push or further implementation. Read the handoff
+and verify actual HEAD/index/status before continuation. The recorded 604-test run is
+valid while its 158 source/test/example fingerprints match; do not rerun it merely
+for handoff. Do not access Models_Apis.md, private credentials or authentication state
+for checkpointing. No RealWorld setup/access, live discovery grant, model call,
+generated execution, provisioning, deployment or publication is authorized.
+RealWorld M0 remains pending; target unprovisioned; FIT-03 and prior security/release
+gates remain open. Keep the original cart call, unknown-cost hold and both pending plans.
+
+Completed 2026-11-09 scope: implement/demonstrate scoped authenticated discovery using
+controlled local HTTP/browser fixtures, then prepare a narrow RealWorld operation
+packet. [Qualification](docs/SCOPED_DISCOVERY_VERIFICATION.md) owns the static-loopback
+profile, exact fixture review, private sessions, guarded GETs, immutable original
+claim/evidence and replay stop. No live authority, app-JS, arbitrary transports or
+OS-isolation qualification. The [RealWorld packet](docs/REALWORLD_DISCOVERY_OPERATION.md)
+is HOLD; its nine-criterion M0 stays pending and original seven/two selection survives.
+Do not provision/contact RealWorld/public demos, mint live grants, execute generated
+tests, run inference, deploy, stage, commit or push without corresponding explicit
+permission. Preserve existing native/cart holds, credentials and prior evidence.
+Existing M0-M5, graph/cursor, authority/custody and all 19 owners remain unchanged.
+
+Earlier 2026-11-09 scope: assess enterprise application fit, finalize minimal A/B/C
+onboarding/scope input, select source-backed self-hosted RealWorld article ownership,
+and implement/demonstrate the smallest safe product gap. [Current assessment](docs/ENTERPRISE_READINESS.md)
+records offline `inspect-application` and existing M0 ingestion, with proposed scope
+and pending baseline. No target setup/access, auth/session resolution, browser run,
+new model call, POM generation, generated execution, infrastructure or Git publication.
+Existing M0-M5/cursor/graph/ledger contracts and all 19 owners remain. The actual M5
+guest/full-surface subset cannot authorize this multi-user scoped execution; do not
+relax it or fabricate qualification. No cart plan decision is implied. Credentials
+and original cart proposals/evidence/consumed call/unknown hold remain untouched.
+
+Earlier 2026-11-09 scope: improve source-grounded scenario planning, explicit coverage
+checking and M1 review. A new live call is permitted only with a legitimate fresh
+allocation preserving spent authority/unknown holds. The actual singleton cannot do
+that; use the authorized operator-authored fallback, with no native ledger change.
+[Current revision/comparison](docs/SCENARIO_QUALITY_VERIFICATION.md) records the five-case
+operator-authored candidate pending human M1 review; the original real model proposal
+remains unchanged and pending. No approval or rejection on the user's behalf. Stop at
+the explicit human decision. Do not claim a new AI-quality result or begin POM/model
+calls, generated execution, infrastructure, deployment, staging, commit or push.
+Preserve original evidence, M0-M5 contracts, graph, 19 owners and secret boundaries.
+
+The latest 2026-11-08 request explicitly authorized local-only programmatic parsing
+of Models_Apis.md by a trusted helper, ephemeral ATS_GROQ_FIRST_CALL_KEY injection,
+and exactly one existing Groq openai/gpt-oss-20b synthetic-cart operation. Dedicated
+Free/no-paid account attestation, disclosure acceptance and a narrow experimental
+human-review exception were confirmed. FIT-03 remains OPEN; no human audit is claimed.
+[Actual result](docs/first-call/ACTUAL_RESULT.md): that one call is consumed, with
+one durable receipt and an M1 plan pending human review. The actual proposal covers
+2/5 authored behaviors and needs revision before plan approval or POM generation.
+No retry, additional model call, paid escalation, provider fallback or automatic
+plan approval is authorized. Next POM work is prepared only as a bounded task.
+
+Credential values must never enter model context, stdout/stderr, logs, reports,
+source, arguments, Git or persistent user/system environment/.env configuration.
+The original Models_Apis.md must remain unmodified, ignored and untracked. Only
+local programmatic access through the secret-free trusted helper is authorized;
+do not open/print its contents. Ambiguous parsing fails closed. Only the current
+approved provider's existing handle is injected into the fixed trusted child.
+
+Reuse the existing LangGraph/services, M0-M5 contracts and V1/V2 evidence. Preserve
+all 19 capability owners and the A-E working-product sequence. No generated host
+execution, unqualified worker/target operation, dependency installation, CI activation,
+infrastructure/deployment, staging, commit or push. Earlier stopped-preflight and
+C38 working-diff permissions below are historical; this latest exact scope governs.
+
+Historical C38 follow-up authorized correction of only four reproduced findings:
 nested credential containment, ambient TLS key logging, late custody after recovery
 quota exhaustion, and malformed HTTP-200 error accounting. Add permanent regressions,
 run focused checks, one frozen full regression and the existing process demonstration,
@@ -125,7 +195,7 @@ then update affected verification/status documents and stop. Preserve the existi
 V2 design, V1 records, graph and all prior contracts. This does not authorize C39,
 another architecture/review cycle, actual credentials/model calls, staging, commit or push.
 
-C38 authorizes a bounded implementation and offline-verification working diff from
+C38 authorized a bounded implementation and offline-verification working diff from
 `558ced62cb76e462cda456f6e1aadbe316ec70f9`: correct blocking deadline observation
 and pre-custody credential echo, complete the one-call native issuer/resolver/accounting
 path in the existing V2 ledger and graph, and verify with fake HTTP/keys, local fixtures,
