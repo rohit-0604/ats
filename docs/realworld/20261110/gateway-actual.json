@@ -1,0 +1,7 @@
+{
+  "attempts_retried": 0,
+  "code": "GATEWAY_REQUEST_LIMIT",
+  "connections": 6,
+  "requests": 6,
+  "response_bytes": 1940
+}

@@ -1,0 +1,12 @@
+{
+  "database_bytes_exported": false,
+  "integrity": "ok",
+  "kind": "readonly_dataset_observation",
+  "sqlite_serialized_sha256": "100f3132ccf5af2fffd09f4d9134ce1c488a8cc5bc484f2aa0b59c310b1851ac",
+  "table_counts": {
+    "Article": 1,
+    "Comment": 0,
+    "Tag": 1,
+    "User": 2
+  }
+}

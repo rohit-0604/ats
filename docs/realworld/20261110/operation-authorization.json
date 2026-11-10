@@ -1,0 +1,11 @@
+{
+  "authority": "explicit user responses to two separate exact-packet questions",
+  "automatic_retry": false,
+  "no_model_call": true,
+  "observation_reply": "Authorize bounded observation",
+  "observation_requests": 6,
+  "review_digest": "sha256:b45bc1ca0bfe2d608132bd7e047a79811770bb5d3439b78acb8759aea3d8768c",
+  "schema_version": 1,
+  "setup_reply": "Authorize this exact setup",
+  "setup_requests": 8
+}

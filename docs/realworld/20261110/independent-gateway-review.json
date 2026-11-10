@@ -1,0 +1,41 @@
+{
+  "fit03": "OPEN",
+  "independent_human_audit": false,
+  "independent_probes": {
+    "body_bytes": 65536,
+    "close_after_parsed_headers_forward_calls": 0,
+    "envelope_accepted": true,
+    "escaped_header_envelope_bytes": 103817,
+    "kind": "pure mocked socket/process probes, no Docker/target/credentials",
+    "seconds": 1.028
+  },
+  "limitations": [
+    "Docker transport unqualified",
+    "loopback is not per-user or OS isolation; local interference possible",
+    "already-dispatched read cannot be rolled back"
+  ],
+  "operational_authority_issued": false,
+  "resolved_findings": [
+    "M0 scalar cap was unsuitable for base64 IPC; strict bounded duplicate-key IPC decoder added",
+    "keep helper deadline active through stdout flush callback",
+    "relay bounded actual denial status/headers instead of opaque status stripping",
+    "stop latch/active-client shutdown/serialized dispatch prevent late sends after close"
+  ],
+  "reviewer": "Separate read-only Codex agent /root/first_call_security_review",
+  "schema_version": 1,
+  "scope": "Fixed loopback read gateway and private-pipe correction only",
+  "source_hashes": {
+    "app/core/loopback_read_gateway.py": "38bddb297b14666f992434ff445670821db5ca21b1b16cc3885c151d0a3d4be4",
+    "examples/realworld/article-ownership/local-setup/read-pipe.mjs": "63b49e599f73a893d789e8dc78b0c2ed7c48e28266d1060575ca7bb33bd3d590",
+    "tests/test_loopback_read_gateway.py": "5da613be154db58282dbf8e904cfc327bdf9bc39a2e5daa3e7953106ebc11eef"
+  },
+  "verdict": "Scoped GO; no remaining blocker found",
+  "verified": [
+    "exact GET/path policy",
+    "private stdin and response pipe",
+    "current M0/review and original claim/launch/deadline at actual upstream send",
+    "resolved-session audience/expiry and terminal outcome guard",
+    "finite budgets/status-header preservation",
+    "closed latch/active-client cleanup/no later dispatch"
+  ]
+}

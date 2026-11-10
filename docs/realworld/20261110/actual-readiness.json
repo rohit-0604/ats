@@ -1,0 +1,69 @@
+{
+  "application_http_requests": 0,
+  "before_dataset": {
+    "database_bytes_exported": false,
+    "integrity": "ok",
+    "kind": "readonly_dataset_observation",
+    "sqlite_serialized_sha256": "12b05ef9adbf72ed056614da8d81080e9d9f36fca8c0db7c78e708936e8f4b1d",
+    "table_counts": {
+      "Article": 0,
+      "Comment": 0,
+      "Tag": 0,
+      "User": 0
+    }
+  },
+  "container": {
+    "id": "e7a2f14e21b7090aa3cdef4abb79352ab248df1fd51deafc6089ddc48dcf0887",
+    "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+    "ports": {},
+    "status": "created"
+  },
+  "controls": [
+    {
+      "cap_eff": "0000000000000000",
+      "database_mode": 384,
+      "database_read": true,
+      "database_uid": 1000,
+      "default_route": false,
+      "no_new_privs": "1",
+      "private_mode": 448,
+      "private_read": false,
+      "private_uid": 2000,
+      "root_readonly": true,
+      "uid": 1000
+    },
+    {
+      "cap_eff": "0000000000000000",
+      "database_mode": null,
+      "database_read": false,
+      "database_uid": null,
+      "default_route": false,
+      "no_new_privs": "1",
+      "private_mode": 448,
+      "private_read": false,
+      "private_uid": 2000,
+      "root_readonly": true,
+      "uid": 3000
+    }
+  ],
+  "environment_names": [
+    "PATH",
+    "NODE_VERSION",
+    "YARN_VERSION",
+    "DATABASE_URL",
+    "HOST",
+    "PORT"
+  ],
+  "network": {
+    "changes": false,
+    "id": "3e46c851693e750433d5f39b1fbcf3e17fe2dd0bd1840706ff654c464906cbb4",
+    "internal": true,
+    "ipv6": false,
+    "name": "ats-rw20261109a-net"
+  },
+  "seed_before": {
+    "claim": false,
+    "sessions": false
+  },
+  "uid3000_tcp_listener_verified": true
+}

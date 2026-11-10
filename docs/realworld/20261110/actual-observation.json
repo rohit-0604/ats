@@ -1,0 +1,163 @@
+{
+  "elapsed_seconds": 3.207,
+  "gateway": {
+    "attempts_retried": 0,
+    "code": "GATEWAY_REQUEST_LIMIT",
+    "connections": 6,
+    "requests": 6,
+    "response_bytes": 1940
+  },
+  "private_resolver_file_reads": 1,
+  "raw_session_values_exported": false,
+  "result": {
+    "browser_contexts": 0,
+    "code": "APPLICATION_API_OBSERVED",
+    "containment": "pinned_loopback_http_api_only_no_browser_or_os_isolation",
+    "criterion_pass_claimed": false,
+    "events": [
+      {
+        "actor_ref": "member_a",
+        "code": "READ_OBSERVED",
+        "kind": "http",
+        "projection": {},
+        "rule_id": "member-a-identity",
+        "selectors": [],
+        "status": 200
+      },
+      {
+        "actor_ref": "member_a",
+        "code": "IDENTITY_VERIFIED",
+        "kind": "identity",
+        "projection": {
+          "username": "ats_author_rw20261109a"
+        },
+        "rule_id": "member-a-identity",
+        "selectors": [],
+        "status": null
+      },
+      {
+        "actor_ref": "member_b",
+        "code": "READ_OBSERVED",
+        "kind": "http",
+        "projection": {},
+        "rule_id": "member-b-identity",
+        "selectors": [],
+        "status": 200
+      },
+      {
+        "actor_ref": "member_b",
+        "code": "IDENTITY_VERIFIED",
+        "kind": "identity",
+        "projection": {
+          "username": "ats_other_rw20261109a"
+        },
+        "rule_id": "member-b-identity",
+        "selectors": [],
+        "status": null
+      },
+      {
+        "actor_ref": "member_a",
+        "code": "READ_OBSERVED",
+        "kind": "http",
+        "projection": {},
+        "rule_id": "member-a-identity",
+        "selectors": [],
+        "status": 200
+      },
+      {
+        "actor_ref": "member_a",
+        "code": "IDENTITY_VERIFIED",
+        "kind": "identity",
+        "projection": {
+          "username": "ats_author_rw20261109a"
+        },
+        "rule_id": "member-a-identity",
+        "selectors": [],
+        "status": null
+      },
+      {
+        "actor_ref": "member_a",
+        "code": "READ_OBSERVED",
+        "kind": "http",
+        "projection": {},
+        "rule_id": "member-a-article",
+        "selectors": [],
+        "status": 200
+      },
+      {
+        "actor_ref": "member_a",
+        "code": "API_PROJECTION_OBSERVED",
+        "kind": "http",
+        "projection": {
+          "author_username": "ats_author_rw20261109a",
+          "body": "Synthetic article body",
+          "criterion_pass_claimed": false,
+          "description": "Synthetic ownership evaluation",
+          "matches_expected_content": true,
+          "mismatched_fields": "",
+          "slug": "ATS-article-rw20261109a-0a68c595",
+          "title": "ATS article rw20261109a"
+        },
+        "rule_id": "member-a-article",
+        "selectors": [],
+        "status": null
+      },
+      {
+        "actor_ref": "member_b",
+        "code": "READ_OBSERVED",
+        "kind": "http",
+        "projection": {},
+        "rule_id": "member-b-identity",
+        "selectors": [],
+        "status": 200
+      },
+      {
+        "actor_ref": "member_b",
+        "code": "IDENTITY_VERIFIED",
+        "kind": "identity",
+        "projection": {
+          "username": "ats_other_rw20261109a"
+        },
+        "rule_id": "member-b-identity",
+        "selectors": [],
+        "status": null
+      },
+      {
+        "actor_ref": "member_b",
+        "code": "READ_OBSERVED",
+        "kind": "http",
+        "projection": {},
+        "rule_id": "member-b-article",
+        "selectors": [],
+        "status": 200
+      },
+      {
+        "actor_ref": "member_b",
+        "code": "API_PROJECTION_OBSERVED",
+        "kind": "http",
+        "projection": {
+          "author_username": "ats_author_rw20261109a",
+          "body": "Synthetic article body",
+          "criterion_pass_claimed": false,
+          "description": "Synthetic ownership evaluation",
+          "matches_expected_content": true,
+          "mismatched_fields": "",
+          "slug": "ATS-article-rw20261109a-0a68c595",
+          "title": "ATS article rw20261109a"
+        },
+        "rule_id": "member-b-article",
+        "selectors": [],
+        "status": null
+      }
+    ],
+    "live_authority": true,
+    "packet_digest": "sha256:c64882b56097f29512cd219644e4047509d71915bbaa167fc2d873e038869f98",
+    "requests_sent": 6,
+    "response_bytes": 1940,
+    "review_id": "b6a1ed72-3a11-484d-8e79-ad61e6b71675",
+    "schema_version": 1,
+    "setup_receipt_ref": "sha256:d110fc80463cb1cad9e19576f99ab99be1c0918f14a106e3a4b055b732f284ca",
+    "source_onboarding_ref": "sha256:094db4a4bef824d93953f92980b3872f06008615018a5e60808cae59fbb108df",
+    "status": "completed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "code": "REALWORLD_SETUP_STOPPED",
+  "container_id": "e7a2f14e21b7090aa3cdef4abb79352ab248df1fd51deafc6089ddc48dcf0887",
+  "phase": "resources",
+  "seed_attempted": false,
+  "unknown_mutation_possible": false
+}

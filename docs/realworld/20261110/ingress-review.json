@@ -1,0 +1,32 @@
+{
+  "operator_approval": "PENDING",
+  "payload": {
+    "authority_issued": false,
+    "files": {
+      "app/core/loopback_read_gateway.py": "38bddb297b14666f992434ff445670821db5ca21b1b16cc3885c151d0a3d4be4",
+      "docs/REALWORLD_INGRESS_OPERATION.md": "bfcdcfa4b1a6e784389c4a1b72490d276e5ae2ac11157e7c54ee4a054e08bba0",
+      "docs/REALWORLD_LOCAL_SETUP.md": "749d6aa415e8983de71b1adb4061d8479ac810b885663c3626b1052361ebb8bf",
+      "docs/realworld/20261109/api-source-tree.json": "da8fd9604ca34eef3d7d06d9ff64eb8f8951281b24c0a6ea57bf06510db8d950",
+      "docs/realworld/20261109/baseline-source-check.json": "fe0914307d8834edaa65d58d8c3200fba9fe3fac68a50e1c69aac06897999cb4",
+      "docs/realworld/20261109/m0-approval.json": "129fd7bef06801227847ace38edd4c6fb6a9a87deb0c841c62bce1d294b912d5",
+      "docs/realworld/20261109/source-readiness.json": "cc8fdf024e1341b65adc33cbdbb6da408c7c4c1a81dba6c1c2df7b8be964be77",
+      "docs/realworld/20261110/gateway-verification.json": "32218605ca770842e9695f4dfd781c46248561fbabc84ccbb01093a7f352e7fc",
+      "docs/realworld/20261110/independent-gateway-review.json": "6361c8cd70fbd34486334674f09b7ca6da5724844163300a11657fab3ada29de",
+      "docs/realworld/20261110/starting-state.json": "d9ea441be4513745b2c57d8be2cbffee5f6efe5a5ad2d1d6d79d0b34431db9a2",
+      "examples/realworld/article-ownership/local-setup/.dockerignore": "af23bf309a379407d1b68ca3611e6ff85478852351951f80d1c67973299944cd",
+      "examples/realworld/article-ownership/local-setup/Containerfile.api": "de302f8de5dfc5eef1098951c91451d9b9221f32a3d13981a57dad40ae4050a5",
+      "examples/realworld/article-ownership/local-setup/entry.mjs": "bb4dde0a0e7e8ad5d077b1f39a709ed8a0273a5f924be8a7458f160fad1959fb",
+      "examples/realworld/article-ownership/local-setup/ingress.proposed.json": "6fd169b1772de683865ff6dde3474054207ad91a73a1fcf5ecd1e4ebe346f398",
+      "examples/realworld/article-ownership/local-setup/read-pipe.mjs": "63b49e599f73a893d789e8dc78b0c2ed7c48e28266d1060575ca7bb33bd3d590",
+      "examples/realworld/article-ownership/local-setup/seed.mjs": "fa3a732094bc45f22ef099493c082792ccf8343414c6f08675db8b43ea56f518",
+      "examples/realworld/article-ownership/local-setup/setup.proposed.json": "023881420fd3a9f9a7dd2f4c9a0aa1d14823baf3ccfb4b04b295a5781b21fe48",
+      "examples/realworld/article-ownership/local-setup/state.mjs": "1915beca0f00713b84c13cc892e029eeebc4e9a01c20b297f8c2c6fdf5cce2ed",
+      "tests/test_loopback_read_gateway.py": "5da613be154db58282dbf8e904cfc327bdf9bc39a2e5daa3e7953106ebc11eef"
+    },
+    "operation_id": "rw20261110-read-gateway",
+    "original_setup_digest": "sha256:5994356522f14f3df1e667292bdd78dcb2327cabd981c4aa4c570fa9e6c6bfe3"
+  },
+  "review_digest": "sha256:b45bc1ca0bfe2d608132bd7e047a79811770bb5d3439b78acb8759aea3d8768c",
+  "schema_version": 1,
+  "separate_human_security_audit": false
+}

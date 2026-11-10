@@ -1,0 +1,15 @@
+{
+  "container_id": "e7a2f14e21b7090aa3cdef4abb79352ab248df1fd51deafc6089ddc48dcf0887",
+  "correction": "Ignore empty formatting line in environment-name output; expected six nonempty names unchanged",
+  "environment_names": [
+    "PATH",
+    "NODE_VERSION",
+    "YARN_VERSION",
+    "DATABASE_URL",
+    "HOST",
+    "PORT"
+  ],
+  "no_resources_recreated": true,
+  "seed_attempted": false,
+  "state": "created"
+}

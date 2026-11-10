@@ -1,0 +1,17 @@
+{
+  "all_19_file_hashes_and_digest_verified": true,
+  "conditions": [
+    "explicit setup authorization",
+    "actual configuration/private-volume checks before seed",
+    "one bounded seed attempt",
+    "independent receipt and separate exact API admission"
+  ],
+  "docker_effects_by_reviewer": 0,
+  "fit03": "OPEN",
+  "human_audit": false,
+  "native_docker_pipe_qualified": false,
+  "review_digest": "sha256:b45bc1ca0bfe2d608132bd7e047a79811770bb5d3439b78acb8759aea3d8768c",
+  "reviewer": "Separate read-only Codex agent /root/first_call_security_review",
+  "schema_version": 1,
+  "verdict": "Exact topology packet scoped GO; no blocker found"
+}

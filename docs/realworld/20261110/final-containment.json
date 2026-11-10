@@ -1,0 +1,35 @@
+{
+  "caps": [
+    "ALL"
+  ],
+  "cpus": 2000000000,
+  "gateway_port_closed": true,
+  "id": "e7a2f14e21b7090aa3cdef4abb79352ab248df1fd51deafc6089ddc48dcf0887",
+  "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+  "memory": 1073741824,
+  "mounts": [
+    {
+      "Destination": "/ats-private",
+      "Name": "ats-rw20261110-gw-private",
+      "RW": true,
+      "Type": "volume"
+    },
+    {
+      "Destination": "/data",
+      "Name": "ats-rw20261110-gw-data",
+      "RW": true,
+      "Type": "volume"
+    }
+  ],
+  "networks": [
+    "ats-rw20261109a-net"
+  ],
+  "old_container_still_stopped": true,
+  "pids": 128,
+  "ports": {},
+  "read_only": true,
+  "security": [
+    "no-new-privileges:true"
+  ],
+  "state": "exited"
+}

@@ -117,6 +117,23 @@
 
 ## Current authorization boundary
 
+Latest 2026-11-10 product slice is complete: first authentic scoped RealWorld API
+observation, [actual evidence](docs/REALWORLD_API_ACTUAL_RESULT.md). The user separately
+authorized exact revised setup and six-GET observation under digest
+`b45bc1ca0bfe2d608132bd7e047a79811770bb5d3439b78acb8759aea3d8768c`.
+Eight setup plus six observation requests succeeded; A/B/content verified, dataset
+unchanged, durable no-send replay. No retry/reset/cleanup/model/UI/POM/generated run.
+Gateway/new target stopped; all old/new volumes/network/image and prior cart hold/
+pending plans preserved. M0 approved sequence 1, execution disabled, all 19 owners and
+M0-M5/graph unchanged. Codex review is not human audit; FIT-03 stays OPEN. Historical
+640/two failures and separate 24-pass retained; new focused gateway tests nine passed.
+The user authorized a LOCAL checkpoint; no push. Completed setup/observation authority
+is consumed and permits no repeat. Stop after concrete evidence/handoff/checkpoint.
+Next bounded slice is grounded RealWorld scenario evaluation/M1 under legitimate new
+model allocation/disclosure/permission; unavailable UI details remain unresolved.
+Complete accepted scope remains in CAP register/roadmap/domain reviews. Do not use
+this increment to narrow it or begin other work. Earlier stops below are historical.
+
 Latest scope is checkpoint-only: no development, Docker debugging, test reruns,
 model calls or resource changes. One LOCAL reviewed source/test/docs/evidence commit
 is authorized; the commit containing [this handoff](docs/CHECKPOINT_2026-11-10_REALWORLD.md)

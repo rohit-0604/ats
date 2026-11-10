@@ -1,0 +1,9 @@
+{
+  "all_volumes_preserved": true,
+  "container_id": "e7a2f14e21b7090aa3cdef4abb79352ab248df1fd51deafc6089ddc48dcf0887",
+  "exit_code": 2,
+  "gateway_closed": true,
+  "no_cleanup_delete_or_reset": true,
+  "old_resources_unchanged": true,
+  "state": "exited"
+}

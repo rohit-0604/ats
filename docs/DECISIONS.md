@@ -7,6 +7,25 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-10 exact operation was explicitly authorized and completed: fixed loopback/
+private-pipe ingress on unchanged internal network/image, fresh exact resources with
+old resources preserved, eight seed requests and six separately admitted API reads.
+[Actual evidence and restrictions](REALWORLD_API_ACTUAL_RESULT.md). Both targets now
+stopped; volumes/data retained. No cleanup/reset, model call, M1 decision, generated
+execution or normal/host-network switch. These consumed approvals are not reusable.
+The user permits one local checkpoint, not push. Next scenario work requires its own
+model authority/human M1 decision. Standing complete scope/19 owners remain unchanged.
+
+Current 2026-11-10 user scope supersedes earlier checkpoint stop: first authentic
+scoped RealWorld API observation, preserving the complete accepted product scope.
+A changed network boundary requires exact operator authorization. Chosen proposed
+correction is [fixed read-only loopback/private-pipe ingress](REALWORLD_INGRESS_OPERATION.md),
+not an ordinary/host network. Actual Docker application remains unapproved/unqualified;
+local-fixture proof and independent Codex review confer no operational authority or
+human audit. M0 sequence 1, prior native hold and pending reviews remain unchanged.
+No SPA/POM/generated execution/extra inference/new agent framework/push in this slice.
+The older constraints below retain historical provenance, not current status.
+
 Latest scope, 2026-11-09: user authorizes scoped authenticated discovery implementation
 and actual local-fixture/browser qualification, then a narrow RealWorld packet.
 [Evidence](SCOPED_DISCOVERY_VERIFICATION.md): exact fixture review, private sessions,

@@ -1,5 +1,36 @@
 # Enterprise operating model and RealWorld readiness
 
+2026-11-10 refresh at HEAD `90980cf4bb323bfe8645acba093001e90d785812`.
+The table below describes actual product delivery; older assessment remains dated
+evidence. [First authentic API result](REALWORLD_API_ACTUAL_RESULT.md): 14 authorized
+setup/observation requests, A/B and article verified, immutable evidence/no-send replay.
+
+| Product capability | Current status | Code/evidence and exact gap |
+| --- | --- | --- |
+| Enterprise onboarding and requirements | WORKING for structured JSON; PARTIAL for enterprise intake | M0/product CLI and `application_scope.py` preserve approved IDs, inferred expectations and selection. RealWorld M0 approved sequence 1; general ambiguity/document extraction quality NOT DEMONSTRATED |
+| Scoped discovery and authentication | WORKING for exact read-only API subset; PARTIAL enterprise | Real pinned RealWorld A/B identities and article reads verified through scoped native-pipe gateway, with durable no-send replay. General auth/SPA/session profiles remain unqualified |
+| AI scenario design and coverage | PARTIAL | One real Groq cart call covered 2/5 obligations. Operator-authored 5/5 revision is distinct and pending M1. New model allocations unavailable without a legitimate extension preserving consumed authority/hold |
+| M1 and M2/M2-R review | WORKING within implemented contracts | Durable explicit exact-revision review, mapping/package inspection and restart. Both cart plans pending; no RealWorld M1 or automatic approval |
+| Actual multi-file AI/POM generation | NOT DEMONSTRATED in supported product | Fake-provider/inert package path exists; no real reviewed runnable POM result. Needs grounded application contract, M1 review and legitimate inference authority |
+| M5 isolated execution | BLOCKED operationally | P1 contracts/fake supervisor qualified offline. Real worker and authenticated/scoped execution unqualified; this gateway is not M5 |
+| Evidence capture | WORKING for implemented local paths; PARTIAL enterprise | Immutable M0-M3/native/fixture evidence and no-send replay. Authentic RealWorld API evidence demonstrated; generated-worker-origin results NOT DEMONSTRATED |
+| Defect classification | PARTIAL; causal quality NOT DEMONSTRATED | M3 reconciles supplied results/infrastructure/unknown. No controlled proof separating application, automation, outdated expectation, environment and flakiness causes |
+| Assertion-preserving repair | NOT IMPLEMENTED in trusted product flow | Unsafe legacy repair/F01 remains; no evidence-qualified reviewed repair preserving business oracles |
+| Assertion and requirement change management | PARTIAL | Versioned baselines/criterion IDs/reviews exist. End-to-end change impact, selective execution and reviewed oracle evolution NOT IMPLEMENTED |
+| Operator UI | NOT IMPLEMENTED as professional product | Persistent CLI works; legacy dashboard does not demonstrate professional onboarding/review/evidence/repair UX |
+| Multi-framework/testing-type support | PARTIAL contracts; portability NOT DEMONSTRATED | TS/Playwright profile and API observation exist in bounded subsets; required additional runners/languages/testing categories remain registered, not qualified |
+
+This slice changes no product intent or acceptance denominator. The existing
+[19-owner register](CAPABILITY_REQUIREMENTS.md), [delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker),
+[domain workflows](DOMAIN_WORKFLOWS_REVIEW.md), M0-M5 specs, ADRs and
+[F01-F17](AUDIT_FINDINGS.md) remain authoritative. Each existing owner retains its
+intent, acceptance, minimum/mature behavior, dependencies, evidence and reconsideration
+trigger there. Manual/partial/full automation, source/context retrieval and possible
+knowledge graphs, model routing/evaluation/budgets, CI/portability, Test Lab and showcase
+are preserved. Optional AI techniques require a demonstrated gap/value; none is added.
+A second unrelated application remains required to demonstrate generalization.
+
+
 2026-11-09. Current source assessment plus one bounded offline product increment.
 HEAD `6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`; starting working edits/data retained.
 No real model call, target access, install, deployment, generated execution or Git

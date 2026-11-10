@@ -1,0 +1,175 @@
+{
+  "approval_granted": false,
+  "baseline_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+  "build": false,
+  "container_policy": {
+    "cpus": 2,
+    "drop_capabilities": [
+      "ALL"
+    ],
+    "host_environment_forwarding": false,
+    "max_server_lifetime_seconds": 1800,
+    "memory_mib": 1024,
+    "no_new_privileges": true,
+    "pids_limit": 128,
+    "read_only_root": true,
+    "restart": "no",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m",
+    "user": "1000:1000",
+    "workspace_or_docker_socket_mount": false
+  },
+  "container_published_ports": [],
+  "data_mount": "/data",
+  "data_owner": "1000:1000 mode 0700",
+  "existing_network": {
+    "changes": false,
+    "id": "3e46c851693e750433d5f39b1fbcf3e17fe2dd0bd1840706ff654c464906cbb4",
+    "internal": true,
+    "ipv6": false,
+    "name": "ats-rw20261109a-net"
+  },
+  "gateway": {
+    "bind": "127.0.0.1:43000",
+    "container_env_names_required": [
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION",
+      "DATABASE_URL",
+      "HOST",
+      "PORT"
+    ],
+    "exec_command_shape": [
+      "docker.exe",
+      "--config",
+      "TASK_EMPTY_DOCKER_CONFIG",
+      "--host",
+      "npipe:////./pipe/dockerDesktopLinuxEngine",
+      "exec",
+      "--interactive",
+      "--user",
+      "3000:3000",
+      "EXACT_NEW_CONTAINER_ID",
+      "node",
+      "--input-type=module",
+      "-e",
+      "EXACT_READ_PIPE_SOURCE",
+      "/api/articles/EXACT_RETURNED_SLUG"
+    ],
+    "exec_uid": "3000:3000",
+    "guard": "ReviewedPrivatePipeRead revalidates current review/M0, original claim+launch, original deadline, terminal state, resolved session/expiry and holds authority_guards through actual send",
+    "header_secrets_channel": "private process stdin only; no args/files/logs",
+    "helper_seconds": 4,
+    "host_pipe_seconds": 5,
+    "max_connections": 12,
+    "max_ipc_bytes": 110000,
+    "max_request_header_bytes": 8192,
+    "max_requests": 6,
+    "max_response_body_bytes": 65536,
+    "max_total_response_body_bytes": 262144,
+    "methods": [
+      "GET"
+    ],
+    "paths": [
+      "/api/user",
+      "/api/articles/{exact_setup_returned_slug}"
+    ],
+    "private_response_channel": "captured private pipe and loopback HTTP only; no raw custody",
+    "response_header_bytes": 8192,
+    "seconds": 30,
+    "shell": false,
+    "stop": "listener/accepted-client shutdown, stopped latch, serialized bounded dispatch; no automatic restart or retry",
+    "transport": "one fixed docker exec private stdin/stdout helper per GET",
+    "tty": false,
+    "upstream": "container 127.0.0.1:3000"
+  },
+  "m0_sequence": 1,
+  "new_resources": {
+    "container": "ats-rw20261110-gw-api",
+    "data_volume": "ats-rw20261110-gw-data",
+    "private_volume": "ats-rw20261110-gw-private"
+  },
+  "no_existing_dataset_restart_reset_or_removal": true,
+  "operation_id": "rw20261110-read-gateway",
+  "preserve_original_container_and_volumes": true,
+  "private_mount": "/ats-private",
+  "private_owner": "2000:2000 mode 0700",
+  "prohibited": [
+    "normal bridge",
+    "host networking",
+    "additional network attachment",
+    "Docker socket/workspace mounts",
+    "provider key access",
+    "model calls",
+    "Angular or generated execution",
+    "B mutation tests",
+    "owner cleanup without separate authority",
+    "automatic plan approval",
+    "resource deletion/reset",
+    "push/external deployment"
+  ],
+  "pull": "never",
+  "qualification": "controlled real local HTTP/Node/product workflow only; Docker-exec/native target behavior still unverified",
+  "required_postapproval_qualification": [
+    "exact resource/image/network/environment and UID checks",
+    "no published target ports, no default route",
+    "private volume inaccessible to uid 1000/3000",
+    "empty SQLite integrity/count/digest receipt before seed",
+    "bound Docker-exec helper TCP reachability through actual subsequent GETs",
+    "seed receipts/counts; no ambiguous write retries",
+    "independent setup receipt before exact API review",
+    "result custody and no-send replay; dataset before/after comparison",
+    "stop exact new container/gateway and preserve all volumes"
+  ],
+  "schema_version": 1,
+  "separate_observation_scope": {
+    "baseline_selection_unchanged": true,
+    "browser_contexts": 0,
+    "criterion_pass_claimed": false,
+    "max_requests": 6,
+    "purposes": [
+      "A/B /api/user identity verification",
+      "same receipted article read by A and B",
+      "repeat identity immediately before each article read"
+    ],
+    "replay_extra_requests": 0,
+    "requires_exact_existing_review_command": true,
+    "requires_separate_operator_authorization": true
+  },
+  "setup_scope": {
+    "after_counts": {
+      "Article": 1,
+      "Comment": 0,
+      "Tag": 1,
+      "User": 2
+    },
+    "article": {
+      "body": "Synthetic article body",
+      "description": "Synthetic ownership evaluation",
+      "tagList": [
+        "ats-synthetic"
+      ],
+      "title": "ATS article rw20261109a"
+    },
+    "automatic_retry": false,
+    "helper": "existing seed.mjs seed as uid 2000:2000",
+    "identity_names": [
+      "ats_author_rw20261109a",
+      "ats_other_rw20261109a"
+    ],
+    "initial_counts": {
+      "Article": 0,
+      "Comment": 0,
+      "Tag": 0,
+      "User": 0
+    },
+    "private_sessions": "only new private volume, uid 2000 mode 0600; resolve lazily after original ATS claim",
+    "request_limit": 8,
+    "seconds": 30,
+    "seed_run_id": "rw20261109a (original helper constants unchanged; no original seed attempt occurred)",
+    "slug": "capture returned POST slug only; never guess"
+  },
+  "starting_head": "90980cf4bb323bfe8645acba093001e90d785812",
+  "status": "PROPOSED_AWAITING_EXPLICIT_OPERATOR_AUTHORIZATION",
+  "target_image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+  "volume_initialization": "Docker copies original image mount-directory ownership; verify before any seed request; no root initializer or replacement data"
+}

@@ -538,6 +538,30 @@ PORT/SHOWCASE retain deployment/release/publication triggers. All 19 owners rema
 
 ### First controlled working-product gate
 
+2026-11-10 authentic API slice **completed**: explicitly authorized revised setup,
+eight setup requests, six scoped real-target reads, A/B identity/content verification,
+immutable evidence, unchanged dataset and no-send restart/replay. Native loopback/
+Docker-private-pipe path demonstrated; targets stopped/all volumes kept. AUTHENV/EXT/
+WORKFLOW/DATA/OBS/RECOVERY gain this bounded proof, not general worker/UI/defect proof.
+[Actual result](REALWORLD_API_ACTUAL_RESULT.md). **Due next:** grounded RealWorld AI
+scenario/independent coverage/M1 slice with legitimate new model authority. **Blocked:**
+POM until plan/grounding/generation authority; execution until M2-R/M5 qualification.
+Full 640/two failures and FIT-03 remain open; no E2E/release claim. All 19 owner rows,
+accepted mature requirements, testing types and reconsideration triggers stay intact.
+The preceding ingress/pre-target descriptions below retain dated provenance.
+
+2026-11-10 ingress correction: exact read-only loopback/private-pipe adapter reuses
+existing API review/claim/M0/session/deadline/evidence controls. Nine focused tests
+with actual local HTTP/Node/ATS child demonstrate immutable results and no-send replay;
+independent Codex findings corrected/rechecked. **Due:** exact revised setup and
+separate observation authorization, then actual Docker/native-target proof. **Blocked:**
+authentic API evidence until those approvals and runtime checks pass. Existing internal
+network/old stopped resources untouched. Full 640/two failures remains unresolved;
+no release/M5/human-audit claim. Current product capability status is in
+[enterprise readiness](ENTERPRISE_READINESS.md); all 19 owner rows/acceptance/trigger
+obligations remain unchanged. Next source-grounded scenario evaluation follows genuine
+API evidence and legitimate allocation/M1; no SPA/POM/execution in this slice.
+
 2026-11-10 RealWorld continuation: **completed** exact human M0 approval (sequence 1,
 nine criteria, seven selected/two unselected), pinned API build, additive exact-review
 Token/username API observation profile and controlled real HTTP/child/replay tests.

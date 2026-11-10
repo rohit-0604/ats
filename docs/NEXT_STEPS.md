@@ -1,5 +1,34 @@
 # Next steps and session handoff
 
+Current 2026-11-10 slice is complete: [authentic RealWorld API result](REALWORLD_API_ACTUAL_RESULT.md).
+Starting HEAD `90980cf4bb323bfe8645acba093001e90d785812`; resolve the resulting local
+checkpoint using `git log -1 --format=%H -- docs/REALWORLD_API_ACTUAL_RESULT.md`.
+Fourteen authentic requests: eight setup plus six separately admitted read-only GETs.
+A/B verified, article projections match, dataset unchanged, durable result replay sends
+none. Gateway/new container stopped; old/new volumes, image and internal network kept.
+Do not restart exclusive-create targets, reset/delete resources, re-seed, reuse consumed
+operation authority, or perform owner cleanup without separate scope/authorization.
+
+### Single next implementation slice
+
+Prepare grounded RealWorld scenarios and independently evaluate criterion/behavior/
+boundary/oracle coverage through existing M1. Use approved M0 sequence 1, all selected
+and visibly unselected criteria, and genuine API evidence. Unavailable UI details remain
+unresolved. Real inference needs a legitimate new task allocation/disclosure/approval
+in the existing V2 authority while preserving consumed cart call and unknown hold;
+no reset, fallback, fabricated grant or automatic model call. Stop at explicit M1 review.
+Do not begin POM, SPA, generated execution, UI redesign or new agent infrastructure.
+
+Full E2E still requires reviewed real scenarios, real multi-file POM/M2/M2-R, qualified
+authenticated scoped execution/M5, real results/diagnosis and preserving repair/change
+review. Operator UI and a second unrelated application remain accepted commitments.
+Original full regression has two unresolved browser/slow-header status failures;
+unchanged scoped module passed 24, new gateway focused tests nine. No new full/clean
+qualification claim. FIT-03 human audit and existing FIT/M5/release gates stay open;
+no publication or further target/model permission follows from completed approvals.
+
+The checkpoint-only instructions below apply to the completed prior task.
+
 Checkpoint-only stop: the user authorized one LOCAL commit containing the reviewed
 implementation and nonsecret evidence. [Fresh-session handoff](CHECKPOINT_2026-11-10_REALWORLD.md)
 records exact resources, failures and gates. No further development, Docker debugging,

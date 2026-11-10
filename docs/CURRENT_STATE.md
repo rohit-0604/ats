@@ -1,5 +1,31 @@
 # Current state
 
+2026-11-10: **first authentic scoped RealWorld API observation completed**.
+Starting HEAD `90980cf4bb323bfe8645acba093001e90d785812`, clean tree/index; the local
+checkpoint containing [actual results](REALWORLD_API_ACTUAL_RESULT.md) owns this slice.
+The user authorized exact revised setup plus separate six-GET observation. Eight setup
+requests created/verified two members and returned article slug
+`ATS-article-rw20261109a-0a68c595`; six ATS reads verified identities/content in 3.207 s.
+Actual projections durably registered; dataset unchanged; fresh-workflow replay used
+no process/resolver/network. No criterion, UI, ownership-denial or E2E claim.
+
+The new target kept the existing pinned image/internal network and published no ports.
+A fixed loopback/private-pipe gateway enforced exact read paths, bound sessions and
+existing M0/review/claim/deadline guards at actual sends. UID/network/resource checks
+and native-pipe behavior were demonstrated. Gateway/new container now stopped; all
+new and original volumes/resources preserved. No reset, uncertain-write retry or delete.
+M0 remains approved sequence 1, seven selected/two unselected; execution disabled,
+RealWorld stage `scenarios_required`. Original cart call/hold/pending plans intact.
+
+Nine focused tests passed; separate Codex source/topology review completed, not a human
+audit (FIT-03 OPEN). No full rerun: historical 640/two failures and isolated 24-pass
+remain. Existing 172 source hashes unchanged; complete product status is in
+[enterprise readiness](ENTERPRISE_READINESS.md). No new inference, SPA/POM/generated
+execution or UI/agent work. Next is grounded RealWorld scenario evaluation under
+legitimate new model authority and explicit M1 review, not further network work.
+
+The older checkpoint-only and pre-observation text below is historical.
+
 Checkpoint-only stop: the user authorized one LOCAL commit containing the reviewed
 implementation and nonsecret evidence. [Fresh-session handoff](CHECKPOINT_2026-11-10_REALWORLD.md)
 records exact resources, failures and gates. No further development, Docker debugging,

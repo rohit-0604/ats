@@ -1,0 +1,38 @@
+{
+  "container_id": "0cd51adc9427bd84852df561aa8636cbbf9d85e498bee5953b7268064223d40e",
+  "container_state_read_only_inspected": "exited",
+  "docker_resource_mutations_this_session": 0,
+  "execution": "disabled",
+  "existing_internal_network_id": "3e46c851693e750433d5f39b1fbcf3e17fe2dd0bd1840706ff654c464906cbb4",
+  "existing_network": "ats-rw20261109a-net",
+  "head": "90980cf4bb323bfe8645acba093001e90d785812",
+  "historical_live_model_calls": 1,
+  "image_id": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+  "image_source_commit": "428056b3bed0655c0c8bcd0d85739fe33a0748dd",
+  "internal": true,
+  "ipv6": false,
+  "m0_baseline": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+  "m0_sequence": 1,
+  "m0_status": "approved",
+  "native_call_consumed": true,
+  "native_unknown_cost_hold_microusd": 10000,
+  "original_172_source_fingerprints_unchanged": true,
+  "original_regression": {
+    "errors": 0,
+    "failures": 2,
+    "skips": 0,
+    "tests": 640
+  },
+  "original_setup_11_hashes_unchanged": true,
+  "preserved_volumes": [
+    "ats-rw20261109a-data",
+    "ats-rw20261109a-private"
+  ],
+  "provider_credentials_accessed": false,
+  "realworld_application_requests": 0,
+  "schema_version": 1,
+  "separate_scoped_module_passes": 24,
+  "stage": "scenarios_required",
+  "starting_index": "empty",
+  "starting_worktree": "clean"
+}
