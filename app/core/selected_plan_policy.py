@@ -14,15 +14,16 @@ from app.core.generation_proposal import proposal_bytes, proposal_digest
 def validate_plan_references(plan, snapshot):
     if not isinstance(plan,SelectedPlanDraftV1):return legacy.validate_plan_references(plan,snapshot)
     plan=type(plan).model_validate(plan)
-    from app.core.scenario_design import StructuredDesignEvidenceV1, validate_grounding, render_scenarios
-    evidence=StructuredDesignEvidenceV1.model_validate(plan.design)
+    from app.core.scenario_design import validate_grounding
+    from app.core.scenario_intent import resolve_design_evidence, render_design_evidence
+    evidence=resolve_design_evidence(plan.design,snapshot)
     g=validate_grounding(evidence.grounding,snapshot)
     if (plan.project_id,plan.baseline_digest,plan.selection)!=(snapshot.project_id,snapshot.digest,g.selection):
         raise PlanError('AUTHORITY_MISMATCH')
     # Reuse every frozen referential/disposition rule on the exact full inventory.
     plain=ScenarioPlanDraftV1.model_validate(plan.model_dump(mode='json',exclude={'review_profile','selection','design','digest'}))
     legacy.validate_plan_references(plain,snapshot)
-    if (sorted([s.model_dump(mode='json') for s in plan.scenarios],key=lambda s:s['scenario_id']) != sorted(render_scenarios(evidence.proposal,g),key=lambda s:s['scenario_id'])
+    if (sorted([s.model_dump(mode='json') for s in plan.scenarios],key=lambda s:s['scenario_id']) != sorted(render_design_evidence(plan.design,snapshot),key=lambda s:s['scenario_id'])
             or sorted(plan.dispositions,key=lambda d:d.criterion_id) != sorted(evidence.proposal.dispositions,key=lambda d:d.criterion_id)):
         raise PlanError('INVALID_REFERENCE')
     dispositions={d.criterion_id:d for d in plan.dispositions}
@@ -41,8 +42,9 @@ def assess_plan(plan, inspection):
     plain=ScenarioPlanDraftV1.model_validate(plan.model_dump(mode='json',exclude={'review_profile','selection','design','digest'}))
     legacy.assess_plan(legacy.freeze_plan(plain,observation.snapshot),observation)
     from app.core.scenario_design import assess_structured_design
-    evidence=plan.design
-    findings=assess_structured_design(evidence['proposal'],observation.snapshot,evidence['grounding'])['findings']
+    from app.core.scenario_intent import resolve_design_evidence
+    evidence=resolve_design_evidence(plan.design,observation.snapshot)
+    findings=assess_structured_design(evidence.proposal,observation.snapshot,evidence.grounding)['findings']
     review=observation.review
     if review.status!='approved' or review.active_digest!=plan.baseline_digest:
         findings.append(dict(code='BASELINE_NOT_ACTIVE',scenario_key='',detail=''))

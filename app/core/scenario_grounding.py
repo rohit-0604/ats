@@ -18,6 +18,9 @@ class ScenarioGroundingV1(ProposalRecord):
 
 
 def parse_grounding(value):
+    if isinstance(value,dict) and value.get('design_profile')=='intent_binding_v1':
+        from app.core.scenario_intent import ScenarioIntentGroundingV1
+        return ScenarioIntentGroundingV1.model_validate(value)
     if isinstance(value,dict) and value.get('design_profile')=='structured_interactions_v1':
         from app.core.scenario_design import ScenarioDesignGroundingV1
         return ScenarioDesignGroundingV1.model_validate(value)
@@ -25,6 +28,9 @@ def parse_grounding(value):
 
 
 def grounded_wire(adapter, baseline, value):
+    if getattr(value,'design_profile',None)=='intent_binding_v1' or isinstance(value,dict) and value.get('design_profile')=='intent_binding_v1':
+        from app.core.scenario_intent import intent_wire
+        return intent_wire(adapter,baseline,value)
     if isinstance(value,dict) and value.get('design_profile')=='structured_interactions_v1' or getattr(value,'design_profile',None)=='structured_interactions_v1':
         from app.core.scenario_design import structured_wire
         return structured_wire(adapter,baseline,value)

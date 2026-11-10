@@ -28,6 +28,7 @@ includes retained legacy documents and unresolved status/parity questions.
 
 | Task / question | Authoritative material to load |
 | --- | --- |
+| Latest recovered scenario work / intent compiler | [Actual one-call failure and stop](SCENARIO_INTENT_RESULT.md), [reference-only intent and deterministic binding](SCENARIO_INTENT_BINDING.md). Local checkpoint3878cac; new work unstaged, original M1 pending; no retry/POM |
 | Current scenario correction and partial M1 | [Actual rejected six-scenario result](REALWORLD_SCENARIO_REVISION_RESULT.md), [structured inputs/selected review semantics](SELECTED_SCENARIO_DESIGN.md). One consumed call; existing M1 pending, no retry/POM |
 | Current RealWorld AI scenario/M1 review | [Actual seven scenarios, rejected raw mapping and explicit metadata-curated pending draft](REALWORLD_SCENARIO_ACTUAL_RESULT.md). Recommend revise; one consumed call, no automatic approval or retry |
 | Current authentic RealWorld API result | [Actual setup, six-read observation, immutable evidence and no-send replay](REALWORLD_API_ACTUAL_RESULT.md); [reviewed exact operation](REALWORLD_INGRESS_OPERATION.md); [current capability matrix](ENTERPRISE_READINESS.md). Targets stopped/volumes preserved; no UI/POM/E2E claim |

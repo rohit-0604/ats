@@ -117,6 +117,22 @@
 
 ## Current authorization boundary
 
+Latest completed 2026-11-10 recovery/intent task: [actual result](docs/SCENARIO_INTENT_RESULT.md)
+and [binding profile](docs/SCENARIO_INTENT_BINDING.md). User directly authorized the
+61-file local recovery checkpoint `3878cac5f0630ab94570b46051fe626a25391491` (consumed),
+a separate read-only Codex reviewer, and exactly one reviewed new inference (consumed).
+New intent profile compiles reviewed mechanics without repairing wrong meaning. Actual
+five-scenario response is schema-valid but fails `INTENT_DESIGN_REJECTED`; no edits,
+retry, new M1 registration or approval. Existing c79291f0...5084dd pending/effectivefalse;
+M0 approved sequence1. 122 focused checks passed; historical640/two failures remain.
+122 prior evidence files, original receipts/grants/states, M0/cart bytes and decisions
+preserved. RealWorld unknown holds30000micro-USD plus original cart10000. FIT-03 OPEN.
+New work is unstaged, index empty; no second commit/push. Stop generation work. The
+operator-authored source example is a separate unregistered human-review option,
+never AI provenance. Selected M2 remains unqualified; no POM, browser/Docker/target,
+generated execution, deployment, further call or source rewrite is authorized by this
+completion. Older grants below remain historical; all19 owners/M0-M5/graph survive.
+
 Latest completed 2026-11-10 correction task: [actual result](docs/REALWORLD_SCENARIO_REVISION_RESULT.md)
 and [selected-design profile](docs/SELECTED_SCENARIO_DESIGN.md). User authorized one
 local prior-work checkpoint (11d2613615e246040439da18999193534595703a, consumed) and

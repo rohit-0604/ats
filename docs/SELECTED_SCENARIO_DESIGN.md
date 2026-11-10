@@ -1,5 +1,11 @@
 # Structured scenario design and selected-scope M1 review
 
+The additive [intent binding profile](SCENARIO_INTENT_BINDING.md) now compiles a
+reference-only proposal to this same structured target. It preserves the existing
+selected review/denominator/M2 restrictions. [Actual new response](SCENARIO_INTENT_RESULT.md)
+failed intent validation; no new candidate or approval. This document's prior profile
+and evidence remain binding for their own inputs.
+
 2026-11-10 bounded product extension from checkpoint
 `11d2613615e246040439da18999193534595703a`.
 

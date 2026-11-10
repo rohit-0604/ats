@@ -1,5 +1,10 @@
 # Next bounded task: real POM candidates through existing M2/M2-R
 
+Latest2026-11-10: [intent/compiler experiment](SCENARIO_INTENT_RESULT.md) produced no
+valid new M1. Stop POM/generation work. Human review of a separately provenance-labelled
+operator revision is the next option; selected-automation M2 compatibility remains an
+independent prerequisite after approved design. No retry or oracle weakening.
+
 Latest2026-11-10: [new scenario response](REALWORLD_SCENARIO_REVISION_RESULT.md) is
 schema-invalid and independently REVISE; no admissible new M1. Do not start POM.
 The [additive selected-design profile](SELECTED_SCENARIO_DESIGN.md) supports truthful

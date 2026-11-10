@@ -1,5 +1,17 @@
 # Next steps and session handoff
 
+Latest stop, 2026-11-10: [intent compiler and actual failed proposal](SCENARIO_INTENT_RESULT.md).
+HEAD `3878cac5f0630ab94570b46051fe626a25391491`, new work unstaged/index empty; one
+local checkpoint and one new exact model attempt consumed. No generation retry,
+prompt rewrite, operator output repair, POM, target action, secondcommit or push.
+The real intent was schema-valid but semantically invalid; previous M1 remains pending.
+One concrete next step is human review of the separately labelled, source-backed
+operator revision option. It is not registered/AI-generated/approved. After valid
+selected-design approval, selected-automation M2 compatibility must be qualified before
+API test generation; manual/unselected scope must remain. 122 focused checks passed;
+historical640/two failures, FIT-03, worker/UI/defect-evidence and release gates remain.
+All19 owner obligations remain binding. The older next-task narratives below are history.
+
 Current stop, 2026-11-10: [the correction attempt](REALWORLD_SCENARIO_REVISION_RESULT.md)
 is complete; **REVISE**, not a successful improved AI/M1 candidate. Its one-use call is
 consumed. No retries, fallback, operator normalization, target/POM work or automatic

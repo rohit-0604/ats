@@ -633,7 +633,10 @@ class ModelEffects:
                 if getattr(request,'grounding_digest',None):
                     grounding=decode(self.workspace.get(request.grounding_digest))
                 else:grounding=None
-                if grounding and grounding.get('design_profile')=='structured_interactions_v1':
+                if grounding and grounding.get('design_profile')=='intent_binding_v1':
+                    from app.core.scenario_intent import intent_candidate
+                    raw=intent_candidate(value,baseline,grounding)
+                elif grounding and grounding.get('design_profile')=='structured_interactions_v1':
                     from app.core.scenario_design import structured_candidate
                     raw=structured_candidate(value,baseline,grounding)
                 else:raw=adapter.candidate('scenarios',value,baseline)
@@ -877,7 +880,7 @@ class OperationalModelEffects(ModelEffects):
         if grounding is not None:
             from app.core.scenario_grounding import parse_grounding
             grounding=parse_grounding(grounding)
-            if getattr(grounding,'design_profile',None)=='structured_interactions_v1' and grounding.selection.baseline_approval_sequence!=token:
+            if getattr(grounding,'design_profile',None) in ('structured_interactions_v1','intent_binding_v1') and grounding.selection.baseline_approval_sequence!=token:
                 raise GenerationError('MODEL_BASELINE_AUTHORITY_CHANGED')
         wire,extra=self._prepare_wire(policy,baseline,grounding=grounding)
         bound=PinnedGroqInputBound(self.workspace,pins).bound(wire)

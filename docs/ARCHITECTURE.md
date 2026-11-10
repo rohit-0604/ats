@@ -254,6 +254,13 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+2026-11-10 [intent binding](SCENARIO_INTENT_BINDING.md) adds a small reference-only
+model profile compiled to the existing structured selected design. Reviewed requests
+own payload/session/capture mechanics; exact reviewed oracle/manual refs own assertions
+and unresolved procedures. Raw intent is retained in the subject and recompiled at
+review boundaries. No graph/store/provider schema migration. [Actual experiment](SCENARIO_INTENT_RESULT.md)
+failed meaning/order/coverage checks; selected M2 and execution remain unqualified.
+
 2026-11-10 additive [selected-design profile](SELECTED_SCENARIO_DESIGN.md) reuses this
 graph, existing review subject/decision tables and source custody. Explicit manifest/
 ground/proposal are part of the plan digest, with exact current-subject/M0 review

@@ -7,6 +7,15 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-10 intent correction: user authorized recovery checkpoint3878cac5f0630ab94570b46051fe626a25391491,
+read-only independent Codex review and one exact new inference; both effect grants
+are consumed. A reference-only intent profile binds reviewed mechanics rather than
+asking models for more payload/session details. Wrong behavior is rejected, not repaired;
+original full-baseline/selected M1 and M2 denial remain. [Rationale/alternatives](SCENARIO_INTENT_BINDING.md),
+[actual failed sample and preserved state](SCENARIO_INTENT_RESULT.md). No retry/POM/
+generated execution, subsequent commit/push or general AI-quality claim. Operator
+revision is a separate unregistered human-review option with explicit provenance.
+
 2026-11-10 selected scenario correction: the user authorizes the prior53-file local
 checkpoint and one new exact synthetic/free-tier task, both consumed. Source-backed
 structured interactions and tagged selected-design M1 are additive; original M0-M5

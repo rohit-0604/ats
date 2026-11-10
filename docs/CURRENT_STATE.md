@@ -1,5 +1,20 @@
 # Current state
 
+Latest 2026-11-10 [intent binding result](SCENARIO_INTENT_RESULT.md): recovered61files
+checkpointed locally at `3878cac5f0630ab94570b46051fe626a25391491`; new work unstaged,
+index empty. The additive [intent/compiler profile](SCENARIO_INTENT_BINDING.md) separates
+test design from reviewed payload/session/capture/oracle mechanics in the existing
+selected M1/V2/LangGraph flow. 122 focused checks passed; protected contracts preserved.
+The one fresh explicitly approved Groq attempt returned5 schema-valid scenarios but
+failed intent/dependency/coverage validation (5/7 references, missing auth, cycles,
+misbound owner-delete). No output edits/retry/new M1. Existing c79291f0...5084dd remains
+pending/effectivefalse; M0approvedseq1, execution disabled. 122 prior evidence files,
+M0/cart bytes, old receipts/grants/states and decisions unchanged. RealWorld holds30000
+micro-USD; cart10000 retained. No model-quality completion claim or generated execution.
+Selected M2, human review and runtime gates remain; FIT-03 OPEN; historical640/two
+failures unresolved. Stop generation; separately labelled operator revision awaits
+human direction. Earlier dated sections below retain their original scope.
+
 2026-11-10 correction slice from local checkpoint
 `11d2613615e246040439da18999193534595703a` (the authorized53-file prior-work commit;
 no push). New unstaged implementation adds structured source-grounded interactions,

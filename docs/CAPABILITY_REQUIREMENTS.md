@@ -100,6 +100,11 @@ deferred model, source, UI, worker or cloud integrations in this register.
 
 ## CAP-MODEL - Adaptive model selection and routing
 
+Latest scoped evidence: [intent binding result](SCENARIO_INTENT_RESULT.md) separates
+model intent from deterministic reviewed mechanics. One new actual schema-valid sample
+still fails semantics/order/coverage; no overall AI-quality claim or new M1 approval.
+All normative obligations and existing release/evaluation gates below remain unchanged.
+
 2026-11-10 scoped evidence update: [actual RealWorld scenario task](REALWORLD_SCENARIO_ACTUAL_RESULT.md)
 adds per-request sequential V2 allocations/retained holds and one real Groq response;
 original first-call records/caps preserved. Raw output failed M1 mapping; explicitly

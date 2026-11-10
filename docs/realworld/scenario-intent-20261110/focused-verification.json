@@ -1,0 +1,39 @@
+{
+  "new_intent_suite": {
+    "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_scenario_intent.py -v",
+    "passed": 20,
+    "seconds": 12.818
+  },
+  "additional_wire_trace_check": {
+    "command": "PYTHONPATH=tests .venv/Scripts/python.exe -B -m unittest test_scenario_intent.SourceBackedIntentTests.test_wire_preserves_scope_and_relations_without_model_payload_generation -v",
+    "passed": 1,
+    "seconds": 0.041
+  },
+  "selected_compatibility": {
+    "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_selected_design.py -v",
+    "passed": 19,
+    "seconds": 25.66
+  },
+  "legacy_and_native_compatibility": {
+    "command": "PYTHONPATH=tests .venv/Scripts/python.exe -B -m unittest test_m1_plans test_m1_plan_boundaries test_m2r_reviews test_native_model_tasks test_m2_artifact_boundaries.ArtifactBoundaries.test_m2_ac_26_protected_sources_and_golden_contracts -v",
+    "passed": 82,
+    "seconds": 66.332
+  },
+  "unique_passed": 122,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "full_suite_rerun": false,
+  "historical_full_tests": 640,
+  "historical_full_failures": 2,
+  "earlier_failures": [
+    "Operator-example first construction exposed tuple-of-Pydantic serialization error; serialization corrected before examples qualified.",
+    "Initial18-test run:17passed,1error in new harness reading plan_digest before registering prior native result; harness now replays prior result through existing graph before asserting preservation.",
+    "Independent reviewer found overlong or blank purpose/precondition escaped PlanError; raw bounds and GenerationError translation fixed; permanent native settlement regression added."
+  ],
+  "assertions_weakened": false,
+  "source_hashes": {
+    "app/core/scenario_intent.py": "ce169f7cd6f67f04756891ea2f43c67ccef513687a9732a8bce029ebf3b68bac",
+    "tests/test_scenario_intent.py": "c9d705016304ccc4003e3dfa39f999af43b2a123f4aed45723c835797e2731f3"
+  }
+}

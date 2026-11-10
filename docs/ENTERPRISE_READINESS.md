@@ -1,5 +1,11 @@
 # Enterprise operating model and RealWorld readiness
 
+Latest2026-11-10 [intent compiler result](SCENARIO_INTENT_RESULT.md): reference-only
+design now binds reviewed mechanics with122focused checks; actual new5-scenario AI
+sample is rejected for semantic/dependency/coverage defects. No new M1/POM/execution.
+Previous pending plan and all data/holds survive; selected M2/runtime/UI and enterprise
+scope remain open. Stop generation; operator revision remains a separate human option.
+
 2026-11-10 latest correction: [actual result](REALWORLD_SCENARIO_REVISION_RESULT.md).
 Structured API/fixture/ownership validation and explicit selected M1 review are now
 implemented/tested, with protected full-plan behavior retained. New actual model result

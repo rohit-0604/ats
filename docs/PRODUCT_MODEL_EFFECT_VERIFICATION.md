@@ -1,5 +1,11 @@
 # Durable scenario model-effect admission and offline qualification
 
+Latest2026-11-10 [intent experiment](SCENARIO_INTENT_RESULT.md): one fresh reviewed and
+directly approved V2 task used existing issuer/grant/credential helper; normal provider
+response, durable `INTENT_DESIGN_REJECTED`, original M1 unchanged. No retry/edits/new
+approval; no-send replay verified. Prior two RealWorld holds remain plus new10000
+(30000total); cart10000 unchanged. 122focused checks, no full rerun. FIT-03 OPEN.
+
 2026-11-10 correction task: [actual second RealWorld attempt](REALWORLD_SCENARIO_REVISION_RESULT.md)
 used the same sequential V2 ledger/issuer with fresh task/request/disclosure/grant.
 Exactlyone response,2107input+1626completion,2936msHTTP; failed INVALID_PROPOSAL_INPUT,
