@@ -127,7 +127,8 @@ class GroqOneShotTransport:
             return self._exchange(policy,wire,entry['transport'],connect_seconds=5,read_seconds=10,
                 overall_seconds=policy.deadline_seconds,envelope_limit=65536,
                 cancelled=entry['cancelled'],late_receipt=entry['late_receipt'],access=access,
-                provenance='mock_native' if entry['domain']=='fixture_native_once' else 'provider_reported')
+                provenance='mock_native' if entry['domain']=='fixture_native_once' else 'provider_reported',
+                task_profile=entry.get('task_profile'))
         finally:
             with _LOOKUP_LOCK:
                 _LOOKUPS.pop(access,None)
@@ -170,7 +171,7 @@ class GroqOneShotTransport:
             envelope_bytes=len(raw),envelope_complete=complete))
 
     def _exchange(self,policy,wire,transport,*,connect_seconds,read_seconds,overall_seconds,
-                  envelope_limit,cancelled,late_receipt,access,provenance):
+                  envelope_limit,cancelled,late_receipt,access,provenance,task_profile=None):
         if access is None and type(transport) is not httpx.MockTransport:
             raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
         policy=ProposalProviderPolicyV1.model_validate(policy)
@@ -186,8 +187,9 @@ class GroqOneShotTransport:
                 or request.get('max_completion_tokens')!=policy.max_output_tokens
                 or request.get('tools') or request.get('functions')):
             raise GenerationError('PROVIDER_REQUEST_MISMATCH')
+        output_limit=3500 if task_profile=='grounded_scenarios_v1' else 2048
         if access is not None and (policy.model_id!='openai/gpt-oss-20b' or policy.max_input_tokens>4096
-                or policy.max_output_tokens>2048 or policy.max_total_tokens>6144
+                or policy.max_output_tokens>output_limit or policy.max_total_tokens>4096+output_limit
                 or policy.max_input_bytes>16384 or policy.max_output_bytes>32768
                 or policy.max_cost_microusd>10000 or policy.deadline_seconds>30 or envelope_limit!=65536
                 or request.get('reasoning_effort')!='low' or request.get('include_reasoning') is not False

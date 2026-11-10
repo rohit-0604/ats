@@ -1,5 +1,35 @@
 # Next steps and session handoff
 
+Current stop: **human review of actual RealWorld AI scenario draft; recommend revise**.
+[Complete unchanged model scenarios and independent findings](REALWORLD_SCENARIO_ACTUAL_RESULT.md).
+HEAD remains `9b6757426dcf6cf9322d6c1cd114218db3325ee1`; implementation/evidence are an
+uncommitted working diff, index empty. No new commit permission inferred.
+
+Native response is preserved as failed/CANDIDATE_CONTRACT_REJECTED. Explicit operator
+metadata curation removed one invalid extra requirement-as-criterion row only; no
+scenario/oracle corrections. The derived7-scenario plan
+`sha256:c79291f0c8543ce7f8110dd1019c37c66d9e6be4ad0be95366034886605084dd`
+is pending M1, not effective approval. Seven selected/two unselected remain visible;
+the existing full-baseline gate also blocks the two unplanned, explicitly unselected
+criteria. Do not silently expand selection/change denominators just to pass it.
+
+Next bounded action is review feedback, then a source-grounded revision if authorized:
+exact article envelopes, fixture-bound identities rather than literal A/B, conceptual
+UI with unresolved DOM, valid authorization probes and isolated setup/cleanup. Preserve
+original AI content/results; label every operator edit. The new existing-ledger task
+issuer permits a NEW independently authorized request without clearing spent calls/
+unknown holds, but this task's one provider attempt/grant is consumed. No retry or
+new model call is authorized by this result. New task needs fresh data/disclosure,
+request, allocation, one-use grant and finite free-tier policy. No architecture rewrite.
+
+No POM/SPA/browser/generated execution/repair/UI work before its separate scope and
+existing M1/M2/M2-R/M5 gates. M0approved1, execution disabled, containers stopped and
+volumes preserved. Cart plans remain pending; cart and RealWorld holds each10000micro-
+USD.68focused tests passed; historical640/two failures and separate24-pass preserved.
+FIT-03 human audit and other FIT/security/release proof remain open. All19owners and
+manual/partial/full/framework/context/enterprise/Test-Lab/generalization scope remain.
+The completed API slice and old next-step instructions below are historical.
+
 Current 2026-11-10 slice is complete: [authentic RealWorld API result](REALWORLD_API_ACTUAL_RESULT.md).
 Starting HEAD `90980cf4bb323bfe8645acba093001e90d785812`; resolve the resulting local
 checkpoint using `git log -1 --format=%H -- docs/REALWORLD_API_ACTUAL_RESULT.md`.

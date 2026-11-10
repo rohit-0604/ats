@@ -528,7 +528,7 @@ class ModelEffects:
         def mutate(con, budget, stamp):
             state = self._state(con, request_id)
             if isinstance(state,ModelNativeStateV2):
-                authority=self._native_authority(con)
+                authority=self._native_authority(con,request_id)
                 expected='mock_native' if authority.domain=='fixture_native_once' else 'provider_reported'
                 if observation.provenance!=expected:raise GenerationError('NATIVE_PROVENANCE_MISMATCH')
             if late or state is None or state.owner_epoch != epoch or state.status != 'launch_committed':
@@ -553,7 +553,7 @@ class ModelEffects:
                 (request_id, observation.body, observation.code, observation.elapsed_ms))
             updates = dict(status='received', code=observation.code)
             if isinstance(state,ModelNativeStateV2):
-                authority = self._native_authority(con)
+                authority = self._native_authority(con,request_id)
                 expected = 'mock_native' if authority.domain == 'fixture_native_once' else 'provider_reported'
                 if observation.provenance != expected:
                     raise GenerationError('NATIVE_PROVENANCE_MISMATCH')
@@ -732,6 +732,9 @@ class ModelEffects:
             execution='disabled', billed_cost='unknown', prepared_wire=decode(self.workspace.get(request.wire_digest)))
 
 
+from app.model_effect_contracts import ModelNativeTaskBudgetV2, ModelNativeTaskRequestV2, ModelNativeTaskAuthorityV2
+
+
 class OperationalModelEffects(ModelEffects):
     """One identified V2 ledger, retaining all existing qualification records.
 
@@ -763,7 +766,7 @@ class OperationalModelEffects(ModelEffects):
         row=con.execute('SELECT content FROM requests WHERE request_id=?',(identity(request_id),)).fetchone()
         if row is None:raise GenerationError('MODEL_REQUEST_REQUIRED')
         value=decode(row[0])
-        request=(ModelNativeRequestV2 if value.get('admission')=='native_once' else ModelRequestV2).model_validate(value)
+        request=(ModelNativeTaskRequestV2 if value.get('task_profile')=='grounded_scenarios_v1' else ModelNativeRequestV2 if value.get('admission')=='native_once' else ModelRequestV2).model_validate(value)
         if request.request_id!=request_id:raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
         return request
 
@@ -781,24 +784,67 @@ class OperationalModelEffects(ModelEffects):
     def _states_for_budget(cls, con, budget):
         native=isinstance(budget,ModelNativeBudgetV2)
         values=[decode(row[0]) for row in con.execute('SELECT content FROM states')]
-        return [(ModelNativeStateV2 if native else ModelStateV2).model_validate(value)
-            for value in values if (value.get('admission')=='native_once')==native]
+        if isinstance(budget,ModelNativeTaskBudgetV2):
+            return [ModelNativeStateV2.model_validate(v) for v in values if v['request_id']==budget.task_request_id]
+        return [(ModelNativeStateV2 if native else ModelStateV2).model_validate(v)
+            for v in values if (v.get('admission')=='native_once')==native
+            and not isinstance(cls._request(con,v['request_id']),ModelNativeTaskRequestV2)]
 
     @staticmethod
-    def _native_authority(con, *, required=True):
+    def _native_authorities(con):
         records=[]
         for command,result in con.execute('SELECT content,result FROM commands'):
-            if decode(command)['operation']=='native_authority':
-                result=decode(result)
-                if result['code']=='OK':records.append(ModelNativeAuthorityV2.model_validate(result['authority']))
+            if decode(command)['operation'] in ('native_authority','native_task_authority'):
+                value=decode(result)
+                if value['code']=='OK':
+                    item=value['authority']
+                    kind=ModelNativeTaskAuthorityV2 if item.get('task_profile')=='grounded_scenarios_v1' else ModelNativeAuthorityV2
+                    records.append(kind.model_validate(item))
+        if len(records)>64 or len({a.request_id for a in records})!=len(records) or len({a.authority_id for a in records})!=len(records):
+            raise GenerationError('NATIVE_AUTHORITY_CONFLICT')
+        return records
+
+    @classmethod
+    def _native_authority(cls, con, request_id=None, *, required=True):
+        records=[a for a in cls._native_authorities(con) if request_id is None or a.request_id==request_id]
         if len(records)>1:raise GenerationError('NATIVE_AUTHORITY_CONFLICT')
         if not records and required:raise GenerationError('NATIVE_AUTHORITY_REQUIRED')
         return records[0] if records else None
 
+    @classmethod
+    def _native_accounting(cls, con, current_request):
+        authorities=cls._native_authorities(con)
+        states=[]
+        ids={a.request_id for a in authorities}
+        for row in con.execute('SELECT content FROM states'):
+            value=decode(row[0])
+            if value.get('admission')=='native_once':
+                if value['request_id'] not in ids:raise GenerationError('NATIVE_AUTHORITY_REQUIRED')
+                states.append(ModelNativeStateV2.model_validate(value))
+        for a in authorities:
+            if a.request_id==current_request:continue
+            state=next((v for v in states if v.request_id==a.request_id),None)
+            cancelled=con.execute('SELECT 1 FROM cancellations WHERE request_id=?',(a.request_id,)).fetchone()
+            if state is None and not cancelled:raise GenerationError('NATIVE_TASK_PENDING')
+            if state and (state.status in ('reserved','launch_committed','received','uncertain')
+                    or state.consumed.model_calls and (state.usage is None or state.usage.response_digest is None)):
+                raise GenerationError('NATIVE_PRIOR_ATTEMPT_UNKNOWN')
+        if any(decode(result).get('resource_overrun') is True and decode(command).get('request_id') in ids
+                for command,result in con.execute('SELECT content,result FROM commands')):
+            raise GenerationError('BUDGET_EXHAUSTED')
+        for state in states:
+            reservation=cls._request(con,state.request_id).reservation
+            reserve_vector(reservation,state.consumed,state.held,UsageV1())
+        caps=sum_usage(a.budget.caps for a in authorities)
+        consumed=sum_usage(s.consumed for s in states);held=sum_usage(s.held for s in states)
+        reserve_vector(caps,consumed,held,UsageV1())
+        return dict(allocation_count=len(authorities),authorized_caps=caps.model_dump(mode='json'),
+                    consumed=consumed.model_dump(mode='json'),held=held.model_dump(mode='json'))
+
     def _command_budget(self, con, budget, operation, request_id):
         row=con.execute('SELECT content FROM requests WHERE request_id=?',(request_id,)).fetchone()
-        if row and decode(row[0]).get('admission')=='native_once' and operation not in ('prepare_native','native_authority'):
-            authority=self._native_authority(con,required=operation not in CLOSING_QUOTAS)
+        if row and decode(row[0]).get('admission')=='native_once' and operation not in ('prepare_native','native_authority','native_task_authority'):
+            authority=self._native_authority(con,request_id,required=operation not in CLOSING_QUOTAS)
             if authority is not None:return authority.budget
         return budget
 
@@ -807,25 +853,40 @@ class OperationalModelEffects(ModelEffects):
         proof=PinnedGroqInputBound(self.workspace,request.input_bound.pins).bound(self.workspace.get(request.wire_digest))
         if proof!=request.input_bound or proof.input_tokens_upper>request.policy.max_input_tokens:
             raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
+        if isinstance(request,ModelNativeTaskRequestV2):
+            from app.core.scenario_grounding import ScenarioGroundingV1
+            grounding=ScenarioGroundingV1.model_validate(decode(self.workspace.get(request.grounding_digest)))
+            wire,_=self._prepare_wire(request.policy,self._parent(request),grounding=grounding)
+            if proposal_digest(wire)!=request.wire_digest:
+                raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
 
-    def prepare_native(self, cursor, policy, pins, request_id, command_id, context):
+    def prepare_native(self, cursor, policy, pins, request_id, command_id, context, *, grounding=None):
         self._operator(context)
         from app.core.product_proposals import ProductProposals
         from app.core.groq_input_bound import PinnedGroqInputBound
         request_id=identity(request_id);cursor=self.workspace.check_cursor(cursor)
         baseline,_,token,_=ProductProposals(self.workspace)._parent(cursor,'scenarios')
         policy=ProposalProviderPolicyV1.model_validate(policy)
-        wire,extra=self._prepare_wire(policy,baseline)
+        if grounding is not None:
+            from app.core.scenario_grounding import ScenarioGroundingV1
+            grounding=ScenarioGroundingV1.model_validate(grounding)
+        wire,extra=self._prepare_wire(policy,baseline,grounding=grounding)
         bound=PinnedGroqInputBound(self.workspace,pins).bound(wire)
         if bound.input_tokens_upper>policy.max_input_tokens:
             raise GenerationError('PROVIDER_INPUT_TOKEN_LIMIT')
         extra['completion_accounting']='completion_includes_reasoning_v1'
         digest=self.workspace._put_bytes(wire)
-        request=ModelNativeRequestV2(schema_version=2,request_id=request_id,run_id=request_id,
+        kind=ModelNativeRequestV2
+        disclosure_extra={}
+        if grounding is not None:
+            kind=ModelNativeTaskRequestV2
+            extra['grounding_digest']=self.workspace._put_bytes(proposal_bytes(grounding))
+            disclosure_extra=dict(task_profile='grounded_scenarios_v1',grounding_digest=extra['grounding_digest'])
+        request=kind(schema_version=2,request_id=request_id,run_id=request_id,
             binding_digest=self.binding_digest,baseline_digest=baseline.digest,baseline_approval_sequence=token,
             prior_plan_input_digest=cursor.plan_input_digest,policy=policy,wire_digest=digest,
             disclosure_digest=proposal_digest(proposal_bytes(dict(wire_digest=digest,policy=policy.model_dump(mode='json'),
-                input_bound=bound.model_dump(mode='json'),admission='native_once'))),input_bound=bound,
+                input_bound=bound.model_dump(mode='json'),admission='native_once',**disclosure_extra))),input_bound=bound,
             reservation=UsageV1(model_calls=1,input_tokens=policy.max_input_tokens,output_tokens=policy.max_output_tokens,
                 runtime_ms=policy.deadline_seconds*1000,cost_microunits=policy.max_cost_microusd),**extra)
         def mutate(con,budget,stamp):
@@ -849,22 +910,37 @@ class OperationalModelEffects(ModelEffects):
         """
         return self._authorize_native(request_id,authority_id,budget,review,command_id,context,'live_native_once')
 
-    def _authorize_native(self, request_id, authority_id, budget, review, command_id, context, domain):
+    def authorize_live_task(self, request_id, authority_id, budget, review, command_id, context):
+        return self._authorize_native(request_id,authority_id,budget,review,command_id,context,'live_native_once',task_allocation=True)
+
+    def authorize_fixture_task(self, request_id, authority_id, budget, review, command_id, context):
+        return self._authorize_native(request_id,authority_id,budget,review,command_id,context,'fixture_native_once',task_allocation=True)
+
+    def _authorize_native(self, request_id, authority_id, budget, review, command_id, context, domain, *, task_allocation=False):
         self._operator(context)
-        budget=ModelNativeBudgetV2.model_validate(budget);review=ModelNativeReviewV2.model_validate(review)
+        budget=(ModelNativeTaskBudgetV2 if task_allocation else ModelNativeBudgetV2).model_validate(budget);review=ModelNativeReviewV2.model_validate(review)
         authority_id=identity(authority_id)
         def mutate(con,ignored,stamp):
             request=self._request(con,request_id)
             if not isinstance(request,ModelNativeRequestV2):raise GenerationError('MODEL_DOMAIN_MISMATCH')
             self._parent(request);self._verify_input_bound(request)
-            if self._native_authority(con,required=False) is not None:raise GenerationError('NATIVE_AUTHORITY_EXISTS')
+            existing=self._native_authorities(con)
+            if any(a.authority_id==authority_id for a in existing):raise GenerationError('NATIVE_AUTHORITY_CONFLICT')
+            if task_allocation:
+                if not isinstance(request,ModelNativeTaskRequestV2) or budget.task_request_id!=request_id:
+                    raise GenerationError('NATIVE_TASK_IDENTITY_MISMATCH')
+                if len(existing)>=64:raise GenerationError('MODEL_LEDGER_LIMIT')
+                if self._native_authority(con,request_id,required=False):raise GenerationError('NATIVE_AUTHORITY_EXISTS')
+                self._native_accounting(con,request_id)
+            elif existing:raise GenerationError('NATIVE_AUTHORITY_EXISTS')
+            elif isinstance(request,ModelNativeTaskRequestV2):raise GenerationError('NATIVE_TASK_ISSUER_REQUIRED')
             if domain=='live_native_once' and request.input_bound.pins.provenance!='reviewed_local_assets':
                 raise GenerationError('LIVE_TOKEN_QUALIFICATION_REQUIRED')
             if domain=='fixture_native_once' and request.input_bound.pins.provenance!='synthetic_fixture':
                 raise GenerationError('MODEL_DOMAIN_MISMATCH')
             if budget.expires_at<=stamp:raise GenerationError('MODEL_AUTHORITY_EXPIRED')
             reserve_vector(budget.caps,UsageV1(),UsageV1(),request.reservation)
-            authority=ModelNativeAuthorityV2(schema_version=2,authority_id=authority_id,domain=domain,
+            authority=(ModelNativeTaskAuthorityV2 if task_allocation else ModelNativeAuthorityV2)(schema_version=2,authority_id=authority_id,domain=domain,
                 workspace_id=self.workspace.binding.workspace_id,project_id=self.workspace.binding.project.project_id,
                 store_id=self.store_id,binding_digest=self.binding_digest,deployment_digest=self.deployment_digest,
                 request_id=request_id,request_digest=proposal_digest(proposal_bytes(request)),
@@ -874,11 +950,15 @@ class OperationalModelEffects(ModelEffects):
                 secret_ref=request.policy.secret_ref,budget=budget,review=review)
             return dict(code='OK',request_id=request_id,authority=authority.model_dump(mode='json')),'grant_issued'
         with authority_guards(self.workspace.baseline,self.workspace.reviews,self.path):
-            return self._ok(self._command(command_id,'native_authority',request_id,
+            return self._ok(self._command(command_id,'native_task_authority' if task_allocation else 'native_authority',request_id,
                 dict(authority_id=authority_id,budget=budget.model_dump(mode='json'),review=review.model_dump(mode='json'),domain=domain),context,mutate)[0])
 
     def _check_native_authority(self, con, request, stamp):
-        authority=self._native_authority(con)
+        authority=self._native_authority(con,request.request_id)
+        if isinstance(request,ModelNativeTaskRequestV2):
+            if not isinstance(authority,ModelNativeTaskAuthorityV2) or authority.budget.task_request_id!=request.request_id:
+                raise GenerationError('NATIVE_TASK_IDENTITY_MISMATCH')
+            self._native_accounting(con,request.request_id)
         if (authority.store_id!=self.store_id or authority.binding_digest!=self.binding_digest
                 or authority.workspace_id!=self.workspace.binding.workspace_id
                 or authority.project_id!=self.workspace.binding.project.project_id
@@ -944,18 +1024,24 @@ class OperationalModelEffects(ModelEffects):
             raise GenerationError('MODEL_GRANT_IDENTITY_MISMATCH')
         return grant
 
-    def _prepare_wire(self, policy, baseline):
+    def _prepare_wire(self, policy, baseline, *, grounding=None):
         d = self.deployment
+        output_limit=3500 if grounding is not None else 2048
         if (policy.provider_id != d.provider_id or policy.model_id != d.model_id
                 or policy.environment_id != d.environment_id or policy.deployment_id != d.deployment_id
                 or policy.secret_ref != d.secret_ref or policy.max_input_tokens > 4096
-                or policy.max_output_tokens > 2048 or policy.max_total_tokens > 6144
+                or policy.max_output_tokens > output_limit or policy.max_total_tokens > 4096+output_limit
                 or policy.max_input_bytes > 16384 or policy.max_output_bytes > 32768
                 or policy.deadline_seconds > 30 or policy.max_cost_microusd > 10000
                 or policy.input_microusd_per_million < 75000
                 or policy.output_microusd_per_million < 300000):
             raise GenerationError('MODEL_DEPLOYMENT_POLICY_MISMATCH')
-        wire = decode_provider_json(GroqProposalAdapter(policy).prepare('scenarios', baseline))
+        adapter=GroqProposalAdapter(policy)
+        if grounding is None:raw=adapter.prepare('scenarios',baseline)
+        else:
+            from app.core.scenario_grounding import grounded_wire
+            raw=grounded_wire(adapter,baseline,grounding)
+        wire = decode_provider_json(raw)
         wire.update(reasoning_effort='low', include_reasoning=False)
         raw = proposal_bytes(wire)
         if len(raw) > policy.max_input_bytes:
@@ -1007,7 +1093,7 @@ class OperationalModelEffects(ModelEffects):
         with self._open() as con:
             request=self._request(con,request_id)
             if not isinstance(request,ModelNativeRequestV2):raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
-            authority=self._native_authority(con)
+            authority=self._native_authority(con,request_id)
             if authority.domain!=domain:raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
             state=self._state(con,request_id)
         if state and state.status=='received':
@@ -1035,6 +1121,7 @@ class OperationalModelEffects(ModelEffects):
                     authority_digest=proposal_digest(proposal_bytes(authority)),grant_digest=proposal_digest(proposal_bytes(grant)),
                     wire_digest=request.wire_digest,policy_digest=proposal_digest(proposal_bytes(request.policy)),
                     secret_ref=request.policy.secret_ref,domain=domain,transport=transport,resolver=resolver,
+                    task_profile=getattr(request,'task_profile',None),
                     expires_at=min(authority.budget.expires_at,grant.expires_at),
                     cancelled=lambda:self._cancelled_fast(request_id,owner_epoch=result['owner_epoch']),late_receipt=late)
                 with _NATIVE_PERMIT_LOCK:_NATIVE_PERMITS[permit]=entry
@@ -1054,7 +1141,7 @@ class OperationalModelEffects(ModelEffects):
             deployment_digest=self.deployment_digest, token_qualification='unqualified',
             grant_permission='offline_http_only')
         if result['request'].get('admission')=='native_once':
-            with self._open() as con:authority=self._native_authority(con,required=False)
+            with self._open() as con:authority=self._native_authority(con,request_id,required=False)
             result.update(native_authority=authority.model_dump(mode='json') if authority else None,
                 grant_permission='native_once',token_qualification=result['request']['input_bound']['pins']['provenance'])
             result['qualification_budget']=result['project_budget']

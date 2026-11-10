@@ -1,0 +1,42 @@
+{
+  "earlier_failures": [
+    "New test grant expiry was freshly regenerated later than authority expiry; corrected test to bound grant to exact issued authority",
+    "Independent review plus sequential test caught two remaining singleton receipt lookups; corrected both and added late-quarantine regression",
+    "Late-receipt negative test expected return but custody intentionally raises MODEL_STALE_OWNER; exact signal and persisted quarantine now asserted",
+    "Local asset export first hit ordinary M0 write-size limit; exact reviewed tokenizer bytes copied exclusively within32MiB asset limit, no budget/decoder relaxation"
+  ],
+  "errors": 0,
+  "failures": 0,
+  "grounding_semantic_triage": {
+    "passed": 4,
+    "seconds": 2.231,
+    "tests": 4
+  },
+  "historical_full_regression": "640 executed with two unresolved failures; separate scoped24-pass does not resolve full run",
+  "native_tasks": {
+    "passed": 10,
+    "seconds": 16.581,
+    "tests": 10
+  },
+  "new_full_regression": false,
+  "schema_version": 1,
+  "skips": 0,
+  "source_hashes": {
+    "app/core/groq_proposal_transport.py": "5f6964ee6e621aa04fc027867533420fdfbfcd49150654f023d00965f2917efa",
+    "app/core/model_effects.py": "4621ba166c2ed383b1279fe1bd6a2e72f9672c6147f91a50eea2a4adc84c36ed",
+    "app/core/product_workflow.py": "5d25b9e501e16b97fa8b9f1454b8b3fdd3afc61e7c220b433e3c888ee46b0e9c",
+    "app/core/scenario_evaluation.py": "b7c031c5a659d8a57259c1db34950406f9c2b80d107b32d06c2f383034879f92",
+    "app/core/scenario_grounding.py": "d926dd3540d04f3e1e5b90a1472685c0ddb0380afec214b3e76a7341a9b394bb",
+    "app/model_effect_contracts.py": "a6adfd56c72327792c18722bc1c6ce610f2132d6316a9e66626871ecd7b83860",
+    "app/product_cli.py": "bb6df0fa8779af56ed557eb5e23061e801fc6379812deb382bdef5e9e7e63b4b",
+    "tests/native_task_process.py": "624e47c74f7a2b72a54aaaab827fa760389370ce675bdf55bdcf15b2e828fe7d",
+    "tests/test_native_model_tasks.py": "de8435be72899250af9d690aa80ce66e4964cd484a0f99e386be50b8772547b7",
+    "tests/test_scenario_grounding.py": "40afdcba1e5ea8900a4abd7ad8f9f5ff70d96654b8d8190e93210f562a4c3bf0"
+  },
+  "total_focused_passed": 41,
+  "unchanged_native_suite": {
+    "passed": 27,
+    "seconds": 75.68,
+    "tests": 27
+  }
+}

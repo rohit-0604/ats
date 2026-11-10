@@ -1,5 +1,32 @@
 # Current state
 
+2026-11-10 RealWorld scenario result from HEAD
+`9b6757426dcf6cf9322d6c1cd114218db3325ee1` (clean start; reviewed working diff now).
+One genuine Groq response produced7 scenarios for7selected criteria. **Native result
+failed M1 mapping validation:**10dispositions included an extra requirement ID as a
+criterion. Original response/outcome immutable. One explicit operator metadata curation
+removed only that row; all7model scenario contents/oracles unchanged. Existing M1
+registration now selects `sha256:c79291f0c8543ce7f8110dd1019c37c66d9e6be4ad0be95366034886605084dd`,
+raw review pending/effective false, execution disabled. **Recommend revise** substantive
+payload, identity, UI-substitution and setup/cleanup issues. Two unselected criteria
+remain unplanned/visible and still block full-baseline M1 approval.
+[Complete scenarios/provenance/assessment](REALWORLD_SCENARIO_ACTUAL_RESULT.md).
+
+Existing V2 now supports separately issued grounded-scenario allocations, per-request
+binding, aggregate retained holds, sequential admission and unknown-send/revocation/
+replay fences. No ledger schema migration, old budget reset or provider/router rewrite.
+Actual current project/workspace retained; original cart ledger unchanged. One new
+call consumed; each project retains its10000micro-USD unknown hold. Native model
+returned1760input+1528completion (100reasoning included), HTTP2608ms, no quota/provider
+error. Response quality/contract failure is distinct. Fresh workflow replay sends none.
+
+68 focused tests passed; no full rerun. Prior640/two failures plus separate24-pass
+remain historical/open. M0approved sequence1; target/gateway remain stopped, no Docker
+or functional test effects this session. Independent Codex review is not human audit;
+FIT-03 OPEN. No POM/SPA/UI/repair work, plan approval, extra model call, commit or push.
+All19 owners and accepted product scope survive. Current stop: human M1 revision review.
+The earlier API slice and its then-next task below are dated provenance.
+
 2026-11-10: **first authentic scoped RealWorld API observation completed**.
 Starting HEAD `90980cf4bb323bfe8645acba093001e90d785812`, clean tree/index; the local
 checkpoint containing [actual results](REALWORLD_API_ACTUAL_RESULT.md) owns this slice.

@@ -239,3 +239,30 @@ class ModelNativeStateV2(ModelStateV2):
     admission: Literal['native_once'] = 'native_once'
     usage: ModelNativeUsageV2 | None
     transport_provenance: Literal['mock_native', 'provider_reported', 'unknown'] = 'unknown'
+
+
+class ModelNativeTaskBudgetV2(ModelNativeBudgetV2):
+    """Additive task allocation; original first-call budgets retain their limits."""
+    accounting_domain: Literal['native_task_once'] = 'native_task_once'
+    task_request_id: UUIDText
+
+    @model_validator(mode='after')
+    def first_call_only(self):
+        c = self.caps
+        if (c.model_calls != 1 or c.input_tokens > 4096 or c.output_tokens > 3500
+                or c.runtime_ms > 30000 or c.cost_microunits > 10000):
+            from app.generation_contracts import GenerationError
+            raise GenerationError('INVALID_MODEL_TASK_BUDGET')
+        return self
+
+
+class ModelNativeTaskRequestV2(ModelNativeRequestV2):
+    task_profile: Literal['grounded_scenarios_v1'] = 'grounded_scenarios_v1'
+    task_kind: Literal['scenarios'] = 'scenarios'
+    grounding_digest: Digest
+
+
+class ModelNativeTaskAuthorityV2(ModelNativeAuthorityV2):
+    task_profile: Literal['grounded_scenarios_v1'] = 'grounded_scenarios_v1'
+    task_kind: Literal['scenarios'] = 'scenarios'
+    budget: ModelNativeTaskBudgetV2

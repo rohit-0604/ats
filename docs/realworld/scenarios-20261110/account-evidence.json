@@ -1,0 +1,17 @@
+{
+  "account_authenticated_probe": false,
+  "account_dashboard_access": false,
+  "credential_check": "existing trusted local launcher validated format/ignored-untracked source without secret output; no inference",
+  "free_default_tpm": 8000,
+  "free_plan": "explicit dedicated-testing operator attestation, renewed by current free-tier-only request",
+  "model": "openai/gpt-oss-20b",
+  "paid_billing_enabled": false,
+  "paid_fallback": false,
+  "provider": "groq",
+  "public_free_quota_reference": "https://console.groq.com/docs/rate-limits",
+  "public_model_reference": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+  "remaining_account_quota": "unknown; request within public Free bound, any quota/auth denial is terminal; no retry",
+  "request_upper_tokens": 7596,
+  "schema_version": 1,
+  "source_attestation_sha256": "244e05d868d61eda7cc01116bf6f3c4dfb7890d2b31ff5a162a466bc18c58b3f"
+}

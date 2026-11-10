@@ -1,0 +1,20 @@
+{
+  "consent_basis": "Prior explicit synthetic-only data-handling acceptance and current explicit instruction to send one fresh sanitized RealWorld request; no human audit or account-setting verification claimed",
+  "data": "Approved synthetic M0 criteria/IDs, seven selected/two unselected, pinned public source references, logical member A/B facts, sanitized API observation summaries only",
+  "destination": "https://api.groq.com/openai/v1/chat/completions",
+  "disclosure_digest": "sha256:0989eed297cb527f34bb175f816c4e7c87fce8a1e7c094cb3fd6895bc4e4053d",
+  "excluded": [
+    "provider credentials",
+    "private session/identity handles",
+    "raw private HTTP",
+    "passwords/emails",
+    "company/real-person data",
+    "database state/secrets",
+    "UI/DOM claims"
+  ],
+  "provider_terms_reference": "https://console.groq.com/docs/your-data",
+  "retention": "Usage metadata retained. Customer data not retained by default; reliability/abuse exception up to 30 days, longer if legally required; retained customer data in United States. Account ZDR setting unknown.",
+  "schema_version": 1,
+  "source_prior_acceptance_sha256": "c721246098a7d769335fe14b3c2bff0521a45d051f9c7ee2a92a0c87d3faae01",
+  "wire_digest": "sha256:0c0fe3982f5371823a37e08a35023d895f6c258d1759c7cfc42c7f5a28e7816e"
+}

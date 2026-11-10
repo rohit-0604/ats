@@ -117,6 +117,23 @@
 
 ## Current authorization boundary
 
+Latest 2026-11-10 slice: RealWorld AI scenario task, now at human M1 review.
+[Actual result](docs/REALWORLD_SCENARIO_ACTUAL_RESULT.md) records one authorized Groq
+attempt, additive request-scoped sequential V2 allocations and unchanged original
+cart call/hold. The raw response has7 scenarios but fails native M1 referential
+integrity (extra requirement-as-criterion disposition). An explicitly operator-labelled
+metadata revision removed that row only; all7 AI scenario contents/oracles unchanged.
+Derived plan c79291f0...5084dd is pending M1; recommend revise substantive payload,
+identity/UI/dependency defects. Raw native outcome remains failed, not relabelled.
+Two unselected criteria stay visible/unplanned; existing M1 whole-baseline blockers
+remain. No plan approval or semantic correction, POM, target start, generated run,
+retry/fallback or additional inference. Both unknown-cost holds remain10000micro-USD.
+68 focused tests passed; historical640/two failures unresolved. Codex independent
+review is not human audit; FIT-03 OPEN. Latest task does not authorize staging/commit/
+push. Stop at explicit human review; any new model task needs fresh authorization,
+exact disclosure/allocation/grant. Full19-owner/M0-M5/LangGraph scope remains binding.
+The completed API slice and old grants below are historical, not reusable permission.
+
 Latest 2026-11-10 product slice is complete: first authentic scoped RealWorld API
 observation, [actual evidence](docs/REALWORLD_API_ACTUAL_RESULT.md). The user separately
 authorized exact revised setup and six-GET observation under digest

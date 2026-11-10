@@ -1,0 +1,39 @@
+{
+  "authority_issued": false,
+  "grant_issued": false,
+  "packet_digest": "sha256:1bd669f4c4c4a075ffa78df60849768e23543ba22cd130a474aa8200c34cb66c",
+  "payload": {
+    "disclosure_digest": "sha256:0989eed297cb527f34bb175f816c4e7c87fce8a1e7c094cb3fd6895bc4e4053d",
+    "files": {
+      "docs/realworld/scenarios-20261110/account-evidence.json": "ca7adc032c3b72ec5a72b625baa531519011b66737b5329ab17aaaaaf4f3924a",
+      "docs/realworld/scenarios-20261110/data-handling.json": "773c488e9d74b3943ec2c85a2031f1bc5565812645135defc93977bace229bc0",
+      "docs/realworld/scenarios-20261110/focused-verification.json": "1d25658a0a5b12fe1bba735009040389b6a0254b223be8ff75e0d8c20c4f82cc",
+      "docs/realworld/scenarios-20261110/grounding.json": "63779e08fcaf9cde56b2c4759486ad11515bfc16c457eb6ae47d5f152facfb47",
+      "docs/realworld/scenarios-20261110/independent-expectations.json": "74383c7568d37bc0a514624232dc0046739bd8ef1f311ba2fa637e684446a042",
+      "docs/realworld/scenarios-20261110/operator-authorization.json": "0d8e41017a46ca973cba03ec1507a256a8be802eed37585aecd46dd9dbbe789b",
+      "docs/realworld/scenarios-20261110/policy.json": "737292006ad0fc32a941ae003155552ba1ad4293a99f92ff5501e825596b444d",
+      "docs/realworld/scenarios-20261110/preflight.json": "79a3768a7732d6e33399915ebf3f1805972751144aee89783cc24e8809a5a65d",
+      "docs/realworld/scenarios-20261110/price-and-quota.json": "fe1db30359120776b0d22f8b3dafc0691027d3fab50c7aaccaded20313244f69",
+      "docs/realworld/scenarios-20261110/request.json": "1c609f85a96d04027dea6fe465748a1d36eaabf52815a651f9f412d21393d158",
+      "docs/realworld/scenarios-20261110/task-budget.json": "e1bf4e76e8a426c4f2c4a9d120ce67108095faecc5899d2db1c283137d771817",
+      "docs/realworld/scenarios-20261110/token-pins.json": "738941f5d98a9942a986832b17c9b5e31f63e5c313546c6ef86fa2a0483ad52c",
+      "docs/realworld/scenarios-20261110/wire.json": "0c0fe3982f5371823a37e08a35023d895f6c258d1759c7cfc42c7f5a28e7816e"
+    },
+    "request_id": "8f662c62-89b1-4b90-b1db-428d13cfa491",
+    "source_hashes": {
+      "app/core/groq_proposal_transport.py": "5f6964ee6e621aa04fc027867533420fdfbfcd49150654f023d00965f2917efa",
+      "app/core/model_effects.py": "4621ba166c2ed383b1279fe1bd6a2e72f9672c6147f91a50eea2a4adc84c36ed",
+      "app/core/product_workflow.py": "5d25b9e501e16b97fa8b9f1454b8b3fdd3afc61e7c220b433e3c888ee46b0e9c",
+      "app/core/scenario_evaluation.py": "b7c031c5a659d8a57259c1db34950406f9c2b80d107b32d06c2f383034879f92",
+      "app/core/scenario_grounding.py": "d926dd3540d04f3e1e5b90a1472685c0ddb0380afec214b3e76a7341a9b394bb",
+      "app/model_effect_contracts.py": "a6adfd56c72327792c18722bc1c6ce610f2132d6316a9e66626871ecd7b83860",
+      "app/product_cli.py": "bb6df0fa8779af56ed557eb5e23061e801fc6379812deb382bdef5e9e7e63b4b",
+      "tests/native_task_process.py": "624e47c74f7a2b72a54aaaab827fa760389370ce675bdf55bdcf15b2e828fe7d",
+      "tests/test_native_model_tasks.py": "de8435be72899250af9d690aa80ce66e4964cd484a0f99e386be50b8772547b7",
+      "tests/test_scenario_grounding.py": "40afdcba1e5ea8900a4abd7ad8f9f5ff70d96654b8d8190e93210f562a4c3bf0"
+    },
+    "wire_digest": "sha256:0c0fe3982f5371823a37e08a35023d895f6c258d1759c7cfc42c7f5a28e7816e"
+  },
+  "provider_calls": 0,
+  "schema_version": 1
+}

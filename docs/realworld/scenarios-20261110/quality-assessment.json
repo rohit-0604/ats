@@ -1,0 +1,111 @@
+{
+  "actual_execution": false,
+  "boundary_scope": "Empty-title boundary and guest-creation negative case remain unselected. No numeric boundary obligation in selected scope.",
+  "criterion_coverage": [
+    {
+      "criterion_id": "03f871eb-a016-5ccd-981f-5d89d1fbdd1d",
+      "finding": "201/content/returned-slug intent is present. Flat payload violates article envelope; author.username literal A is not fixture binding.",
+      "requirement_id": "726e14fb-80ea-5a3e-a29f-c3f75ba11cd6",
+      "scenario_ids": [
+        "554acb82-6f4e-5bea-9545-fa12770ecb92"
+      ],
+      "status": "needs_revision"
+    },
+    {
+      "criterion_id": "260d2679-6b64-5fef-8a8f-bc14a5c6e9b2",
+      "finding": "GET API response substitutes for rendered-page visibility and URL evidence; UI details not labelled unresolved.",
+      "requirement_id": "3a375446-a05e-500c-90ac-fa8c4ba59dce",
+      "scenario_ids": [
+        "eb9a54e5-b1cb-57cf-97c5-01e74da7db42"
+      ],
+      "status": "ui_behavior_missing"
+    },
+    {
+      "criterion_id": "382a758e-2699-58db-a63b-20bd85495a81",
+      "finding": "204 then same-slug404/not found is explicit. Fresh resource setup and cleanup ordering need binding before automation.",
+      "requirement_id": "aefc0b8c-3fa8-55ca-a674-5fd4a87f19f8",
+      "scenario_ids": [
+        "2e1e87be-005c-5d1b-a590-34165e3a1fe1"
+      ],
+      "status": "conditional_design_only"
+    },
+    {
+      "criterion_id": "b4baa717-bcd2-5eb9-9682-1065dc14125e",
+      "finding": "403/forbidden plus subsequent200 survival check present. Actor-token and isolated-resource dependency remain implicit.",
+      "requirement_id": "445cf8ac-3668-5702-aeba-e4ddb5620e5a",
+      "scenario_ids": [
+        "78f7d42c-8729-53e6-b529-e6d2131951b9"
+      ],
+      "status": "conditional_design_only"
+    },
+    {
+      "criterion_id": "d3ceb4e9-e3f5-5367-9755-a3b622e6c2c2",
+      "finding": "Separate B context/control absence intention present, but invented API edit/delete flags are not UI proof; unresolved DOM contract not marked.",
+      "requirement_id": "569f81c1-f236-520f-8d8b-3084741896a6",
+      "scenario_ids": [
+        "c5b30332-2d2e-55a3-b49f-b4d46c105ef4"
+      ],
+      "status": "unsupported_assumption"
+    },
+    {
+      "criterion_id": "e1fbfac3-4d23-5b35-950a-f12cd36501e0",
+      "finding": "Both actors/200/current-user/token are mentioned, but usernames are literal A/B; nonempty-token and token-use binding insufficiently explicit.",
+      "requirement_id": "864ed1f3-a17d-5bd7-813f-ebc99ec3551b",
+      "scenario_ids": [
+        "13b07721-3e46-5da9-ace1-ad39759a094e"
+      ],
+      "status": "needs_revision"
+    },
+    {
+      "criterion_id": "e69a906f-9f8e-59d6-a0ac-da7e34d39bac",
+      "finding": "403/forbidden/retained-body intention present; invalid flat PUT body reaches source validation before ownership guard.",
+      "requirement_id": "04d0c911-e941-51ed-ae64-4cf0c15ac427",
+      "scenario_ids": [
+        "3925f3c4-9611-5d46-b42d-4dc13cb3eae0"
+      ],
+      "status": "needs_revision"
+    }
+  ],
+  "curated_disposition_count": 9,
+  "exact_duplicates": 0,
+  "hallucinations_or_unsupported_assumptions": [
+    "literal A/B username values",
+    "flat article request envelopes",
+    "API edit/delete flags",
+    "API GET treated as rendered-page verification"
+  ],
+  "human_plan_approval": false,
+  "literal_behavior_evidence": {
+    "defined": 11,
+    "present": 9,
+    "warning": "Not semantic completeness; excludes copied oracle strings but cannot prove actor causality or valid payloads."
+  },
+  "metadata_curated_m1_plan_digest": "sha256:c79291f0c8543ce7f8110dd1019c37c66d9e6be4ad0be95366034886605084dd",
+  "operator_authored_scenarios": 0,
+  "operator_metadata_rows_removed": 1,
+  "oracle_texts_verbatim": 7,
+  "ordering_and_ownership": "Preconditions name distinct A/B, but concrete credential/header/resource binding and per-case fresh setup versus final cleanup need explicit design.",
+  "origin": "Independent evaluation of actual unmodified model scenario content; not execution",
+  "raw_model_disposition_count": 10,
+  "raw_model_m1_admission": "CANDIDATE_CONTRACT_REJECTED",
+  "recommendation": "revise",
+  "scenario_count": 7,
+  "schema_version": 1,
+  "selected_criterion_reference_coverage": {
+    "mapped": 7,
+    "selected": 7
+  },
+  "two_unselected_criteria": [
+    {
+      "action": "Attempt creation with an empty title.",
+      "criterion_id": "6196f4eb-8afe-5a22-8f79-239ea10f9db3",
+      "status": "explicitly unselected; not missing selected coverage"
+    },
+    {
+      "action": "Attempt creation with otherwise valid synthetic article fields.",
+      "criterion_id": "63d1e9ec-009b-592e-91e5-066db6e452cb",
+      "status": "explicitly unselected; not missing selected coverage"
+    }
+  ],
+  "unselected_test_scenarios": 0
+}

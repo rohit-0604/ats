@@ -1,0 +1,7 @@
+{
+  "legacy_v2_boundary_tests": 27,
+  "passed": 27,
+  "seconds": 49.486,
+  "total_focused_passed_including_sealed_packet": 68,
+  "new_full_regression": false
+}

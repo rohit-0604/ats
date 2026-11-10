@@ -1,0 +1,1 @@
+{"accounting_domain":"native_task_once","caps":{"cost_microunits":10000,"execution_attempts":0,"generation_attempts":0,"input_tokens":4096,"model_calls":1,"output_tokens":3500,"retry_attempts":0,"runtime_ms":30000,"tool_calls":0},"expires_at":"2026-11-10T05:15:17.710967Z","schema_version":2,"task_request_id":"8f662c62-89b1-4b90-b1db-428d13cfa491"}

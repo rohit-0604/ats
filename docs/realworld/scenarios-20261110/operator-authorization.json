@@ -1,0 +1,18 @@
+{
+  "attempts": 1,
+  "disclosure_digest": "sha256:0989eed297cb527f34bb175f816c4e7c87fce8a1e7c094cb3fd6895bc4e4053d",
+  "execution": false,
+  "fallbacks": 0,
+  "free_tier_only": true,
+  "model": "openai/gpt-oss-20b",
+  "operator_action": "Trusted local operator prepares exact request/allocation under delegated user instruction; no claim user separately attested this new wire digest",
+  "plan_approval": false,
+  "provider": "groq",
+  "request_id": "8f662c62-89b1-4b90-b1db-428d13cfa491",
+  "retries": 0,
+  "schema_version": 1,
+  "scope": "One actual bounded free-tier model attempt for approved synthetic RealWorld material, then independent evaluation and pending M1 registration",
+  "source": "Current explicit user RealWorld AI Scenario Generation request",
+  "source_sha256": "31db28a4e2dd41965bdfa55f227ce811b3ba8f94558fbcd15addbf08e7f4a66d",
+  "wire_digest": "sha256:0c0fe3982f5371823a37e08a35023d895f6c258d1759c7cfc42c7f5a28e7816e"
+}

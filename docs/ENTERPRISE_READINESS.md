@@ -1,5 +1,13 @@
 # Enterprise operating model and RealWorld readiness
 
+2026-11-10 scenario follow-up: [actual AI result and pending M1 review](REALWORLD_SCENARIO_ACTUAL_RESULT.md).
+One genuine Groq response, seven unchanged AI scenarios, raw mapping rejection;
+separate metadata-only operator curation registers a pending draft. Recommend revise
+payload/identity/UI/dependency flaws. Existing ledger now supports independently
+issued sequential grounded tasks with retained holds; no subsequent model call allowed.
+This updates the AI/M1 rows below; API evidence remains separate from test execution.
+
+
 2026-11-10 refresh at HEAD `90980cf4bb323bfe8645acba093001e90d785812`.
 The table below describes actual product delivery; older assessment remains dated
 evidence. [First authentic API result](REALWORLD_API_ACTUAL_RESULT.md): 14 authorized
@@ -9,8 +17,8 @@ setup/observation requests, A/B and article verified, immutable evidence/no-send
 | --- | --- | --- |
 | Enterprise onboarding and requirements | WORKING for structured JSON; PARTIAL for enterprise intake | M0/product CLI and `application_scope.py` preserve approved IDs, inferred expectations and selection. RealWorld M0 approved sequence 1; general ambiguity/document extraction quality NOT DEMONSTRATED |
 | Scoped discovery and authentication | WORKING for exact read-only API subset; PARTIAL enterprise | Real pinned RealWorld A/B identities and article reads verified through scoped native-pipe gateway, with durable no-send replay. General auth/SPA/session profiles remain unqualified |
-| AI scenario design and coverage | PARTIAL | One real Groq cart call covered 2/5 obligations. Operator-authored 5/5 revision is distinct and pending M1. New model allocations unavailable without a legitimate extension preserving consumed authority/hold |
-| M1 and M2/M2-R review | WORKING within implemented contracts | Durable explicit exact-revision review, mapping/package inspection and restart. Both cart plans pending; no RealWorld M1 or automatic approval |
+| AI scenario design and coverage | PARTIAL | Cart AI remains2/5. RealWorld AI produced7scenarios but failed mapping/has substantive defects; metadata-only curated draft pending. Per-request V2 task allocation now implemented; new calls still need explicit grants |
+| M1 and M2/M2-R review | WORKING within implemented contracts | Durable explicit exact-revision review, mapping/package inspection and restart. Both cart plans pending; RealWorld metadata-curated AI draft pending/blocked M1; no automatic approval |
 | Actual multi-file AI/POM generation | NOT DEMONSTRATED in supported product | Fake-provider/inert package path exists; no real reviewed runnable POM result. Needs grounded application contract, M1 review and legitimate inference authority |
 | M5 isolated execution | BLOCKED operationally | P1 contracts/fake supervisor qualified offline. Real worker and authenticated/scoped execution unqualified; this gateway is not M5 |
 | Evidence capture | WORKING for implemented local paths; PARTIAL enterprise | Immutable M0-M3/native/fixture evidence and no-send replay. Authentic RealWorld API evidence demonstrated; generated-worker-origin results NOT DEMONSTRATED |

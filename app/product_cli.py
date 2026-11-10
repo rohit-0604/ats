@@ -113,7 +113,8 @@ def parser() -> argparse.ArgumentParser:
     native_prepare.add_argument('--pins',required=True)
     native_prepare.add_argument('--request-id',required=True)
     native_prepare.add_argument('--command-id',required=True)
-    for name in ('authorize-fixture-model-deployment','authorize-live-model-deployment'):
+    native_prepare.add_argument('--grounding',help='Explicit compact grounded-scenario task profile; old preparation remains unchanged')
+    for name in ('authorize-fixture-model-deployment','authorize-live-model-deployment','authorize-fixture-model-task','authorize-live-model-task'):
         issuer=actions.add_parser(name,help='Explicit trusted operator decision; never imports a grant document')
         issuer.add_argument('--request-id',required=True)
         issuer.add_argument('--authority-id',required=True)
@@ -178,15 +179,18 @@ def main(argv: list[str] | None = None) -> int:
             elif args.action=='register-scenario-coverage':
                 result=workflow.register_scenario_coverage(args.inventory,args.mapping)
             elif args.action=='prepare-native-scenario':
-                result=workflow.prepare_native_scenario(args.policy,args.pins,args.request_id,args.command_id)
-            elif args.action in ('authorize-fixture-model-deployment','authorize-live-model-deployment','grant-native-model-effect'):
+                result=workflow.prepare_native_scenario(args.policy,args.pins,args.request_id,args.command_id,args.grounding)
+            elif args.action in ('authorize-fixture-model-deployment','authorize-live-model-deployment','authorize-fixture-model-task','authorize-live-model-task','grant-native-model-effect'):
                 from app.core.model_effects import OperationalModelEffects,decode
                 from app.core.baseline_files import read_bounded
                 service=OperationalModelEffects(workflow.workspace);context=service.operator_context()
                 if args.action=='grant-native-model-effect':
                     service.grant_native(args.request_id,args.grant_id,args.expires_at,args.disclosure_digest,args.command_id,context)
                 else:
-                    issuer=service.authorize_fixture_deployment if args.action=='authorize-fixture-model-deployment' else service.authorize_live_deployment
+                    issuer={'authorize-fixture-model-deployment':service.authorize_fixture_deployment,
+                        'authorize-live-model-deployment':service.authorize_live_deployment,
+                        'authorize-fixture-model-task':service.authorize_fixture_task,
+                        'authorize-live-model-task':service.authorize_live_task}[args.action]
                     issuer(args.request_id,args.authority_id,decode(read_bounded(args.budget,16384)),
                         decode(read_bounded(args.review_evidence,16384)),args.command_id,context)
                 result=service.inspect(args.request_id)

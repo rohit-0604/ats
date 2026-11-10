@@ -1,0 +1,32 @@
+{
+  "artifact_and_source_hashes_verified": 23,
+  "credential_access_by_review": false,
+  "disclosure_digest": "sha256:0989eed297cb527f34bb175f816c4e7c87fce8a1e7c094cb3fd6895bc4e4053d",
+  "framing_allowance": 2048,
+  "independent_empty_prior_allocation_probe": "Passed with fake HTTP/key",
+  "independent_sequential_test": {
+    "passed": true,
+    "seconds": 1.803,
+    "tests": 1
+  },
+  "input_content_tokens": 1658,
+  "input_upper_recomputed": 3706,
+  "limitations": [
+    "Groq internal framing inferred, not provider-certified",
+    "Remaining account quota and account/ZDR settings unverified; operator-attested Free/no paid",
+    "Terminal provider failure without retry",
+    "No human audit; FIT-03 OPEN"
+  ],
+  "operational_authority_issued_by_review": false,
+  "packet_digest": "sha256:1bd669f4c4c4a075ffa78df60849768e23543ba22cd130a474aa8200c34cb66c",
+  "private_handles_or_credentials_visible": false,
+  "provider_requests_by_review": 0,
+  "reviewer": "Separate read-only Codex agent /root/first_call_security_review",
+  "schema_version": 1,
+  "selected_criteria": 7,
+  "source_correction": "Both ordinary/late receipt authority lookups now use exact request_id",
+  "unselected_criteria": 2,
+  "verdict": "Scoped GO for exact one-task packet; no remaining blocker",
+  "wire_bytes": 7227,
+  "wire_digest": "sha256:0c0fe3982f5371823a37e08a35023d895f6c258d1759c7cfc42c7f5a28e7816e"
+}

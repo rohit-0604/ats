@@ -7,6 +7,16 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-10 RealWorld AI task: user authorizes minimal existing-V2 sequential allocation
+and exactly one free-tier synthetic scenario attempt, evaluation and pending M1.
+[Actual result](REALWORLD_SCENARIO_ACTUAL_RESULT.md): one response consumed; raw mapping
+rejected. Explicit operator metadata-only curation removes one foreign disposition
+while preserving all7AI scenarios/oracles; derived M1 pending, substantive revise
+recommended. No raw-outcome rewrite or manually supplemented AI-quality claim.
+Existing records/unknown holds preserved, no provider router/database/orchestration
+replacement. Effective M1/full-baseline, human audit and execution gates remain.
+No more calls, POM/SPA/generated execution/commit/push authorized by this completion.
+
 2026-11-10 exact operation was explicitly authorized and completed: fixed loopback/
 private-pipe ingress on unchanged internal network/image, fresh exact resources with
 old resources preserved, eight seed requests and six separately admitted API reads.

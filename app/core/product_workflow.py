@@ -193,14 +193,15 @@ class ProductWorkflow:
                 key: request_id, 'last_'+key: request_id}, self.config)
             return {**self.workspace.observe(self._cursor(graph)), 'model_effect': service.inspect(request_id)}
 
-    def prepare_native_scenario(self, policy_path, pins_path, request_id, command_id):
+    def prepare_native_scenario(self, policy_path, pins_path, request_id, command_id, grounding_path=None):
         from app.core.model_effects import OperationalModelEffects, decode
         policy=decode(read_bounded(policy_path,16384));pins=decode(read_bounded(pins_path,16384))
         with self.session() as (graph,_):
             cursor=self._cursor(graph)
             if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
             service=OperationalModelEffects(self.workspace)
-            service.prepare_native(cursor,policy,pins,request_id,command_id,service.operator_context())
+            grounding=decode(read_bounded(grounding_path)) if grounding_path is not None else None
+            service.prepare_native(cursor,policy,pins,request_id,command_id,service.operator_context(),grounding=grounding)
             return service.inspect(request_id)
 
     def simulate_native_scenario(self, request_id, response_path):

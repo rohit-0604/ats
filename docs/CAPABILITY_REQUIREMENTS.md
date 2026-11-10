@@ -100,6 +100,13 @@ deferred model, source, UI, worker or cloud integrations in this register.
 
 ## CAP-MODEL - Adaptive model selection and routing
 
+2026-11-10 scoped evidence update: [actual RealWorld scenario task](REALWORLD_SCENARIO_ACTUAL_RESULT.md)
+adds per-request sequential V2 allocations/retained holds and one real Groq response;
+original first-call records/caps preserved. Raw output failed M1 mapping; explicitly
+metadata-curated unchanged AI scenarios are pending review/revision. This is not
+adaptive/other-provider/automation qualification; normative obligations below remain.
+Older evidence statements below retain their original scope/date.
+
 - **Problem/benefit:** different tasks need different capabilities; route deliberately
   without paying more or disclosing more data merely because a fallback exists.
 - **Required behavior:** support multiple provider/model families through compatibility
@@ -317,6 +324,11 @@ records direct SDK vs compatible API vs optional gateway alternatives and curren
   stage, original evidence and attempt relationships without executing artifacts.
 
 ## CAP-EVAL - Model, agent and system evaluations
+
+2026-11-10 actual counterexample: [independent RealWorld assessment](REALWORLD_SCENARIO_ACTUAL_RESULT.md)
+finds mapping, payload, identity, UI-substitution and dependency faults despite7/7
+criterion references and copied oracle texts. Literal9/11signals are triage, not a
+semantic score. No maintained corpus/quality threshold or full EVAL acceptance closes.
 
 - **Problem/benefit:** distinguish measured improvement from more passing rewritten tests.
 - **Required behavior:** versioned golden datasets/held-out cases; extraction and scenario
@@ -683,6 +695,11 @@ effect recovery and data governance from disappearing between other workstreams.
   Uncertain impacts abstain; historical evidence is never rebound to a new revision.
 
 ## CAP-COVERAGE - Test-design methods and truthful coverage
+
+2026-11-10 [RealWorld review](REALWORLD_SCENARIO_ACTUAL_RESULT.md) separates selected
+reference coverage, independent behavior evidence, oracle fidelity and unsupported
+assumptions. Two explicitly unselected cases stay visible/unplanned; no denominator
+change or API-observation-as-functional-execution claim. Acceptance below is unchanged.
 
 - **Problem/benefit:** show what is designed, selected, executed and supported by evidence
   without treating test count or green tests as complete requirements satisfaction.

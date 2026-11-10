@@ -538,6 +538,21 @@ PORT/SHOWCASE retain deployment/release/publication triggers. All 19 owners rema
 
 ### First controlled working-product gate
 
+2026-11-10 RealWorld model slice: **completed bounded effect/record/review plumbing**:
+request-scoped sequential V2 allocations with immutable prior records/aggregate holds,
+68focused checks and one actual Groq response. Raw7-scenario proposal failed mapping;
+explicit metadata-curated derivative (no scenario/oracle edits) is pending human M1.
+**Quality not complete:** identity/payload/UI/dependency defects require revision;
+7/7criterion references and9/11literal signals do not prove semantic completeness.
+[Actual review](REALWORLD_SCENARIO_ACTUAL_RESULT.md). MODEL/EFFICIENCY/RECOVERY/OBS/DATA
+advance scoped allocation/accounting; EVAL/COVERAGE gain independent actual-quality
+counterexamples; WORKFLOW/HITL retain pending/revision boundary. No full CAP closes.
+**Due:** human revision feedback; any new model task requires a fresh exact grant.
+**Blocked/deferred:** M1 effective approval (including visible two-unselected full-
+baseline incompatibility), then POM/M2-R and qualified execution/M5; review at next
+explicit generation/selection slice. All19owners/acceptances/triggers preserved;
+no new provider router/RAG/agent/worker prerequisite. Prior640/two failures/FIT-03 open.
+
 2026-11-10 authentic API slice **completed**: explicitly authorized revised setup,
 eight setup requests, six scoped real-target reads, A/B identity/content verification,
 immutable evidence, unchanged dataset and no-send restart/replay. Native loopback/

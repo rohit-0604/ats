@@ -1,5 +1,28 @@
 # Durable scenario model-effect admission and offline qualification
 
+2026-11-10 additive task qualification/current outcome:
+[RealWorld scenario result](REALWORLD_SCENARIO_ACTUAL_RESULT.md) and
+[exact pre-send packet](realworld/scenarios-20261110/review-packet.json).
+The original singleton native issuer/records and2048 completion cap remain unchanged.
+Explicit `grounded_scenarios_v1` task records add per-request allocation/budget/review/
+policy/disclosure/token/authority/grant binding with3500 completion cap. Atomic
+sequential admission permits one outstanding native task, at most64allocations;
+aggregate consumed/held usage persists, including prior unknown-cost holds. Unknown
+sends/resource overruns fence new task allocation. Native receipt lookups now resolve
+by request, including late custody. Existing command ledger/schema retained; new
+variants are explicit and older readers fail closed. No new router/orchestrator.
+CLI `prepare-native-scenario --grounding`, `authorize-live-model-task` and existing
+one-use grant/send chain demonstrated. Automation cannot borrow the scenario grant.
+68focused checks passed (10task+27native+27legacyV2+4grounding/evaluation); no new full
+suite claim. Original cart call/hold preserved; existing approved RealWorld workspace
+received its own explicit native task, not a replacement workspace/budget reset.
+One real response was durably recorded/accounted but raw candidate failed referential
+integrity. A separate operator metadata-only revision, not a native-success relabel,
+is pending M1 with unchanged AI content and substantive revision required. Both holds
+remain; no invoice evidence/paid fallback. FIT-03 stays OPEN. Dated evidence below
+keeps its original bounds and does not authorize another task.
+
+
 Latest operation, 2026-11-08: [the first real Groq scenario response](first-call/ACTUAL_RESULT.md)
 was admitted through this existing V2 service and graph after explicit operator
 credential-setup/one-call authorization and a narrow human-review exception. FIT-03

@@ -1,5 +1,15 @@
 # Next bounded task: real POM candidates through existing M2/M2-R
 
+2026-11-10 status: [RealWorld AI result](REALWORLD_SCENARIO_ACTUAL_RESULT.md) is a
+metadata-curated pending M1 draft with unchanged AI scenario content and substantive
+revision required. Sequential native allocation is now implemented for the explicit
+grounded-scenario profile only. It does not implement/authorize live automation or
+permit reuse of its consumed grant. No POM work starts before effective plan review,
+application grounding and a separately qualified automation task/disclosure/budget.
+Older singleton statements below describe the preceding checkpoint; original holds
+and all previous contracts/evidence remain binding.
+
+
 2026-11-09 update: [the complete operator-authored scenario revision](SCENARIO_QUALITY_VERIFICATION.md)
 now covers 5/5 authored cases and invariance, with UI/DOM unresolved, and is pending
 explicit M1 human review. The original model result remains 2/5; no new inference
