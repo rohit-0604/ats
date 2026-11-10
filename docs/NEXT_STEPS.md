@@ -1,5 +1,26 @@
 # Next steps and session handoff
 
+Current stop, 2026-11-10: [the correction attempt](REALWORLD_SCENARIO_REVISION_RESULT.md)
+is complete; **REVISE**, not a successful improved AI/M1 candidate. Its one-use call is
+consumed. No retries, fallback, operator normalization, target/POM work or automatic
+approval. Prior M1c79291f0...5084dd remains pending/blocked and all original evidence
+survives. Latest checkpoint11d2613615e246040439da18999193534595703a; new slice unstaged.
+
+The next bounded slice, after explicit human revision direction, is a simpler valid
+scenario-output contract/prompt with explicit nested payload examples, complete A/B
+capture/predecessors, both manual UI designs and cleanup-last obligations. Preserve
+the independent expectations and current denial checks. Evaluate without relaxing
+schema or inventing model success. Any new real attempt needs fresh explicit one-call
+authorization/disclosure/allocation/grant; no further call is part of this task.
+
+[Selected-scope review](SELECTED_SCENARIO_DESIGN.md) is implemented/tested but this live
+response was not admissible. Before POM: obtain a valid independently assessed exact
+selected-plan human review, then qualify selected-automation M2 while retaining manual/
+unselected scope; old M2 APIs deliberately reject this profile. Do not begin that work
+in this completed slice. All19 capability owners/complete scope remain in the existing
+tracker. Historical640/two regression failures, FIT-03 and broader release/runtime gates
+remain open. Earlier task descriptions below are dated history.
+
 Current stop: **human review of actual RealWorld AI scenario draft; recommend revise**.
 [Complete unchanged model scenarios and independent findings](REALWORLD_SCENARIO_ACTUAL_RESULT.md).
 HEAD remains `9b6757426dcf6cf9322d6c1cd114218db3325ee1`; implementation/evidence are an

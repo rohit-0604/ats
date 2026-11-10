@@ -1,0 +1,1 @@
+{"affected_replay_selection_reopen_tests":3,"final_findings":"Exact latest subject required; restoring selection in pending A2 never reactivates historical A.","focused_unique_passed":105,"full_regression_rerun":false,"historical_full_failures":2,"independent_probe_seconds":5.515,"new_replay_case_passed":true,"seconds":10.026}

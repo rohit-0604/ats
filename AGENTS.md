@@ -117,6 +117,20 @@
 
 ## Current authorization boundary
 
+Latest completed 2026-11-10 correction task: [actual result](docs/REALWORLD_SCENARIO_REVISION_RESULT.md)
+and [selected-design profile](docs/SELECTED_SCENARIO_DESIGN.md). User authorized one
+local prior-work checkpoint (11d2613615e246040439da18999193534595703a, consumed) and
+one fresh synthetic/free-tier scenario attempt (consumed). The response failed schema/
+semantic checks; no output edit, retry or new M1 registration. Existing c79291f0...
+5084dd pending/effectivefalse, M0approvedseq1. New selected-scope profile preserves all
+criteria and uses existing review decisions; exact current subject/M0 tokens fence
+old approvals. Direct old M2/generation paths remain denied. 105focused checks passed;
+historical640/two failures unresolved. RealWorld/cart unknown holds and86prior evidence
+files unchanged/preserved. FIT-03 stays OPEN; Codex review is not human audit. Stop at
+explicit human revision direction. No new call, POM, Docker/browser/generated execution,
+deployment, furthercommit or push is authorized by this completion. New source/docs
+remain an unstaged working diff; older grants below are historical, not renewed scope.
+
 Latest 2026-11-10 slice: RealWorld AI scenario task, now at human M1 review.
 [Actual result](docs/REALWORLD_SCENARIO_ACTUAL_RESULT.md) records one authorized Groq
 attempt, additive request-scoped sequential V2 allocations and unchanged original

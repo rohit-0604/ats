@@ -630,7 +630,14 @@ class ModelEffects:
                 adapter = GroqProposalAdapter(request.policy)
                 value, _, _ = adapter.response(body)
                 baseline = self._parent(request)
-                candidate = self.workspace._put_bytes(adapter.candidate('scenarios', value, baseline))
+                if getattr(request,'grounding_digest',None):
+                    grounding=decode(self.workspace.get(request.grounding_digest))
+                else:grounding=None
+                if grounding and grounding.get('design_profile')=='structured_interactions_v1':
+                    from app.core.scenario_design import structured_candidate
+                    raw=structured_candidate(value,baseline,grounding)
+                else:raw=adapter.candidate('scenarios',value,baseline)
+                candidate = self.workspace._put_bytes(raw)
                 code, status = 'PROPOSAL_REQUIRES_HUMAN_REVIEW', 'candidate'
         except GenerationError as error:
             code = error.code
@@ -854,8 +861,8 @@ class OperationalModelEffects(ModelEffects):
         if proof!=request.input_bound or proof.input_tokens_upper>request.policy.max_input_tokens:
             raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
         if isinstance(request,ModelNativeTaskRequestV2):
-            from app.core.scenario_grounding import ScenarioGroundingV1
-            grounding=ScenarioGroundingV1.model_validate(decode(self.workspace.get(request.grounding_digest)))
+            from app.core.scenario_grounding import parse_grounding
+            grounding=parse_grounding(decode(self.workspace.get(request.grounding_digest)))
             wire,_=self._prepare_wire(request.policy,self._parent(request),grounding=grounding)
             if proposal_digest(wire)!=request.wire_digest:
                 raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
@@ -868,8 +875,10 @@ class OperationalModelEffects(ModelEffects):
         baseline,_,token,_=ProductProposals(self.workspace)._parent(cursor,'scenarios')
         policy=ProposalProviderPolicyV1.model_validate(policy)
         if grounding is not None:
-            from app.core.scenario_grounding import ScenarioGroundingV1
-            grounding=ScenarioGroundingV1.model_validate(grounding)
+            from app.core.scenario_grounding import parse_grounding
+            grounding=parse_grounding(grounding)
+            if getattr(grounding,'design_profile',None)=='structured_interactions_v1' and grounding.selection.baseline_approval_sequence!=token:
+                raise GenerationError('MODEL_BASELINE_AUTHORITY_CHANGED')
         wire,extra=self._prepare_wire(policy,baseline,grounding=grounding)
         bound=PinnedGroqInputBound(self.workspace,pins).bound(wire)
         if bound.input_tokens_upper>policy.max_input_tokens:

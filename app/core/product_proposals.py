@@ -74,6 +74,9 @@ class ProductProposals:
         if task == 'automation':
             if plan is None:
                 raise GenerationError('PLAN_REQUIRED')
+            from app.selected_plan_contracts import SelectedPlanDraftV1
+            if isinstance(plan,SelectedPlanDraftV1):
+                raise GenerationError('SELECTED_DESIGN_M2_UNQUALIFIED')
             assessment = reviews.assess_plan_review(self.workspace.reviews, self.workspace.baseline, plan.digest)
             if not assessment.plan_review_effective:
                 raise GenerationError('PLAN_NOT_REVIEWED')

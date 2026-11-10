@@ -1,5 +1,15 @@
 # Durable scenario model-effect admission and offline qualification
 
+2026-11-10 correction task: [actual second RealWorld attempt](REALWORLD_SCENARIO_REVISION_RESULT.md)
+used the same sequential V2 ledger/issuer with fresh task/request/disclosure/grant.
+Exactlyone response,2107input+1626completion,2936msHTTP; failed INVALID_PROPOSAL_INPUT,
+no new candidate/approval/operator correction. Prior records/holds intact, fresh process
+replay sends/looks up nothing; RealWorld holds20000micro-USD plus cart10000preserved.
+New structured input/profile still uses exact ground/wire/token digests and original
+finite caps. Token/policy/provider/ledger contracts were not changed in this slice.
+105unique focused checks, no full-suite claim. Independent Codex review not human audit;
+FIT-03 OPEN. Final packet fe3b4b5e...52762d consumed; no retry/anothermodeltask permission.
+
 2026-11-10 additive task qualification/current outcome:
 [RealWorld scenario result](REALWORLD_SCENARIO_ACTUAL_RESULT.md) and
 [exact pre-send packet](realworld/scenarios-20261110/review-packet.json).

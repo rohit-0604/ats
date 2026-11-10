@@ -12,7 +12,8 @@ from typing import Iterator, TypeVar
 from pydantic import BaseModel
 
 from app.baseline_contracts import MAX_INPUT, MAX_SEQUENCE, ProjectRecordV1, M0Error, parse_json, validate_model
-from app.plan_contracts import parse_plan, canonical_plan_bytes, PlanError
+from app.plan_contracts import canonical_plan_bytes, PlanError
+from app.selected_plan_contracts import parse_plan, SelectedPlanV1, SelectedStoredSubjectV1
 from app.artifact_contracts import parse_artifact_package, canonical_artifact_bytes, ArtifactError
 from app.core.baseline_files import validate_path
 from app.core.review_store import ReviewStore
@@ -236,7 +237,9 @@ class PackageReviewStore:
             raise ReviewError('INTEGRITY_ERROR')
         subjects = {}
         try:
-            for row in con.execute('SELECT * FROM subjects'):
+            # Immutable insertion order also identifies the latest explicit
+            # selected-scope revision; no mutable head table or schema migration.
+            for row in con.execute('SELECT * FROM subjects ORDER BY rowid'):
                 raw = bytes(row['content'])
                 value = parse_plan(raw) if row['kind'] == 'plan' else parse_artifact_package(raw)
                 canonical = canonical_plan_bytes(value) if row['kind'] == 'plan' else canonical_artifact_bytes(value)
@@ -249,7 +252,8 @@ class PackageReviewStore:
                     raise ReviewError('INTEGRITY_ERROR')
                 subject = ReviewSubjectV1(schema_version=1, project_id=project, kind=row['kind'],
                     subject_digest=value.digest, baseline_digest=baseline, plan_digest=plan)
-                subjects[row['kind'], value.digest] = StoredReviewSubjectV1(schema_version=1,
+                subject_class = SelectedStoredSubjectV1 if isinstance(value,SelectedPlanV1) else StoredReviewSubjectV1
+                subjects[row['kind'], value.digest] = subject_class(schema_version=1,
                     subject=subject, registered_at=row['registered_at'], canonical_content=raw)
             for stored in subjects.values():
                 if stored.subject.kind == 'package':
@@ -303,7 +307,7 @@ class PackageReviewStore:
         return LocalReviewContext(m.project.project_id, m.store_id, m.project.reviewer_label)
 
     def register(self, stored: StoredReviewSubjectV1, project: ProjectRecordV1) -> RegistrationV1:
-        stored = StoredReviewSubjectV1.model_validate(stored)
+        stored = (SelectedStoredSubjectV1 if type(stored) is SelectedStoredSubjectV1 else StoredReviewSubjectV1).model_validate(stored)
         with self._transaction() as con:
             view = self._load(con)
             s = stored.subject

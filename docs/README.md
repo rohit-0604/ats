@@ -28,6 +28,7 @@ includes retained legacy documents and unresolved status/parity questions.
 
 | Task / question | Authoritative material to load |
 | --- | --- |
+| Current scenario correction and partial M1 | [Actual rejected six-scenario result](REALWORLD_SCENARIO_REVISION_RESULT.md), [structured inputs/selected review semantics](SELECTED_SCENARIO_DESIGN.md). One consumed call; existing M1 pending, no retry/POM |
 | Current RealWorld AI scenario/M1 review | [Actual seven scenarios, rejected raw mapping and explicit metadata-curated pending draft](REALWORLD_SCENARIO_ACTUAL_RESULT.md). Recommend revise; one consumed call, no automatic approval or retry |
 | Current authentic RealWorld API result | [Actual setup, six-read observation, immutable evidence and no-send replay](REALWORLD_API_ACTUAL_RESULT.md); [reviewed exact operation](REALWORLD_INGRESS_OPERATION.md); [current capability matrix](ENTERPRISE_READINESS.md). Targets stopped/volumes preserved; no UI/POM/E2E claim |
 | RealWorld integration / prior setup gate | [Exact nine-criterion review, now approved](REALWORLD_M0_REVIEW.md); [pinned API-only local setup/compatibility](REALWORLD_LOCAL_SETUP.md); [current verification and restrictions](REALWORLD_INTEGRATION_VERIFICATION.md). Pinned API built; internal-network host ingress blocked, target stopped empty; [narrow continuation](REALWORLD_NETWORK_BLOCKER.md). No admitted API/SPA observation |

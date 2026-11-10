@@ -652,6 +652,12 @@ effect recovery and data governance from disappearing between other workstreams.
 
 ## CAP-MANUAL - Manual cases, incremental design and selective automation
 
+2026-11-10 scoped evidence: [tagged selected-design M1](SELECTED_SCENARIO_DESIGN.md)
+implements explicit full-inventory selection/manual/deferred rationale and exact-subject
+review in the existing store. It does not implement manual cases/execution, selected
+M2, impact analysis or mature lifecycle acceptance. [Actual AI result](REALWORLD_SCENARIO_REVISION_RESULT.md)
+was rejected; no new plan/coverage claim. Normative obligations below remain unchanged.
+
 - **Problem/benefit:** support manual test design/review/export and optional automation
   as distinct workflows, without manufacturing code or dropping project scope.
 - **Required behavior:** derive/import repeatable cases with setup/data, ordered actions,

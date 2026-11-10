@@ -22,12 +22,13 @@ from app.core.baseline_review import approval_blockers, freeze_baseline, validat
 from app.core.review_store import ReviewStore
 from app.core.package_review_store import PackageReviewStore
 from app.core import package_review_service as reviews
-from app.core.plan_service import prepare_plan
 from app.core.artifact_service import prepare_artifact
 from app.core.generation_proposal import GenerationInputV1, InertFileProposalAdapter
 from app.artifact_contracts import ArtifactPackageV1, canonical_artifact_bytes
-from app.plan_contracts import canonical_plan_bytes, parse_plan_draft
+from app.plan_contracts import canonical_plan_bytes
 from app.plan_contracts import ScenarioPlanV1
+from app.core.selected_plan_policy import prepare_plan
+from app.selected_plan_contracts import parse_plan_draft, SelectedPlanDraftV1
 from app.review_contracts import ReviewCommandV1 as PlanCommand
 
 
@@ -317,6 +318,8 @@ class ProductWorkspace:
         return self._package_cache[2]
 
     def submit_package(self, cursor: ProductCursorV1, raw: bytes) -> ProductCursorV2:
+        if isinstance(self.plan(cursor),SelectedPlanDraftV1):
+            raise ProductError('SELECTED_DESIGN_M2_UNQUALIFIED')
         cursor = self.check_cursor(cursor)
         self.require_scenario_coverage(cursor)
         plan = self.plan(cursor)
@@ -420,11 +423,17 @@ class ProductWorkspace:
             stage='baseline_review_required' if review.status == 'pending' else 'baseline_blocked')
         if assessment:
             result.update(plan_digest=plan.digest, plan_review=assessment.model_dump(mode='json'))
+            if isinstance(plan,SelectedPlanDraftV1):
+                result.update(selection=plan.selection.model_dump(mode='json'),
+                    selection_review='included_in_exact_plan_review',automation_eligible=False)
             blockers.extend(assessment.blockers)
             if active:
                 result['stage'] = 'plan_review_required' if assessment.raw_status == 'pending' else 'plan_blocked'
             if assessment.plan_review_effective:
                 result.update(stage='plan_reviewed', generation='pending')
+                if isinstance(plan,SelectedPlanDraftV1):
+                    result['generation']='blocked'
+                    blockers.append('SELECTED_DESIGN_M2_UNQUALIFIED')
         elif active:
             result['stage'] = 'scenarios_required'
             blockers.append('SCENARIO_PROPOSAL_REQUIRED')

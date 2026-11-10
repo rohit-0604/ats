@@ -17,7 +17,17 @@ class ScenarioGroundingV1(ProposalRecord):
     sanitized_observations: Annotated[tuple[Content, ...], Field(max_length=32)]
 
 
+def parse_grounding(value):
+    if isinstance(value,dict) and value.get('design_profile')=='structured_interactions_v1':
+        from app.core.scenario_design import ScenarioDesignGroundingV1
+        return ScenarioDesignGroundingV1.model_validate(value)
+    return ScenarioGroundingV1.model_validate(value)
+
+
 def grounded_wire(adapter, baseline, value):
+    if isinstance(value,dict) and value.get('design_profile')=='structured_interactions_v1' or getattr(value,'design_profile',None)=='structured_interactions_v1':
+        from app.core.scenario_design import structured_wire
+        return structured_wire(adapter,baseline,value)
     from app.core.generation_proposal import proposal_bytes
     value = ScenarioGroundingV1.model_validate(value)
     selected, unselected = set(value.selected_criterion_ids), set(value.unselected_criterion_ids)

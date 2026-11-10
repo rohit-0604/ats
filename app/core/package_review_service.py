@@ -5,9 +5,10 @@ from functools import wraps
 import os
 
 from app.baseline_contracts import M0Error, InspectionV1
-from app.plan_contracts import PlanError, parse_plan, canonical_plan_bytes
+from app.plan_contracts import PlanError, canonical_plan_bytes
 from app.artifact_contracts import ArtifactError, parse_artifact_package, canonical_artifact_bytes
-from app.core.plan_policy import assess_plan, validate_plan_references
+from app.core.selected_plan_policy import assess_plan, validate_plan_references
+from app.selected_plan_contracts import parse_plan, SelectedPlanV1, SelectedStoredSubjectV1
 from app.core.artifact_policy import assess_artifact, validate_artifact_references, checked_inspection
 from app.core.baseline_files import validate_path, write_export
 from app.core.review_store import ReviewStore
@@ -66,7 +67,7 @@ def register_plan(store: PackageReviewStore, baseline: ReviewStore, raw: bytes) 
         subject_digest=plan.digest, baseline_digest=plan.baseline_digest, plan_digest=plan.digest)
     observation = _observe(view, subject, baseline)
     validate_plan_references(plan, observation.snapshot)
-    stored = StoredReviewSubjectV1(schema_version=1, subject=subject, registered_at=now(),
+    stored = (SelectedStoredSubjectV1 if isinstance(plan,SelectedPlanV1) else StoredReviewSubjectV1)(schema_version=1, subject=subject, registered_at=now(),
                                    canonical_content=canonical_plan_bytes(plan))
     return store.register(stored, observation.project)
 
@@ -93,6 +94,9 @@ def _status(decision) -> str:
 def _plan_review(view, stored, observation) -> PlanReviewAssessmentV1:
     subject = stored.subject
     plan = parse_plan(stored.canonical_content)
+    if isinstance(plan, SelectedPlanV1):
+        from app.core.selected_plan_policy import plan_review
+        return plan_review(view, stored, observation)
     structural = assess_plan(plan, observation)
     d = view.latest('plan', subject.subject_digest)
     approved = d is not None and d.decision == 'approve'
@@ -154,8 +158,13 @@ def approval_tokens(view: ReviewSnapshot, stored: StoredReviewSubjectV1,
     if observation.review.project_sequence != expected_sequence:
         raise ReviewError('STALE_AUTHORITY')
     if stored.subject.kind == 'plan':
-        plan = assess_plan(parse_plan(stored.canonical_content), observation)
-        if plan.disposition != 'ready_for_artifact_design':
+        subject_plan=parse_plan(stored.canonical_content)
+        if isinstance(subject_plan,SelectedPlanV1):
+            from app.core.selected_plan_policy import selection_is_current
+            if not selection_is_current(view,subject_plan):raise ReviewError('STALE_AUTHORITY')
+        plan = assess_plan(subject_plan, observation)
+        ready = 'ready_for_selected_review' if isinstance(subject_plan, SelectedPlanV1) else 'ready_for_artifact_design'
+        if plan.disposition != ready:
             raise ReviewError('NOT_APPROVABLE')
         return observation.review.decision_sequence, None
     parent = view.subject('plan', stored.subject.plan_digest)

@@ -254,6 +254,12 @@ Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
 
+2026-11-10 additive [selected-design profile](SELECTED_SCENARIO_DESIGN.md) reuses this
+graph, existing review subject/decision tables and source custody. Explicit manifest/
+ground/proposal are part of the plan digest, with exact current-subject/M0 review
+checks. Frozen M0/M1/M2 contracts and whole-plan paths stay unchanged; old M2 rejects
+selected input. This is selected design review only, not artifact or execution authority.
+
 The [RealWorld continuation](REALWORLD_INTEGRATION_VERIFICATION.md) records explicit
 M0 approval and an additive owned-loopback API profile. Exact onboarding/scope/setup
 receipt/M0 sequence bind operator review and durable pre-resolution claim; a fixed

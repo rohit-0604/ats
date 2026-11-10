@@ -538,6 +538,16 @@ PORT/SHOWCASE retain deployment/release/publication triggers. All 19 owners rema
 
 ### First controlled working-product gate
 
+2026-11-10 correction: [structured scenario/selected M1 subset](SELECTED_SCENARIO_DESIGN.md)
+implemented with105focused checks and unchanged protected contracts. CAP-MANUAL/
+COVERAGE/HITL receive explicit selected/manual/deferred review behavior, not manual
+execution/full coverage. MODEL/EVAL receive [one actual rejected counterexample](REALWORLD_SCENARIO_REVISION_RESULT.md):
+6scenarios,6/7references, no newly admissible M1; no AI-quality completion. RECOVERY
+receives no-send replay and stale/restored-selection denial. Existing owners/requirements
+unchanged. Next trigger is explicit human revision direction; POM additionally needs
+valid reviewed selection and selected-M2 qualification. EXEC/DIAG/repair/UI/Lab/release
+remain due at existing gates; no broad milestone is declared complete.
+
 2026-11-10 RealWorld model slice: **completed bounded effect/record/review plumbing**:
 request-scoped sequential V2 allocations with immutable prior records/aggregate holds,
 68focused checks and one actual Groq response. Raw7-scenario proposal failed mapping;

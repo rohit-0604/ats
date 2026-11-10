@@ -7,6 +7,17 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-10 selected scenario correction: the user authorizes the prior53-file local
+checkpoint and one new exact synthetic/free-tier task, both consumed. Source-backed
+structured interactions and tagged selected-design M1 are additive; original M0-M5
+contracts/whole-baseline rules stay frozen. Selection embedded in the exact subject
+beats a detached sidecar/unsupported-disposition workaround. Same review DB/decisions,
+no migration. Exact latest selected subject prevents historical approval resurrection.
+Selected M2 is deliberately denied until separately qualified. Independent fixes and
+105focused passes are [recorded](SELECTED_SCENARIO_DESIGN.md); the actual response
+failed admission/semantic review, no edits/new M1/approval/retry. [Actual result](REALWORLD_SCENARIO_REVISION_RESULT.md).
+No further call/commit/push/POM/target actions under this completed scope.
+
 2026-11-10 RealWorld AI task: user authorizes minimal existing-V2 sequential allocation
 and exactly one free-tier synthetic scenario attempt, evaluation and pending M1.
 [Actual result](REALWORLD_SCENARIO_ACTUAL_RESULT.md): one response consumed; raw mapping

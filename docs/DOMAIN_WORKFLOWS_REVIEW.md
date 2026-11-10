@@ -1,5 +1,13 @@
 # Domain workflows, authentication and coverage review
 
+2026-11-10 scoped implementation note: [selected-design M1](SELECTED_SCENARIO_DESIGN.md)
+implements one explicit versioned selection/design-review subset of DW-D05 without
+changing the original full-plan policy. The full baseline/manual denominator remains;
+manual/unselected/deferred are explicit, exact current-subject/M0 tokens required.
+Selected M2/manual execution/import/impact paths remain due; this does not complete
+the lifecycle additions below. [Actual model attempt](REALWORLD_SCENARIO_REVISION_RESULT.md)
+was rejected and did not yield a newly reviewable M1 candidate.
+
 Revision: **DOMAIN-REVIEW-2026-10-25-v1**. Documentation and requirement proposals only.
 This focused review answers the post-M2 domain request; it does not reopen completed
 milestone implementations, accept a full ADR or authorize any integration/implementation.

@@ -1,5 +1,12 @@
 # Enterprise operating model and RealWorld readiness
 
+2026-11-10 latest correction: [actual result](REALWORLD_SCENARIO_REVISION_RESULT.md).
+Structured API/fixture/ownership validation and explicit selected M1 review are now
+implemented/tested, with protected full-plan behavior retained. New actual model result
+is6scenarios/schema-invalid and6/7references with material missing behavior; no new M1
+candidate or quality-completeness claim. Existing plan remains pending, execution
+disabled. No further target actions. Full enterprise scope and restrictions below remain.
+
 2026-11-10 scenario follow-up: [actual AI result and pending M1 review](REALWORLD_SCENARIO_ACTUAL_RESULT.md).
 One genuine Groq response, seven unchanged AI scenarios, raw mapping rejection;
 separate metadata-only operator curation registers a pending draft. Recommend revise

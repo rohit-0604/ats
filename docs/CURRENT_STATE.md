@@ -1,5 +1,29 @@
 # Current state
 
+2026-11-10 correction slice from local checkpoint
+`11d2613615e246040439da18999193534595703a` (the authorized53-file prior-work commit;
+no push). New unstaged implementation adds structured source-grounded interactions,
+fixture/session/resource checks and a tagged selected-scope M1 profile using the same
+review store/graph. Allnine criteria stay visible; seven selected (five API/two manual
+unresolved UI), two unselected/deferred. Exact latest-subject and M0-sequence checks
+prevent stale/restored-selection approval. Legacy whole-plan behavior/protected
+M0-M5 contracts remain unchanged. Selected M2 remains explicitly unqualified.
+
+The one fresh authorized Groq attempt returned6scenarios but **failed schema admission**
+(`INVALID_PROPOSAL_INPUT`,8missing saves fields). Independent review also found dotted
+payload keys, missing B authentication/controls criterion, invalid bindings, incomplete
+cleanup order and empty manual design. No operator correction/retry/new M1 registration.
+Existing c79291f0...5084dd remains pending/effectivefalse; M0approvedseq1. Replay in a
+fresh process sends/looks up no credentials. Original86evidencefiles/cart/prior model
+state unchanged; RealWorld holds now20000micro-USD, original cart10000preserved.
+
+[Actual result and complete model fields](REALWORLD_SCENARIO_REVISION_RESULT.md),
+[selected-design semantics](SELECTED_SCENARIO_DESIGN.md). 105unique focused checks passed;
+historical640/two failures remain open. FIT-03 OPEN; Codex review is not human audit.
+No target/browser/POM/generated run/deployment or secondcommit. Stop at human revision
+direction. No further inference is authorized by this consumed task. Earlier dated
+states below retain their original scope; this paragraph is the current result.
+
 2026-11-10 RealWorld scenario result from HEAD
 `9b6757426dcf6cf9322d6c1cd114218db3325ee1` (clean start; reviewed working diff now).
 One genuine Groq response produced7 scenarios for7selected criteria. **Native result

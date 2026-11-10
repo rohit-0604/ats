@@ -1,5 +1,13 @@
 # Next bounded task: real POM candidates through existing M2/M2-R
 
+Latest2026-11-10: [new scenario response](REALWORLD_SCENARIO_REVISION_RESULT.md) is
+schema-invalid and independently REVISE; no admissible new M1. Do not start POM.
+The [additive selected-design profile](SELECTED_SCENARIO_DESIGN.md) supports truthful
+partial M1 review, but existing M2/generation intentionally rejects it. Two exact
+dependencies remain: valid selected design plus explicit human review, then bounded
+selected-automation M2 qualification preserving manual/unselected scope. Another
+inference needs new explicit authority; the current attempt is consumed.
+
 2026-11-10 status: [RealWorld AI result](REALWORLD_SCENARIO_ACTUAL_RESULT.md) is a
 metadata-curated pending M1 draft with unchanged AI scenario content and substantive
 revision required. Sequential native allocation is now implemented for the explicit
