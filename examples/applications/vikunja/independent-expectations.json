@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "profile_id": "vikunja-task-v1",
+  "upstream_commit": "c934124b88e6ca239377ca39d32645b64b17e3de",
+  "provenance": "assistant_extracted_from_pinned_upstream_pending_M0_review",
+  "model_generated": false,
+  "approved": false,
+  "cases": [
+    {
+      "case_key": "identity",
+      "criterion_id": "7ce42aa7-e3c1-57e1-899e-66a51305f9e5",
+      "expected": "HTTP 200; login token is nonempty; /user username equals that actor, with distinct A/B sessions.",
+      "source_key": "api"
+    },
+    {
+      "case_key": "project",
+      "criterion_id": "cdbd744b-a0d6-595a-9809-d2edaf0a259e",
+      "expected": "HTTP 201; title equals submitted title; returned project id is a positive integer.",
+      "source_key": "api"
+    },
+    {
+      "case_key": "task",
+      "criterion_id": "72b617f6-e662-5369-acf9-a76ed6533441",
+      "expected": "Create HTTP 201, read HTTP 200; returned task/project ids and title match the created resource.",
+      "source_key": "api"
+    },
+    {
+      "case_key": "authorization",
+      "criterion_id": "e9fbf8c0-6ed9-5083-8756-f1d28255eea1",
+      "expected": "B update HTTP 403; owner read HTTP 200 retains the original task id, project id and title. No numeric error code is assumed.",
+      "source_key": "rights"
+    },
+    {
+      "case_key": "cleanup",
+      "criterion_id": "ae243c2b-348b-51c1-98ae-9175679d65b2",
+      "expected": "Task delete HTTP 200; subsequent task read HTTP 404; project delete HTTP 200. No cleanup on uncertain effects.",
+      "source_key": "api"
+    }
+  ],
+  "unresolved": [
+    "Image/build identity and isolation",
+    "Actual identity/data and result conformance",
+    "Resource use and clean installation",
+    "Separate M0/M1/package/target reviews and exact one-use runtime authority"
+  ]
+}

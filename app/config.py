@@ -3,6 +3,9 @@ ATS v8 — Central Configuration
 All environment variables, model IDs, provider tier assignments, and pipeline constants.
 """
 
+from app.legacy_boundary import deny_legacy
+deny_legacy()
+
 import os
 from pathlib import Path
 from dotenv import load_dotenv

@@ -476,6 +476,14 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-12 [secure foundation/application adapters](APPLICATION_ADAPTERS.md#capability-reconciliation):
+EXT/AUTHENV wire/session/lifecycle definitions and EXEC legacy denial receive
+controlled offline evidence; WORKFLOW/DIAG pending M0/fixture intake does not finish
+second-target generation/execution/M3. DATA/RECOVERY/OBS preserve custody/checkpoints.
+MODEL/EVAL/EFFICIENCY context provenance and independent evaluation are due next.
+Remaining owners keep the explicit runtime/framework/manual/UX/release/PORT/LAB
+review triggers in that reconciliation. No CAP acceptance or requirement is removed.
+
 This is the delivery/status view of [CAP-REG v3](CAPABILITY_REQUIREMENTS.md), not a
 second requirements register. **Every recorded CAP remains required.** The minimum
 and mature behaviors below are different delivery increments, not substitutes for the

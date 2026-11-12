@@ -7,6 +7,18 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-12 secure-foundation/second-application increment: user authorizes reviewed
+LOCAL checkpoint commits without push, narrow legacy fail-closed containment,
+authoritative public-source research and minimal two-application adapters with
+focused offline qualification. This supersedes the reset no-commit boundary.
+Vikunja is selected for source-backed offline qualification, not runtime approval.
+Use strict declarative wire profiles and pure request/capture functions rather
+than target conditionals, dynamic plugins or a new worker/orchestrator. Existing
+M0-M5, reviews/oracles/evidence/ledgers/unknown holds remain. [Decision, simpler
+alternative, acceptance and next context slice](APPLICATION_ADAPTERS.md).
+No model/credential effect, target start/mutation, install, paid service, deployment
+or publication is authorized. Quarantine does not close the underlying findings.
+
 2026-11-12 engineering reset: implement provider-neutral scenario routing as an
 additive offline V2 policy/adapter boundary, preserve old schemas/approvals/holds,
 and use existing reserve/launch/custody/accounting/graph review. Each actual fixture

@@ -15,6 +15,9 @@ Auto-approval logic (confidence-gated):
 """
 
 from __future__ import annotations
+
+from app.legacy_boundary import deny_legacy
+deny_legacy()
 import json
 import logging
 import threading

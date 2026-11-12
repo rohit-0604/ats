@@ -11,6 +11,8 @@ current objective, capability reality check, blockers and next acceptance test.
 
 ## Implemented product paths
 
+- Source-backed RealWorld/Vikunja wire profiles and controlled offline adapter qualification.
+- Legacy runtime import quarantine before configuration, credentials or effects.
 - Immutable requirements, scenario/package review and deterministic result mapping.
 - One reviewed RealWorld API package: six passing tests, five passed criteria,
   two manual/UI HOLD criteria and two deferred criteria.
@@ -24,6 +26,9 @@ or model-quality evidence. Genuine integrations, operator write workflows, a sec
 unrelated application and production evidence trust remain incomplete.
 
 ## Local use
+
+Legacy `main.py` is disabled. Use the supported product CLI below. The two
+application descriptions do not authorize runtime execution. [Adapter scope](docs/APPLICATION_ADAPTERS.md).
 
 With the existing qualified local Python environment:
 

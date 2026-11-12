@@ -117,16 +117,16 @@
 
 ## Current authorization boundary
 
-The latest user-directed engineering reset authorizes local repository cleanup,
-architecture/security reality checks and additive offline model-routing qualification
-through the existing V2 ledger and graph. See [active engineering state](docs/CURRENT_STATE.md).
-No visual redesign, new orchestration engine, RealWorld trial, new application
-implementation, fresh provider call, credential access, install or paid fallback.
-Original M0-M5/approved oracles/decisions/evidence/unknown holds and all19owners survive.
-Historical grants are consumed. Prepare a verified local checkpoint; the Git index
-stays empty unless a new explicit staging/commit grant is supplied. No push/deployment.
-
-Prior authorization text and source state are retained byte-for-byte in the verified
-local recovery archive recorded in the active state and consolidation record. Full
-historical decisions remain in [DECISIONS](docs/DECISIONS.md). FIT-03, legacy F01,
-production trust and the historical640/two regression failures remain open.
+The latest user request authorizes the secure-foundation/second-application increment:
+reviewed LOCAL checkpoint commits (no push), fail-closed legacy containment, authoritative
+public-source research and minimal reusable application adapters with focused OFFLINE
+qualification. This supersedes the reset's empty-index/no-commit restriction.
+See [active engineering state](docs/CURRENT_STATE.md) and [adapter boundary](docs/APPLICATION_ADAPTERS.md).
+Preserve original M0-M5 contracts, approved oracles, real evidence, all four provider
+ledgers/unknown holds and all 19 capability owners. Historical grants remain consumed.
+No UI redesign, new orchestration/database, fresh model call, credential access,
+target/Docker start or mutation, install, paid service, deployment or publication.
+Do not open Models_Apis.md or credential/session files. The next context-engineering
+slice is prepared, not authorization to build a new context engine in this increment.
+FIT-03, underlying legacy findings, production trust and historical regression failures
+remain open. Quarantine is containment, not remediation or production qualification.

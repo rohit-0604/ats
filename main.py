@@ -14,6 +14,9 @@ Full options: python main.py --help
 """
 
 from __future__ import annotations
+
+from app.legacy_boundary import deny_legacy
+deny_legacy()
 import argparse
 import json
 import logging

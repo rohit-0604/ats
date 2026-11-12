@@ -6,11 +6,12 @@ own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The bounded engineering reset is implemented: provider-neutral scenario routing over the existing
-V2 ledger/graph, controlled two-adapter qualification, focused regression, recoverable
-repository cleanup and a reviewed local checkpoint preparation. No UI redesign,
-fresh inference, credential access, target/Docker mutation, application-specific
-implementation, install, commit, push or deployment is authorized here.
+The engineering reset is the preserved baseline. The latest increment adds legacy
+import quarantine and source-backed RealWorld/Vikunja application descriptions,
+request/capture/session boundaries and controlled offline qualification. Local
+checkpoint commits are authorized; no push. No UI redesign, new model/credential
+operation, target start/mutation, install, new orchestration/database or deployment.
+[Adapter scope, actual verification and remaining runtime gates](APPLICATION_ADAPTERS.md).
 
 ## Implemented and demonstrated
 
@@ -21,6 +22,8 @@ implementation, install, commit, push or deployment is authorized here.
 | Diagnosis/repair | One33-request seeded batch; application/automation/environment causes distinguished; one-field repair passes correct build and still detects defective build. [Actual result](realworld/failure-intelligence-20261112/ACTUAL_RESULT.md) |
 | Operator console | Connected persistent inspection, search/filter/test/criterion/control/diff/review views; read-only loopback. [Guide](OPERATOR_CONSOLE.md) |
 | Model effects and routing | Existing V2 grant/reservation/launch/custody/accounting plus provider-neutral finite scenario policy, two distinct controlled adapters, per-attempt disclosure/grant and no-send replay. [Qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification) |
+| Two application adapters | Static source-checked profiles; Token/envelopes/string slug vs Bearer/flat payloads/integer task IDs; offline fixtures only. Vikunja M0 input is inferred/pending, not approved or executed |
+| Legacy containment | main/config/router/controller/evaluator/repair/HITL deny import before configuration, secrets or effects. Underlying findings remain open |
 
 Real scenario-generation attempts retain their original raw outputs and rejected
 outcomes. [Cart assessment](first-call/ACTUAL_RESULT.md) found2/5authored behaviors;
@@ -35,8 +38,8 @@ C=implementation/qualification required; D=optional technique without demonstrat
 
 | Requirement | Class | Concrete evidence / missing extension |
 | --- | --- | --- |
-| Second unrelated application | C | [Onboarding scope](../app/core/application_scope.py) is generic; [API execution](../app/core/api_execution.py) pins the RealWorld target/profile and username/article envelopes. Add a qualified target/session/data adapter; no second app demonstrated |
-| Different auth and test data | C | Alias/context contracts exist; actual API worker expects the owned Token/username/article profile. Other auth/reset/seed strategies need adapters, not core conditionals |
+| Second unrelated application | A offline / C runtime | [Two profiles](APPLICATION_ADAPTERS.md) share pure request/session/capture functions; no second target/generation/review/execution/M3 cycle demonstrated |
+| Different auth and test data | A offline / C runtime | Source-backed auth/envelopes/resource types and lifecycle definitions qualified with mocks; actual session/reset/isolation and new package runtime remain blocked |
 | Multiple test types | C | API execution demonstrated; manual/UI designs are HOLD. Browser/mobile/performance/security test profiles are not execution-qualified |
 | Multiple provider policy | A, offline only | Two different controlled wire/response protocols exercise eligibility, privacy, grants, bounds, failover and replay in V2 |
 | Genuine multiple providers | C | One Groq integration/consumed real attempts exist; no second real provider/tokenizer/disclosure/account qualification or live failover |
@@ -49,12 +52,11 @@ C=implementation/qualification required; D=optional technique without demonstrat
 
 ## Critical security and release blockers
 
-Rechecked source: generated legacy execution inherits host environment
-([evaluator](../app/core/evaluator_engine.py#L106),F02); generated filenames reach
-filesystem writes without containment (F03); legacy feedback has wildcard CORS and
-unsafe HTML rendering ([HITL](../app/hitl/hitl_manager.py#L44),F11); legacy repair can
-weaken oracles (F01). These remain open and outside the supported console/routing
-entry points. Source inspection does not establish remote exploitability.
+Legacy entry points now fail closed through [quarantine](../app/legacy_boundary.py)
+before configuration or effects. Retained source still contains oracle weakening,
+host execution/inherited environment, unsafe writes, review bypass and unsafe HTML
+handling (F01/F02/F03/F04/F11); F18's retry/paid routing is also retained and disabled.
+Containment does not fix those implementations or establish hostile same-user security.
 
 The current console is loopback/read-only with origin/session/path/method/CSP checks;
 it is not authenticated hosting or a hostile same-user isolation boundary. The new
@@ -70,9 +72,20 @@ is unverified. No dependency-CVE scan or penetration test is claimed. FIT-03,
 production trusted ingestion, historical640/two failures, portability, general model
 quality, full accessibility and representative human usability remain open.
 
+## Latest scoped verification
+
+[Compact current record](checkpoints/application-adapters-20261112.json): initial
+focused261/263 passed; final affected109/110 passed,0 errors/skips. Remaining failure
+is the unchanged pre-M2 blanket source-byte assertion, conflicting with authorised
+later source changes. Link failures are fixed; routing27/27 passed. All18 existing
+contracts are byte-identical, and the seven legacy bodies differ only by denial
+guards. No clean broad-suite claim. The development-harness owner must resolve
+the historical preservation-policy conflict before CI/green-suite claims.
+
 ## Recovery and repository hygiene
 
-HEAD `9cc814ac9d5c57def0a106934c0de924e47c3ece`; index empty. All75original project
+Starting HEAD was `9cc814ac9d5c57def0a106934c0de924e47c3ece`. Reviewed reset baseline is LOCAL commit
+`e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`; query `git log -2`/`git status` for the completion checkpoint. All75original project
 files, four provider ledgers/holds, original reviews1/1/2, package/oracle bytes and
 actual execution evidence remain. Source changes intentionally supersede their old
 qualification fingerprints; original identities/evidence are retained, not rewritten
@@ -86,23 +99,21 @@ tree after exact archive verification. The runtime custody catalog stays in plac
 Replaced repeated active handoffs with this page and short navigation pointers.
 [Cleanup/provenance](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md#2026-11-12-recoverable-consolidation).
 
-## Single next product acceptance
+## Next context/evaluation slice and actual execution gate
 
-Onboard a SECOND unrelated application through existing requirement/scope/evidence,
-scenario generation, human review, execution and diagnosis interfaces **without
-editing application-independent core modules**. Define the target/profile/auth/data
-adapter contract first; stop and record any core coupling that prevents it. Do not
-implement that application in this session. Source-aware analysis, browser/manual
-profiles, full provider selection and all19owner obligations retain their existing
-review triggers in the [delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker).
+Next: implement the bounded provenance/freshness/budget context manifest and
+independent two-domain distractor/oracle evaluation described in
+[the exact next slice](APPLICATION_ADAPTERS.md#context-engineering-precise-next-slice).
+Use existing V2 proposal/graph/review interfaces and a simple curated baseline;
+no new engine, speculative RAG platform or unapproved model effect.
 
-Minimum existing interfaces: onboarding/context plus `ApplicationAPIScopeV1` or
-`DiscoveryScopeV1` and a session resolver; source-backed M0 criteria; scenario policy
-and M1 review; reviewed package/profile; qualified execution target/data lifecycle;
-M3 exact test/criterion IDs and `FailureObservationV1` for diagnosis. Current
-RealWorld-specific target/envelope/reset code needs a qualified adapter seam before
-this acceptance can pass. No second-app implementation is begun here.
+Full second-app acceptance remains a future gated requirement: reviewed M0/scope,
+scenario generation/M1 review, a package runtime qualified for Bearer and integer
+captures, isolated target/session/data setup, exact fresh execution authority, M3
+and genuine diagnosis evidence. Vikunja's scratch image cannot use RealWorld's
+Node-in-target pipe unchanged. Actual deployment/resource compatibility is unknown.
+[Prerequisites and all-19-owner dispositions](APPLICATION_ADAPTERS.md).
 
-For a second real provider, first qualify the deployment-specific adapter, tokenizer/
-framing, privacy/account/free-tier evidence and one explicit per-attempt operation.
-Controlled failover does not authorize or demonstrate that live integration.
+For another real provider, deployment-specific adapter/tokenizer/framing,
+privacy/account/free-tier evidence and explicit per-attempt permission remain due.
+Controlled provider failover and application mocks grant no live authority.

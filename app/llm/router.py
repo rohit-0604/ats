@@ -5,6 +5,9 @@ All providers use OpenAI-compatible SDK (different base_url) except Gemini.
 """
 
 from __future__ import annotations
+
+from app.legacy_boundary import deny_legacy
+deny_legacy()
 import asyncio
 import logging
 import time

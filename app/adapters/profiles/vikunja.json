@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "profile_id": "vikunja-task-v1",
+  "revision": "c934124b88e6ca239377ca39d32645b64b17e3de",
+  "upstream_license": "AGPL-3.0-or-later",
+  "authorization_scheme": "Bearer",
+  "bindings": [
+    {
+      "key": "username",
+      "kind": "data",
+      "scalar": "string"
+    },
+    {
+      "key": "email",
+      "kind": "credential",
+      "scalar": "string"
+    },
+    {
+      "key": "password",
+      "kind": "credential",
+      "scalar": "string"
+    },
+    {
+      "key": "session",
+      "kind": "session",
+      "scalar": "string"
+    },
+    {
+      "key": "title",
+      "kind": "data",
+      "scalar": "string"
+    },
+    {
+      "key": "project_id",
+      "kind": "resource",
+      "scalar": "integer"
+    },
+    {
+      "key": "task_id",
+      "kind": "resource",
+      "scalar": "integer"
+    }
+  ],
+  "operations": [
+    {
+      "key": "register",
+      "method": "POST",
+      "path": "/api/v1/register",
+      "authentication": "none",
+      "effect": "create",
+      "body": {
+        "username": "$username",
+        "email": "$email",
+        "password": "$password"
+      },
+      "captures": [],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "login",
+      "method": "POST",
+      "path": "/api/v1/login",
+      "authentication": "none",
+      "effect": "authenticate",
+      "body": {
+        "username": "$username",
+        "password": "$password"
+      },
+      "captures": [
+        {
+          "binding": "session",
+          "path": [
+            "token"
+          ]
+        }
+      ],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "identity",
+      "method": "GET",
+      "path": "/api/v1/user",
+      "authentication": "session",
+      "effect": "read",
+      "body": {},
+      "captures": [],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "create_project",
+      "method": "PUT",
+      "path": "/api/v1/projects",
+      "authentication": "session",
+      "effect": "create",
+      "body": {
+        "title": "$title"
+      },
+      "captures": [
+        {
+          "binding": "project_id",
+          "path": [
+            "id"
+          ]
+        }
+      ],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "create_task",
+      "method": "PUT",
+      "path": "/api/v1/projects/{project_id}/tasks",
+      "authentication": "session",
+      "effect": "create",
+      "body": {
+        "title": "$title"
+      },
+      "captures": [
+        {
+          "binding": "task_id",
+          "path": [
+            "id"
+          ]
+        }
+      ],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "read_task",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}",
+      "authentication": "session",
+      "effect": "read",
+      "body": {},
+      "captures": [],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "update_task",
+      "method": "POST",
+      "path": "/api/v1/tasks/{task_id}",
+      "authentication": "session",
+      "effect": "update",
+      "body": {
+        "title": "$title"
+      },
+      "captures": [],
+      "source_keys": [
+        "api",
+        "rights"
+      ]
+    },
+    {
+      "key": "delete_task",
+      "method": "DELETE",
+      "path": "/api/v1/tasks/{task_id}",
+      "authentication": "session",
+      "effect": "delete",
+      "body": {},
+      "captures": [],
+      "source_keys": [
+        "api",
+        "rights"
+      ]
+    },
+    {
+      "key": "delete_project",
+      "method": "DELETE",
+      "path": "/api/v1/projects/{project_id}",
+      "authentication": "session",
+      "effect": "delete",
+      "body": {},
+      "captures": [],
+      "source_keys": [
+        "api"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "key": "api",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/swagger/swagger.json",
+      "selector": "/paths; /definitions",
+      "local_path": "examples/applications/vikunja/source-contract.json",
+      "local_digest": "sha256:1c6f346c661e9ffbe4060cd30be20eae8c92c6e785154d60f256a1da7f20c193"
+    },
+    {
+      "key": "rights",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/models/tasks_rights.go",
+      "selector": "CanUpdate -> canDoTask -> Project.CanWrite; project rights and error source in provenance",
+      "local_path": "examples/applications/vikunja/provenance.json",
+      "local_digest": "sha256:43631674fd031b4956e40c8639fff69924646840d1a76272b497398e19912599"
+    }
+  ],
+  "lifecycle": {
+    "isolation": "fresh_owned_disposable_instance",
+    "identities": "synthetic_per_run",
+    "cleanup_operations": [
+      "delete_task",
+      "delete_project"
+    ],
+    "on_uncertain": "hold_no_retry_no_cleanup",
+    "volume_disposal": "separate_explicit_authorization"
+  },
+  "execution_authorized": false
+}

@@ -19,6 +19,24 @@ P1 means foundational correctness/reproducibility work. P2 is important follow-u
 No findings have been fixed by this documentation pass. Source links use relative
 paths and line anchors from the inspected baseline; recheck anchors after edits.
 
+## Supported-entry containment - 2026-11-12
+
+[Import quarantine](../app/legacy_boundary.py) denies main/config/controller/
+evaluator/repair/HITL/router before legacy configuration, credential loading or
+effects. Fresh-process negative tests intercept sensitive imports and effect APIs;
+supported product imports and retained owned-profile services remain available.
+See [scope and verification](APPLICATION_ADAPTERS.md). F01/F02/F03/F04/F11/F18
+remain OPEN: retained implementation defects are contained, not corrected. This
+is not a hostile same-user boundary, a penetration test or production qualification.
+
+Reachability traced in source: `main.py` imports legacy config before its run/resume/
+list/validate dispatch; run/resume lead to `react_controller`, whose nodes call the
+router, evaluator, repair and HITL modules. The router can reach SDK provider wrappers;
+those also import config. Direct imports of the seven quarantined entries now deny,
+including `main.py --help`. Supported `app.product_cli`/`app.operator_console` use
+the separate product graph/services and do not import those legacy entries. Code
+loaded outside these normal module boundaries by a hostile local user is not covered.
+
 ## P0 findings
 
 ### F01 - Repairs can change the test oracle and hide application defects

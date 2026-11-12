@@ -7,6 +7,12 @@ evidence, dependencies and due/blocked/deferred review triggers. Milestone verif
 records own historical counts. CAP-REG v3 and every requirement/acceptance ID remain
 unchanged by documentation consolidation; dated review notes below retain provenance.
 
+2026-11-12 scoped delivery: [two-application adapter qualification](APPLICATION_ADAPTERS.md)
+adds offline EXT/AUTHENV/WORKFLOW/EXEC/DATA/RECOVERY/DIAG evidence, preserving every
+requirement and all 19 owners. Actual second-app execution and full acceptance
+remain blocked; next context/evaluation and existing deferral triggers are explicit
+in that increment's reconciliation and the delivery tracker below.
+
 Architecture assurance update, 2026-10-25 (C21): **CAP-REG-2026-10-25-v3** adds
 CAP-FRAMEWORK and CAP-MODEL.A4/A5, preserving every V2 requirement/acceptance ID
 and SC-01. [Architecture assurance](ARCHITECTURE.md#consolidated-assurance-review---2026-10-25)

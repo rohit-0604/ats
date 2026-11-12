@@ -1,0 +1,125 @@
+{
+  "profile": "secure-foundation-two-applications-offline-v1",
+  "date": "2026-11-12",
+  "starting_head": "9cc814ac9d5c57def0a106934c0de924e47c3ece",
+  "baseline_commit": "e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9",
+  "completion_checkpoint": "Local commit titled Contain legacy runtime and qualify source-backed application adapters; query git log -2. No push.",
+  "initial_focused_command": ".venv/Scripts/python.exe -B scripts/qualify_application_adapters.py --output tmp/foundation-20261112/qualification-1",
+  "initial_focused_run": {
+    "tests": 263,
+    "seconds": 1188.641,
+    "failures": 2,
+    "errors": 0,
+    "skips": 0,
+    "source_unchanged": true
+  },
+  "initial_failures": [
+    "Unchanged historical pre-M2 source-byte assertion",
+    "Documentation links; corrected and revalidated"
+  ],
+  "final_affected_command": ".venv/Scripts/python.exe -B scripts/qualify_application_adapters.py --review-delta --output tmp/foundation-20261112/qualification-final",
+  "final_affected_run": {
+    "tests": 110,
+    "seconds": 75.104,
+    "failures": 1,
+    "errors": 0,
+    "skips": 0,
+    "source_unchanged": true
+  },
+  "retained_failure": {
+    "test": "test_m2_ac_26_protected_sources_and_golden_contracts",
+    "reason": "Freezes every pre-M2 non-document source byte to 58c1fae. Root .gitignore already differed in the reset baseline; latest authorization adds seven denial guards. Assertion is unchanged; no clean affected-suite claim.",
+    "owner": "Development harness / compatibility assurance",
+    "next_review": "Before CI or a maintained-green-suite claim, reconcile historical source freeze with explicitly authorized changes; preserve the historical assertion and versioned contract evidence."
+  },
+  "routing_regression": {
+    "tests": 27,
+    "seconds": 188.325,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source_unchanged": true
+  },
+  "routing_command": ".venv/Scripts/python.exe -B scripts/qualify_model_routing.py --output tmp/foundation-20261112/routing-regression",
+  "test_setup_correction": "Initial new test import referenced the wrong module; corrected to app.core.baseline_review. No existing assertion was weakened.",
+  "preservation": {
+    "original_project_files": 75,
+    "project_mismatches": [],
+    "provider_ledgers": 4,
+    "ledger_mismatches": [],
+    "historical_public_files": 499,
+    "public_mismatches": [],
+    "database_contents_deserialized": false,
+    "credential_files_opened": false
+  },
+  "guard_delta_proof": {
+    "guard_only_changes": {
+      "main.py": true,
+      "app/config.py": true,
+      "app/core/react_controller.py": true,
+      "app/core/evaluator_engine.py": true,
+      "app/agents/repair_agent.py": true,
+      "app/hitl/hitl_manager.py": true,
+      "app/llm/router.py": true
+    },
+    "existing_contract_files": 18,
+    "all_existing_contract_bytes_preserved": true
+  },
+  "recovery_archives": {
+    "prepared_sha256": "54bea4f78136f1cd5247cdcf1f25d3091f27afa0f3566c80eb9c521ef835d1a9",
+    "pre_reset_sha256": "d9e7c5da1d988ceffa994bfdb556d567a5479aa2366ea146aae5218fbb9d9bc2"
+  },
+  "runtime_inspection": {
+    "docker": "Read-only daemon inspection: zero running, one historical created target; remaining containers exited. No mutations.",
+    "console": "Existing listener on port 8765; no duplicate started."
+  },
+  "source_profiles": [
+    "realworld-article-v1",
+    "vikunja-task-v1"
+  ],
+  "vikunja_commit": "c934124b88e6ca239377ca39d32645b64b17e3de",
+  "pending_vikunja_criteria": 5,
+  "scripted_vikunja_requests": 14,
+  "scripted_realworld_requests": 3,
+  "scripted_requests_are_actual_target_traffic": false,
+  "existing_evidence": "Historical real API/diagnosis counts and original approvals/oracles/ledgers preserved; no new actual target evidence.",
+  "logs": {
+    "tmp/foundation-20261112/qualification-1/tests.log": "85d75a3980e5159aa496e2b903844b08a8281ea20a08860a0d02a270eea16075",
+    "tmp/foundation-20261112/qualification-final/tests.log": "a0d36e3fc07c9a750af8c09e438f8f097e902a601d8de9669c002210e12229c0",
+    "tmp/foundation-20261112/routing-regression/tests.log": "2c7cab4b35cb20964b467d758beb44820123b4cc449b37557b04cc95dd90c044",
+    "tmp/foundation-20261112/profile-data-tests.log": "9cb793a18062d203142e58afcfceeffd85186cd5aeb63f88895ba2061c1f053b"
+  },
+  "full_suite_rerun": false,
+  "historical_640_two_failures": "Still a dated open result; not relabelled or rerun.",
+  "real_model_calls": 0,
+  "credential_access": false,
+  "actual_second_application_execution": false,
+  "target_mutations": 0,
+  "installs": 0,
+  "push": false,
+  "deployment": false,
+  "fit03": "OPEN",
+  "production_ready": false,
+  "capability_owners_preserved": 19,
+  "next_slice": "Bounded context manifest with reviewed oracle/source/actor/resource provenance, freshness and model budgets, plus independent two-domain distractor evaluation through existing V2/graph/review interfaces.",
+  "final_profile_data_recheck": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 20.696,
+    "source_unchanged": true,
+    "reason": "Removed unused public example JWT from API extraction; refreshed pending profile/source/M0 digests. No wire rule or oracle changed."
+  },
+  "final_profile_data_command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -p test_application_adapters.py -v",
+  "final_source_manifest_digest": "2fff7caf65f842d40e96908c11e2ca1ec985cee8be5673799223d7ec4fdd691b",
+  "document_validation": {
+    "decisions": 12,
+    "acceptance_families": 40,
+    "O_portions": 29,
+    "delivery_owners": 19,
+    "markdown_files": 98,
+    "local_links": 1567,
+    "anchor_references": 371
+  }
+}

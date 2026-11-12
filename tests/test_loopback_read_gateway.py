@@ -183,7 +183,7 @@ class LoopbackGatewayTests(unittest.TestCase):
         self.assertEqual(2,len([e for e in result['events'] if e['code']=='API_PROJECTION_OBSERVED']))
         for token in fixture.sessions.values():self.assertNotIn(token[6:],json.dumps(result))
         reopened=ProductWorkflow(ProductWorkspace(fixture.workspace.root))
-        with patch('app.core.application_api_discovery.subprocess.run',side_effect=AssertionError('REPLAY_PROCESS_DENIED')):
+        with patch('app.adapters.realworld_discovery.subprocess.run',side_effect=AssertionError('REPLAY_PROCESS_DENIED')):
             replay=reopened.discover_application_api(fixture.review_id,lambda key:self.fail('REPLAY_RESOLVER_DENIED'))
         self.assertEqual(result,replay);self.assertEqual(6,len(fixture.hits))
         with self.assertRaises(ProductError) as denied:

@@ -1,5 +1,18 @@
 # Existing architecture
 
+## Secure foundation and application adapter boundary
+
+2026-11-12: [application adapters](APPLICATION_ADAPTERS.md) add strict non-authorizing
+wire/lifecycle descriptions and pure request/capture/session functions shared by
+two independently developed domains. Only exact MockTransport/.invalid requests
+are qualification-supported; no new graph/database or generic worker is introduced.
+The existing owned application worker/diagnostic implementations are application
+adapters with compatibility entries. M0-M5 wire identities and raw historical
+evidence remain unchanged; old source fingerprints cannot authorize a new run.
+Legacy main/config/controller/evaluator/repair/HITL/router imports are quarantined
+before config, credentials or effects. This contains reachability, not underlying
+F01/F02/F03/F04/F11/F18 defects. FIT-03 and production trust remain open.
+
 ## Provider-neutral scenario routing boundary
 
 2026-11-12: [routing qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification)

@@ -92,8 +92,8 @@ class DiagnosticBatchQualification(unittest.TestCase):
         def worker_process(args,**kwargs):
             assert args[:2]==['docker','run'];daemon.invoke(args[1:])
             return real_popen(['node',str(WORKER)],**kwargs)
-        with patch('app.core.diagnostic_trials.docker',side_effect=daemon.invoke),patch('app.core.diagnostic_trials.subprocess.Popen',side_effect=worker_process),\
-             patch('app.core.diagnostic_trials.authority_guards',return_value=nullcontext()),\
+        with patch('app.adapters.realworld_diagnostic_trials.docker',side_effect=daemon.invoke),patch('app.adapters.realworld_diagnostic_trials.subprocess.Popen',side_effect=worker_process),\
+             patch('app.adapters.realworld_diagnostic_trials.authority_guards',return_value=nullcontext()),\
              patch('app.core.diagnosis_service.DiagnosisService.load_selected_run',return_value=(None,{'criteria':[]},GOOD,GOOD)):
             return batch.run()
 
@@ -133,7 +133,7 @@ class DiagnosticBatchQualification(unittest.TestCase):
                 if role=='worker':raise ProductError('DIAG_CONTAINER_POLICY')
                 return dict(id=target,running=not stopped)
             batch.metadata=metadata
-            with patch('app.core.diagnostic_trials.docker',side_effect=lambda args,**kw:stopped.append(args[-1])),self.assertRaises(ProductError):batch.stop_case(c)
+            with patch('app.adapters.realworld_diagnostic_trials.docker',side_effect=lambda args,**kw:stopped.append(args[-1])),self.assertRaises(ProductError):batch.stop_case(c)
             self.assertEqual([target],stopped)
 
 

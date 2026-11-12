@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "revision": "c934124b88e6ca239377ca39d32645b64b17e3de",
+  "tag": "v0.24.6",
+  "retrieved_on": "2026-11-12",
+  "retrieval": "Firecrawl raw-source markdown, normalized final newline; hashes are retrieved-text hashes, not Git blob IDs",
+  "sources": [
+    {
+      "path": "pkg/swagger/swagger.json",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/swagger/swagger.json",
+      "retrieved_text_digest": "sha256:54cb8bf844629cebc2164d1dfff7e4125ec70e9c8f83c23028cf4a93320b747f"
+    },
+    {
+      "path": "pkg/models/tasks_rights.go",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/models/tasks_rights.go",
+      "retrieved_text_digest": "sha256:454fc9050e6aee81a919e52cc7b6bee1ee910c1c6fd3473f897d2665c9b1258e"
+    },
+    {
+      "path": "pkg/models/project_rights.go",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/models/project_rights.go",
+      "retrieved_text_digest": "sha256:f34d5666e91cd38bb20cb9b6d320290265f94a7795ff806ee22349888f4c4aa8"
+    },
+    {
+      "path": "pkg/web/handler/update.go",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/web/handler/update.go",
+      "retrieved_text_digest": "sha256:7a476fb1f6239bd5ad450a999f321766ac2d684251644a4d5d15844bd453b66d"
+    },
+    {
+      "path": "pkg/models/error.go",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/models/error.go",
+      "retrieved_text_digest": "sha256:e50686c739b90a9937fc68f8a26b9124b268812a2f96c0274cbb0725ff323b79"
+    },
+    {
+      "path": "config.yml.sample",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/config.yml.sample",
+      "retrieved_text_digest": "sha256:383b607f4059250f2ec1ee09b8f79b4f4e41ac060b601d589bc587f1b5355c8f"
+    },
+    {
+      "path": "Dockerfile",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/Dockerfile",
+      "retrieved_text_digest": "sha256:9d0089cd01680a159380e5ed9d2eae44aaf6a7fba889088de6574ef97f105a5e"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/LICENSE",
+      "retrieved_text_digest": "sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    }
+  ],
+  "facts": {
+    "license": "AGPL-3.0-or-later",
+    "domain": "Projects and tasks with numeric identifiers",
+    "authentication": "JWT in Authorization Bearer header; login payload and response are flat",
+    "task_authorization": "Task update/delete delegates to project write rights; an unrelated non-shared user cannot write",
+    "forbidden_http_status": 403,
+    "forbidden_body": "No domain error code asserted: UpdateWeb returns echo.HTTPError(403) when CanUpdate is false.",
+    "local_setup": "Pinned source supports sqlite without an external database; image uses UID 1000 and port 3456; mailer defaults disabled",
+    "setup_limits": "No image pulled/built, target started, measured resource use, CVE audit or release-support claim. Existing network-none Node target pipe is incompatible with the scratch image."
+  },
+  "source_selectors": {
+    "api": "pkg/swagger/swagger.json#/paths and #/definitions",
+    "rights": "pkg/models/tasks_rights.go:CanUpdate/canDoTask; pkg/models/project_rights.go:CanWrite/checkRight",
+    "denial": "pkg/web/handler/update.go:UpdateWeb false CanUpdate branch",
+    "setup": "config.yml.sample:database.type,mailer.enabled; Dockerfile:USER/EXPOSE/FROM"
+  },
+  "execution_authorized": false,
+  "human_review": "pending",
+  "selection": "Accepted for offline adapter qualification only; runtime suitability requires independent image/isolation and resource qualification"
+}

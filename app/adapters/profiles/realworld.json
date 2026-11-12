@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "profile_id": "realworld-article-v1",
+  "revision": "25588846c314b15a5e427ffe816e6b4af7be68c7",
+  "upstream_license": "MIT (upstream specification)",
+  "authorization_scheme": "Token",
+  "bindings": [
+    {
+      "key": "username",
+      "kind": "data",
+      "scalar": "string"
+    },
+    {
+      "key": "email",
+      "kind": "credential",
+      "scalar": "string"
+    },
+    {
+      "key": "password",
+      "kind": "credential",
+      "scalar": "string"
+    },
+    {
+      "key": "session",
+      "kind": "session",
+      "scalar": "string"
+    },
+    {
+      "key": "title",
+      "kind": "data",
+      "scalar": "string"
+    },
+    {
+      "key": "description",
+      "kind": "data",
+      "scalar": "string"
+    },
+    {
+      "key": "text",
+      "kind": "data",
+      "scalar": "string"
+    },
+    {
+      "key": "slug",
+      "kind": "resource",
+      "scalar": "string"
+    }
+  ],
+  "operations": [
+    {
+      "key": "register",
+      "method": "POST",
+      "path": "/api/users",
+      "authentication": "none",
+      "effect": "create",
+      "body": {
+        "user": {
+          "username": "$username",
+          "email": "$email",
+          "password": "$password"
+        }
+      },
+      "captures": [],
+      "source_keys": [
+        "auth"
+      ]
+    },
+    {
+      "key": "login",
+      "method": "POST",
+      "path": "/api/users/login",
+      "authentication": "none",
+      "effect": "authenticate",
+      "body": {
+        "user": {
+          "email": "$email",
+          "password": "$password"
+        }
+      },
+      "captures": [
+        {
+          "binding": "session",
+          "path": [
+            "user",
+            "token"
+          ]
+        }
+      ],
+      "source_keys": [
+        "auth"
+      ]
+    },
+    {
+      "key": "identity",
+      "method": "GET",
+      "path": "/api/user",
+      "authentication": "session",
+      "effect": "read",
+      "body": {},
+      "captures": [],
+      "source_keys": [
+        "auth"
+      ]
+    },
+    {
+      "key": "create_article",
+      "method": "POST",
+      "path": "/api/articles",
+      "authentication": "session",
+      "effect": "create",
+      "body": {
+        "article": {
+          "title": "$title",
+          "description": "$description",
+          "body": "$text"
+        }
+      },
+      "captures": [
+        {
+          "binding": "slug",
+          "path": [
+            "article",
+            "slug"
+          ]
+        }
+      ],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "read_article",
+      "method": "GET",
+      "path": "/api/articles/{slug}",
+      "authentication": "session",
+      "effect": "read",
+      "body": {},
+      "captures": [],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "update_article",
+      "method": "PUT",
+      "path": "/api/articles/{slug}",
+      "authentication": "session",
+      "effect": "update",
+      "body": {
+        "article": {
+          "body": "$text"
+        }
+      },
+      "captures": [],
+      "source_keys": [
+        "api"
+      ]
+    },
+    {
+      "key": "delete_article",
+      "method": "DELETE",
+      "path": "/api/articles/{slug}",
+      "authentication": "session",
+      "effect": "delete",
+      "body": {},
+      "captures": [],
+      "source_keys": [
+        "api"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "key": "api",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/articles.hurl",
+      "selector": "Existing preserved article source extraction",
+      "local_path": "examples/realworld/article-ownership/source-pack.json",
+      "local_digest": "sha256:441770c1d526287f34748a5ad2f4f253b9a7775ab777effaee10ffcb8616b167"
+    },
+    {
+      "key": "auth",
+      "url": "https://github.com/realworld-apps/realworld/blob/25588846c314b15a5e427ffe816e6b4af7be68c7/specs/api/hurl/auth.hurl",
+      "selector": "Existing preserved authentication source extraction",
+      "local_path": "examples/realworld/article-ownership/source-pack.json",
+      "local_digest": "sha256:441770c1d526287f34748a5ad2f4f253b9a7775ab777effaee10ffcb8616b167"
+    }
+  ],
+  "lifecycle": {
+    "isolation": "fresh_owned_disposable_instance",
+    "identities": "synthetic_per_run",
+    "cleanup_operations": [
+      "delete_article"
+    ],
+    "on_uncertain": "hold_no_retry_no_cleanup",
+    "volume_disposal": "separate_explicit_authorization"
+  },
+  "execution_authorized": false
+}

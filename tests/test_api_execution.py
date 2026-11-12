@@ -112,7 +112,7 @@ class PrivateEvidence(unittest.TestCase):
             step=DesignStepV1(operation='login',actor='a',session=None,resource=None,payload={},status=200,
                 checks=[dict(path='user.token',operator='nonempty',value=None)],saves={'a_session':'user.token'})
             response=dict(status=401,body='{"errors":{"credentials":["invalid"]}}')
-            with patch('app.core.api_execution.authority_guards',return_value=nullcontext()),patch('app.core.api_execution.docker',return_value=proposal_bytes(response)) as send:
+            with patch('app.adapters.realworld_execution.authority_guards',return_value=nullcontext()),patch('app.adapters.realworld_execution.docker',return_value=proposal_bytes(response)) as send:
                 actual,_=run.send(dict(method='POST',path='/api/users/login',authorization=None,body={}),step)
             self.assertEqual(response,actual);self.assertEqual(1,send.call_count)
             self.assertTrue(run.blocked);self.assertEqual({},run.captures)
@@ -125,7 +125,7 @@ class PrivateEvidence(unittest.TestCase):
             service=APIExecution(SimpleNamespace(path=lambda name:root/name))
             service.packet=lambda _:SimpleNamespace(run_id=rid)
             write_export(root/('api-claim-'+rid+'.json'),proposal_bytes({'claimed':True}))
-            with patch('app.core.api_execution.docker',side_effect=AssertionError('NO_SEND')):
+            with patch('app.adapters.realworld_execution.docker',side_effect=AssertionError('NO_SEND')):
                 with self.assertRaises(ProductError) as error:service.execute('sha256:'+'b'*64)
             self.assertEqual('API_RUN_UNCERTAIN_NO_RESEND',error.exception.code)
 
@@ -170,7 +170,7 @@ class PrivateEvidence(unittest.TestCase):
             write_export(root/'report.json',report)
             result=dict(packet_digest=digest,report_file='report.json',report_digest=proposal_digest(report))
             write_export(root/('api-result-'+run_id+'.json'),proposal_bytes(result))
-            with patch('app.core.api_execution.docker',side_effect=AssertionError('NO_SEND')):
+            with patch('app.adapters.realworld_execution.docker',side_effect=AssertionError('NO_SEND')):
                 self.assertEqual(result,service.replay(digest))
 
 
@@ -199,7 +199,7 @@ class DockerResourcePreflight(unittest.TestCase):
                         return b'["existing"]' if args[-1]==collision else None
                     if args[0]=='inspect':return b'a'*64
                     raise AssertionError('MUTATION_AFTER_NAME_COLLISION')
-                with patch('app.core.api_execution.docker',side_effect=read_only) as operations:
+                with patch('app.adapters.realworld_execution.docker',side_effect=read_only) as operations:
                     result=run.run()
                 self.assertEqual('API_RESOURCE_ALREADY_EXISTS',result['failure'])
                 self.assertEqual(0,result['requests'])
@@ -208,7 +208,7 @@ class DockerResourcePreflight(unittest.TestCase):
     def inspect(self,args,stderr,*,missing=True):
         from app.core.api_execution import docker
         process=SimpleNamespace(returncode=1,stdout=b'[]\n',stderr=stderr)
-        with patch('app.core.api_execution.subprocess.run',return_value=process) as invoke:
+        with patch('app.adapters.realworld_execution.subprocess.run',return_value=process) as invoke:
             result=docker(args,missing=missing)
         self.assertEqual(['docker',*args],invoke.call_args.args[0])
         return result

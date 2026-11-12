@@ -9,6 +9,9 @@ Batches: REPAIR_BATCH_SIZE=8 (avoids 413 on free tier)
 """
 
 from __future__ import annotations
+
+from app.legacy_boundary import deny_legacy
+deny_legacy()
 import json
 import logging
 import re

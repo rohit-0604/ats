@@ -17,6 +17,7 @@ Read affected authorities below before changing behavior; do not load every docu
 | Security findings | [AUDIT_FINDINGS](AUDIT_FINDINGS.md); current recheck is in active state |
 | Routing / V2 effect accounting | [Provider-neutral offline qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification), [MODEL requirements](CAPABILITY_REQUIREMENTS.md#cap-model---adaptive-model-selection-and-routing) |
 | Requirements/scenario/package CLI | [Product package workflow](PRODUCT_PACKAGE_VERIFICATION.md); [existing proposal path](PRODUCT_AI_PROPOSAL_VERIFICATION.md) |
+| Two application profiles / next context slice | [APPLICATION_ADAPTERS](APPLICATION_ADAPTERS.md) |
 | Onboarding / auth / observations | [APPLICATION_ONBOARDING](APPLICATION_ONBOARDING.md), [scoped discovery](SCOPED_DISCOVERY_VERIFICATION.md); actual profiles are narrower than the generic contracts |
 | Connected operator interface | [OPERATOR_CONSOLE](OPERATOR_CONSOLE.md); inspection only |
 | API package/execution and remaining coupling | [API_VERTICAL_SLICE](API_VERTICAL_SLICE.md) |

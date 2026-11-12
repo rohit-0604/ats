@@ -1,0 +1,225 @@
+{
+  "revision": "c934124b88e6ca239377ca39d32645b64b17e3de",
+  "tag": "v0.24.6",
+  "retrieved_on": "2026-11-12",
+  "source_url": "https://raw.githubusercontent.com/go-vikunja/vikunja/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/swagger/swagger.json",
+  "basePath": "/api/v1",
+  "authorization": "Bearer",
+  "license": "AGPL-3.0-or-later",
+  "paths": {
+    "/register": {
+      "post": {
+        "statuses": [
+          200,
+          400,
+          500
+        ],
+        "bodySchema": {
+          "$ref": "#/definitions/user.APIUserPassword"
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "statuses": [
+          200,
+          400,
+          403,
+          412
+        ],
+        "bodySchema": {
+          "$ref": "#/definitions/user.Login"
+        }
+      }
+    },
+    "/user": {
+      "get": {
+        "statuses": [
+          200,
+          404,
+          500
+        ],
+        "bodySchema": null
+      }
+    },
+    "/projects": {
+      "get": {
+        "statuses": [
+          200,
+          403,
+          500
+        ],
+        "bodySchema": null
+      },
+      "put": {
+        "statuses": [
+          201,
+          400,
+          403,
+          500
+        ],
+        "bodySchema": {
+          "$ref": "#/definitions/models.Project"
+        }
+      }
+    },
+    "/projects/{id}": {
+      "get": {
+        "statuses": [
+          200,
+          403,
+          500
+        ],
+        "bodySchema": null
+      },
+      "post": {
+        "statuses": [
+          200,
+          400,
+          403,
+          500
+        ],
+        "bodySchema": {
+          "$ref": "#/definitions/models.Project"
+        }
+      },
+      "delete": {
+        "statuses": [
+          200,
+          400,
+          403,
+          500
+        ],
+        "bodySchema": null
+      }
+    },
+    "/projects/{id}/tasks": {
+      "put": {
+        "statuses": [
+          201,
+          400,
+          403,
+          500
+        ],
+        "bodySchema": {
+          "$ref": "#/definitions/models.Task"
+        }
+      }
+    },
+    "/tasks/{id}": {
+      "get": {
+        "statuses": [
+          200,
+          404,
+          500
+        ],
+        "bodySchema": null
+      },
+      "post": {
+        "statuses": [
+          200,
+          400,
+          403,
+          500
+        ],
+        "bodySchema": {
+          "$ref": "#/definitions/models.Task"
+        }
+      },
+      "delete": {
+        "statuses": [
+          200,
+          400,
+          403,
+          500
+        ],
+        "bodySchema": null
+      }
+    }
+  },
+  "definitions": {
+    "auth.Token": {
+      "required": [],
+      "properties": {
+        "token": {
+          "type": "string"
+        }
+      }
+    },
+    "user.Login": {
+      "required": [],
+      "properties": {
+        "username": {
+          "description": "The username used to log in.",
+          "type": "string"
+        },
+        "password": {
+          "description": "The password for the user.",
+          "type": "string"
+        }
+      }
+    },
+    "user.APIUserPassword": {
+      "required": [],
+      "properties": {
+        "username": {
+          "description": "The user's username. Cannot contain anything that looks like an url or whitespaces.",
+          "type": "string",
+          "maxLength": 250,
+          "minLength": 3
+        },
+        "email": {
+          "description": "The user's email address",
+          "type": "string",
+          "maxLength": 250
+        },
+        "password": {
+          "description": "The user's password in clear text. Only used when registering the user. The maximum limi is 72 bytes, which may be less than 72 characters. This is due to the limit in the bcrypt hashing algorithm used to store passwords in Vikunja.",
+          "type": "string",
+          "maxLength": 72,
+          "minLength": 8
+        }
+      }
+    },
+    "models.Project": {
+      "required": [],
+      "properties": {
+        "id": {
+          "description": "The unique, numeric id of this project.",
+          "type": "integer"
+        },
+        "title": {
+          "description": "The title of the project. You'll see this in the overview.",
+          "type": "string",
+          "maxLength": 250,
+          "minLength": 1
+        }
+      }
+    },
+    "models.Task": {
+      "required": [],
+      "properties": {
+        "id": {
+          "description": "The unique, numeric id of this task.",
+          "type": "integer"
+        },
+        "title": {
+          "description": "The task text. This is what you'll see in the project.",
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "description": "The project this task belongs to.",
+          "type": "integer"
+        },
+        "done": {
+          "description": "Whether a task is done or not.",
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "omitted_examples": [
+    "Public example JWT omitted; not needed to describe the token string type."
+  ]
+}

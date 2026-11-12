@@ -115,7 +115,7 @@ class ApplicationAPIDiscoveryTests(unittest.TestCase):
             self.assertNotIn(private[6:],json.dumps(result))
             self.assertFalse(any(private[6:].encode() in path.read_bytes() for path in self.workspace.root.iterdir() if path.is_file()))
         reopened=ProductWorkflow(ProductWorkspace(self.workspace.root))
-        with patch('app.core.application_api_discovery.subprocess.run',side_effect=AssertionError('RESEND_FORBIDDEN')):
+        with patch('app.adapters.realworld_discovery.subprocess.run',side_effect=AssertionError('RESEND_FORBIDDEN')):
             replay=reopened.discover_application_api(self.review_id,lambda key:self.fail('Replay resolved session'))
         self.assertEqual(result,replay);self.assertEqual(6,len(self.hits))
 

@@ -2,16 +2,13 @@
 
 <a id="git-and-authorization"></a>
 
-[CURRENT_STATE](CURRENT_STATE.md) is the single active engineering entry point.
-It owns actual status, critical blockers, the bounded routing/reset deliverable and
-the exact next product acceptance. Do not restart older session stop points.
+[CURRENT_STATE](CURRENT_STATE.md) is the active engineering entry point.
+The secure foundation and two application descriptors are locally implemented;
+[qualification and limitations](APPLICATION_ADAPTERS.md) distinguish offline evidence
+from actual second-application portability.
 
-The next vertical capability is onboarding a second unrelated application through
-existing interfaces without changing application-independent core. Identify the
-minimum target/auth/data adapters and review boundary first; no second application
-implementation or external effect is authorized by the completed reset.
-
-All19owners and deferred acceptance/review triggers remain in the
-[delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker). Prior decisions
-remain in [DECISIONS](DECISIONS.md); earlier handoff bytes are in the verified
-[recovery archive](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md#2026-11-12-recoverable-consolidation).
+Next is the bounded context manifest and independent two-domain evaluation slice,
+using existing V2/graph/review interfaces. Full Vikunja execution remains behind
+fresh scope/package/target/isolation/permission gates. Existing M0-M5/oracles,
+four provider ledgers, historical evidence and all 19 owners remain preserved.
+Local checkpoints are authorized; no push/deployment or renewed historical grants.

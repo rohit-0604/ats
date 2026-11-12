@@ -39,6 +39,8 @@ def parser() -> argparse.ArgumentParser:
     design.add_argument('--operator-candidate-out',required=True)
     application = actions.add_parser('inspect-application', help='Offline proposed onboarding/journey scope; no network or authority')
     application.add_argument('--file', required=True)
+    profile = actions.add_parser('inspect-application-profile', help='Inspect a registered offline wire/lifecycle profile; no credentials or authority')
+    profile.add_argument('--profile', required=True)
     discovery_review = actions.add_parser('review-fixture-discovery', help='Explicit exact-digest local fixture review; never a live grant')
     discovery_review.add_argument('--onboarding', required=True)
     discovery_review.add_argument('--scope', required=True)
@@ -184,6 +186,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.action == 'init':
             workspace = ProductWorkspace.initialize(args.workspace, args.reviewer, args.project_id)
             result = ProductWorkflow(workspace).status()
+        elif args.action == 'inspect-application-profile':
+            from app.core.application_adapters import inspect_profile
+            result = inspect_profile(args.profile)
         else:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':

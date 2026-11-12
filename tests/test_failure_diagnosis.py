@@ -132,14 +132,14 @@ class SafeRepairAndReplay(unittest.TestCase):
     def test_boolean_qualification_without_source_and_evidence_files_is_denied(self):
         from app.core.api_execution import asset_digest,file_digest
         with tempfile.TemporaryDirectory() as folder:
-            path=Path(folder)/'q.json';path.write_bytes(proposal_bytes(dict(assets_digest=asset_digest(),worker_digest=file_digest(ROOT/'app/core/api_worker/diagnostic.mjs'),
+            path=Path(folder)/'q.json';path.write_bytes(proposal_bytes(dict(assets_digest=asset_digest(),worker_digest=file_digest(ROOT/'app/adapters/realworld_worker/diagnostic.mjs'),
                 failures=0,errors=0,skips=0,source_unchanged=True,wire_cases=['good','application_failure','automation_failure','environment_failure'])))
             with self.assertRaises(ProductError):DiagnosticTrials(None).qualification(path)
     def test_consumed_batch_claim_without_result_never_resends(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);bid=str(uuid4());s=DiagnosticTrials(SimpleNamespace(path=lambda n:root/n));s.packet=lambda _:SimpleNamespace(batch_id=bid)
             write_export(root/('diagnostic-claim-'+bid+'.json'),b'{}')
-            with patch('app.core.diagnostic_trials.docker',side_effect=AssertionError('NO_SEND')),self.assertRaises(ProductError) as error:s.execute(GOOD)
+            with patch('app.adapters.realworld_diagnostic_trials.docker',side_effect=AssertionError('NO_SEND')),self.assertRaises(ProductError) as error:s.execute(GOOD)
             self.assertEqual('DIAG_UNCERTAIN_NO_RESEND',error.exception.code)
     def test_completed_batch_replay_is_read_only_even_after_source_changes(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -147,7 +147,7 @@ class SafeRepairAndReplay(unittest.TestCase):
             (root/'execution').mkdir();raw=b'{"outcome":"fixture"}';(root/'execution/report.json').write_bytes(raw)
             result=dict(packet_digest=GOOD,report_digest=proposal_digest(raw),execution='finished')
             write_export(root/('diagnostic-result-'+bid+'.json'),proposal_bytes(result))
-            with patch('app.core.diagnostic_trials.docker',side_effect=AssertionError('NO_SEND')):self.assertEqual(result,s.execute(GOOD))
+            with patch('app.adapters.realworld_diagnostic_trials.docker',side_effect=AssertionError('NO_SEND')):self.assertEqual(result,s.execute(GOOD))
 
 
 WIRE_RESULTS=[]
@@ -155,7 +155,7 @@ def wire_cases():
     if WIRE_RESULTS:return WIRE_RESULTS
     for case,suffix in [('good',''),('application_failure',''),('automation_failure','-ats-missing'),('environment_failure','')]:
         env={k:v for k,v in os.environ.items() if k.upper() in ('PATH','SYSTEMROOT','TEMP','TMP')}
-        process=subprocess.Popen(['node',str(ROOT/'app/core/api_worker/diagnostic.mjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env)
+        process=subprocess.Popen(['node',str(ROOT/'app/adapters/realworld_worker/diagnostic.mjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env)
         sentinel='private-wire-sentinel-'+str(uuid4())
         process.stdin.write(proposal_bytes(dict(kind='start',mode='environment' if case=='environment_failure' else 'probe',probe=probe(suffix).model_dump(mode='json'),values=dict(token=sentinel,slug='returned')))+b'\n');process.stdin.flush()
         requests=[];result=None
