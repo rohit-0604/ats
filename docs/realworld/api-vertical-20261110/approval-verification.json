@@ -1,0 +1,19 @@
+{
+  "application_and_test_sources_unchanged": true,
+  "closure": "unverified",
+  "execution": "disabled",
+  "local_links_checked": 1536,
+  "m0_and_provider_ledgers_unchanged": true,
+  "new_commits": 0,
+  "new_provider_calls": 0,
+  "new_target_operations": 0,
+  "package_digest": "sha256:a4b47f2896489082ad03a221808a1588168f2fb8ec36de86ab3de13677b2b3fd",
+  "package_review": "approved",
+  "package_review_effective": true,
+  "plan_review_effective": true,
+  "prior_public_evidence_files_verified": 188,
+  "regression_rerun": false,
+  "review_sequence": 2,
+  "staged_files": 0,
+  "tests": "Prior 145-pass fingerprinted result preserved; no application/test source changes in approval task."
+}

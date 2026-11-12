@@ -1,0 +1,1 @@
+{"cpu":1,"exit_code":0,"id":"60364ddb761b54a571554160ba01ef6f66c90670944c1a4344ea8dbed4de1d69","image":"sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b","log_driver":"none","memory":1073741824,"name":"/ats-diag-9f6679c7-c46-worker-1","network":"none","pids":128,"ports":[],"readonly":true,"run_id":"9f6679c7-c46e-4dfa-aa90-1d978b7e0a90","running":false}

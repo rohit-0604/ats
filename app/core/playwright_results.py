@@ -30,10 +30,16 @@ def _text(value):
     return value
 
 
-def _ats_ids(annotations):
+def _ats_ids(annotations, *, selected_api=False):
     found=[]
     for annotation in _array(annotations):
-        _object(annotation, ('type','description'), ('type',))
+        _object(annotation, ('type','description')+(('location',) if selected_api else ()), ('type',))
+        if selected_api and 'location' in annotation:
+            location=_object(annotation['location'],('file','line','column'),('file','line','column'))
+            if (type(location['file']) is not str or not location['file'].startswith('/work/package/')
+                    or '..' in location['file'].split('/')
+                    or any(type(location[k]) is not int or location[k]<1 for k in ('line','column'))):
+                raise ResultError('INVALID_INPUT')
         if type(annotation['type']) is not str:
             raise ResultError('INVALID_INPUT')
         if annotation['type']=='ats.test_id':
@@ -47,16 +53,19 @@ def _ats_ids(annotations):
     return found
 
 
-def read_playwright_report(document: dict, binding: ResultBindingV1, expected_paths: dict):
+def read_playwright_report(document: dict, binding: ResultBindingV1, expected_paths: dict, *, selected_api=False):
     """Return loss-aware observations/issues/discrepancies with exact JSON pointers."""
     _object(document, ('config','suites','errors','stats'), ('config','suites','errors','stats'))
     config=_object(document['config'], (
         'version','projects','shard','forbidOnly','fullyParallel','globalSetup','globalTeardown',
         'globalTimeout','grep','grepInvert','maxFailures','metadata','preserveOutput','quiet',
-        'reporter','reportSlowTests','rootDir','updateSnapshots','updateSourceMethod','workers','webServer'),
+        'reporter','reportSlowTests','rootDir','updateSnapshots','updateSourceMethod','workers','webServer') +
+        (('configFile','runAgents','tags') if selected_api else ()),
         ('version','projects'))
     if config['version']!='1.58.2':
         raise ResultError('UNSUPPORTED_VERSION')
+    if selected_api and (config.get('configFile')!='/work/package/playwright.config.ts' or config.get('tags') or config.get('runAgents')!='none'):
+        raise ResultError('UNSUPPORTED_PROFILE')
     if config.get('shard') is not None or config.get('grep') not in (None,{}) or config.get('grepInvert') not in (None,{}):
         raise ResultError('UNSUPPORTED_PROFILE')
     projects={}
@@ -107,7 +116,7 @@ def read_playwright_report(document: dict, binding: ResultBindingV1, expected_pa
                         discrepancy('UNKNOWN_CONFIGURATION',None,None,tp)
                     elif pn!=conf.runner_project_name:
                         raise ResultError('AUTHORITY_MISMATCH')
-                    ids=_ats_ids(test['annotations']);unique=set(ids)
+                    ids=_ats_ids(test['annotations'],selected_api=selected_api);unique=set(ids)
                     tid=ids[0] if len(unique)==1 else None
                     if len(ids)>1:
                         for i,annotation in enumerate(test['annotations']):
@@ -136,7 +145,7 @@ def read_playwright_report(document: dict, binding: ResultBindingV1, expected_pa
                         if len(observations)>=MAX_OBSERVATIONS:
                             raise ResultError('LIMIT_EXCEEDED')
                         _array(result['errors'])
-                        runtime_ids=_ats_ids(result.get('annotations',()))
+                        runtime_ids=_ats_ids(result.get('annotations',()),selected_api=selected_api)
                         if runtime_ids and (len(runtime_ids)!=1 or tid is None or runtime_ids[0]!=tid):
                             discrepancy('CONTRADICTORY_OBSERVATION',tid,key,rp)
                         if result['status']=='passed' and (result['errors'] or result.get('error')):

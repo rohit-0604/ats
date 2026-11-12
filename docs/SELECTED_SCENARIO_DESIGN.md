@@ -1,5 +1,10 @@
 # Structured scenario design and selected-scope M1 review
 
+The exact [operator-authored review subject](OPERATOR_M1_REVIEW.md) is approved at
+sequence1. The [active API completion map](API_VERTICAL_SLICE.md) records the implemented
+versioned selected-package/fixture projection and completed package approval at sequence2. The
+original M1 shared-fixture DAG remains unchanged; execution is still disabled.
+
 The additive [intent binding profile](SCENARIO_INTENT_BINDING.md) now compiles a
 reference-only proposal to this same structured target. It preserves the existing
 selected review/denominator/M2 restrictions. [Actual new response](SCENARIO_INTENT_RESULT.md)

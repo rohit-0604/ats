@@ -1,5 +1,14 @@
 # Enterprise operating model and RealWorld readiness
 
+Current [completion map](API_VERTICAL_SLICE.md): exact M1 approved sequence1; actual
+10-file/six-test selected API package approved at review sequence2. Two manual/UI
+scenarios and two unselected criteria remain visible. The narrow worker and selected
+M3 ingress now have [one genuine6-pass/13-request API trial](realworld/api-execution-20261111/ACTUAL_RESULT.md)
+with durable reconciliation, stopped containers and no-send replay. The prior blocked
+attempt remains immutable. This completes the selected API cycle; enterprise/SPA/UI,
+independent audit, broader profiles and production qualification remain open.
+Broader enterprise scope and all19 owners remain binding. Dated observations follow.
+
 Latest2026-11-10 [intent compiler result](SCENARIO_INTENT_RESULT.md): reference-only
 design now binds reviewed mechanics with122focused checks; actual new5-scenario AI
 sample is rejected for semantic/dependency/coverage defects. No new M1/POM/execution.

@@ -1,0 +1,32 @@
+--- approved/app/core/api_execution.py
++++ corrected/app/core/api_execution.py
+@@ -46,13 +46,28 @@
+     focused=json.loads(read_bounded(base/'focused-verification.json'))
+     if focused['failures'] or focused['errors'] or focused['skips'] or not focused['source_unchanged']:raise ProductError('API_QUALIFICATION_FAILED')
+ 
++def _missing_resource(args,stderr):
++    """Accept only an explicit absence of the exact inspected Docker resource."""
++    if not args:return False
++    name=args[-1].encode()
++    message=stderr.strip()
++    if args[:2]==['volume','inspect']:
++        return message==b'Error response from daemon: get '+name+b': no such volume'
++    if args[:2]==['container','inspect'] or args[0]=='inspect':
++        return message in (
++            b'Error response from daemon: No such container: '+name,
++            b'Error: No such object: '+name,
++        )
++    return False
++
++
+ def docker(args,*,private=None,seconds=15,missing=False):
+     environment={k:v for k,v in os.environ.items() if k.upper() in ('PATH','SYSTEMROOT','TEMP','TMP','USERPROFILE')}
+     environment['DOCKER_HOST']='npipe:////./pipe/dockerDesktopLinuxEngine' if os.name=='nt' else 'unix:///var/run/docker.sock'
+     try:
+         p=subprocess.run(['docker',*args],input=private,capture_output=True,timeout=seconds,env=environment)
+         if p.returncode:
+-            if missing and b'No such' in p.stderr:return None
++            if missing and _missing_resource(args,p.stderr):return None
+             raise ProductError('API_DOCKER_OPERATION_FAILED')
+         if len(p.stdout)>2*1024*1024:raise ProductError('API_OUTPUT_LIMIT')
+         return p.stdout

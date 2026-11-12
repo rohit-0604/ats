@@ -7,6 +7,92 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-12 engineering reset: implement provider-neutral scenario routing as an
+additive offline V2 policy/adapter boundary, preserve old schemas/approvals/holds,
+and use existing reserve/launch/custody/accounting/graph review. Each actual fixture
+attempt needs an exact grant; only known pre-send unavailability can advance the
+finite chain. Timeout/429/unknown usage/poor output are terminal. No model output
+changes business oracles, and no candidate is automatically approved.
+
+LiteLLM was considered using its official
+[reliability](https://docs.litellm.ai/docs/router/learn/reliability) and
+[configuration](https://docs.litellm.ai/docs/router/api_reference/configuration)
+documentation. It provides retry/fallback/cooldown mechanisms and access/budget
+hooks; they do not themselves establish ATS's exact immutable per-attempt grants,
+unknown-send accounting or candidate/oracle custody. Keep a small explicit policy
+now; reconsider a qualified no-retry adapter when integration maintenance provides
+measurable benefit. No gateway dependency or new orchestration engine is adopted.
+
+The user also authorized removal of useless UI artifact bulk and consolidation.
+Original bytes/decisions are retained in the verified local archive and existing
+authorities, with runtime custody manifests untouched. CURRENT_STATE becomes the
+single compact active entry; older stop narratives are historical. Prepare a safe
+local checkpoint under existing Git rules; no current stage/commit/push/deploy grant.
+Next product acceptance is a second unrelated application through existing adapters,
+without changing application-independent core; no full second-app implementation here.
+
+
+2026-11-12 professional UI directive authorizes redesign, implementation, public
+primary-source pattern research and independent rendered critique within the local
+read-only console. [Decision and alternatives](OPERATOR_CONSOLE.md#historical-ui-qualification): native
+DOM TypeScript modules compiled with the existing5.9.3 compiler preserve the Python
+read boundary and add maintainable components without a React/Vite runtime/install.
+The CSS-only alternative would preserve workflow friction; a new framework is
+reconsidered when complex authorized forms/state require it. This changes no M0-M5,
+approval, effect or evidence authority. No model, target/Docker, install, commit,
+push or deployment permission follows. FIT-03 and full product UX remain open.
+
+2026-11-12 operator-console directive authorizes one local read-only interface,
+focused/browser verification and safe checkpoint preparation. [Implemented console](OPERATOR_CONSOLE.md)
+uses plain web assets plus a small Python HTTP projection over existing trusted
+read services. Legacy telemetry/dashboard and F01 repair are excluded from its
+route/import graph; F01 itself remains unresolved. A new framework/database or
+review engine would add no needed capability. Explicit human review, current
+identity/sequence checks and separately bounded execution remain unchanged.
+The prior backend's349-file nonsecret local archive is a recoverable preparation,
+not a Git commit. No new model/target operation, install, push or publication.
+
+2026-11-12 user explicitly approved exact experimental-package/trial packet a1ebf24c...
+2921b90. [Actual batch](realworld/failure-intelligence-20261112/ACTUAL_RESULT.md):3primary scoped diagnoses,33requests,
+unchanged-oracle repair validation on correct/seeded defective builds, bounded stop
+and0send replay. That grant is consumed. Existing M0/M1/M2-R subjects/decisions, original
+good evidence and ledgers are unchanged; experimental probes are not M2-R promoted.
+Deterministic controls/source deltas were sufficient; error-message matching alone
+cannot discriminate causes and no adjudication agent/framework was needed. A passing
+repair alone would be insufficient, so the same repaired artifact was also tested
+against the known defective build and retained failure. No recursive healing, new
+model call, additional batch, install, commit, push or deployment is authorized.
+
+2026-11-11: the operator explicitly approved fresh packetfb1b1ef1...921ac38 for one
+owned RealWorld API setup/run/observation/stop/report attempt. [Actual result](realworld/api-execution-20261111/ACTUAL_RESULT.md):
+6tests passed,13application requests, selected M3 reconciliation and durable report;
+no retries/uncertainty. Both containers stopped and new volume retained. This grant is
+consumed. Original47c9ba46 blocked claim/report, M0/M1/M2-R approvals1/1/2, package
+bytes/oracles, old resources and prior ledgers/holds remain unchanged. No new review
+decision or model call was introduced.
+
+The required collision proof reproduced unsafe name-based cleanup. The narrow fix
+adopts a worker only after a launch attempt and verifies exact run ownership before
+stop. Per-packet contained qualification directories preserve old immutable evidence.
+Typed Docker JSON identifies existing resources; exact version-qualified absence text
+remains bounded and unknown daemon errors fail closed. A broad Docker abstraction or
+guest-contract rewrite was unnecessary.74focused checks and read-only daemon proof
+passed before permission. The working source is bound by the exact packet digest.
+FIT-03 independent audit and broader19-owner/release scope remain open. No further
+execution, inference, install, commit, push or deployment is authorized by completion.
+
+### Dated authorization and decision records
+
+2026-11-10 operator review task: one52-file local checkpoint9cc814ac9d5c57def0a106934c0de924e47c3ece
+and actual selected M1 registration are complete; no approval decision. Operator
+provenance with Codex assistance is bound into exact292fb3b3...4b6ee2a, preserving
+intent/selection/business steps/IDs/oracles. The single shared design order is retained.
+Prefer a separately reviewed API fixture instance over dropping manual edges or
+inventing manual passes; [versioned M2 distinction](SELECTED_API_M2_PROPOSAL.md) remains
+PROPOSED, not accepted implementation. [Exact human review](OPERATOR_M1_REVIEW.md).
+No new inference, target/generated execution, M2 code, secondcommit or push. All19
+owners, historical failures and FIT-03 survive.
+
 2026-11-10 intent correction: user authorized recovery checkpoint3878cac5f0630ab94570b46051fe626a25391491,
 read-only independent Codex review and one exact new inference; both effect grants
 are consumed. A reference-only intent profile binds reviewed mechanics rather than

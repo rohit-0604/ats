@@ -1,0 +1,1207 @@
+{
+  "profile": "engineering-reset-routing-cleanup-v1",
+  "head": "9cc814ac9d5c57def0a106934c0de924e47c3ece",
+  "index_empty": true,
+  "staged": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "recovery": {
+    "operation": "recoverable-ui-artifact-consolidation",
+    "archive": "tmp/engineering-reset-20261112/recovery-before.zip",
+    "archive_sha256": "d9e7c5da1d988ceffa994bfdb556d567a5479aa2366ea146aae5218fbb9d9bc2",
+    "archive_files": 965,
+    "removed_source_files": {
+      "docs/operator-console/ACTUAL_RESULT.md": {
+        "sha256": "e7ab3ac43bb7faf656dacee041cfc273215ee8815b229de85225ca4205ec26cf",
+        "bytes": 4288
+      },
+      "docs/operator-console/browser-verification.json": {
+        "sha256": "742bb5165d618c12577826a37ef07f820cdf64fa4dfbb73ea5b9ea8d7343c226",
+        "bytes": 3677
+      },
+      "docs/operator-console/checkpoint-preparation.json": {
+        "sha256": "6bd6b338b16bf618296316deb6b5ab52e35275e7b2765b728684eb7a4b8f05bc",
+        "bytes": 51087
+      },
+      "docs/operator-console/completion-verification.json": {
+        "sha256": "5ef16da6d73ee15cd888bb76e0dd42bbf718271c77c3091a1a544b4a55e852ae",
+        "bytes": 55536
+      },
+      "docs/operator-console/focused-verification.json": {
+        "sha256": "5e398c1ddbbc48c8902cd2b82f5b4f2c5df5ea96b8f6a08f94527280018d3112",
+        "bytes": 980
+      },
+      "docs/operator-console/local-readiness.json": {
+        "sha256": "16dd658ceb7f46146005ec8b23553a7f044ab2b18b7e1d1f1f06826021dcac06",
+        "bytes": 346
+      },
+      "docs/operator-console/negative-browser-verification.json": {
+        "sha256": "d5725923cb034613f38ad101155f88459d52077f73a696ce9033937a77155131",
+        "bytes": 873
+      },
+      "docs/operator-console/read-only-effects.json": {
+        "sha256": "354b43286d1b6cbd24edc45b421e93cd16561efb34aa993a11868093aecd8348",
+        "bytes": 1070
+      },
+      "docs/operator-console/screenshots/coverage-desktop.png": {
+        "sha256": "3508bd78f2f8f98c044e08efc9b2dd00d5bf0a12781386304a7f60e44203dad4",
+        "bytes": 106812
+      },
+      "docs/operator-console/screenshots/diagnosis-desktop.png": {
+        "sha256": "1c5f9ccbcdafd395fe1815c82ecc285d0cfae26967d0b1f236f5596dc7779913",
+        "bytes": 151930
+      },
+      "docs/operator-console/screenshots/evidence-corrupt.png": {
+        "sha256": "94d84d086f3804e92ce4673ff42a69ba3aa0b02f7e67ba7be032a2755fc71adb",
+        "bytes": 119030
+      },
+      "docs/operator-console/screenshots/evidence-missing.png": {
+        "sha256": "94d84d086f3804e92ce4673ff42a69ba3aa0b02f7e67ba7be032a2755fc71adb",
+        "bytes": 119030
+      },
+      "docs/operator-console/screenshots/overview-desktop.png": {
+        "sha256": "4dfc3df6b728ba68b51e4fea336f0eca558541edc199131056b0c0ea8efbef54",
+        "bytes": 117168
+      },
+      "docs/operator-console/screenshots/overview-mobile.png": {
+        "sha256": "26c9684830fdf99340388b8b6083302f9b17715426954f399e473b805799613f",
+        "bytes": 106217
+      },
+      "docs/operator-console/screenshots/overview-tablet.png": {
+        "sha256": "a0f3078a9b3adb730b83ac0a90a0582bfecb9a629a2dae7c314fb04a61b2d701",
+        "bytes": 120112
+      },
+      "docs/operator-console/screenshots/repair-desktop.png": {
+        "sha256": "6c8a34cc611979f943b9b7dba7314369bdbdfa8f927e264b5ef0dd102e741781",
+        "bytes": 133337
+      },
+      "docs/operator-console/screenshots/reviews-desktop.png": {
+        "sha256": "598581845f35fcf69704f86ac931aeef7e5c7a5def507131161e03a7b1d2ba8d",
+        "bytes": 127998
+      },
+      "docs/operator-console/screenshots/test-detail-desktop.png": {
+        "sha256": "06cfce65db2b4494bfa3555c7d45a608116f7301b3992203e973695bec47a151",
+        "bytes": 145611
+      },
+      "docs/operator-redesign/ACTUAL_RESULT.md": {
+        "sha256": "c9f8306fa34bdddff013556486e54c84726f8686b699d357458759096a771c6f",
+        "bytes": 10016
+      },
+      "docs/operator-redesign/CRITIQUE.md": {
+        "sha256": "bc0662552997f5f799b5dd8a08acea03ceb1b42006200a3be33bd44541f35ffa",
+        "bytes": 3717
+      },
+      "docs/operator-redesign/DESIGN.md": {
+        "sha256": "614de696132c07d8d349bc45eb343f14bd4042e8ecd6a6977e10e95be3b83242",
+        "bytes": 8554
+      },
+      "docs/operator-redesign/after/capture.json": {
+        "sha256": "089454e9cea04716ee4b465b79ec31ea0c7d846aecde6e6bd7360e4ff6704848",
+        "bytes": 8076
+      },
+      "docs/operator-redesign/after/coverage-1024.png": {
+        "sha256": "8130c75cbe08e72c3e35c7d5cca1a972a8bfd6af874f2048fbc06125b856c1f2",
+        "bytes": 103832
+      },
+      "docs/operator-redesign/after/coverage-1440.png": {
+        "sha256": "cf9f5e4d104c7e7e5121e37ab634f52985fde4d3ef7805c1150a90405e6ccf64",
+        "bytes": 106720
+      },
+      "docs/operator-redesign/after/coverage-390.png": {
+        "sha256": "0c47237dfb6f6d3ec9dff8a72e1f070f00befffa89da289d1cede6f94c91ee8e",
+        "bytes": 83686
+      },
+      "docs/operator-redesign/after/criterion-api-1024.png": {
+        "sha256": "4c8e1e671efb1f7758446770eb16c98ca6f2df430210b96a59418819f1008ef4",
+        "bytes": 136442
+      },
+      "docs/operator-redesign/after/criterion-api-1440.png": {
+        "sha256": "d2bf40bb5fb616f68c3b9a464c1bb8884c541f690e1b7958c7ed8962053dfab5",
+        "bytes": 137149
+      },
+      "docs/operator-redesign/after/criterion-api-390.png": {
+        "sha256": "69f751bdb1eb7e272ff5aa5f3c34efbe85b92564357727c82729f76df4fdc2cd",
+        "bytes": 116321
+      },
+      "docs/operator-redesign/after/criterion-manual-1024.png": {
+        "sha256": "10506d0dc5009737da59ad91791158e8baac01f62e5e3f100babd1f445638670",
+        "bytes": 130196
+      },
+      "docs/operator-redesign/after/criterion-manual-1440.png": {
+        "sha256": "496397723d3a56a36d5c49d0472ee853362c859bc47274a8423ff01cc1ef00a6",
+        "bytes": 132741
+      },
+      "docs/operator-redesign/after/criterion-manual-390.png": {
+        "sha256": "c699bf21ff1b48ed1a9bdb34d747282fcaf0abd1d1a1842809ead0c94d6e6296",
+        "bytes": 110675
+      },
+      "docs/operator-redesign/after/diagnosis-1024.png": {
+        "sha256": "513686b4c69892985df55c2682b147f56e2e11f3bedefd058f307f5cf79e06b4",
+        "bytes": 141002
+      },
+      "docs/operator-redesign/after/diagnosis-1440.png": {
+        "sha256": "8c816f433585986d522714c562c079afaca379e90a84847403f7f9662b756685",
+        "bytes": 144350
+      },
+      "docs/operator-redesign/after/diagnosis-390.png": {
+        "sha256": "f0a17e6d6b26e8b78061dd3beab49ccc5a9fad1bfb92fa729affe568fb2d7f42",
+        "bytes": 126722
+      },
+      "docs/operator-redesign/after/execution-1024.png": {
+        "sha256": "a17ec72e3f496b9f5e836fc74c24d6f1609ca791ccddb9546b76cf8079580213",
+        "bytes": 141608
+      },
+      "docs/operator-redesign/after/execution-1440.png": {
+        "sha256": "96b564e25d5626234ad571e4fe9a550359538d1450700fd9dcb4aca7cd828569",
+        "bytes": 143332
+      },
+      "docs/operator-redesign/after/execution-390.png": {
+        "sha256": "e8c9232cd25d893b7f567c389da311c58847163722976cd6d04d323edc0f4400",
+        "bytes": 106521
+      },
+      "docs/operator-redesign/after/executions-1024.png": {
+        "sha256": "8e04d9bb1d00e598c80f3d01b1dcc26fb9e18fca6e970244612eafb607490e10",
+        "bytes": 88572
+      },
+      "docs/operator-redesign/after/executions-1440.png": {
+        "sha256": "2b7bc68e8e18970c15939118b931d1800c72036b0488c5ded3e0de15db184f3b",
+        "bytes": 91382
+      },
+      "docs/operator-redesign/after/executions-390.png": {
+        "sha256": "61d6ae3ab901bfdc627c372a03d3efd091332ac27db8b19d17846ec6f1ac3cf8",
+        "bytes": 73515
+      },
+      "docs/operator-redesign/after/investigations-1024.png": {
+        "sha256": "77aba8f583392e5a01cde0d1272cf3873aa580e474add121d04eef773f4b360f",
+        "bytes": 104236
+      },
+      "docs/operator-redesign/after/investigations-1440.png": {
+        "sha256": "48f4502ed68134122c697e7e70a8081d76c0bae8dd9af4f0f336217ae1617c4b",
+        "bytes": 108175
+      },
+      "docs/operator-redesign/after/investigations-390.png": {
+        "sha256": "72e2236e95c8598acd4d27e35cdf6b9ef6bd204611de2b199d2f955418b16bc2",
+        "bytes": 86759
+      },
+      "docs/operator-redesign/after/overview-1024.png": {
+        "sha256": "9415ae064240911def9f4e1a251f84c719d1ca3ba18cc0ea74d0e6335dc81e75",
+        "bytes": 146881
+      },
+      "docs/operator-redesign/after/overview-1440.png": {
+        "sha256": "8ef2d6c0f8a826030a4711e5aa72fa4dffd3eedbbd57fc5d7aba834125a5f23d",
+        "bytes": 149068
+      },
+      "docs/operator-redesign/after/overview-390.png": {
+        "sha256": "87a0a13c9edf0fed1dd64e96a915c4a44539703f6ee19f82421334ef9b603706",
+        "bytes": 131301
+      },
+      "docs/operator-redesign/after/repair-1024.png": {
+        "sha256": "4e96226cce76144a63d1ee07b0d123c7ae9836bb724edc8b608defa2382ea54c",
+        "bytes": 125151
+      },
+      "docs/operator-redesign/after/repair-1440.png": {
+        "sha256": "01cd7b22070ee4697a2ff5534a921ddb8abda8a588210a81a08364955abe9507",
+        "bytes": 127079
+      },
+      "docs/operator-redesign/after/repair-390.png": {
+        "sha256": "3f8c408a1d318a9abbc83a02db612ddc05479bc07e6f2dcacff86b0780bce02c",
+        "bytes": 111889
+      },
+      "docs/operator-redesign/after/reviews-1024.png": {
+        "sha256": "c6bf0abe469e81ae4419a2a4ffa928e2775c6d0d9a8d2c5a69fc874b828cfd3e",
+        "bytes": 146265
+      },
+      "docs/operator-redesign/after/reviews-1440.png": {
+        "sha256": "4b777ac1330d1538e821a7dd3f672498a9f8117fde80d770bbe2c07c5570fa68",
+        "bytes": 148600
+      },
+      "docs/operator-redesign/after/reviews-390.png": {
+        "sha256": "afe61cd0761ff776aa78d15ae7312608adf0a0b34e3d59d0ed0ef72e07f261f7",
+        "bytes": 120408
+      },
+      "docs/operator-redesign/after/test-1024.png": {
+        "sha256": "0dbb5535c95c581c692d2dbb03f7c000ee1ea7f0260015d93506683b257e9dae",
+        "bytes": 150385
+      },
+      "docs/operator-redesign/after/test-1440.png": {
+        "sha256": "5165a790220f382051ec693226f6264d374b080c2639436d2a61595315eeb77c",
+        "bytes": 150536
+      },
+      "docs/operator-redesign/after/test-390.png": {
+        "sha256": "b85e36313d31d7e510e04b281e9f68fe249cec23e22de3a5ddaf0ec690b2b104",
+        "bytes": 110641
+      },
+      "docs/operator-redesign/before/capture.json": {
+        "sha256": "44e7579fcff095317a0c0fd59d955fd4593c1c2dfebf6067c21206460c05e615",
+        "bytes": 4253
+      },
+      "docs/operator-redesign/before/coverage-1440.png": {
+        "sha256": "419d5a39f710a4de00c5943f7be98c9b6ec2fa364e3a9e9d1e5c47c2919b8a11",
+        "bytes": 105507
+      },
+      "docs/operator-redesign/before/criterion-api-1440.png": {
+        "sha256": "c5af9ed7fef68433d9dceab4dfe6a67163687746300574d419e52c3e411b0739",
+        "bytes": 103756
+      },
+      "docs/operator-redesign/before/criterion-manual-1440.png": {
+        "sha256": "e4842ef5bc8ea8bb2691797f08802e5eef6bc4307da0e40071469f710bdc31c6",
+        "bytes": 97243
+      },
+      "docs/operator-redesign/before/diagnosis-1024.png": {
+        "sha256": "2a3766231a89cba34118568282220d35aa5bdca9258da00a832b2799a8e07213",
+        "bytes": 149402
+      },
+      "docs/operator-redesign/before/diagnosis-1440.png": {
+        "sha256": "1c5f9ccbcdafd395fe1815c82ecc285d0cfae26967d0b1f236f5596dc7779913",
+        "bytes": 151930
+      },
+      "docs/operator-redesign/before/diagnosis-390.png": {
+        "sha256": "0e64a7d75ec9b76175fa27a2098ade30c6999a9678b97341239bb68b9185d40f",
+        "bytes": 125950
+      },
+      "docs/operator-redesign/before/execution-1440.png": {
+        "sha256": "2ca7ea60d2a54ec39849c9c8efee7d685b7564185fa8990574adbd246aa2503b",
+        "bytes": 113036
+      },
+      "docs/operator-redesign/before/executions-1440.png": {
+        "sha256": "3dba4555f92e9bb40afd287aeb38cb624a3262b34896f9a7f4fde77077eb4d22",
+        "bytes": 64938
+      },
+      "docs/operator-redesign/before/investigations-1440.png": {
+        "sha256": "5e068dc8fd268412a04cf481752dc7d6af6c9ba38948556c3eb24ba9521db827",
+        "bytes": 77262
+      },
+      "docs/operator-redesign/before/overview-1024.png": {
+        "sha256": "6b2c5c5f9362041dd5ffa0bc1657f0c507788795352edc414ff4010770c60fd1",
+        "bytes": 119892
+      },
+      "docs/operator-redesign/before/overview-1440.png": {
+        "sha256": "4dfc3df6b728ba68b51e4fea336f0eca558541edc199131056b0c0ea8efbef54",
+        "bytes": 117168
+      },
+      "docs/operator-redesign/before/overview-390.png": {
+        "sha256": "26c9684830fdf99340388b8b6083302f9b17715426954f399e473b805799613f",
+        "bytes": 106217
+      },
+      "docs/operator-redesign/before/repair-1440.png": {
+        "sha256": "6c8a34cc611979f943b9b7dba7314369bdbdfa8f927e264b5ef0dd102e741781",
+        "bytes": 133337
+      },
+      "docs/operator-redesign/before/reviews-1440.png": {
+        "sha256": "598581845f35fcf69704f86ac931aeef7e5c7a5def507131161e03a7b1d2ba8d",
+        "bytes": 127998
+      },
+      "docs/operator-redesign/before/test-1024.png": {
+        "sha256": "c1289f4af7af0779d90485d2bc0bb9f8e73f2524a28e93e98c791fd04d0da12f",
+        "bytes": 112462
+      },
+      "docs/operator-redesign/before/test-1440.png": {
+        "sha256": "e9f0d5d811585392ad6e09711681b9361be20d80c387689a11825e95230d02c2",
+        "bytes": 113260
+      },
+      "docs/operator-redesign/before/test-390.png": {
+        "sha256": "05ef8da44586480e3099401d734132306bc50fa7094e9ab6ea663531ea8760b5",
+        "bytes": 91163
+      },
+      "docs/operator-redesign/qa/before-after-measurements.json": {
+        "sha256": "1011f9040f8110f780ad10f1c28299d9e1652ac654532f521a04625b92fcba40",
+        "bytes": 2909
+      },
+      "docs/operator-redesign/qa/browser-verification.json": {
+        "sha256": "c0d1cc9b5348629481a3ec2713a4cedc603263811f07dc5d9975003c9abf354c",
+        "bytes": 3461
+      },
+      "docs/operator-redesign/qa/completion-verification.json": {
+        "sha256": "daa70f8a30966a1e36aae1fe4573a16a5e23e27b202588d04ae15d87a4124e94",
+        "bytes": 8435
+      },
+      "docs/operator-redesign/qa/detail-verification.json": {
+        "sha256": "f861119d1370513edec4a32c4bfb190838d3c7a1d8fbfbce378d7a5f3abeb1cc",
+        "bytes": 1004
+      },
+      "docs/operator-redesign/qa/evidence-corrupt.png": {
+        "sha256": "7f64dc573e53b4901d03127d727c6bd83b11491e71c50fe96f05e4ac5460bd09",
+        "bytes": 112693
+      },
+      "docs/operator-redesign/qa/evidence-missing.png": {
+        "sha256": "7f64dc573e53b4901d03127d727c6bd83b11491e71c50fe96f05e4ac5460bd09",
+        "bytes": 112693
+      },
+      "docs/operator-redesign/qa/expanded-identities-390.png": {
+        "sha256": "192020e047a27b8725987711a85dacc8459831049de8af1b9d28d8662867706e",
+        "bytes": 199041
+      },
+      "docs/operator-redesign/qa/focused-verification.json": {
+        "sha256": "1db9dbb2df74b1083287a1e70426a02633f9a1defb3dac09a29f994502f63515",
+        "bytes": 6619
+      },
+      "docs/operator-redesign/qa/loading.png": {
+        "sha256": "7d83e8d67664d24ae4d1e6a6bfdf3acc5ab75d0eda577683ecd49d881eaf7656",
+        "bytes": 40313
+      },
+      "docs/operator-redesign/qa/local-readiness.json": {
+        "sha256": "f52e6af2a4d6e0c74f8b7b64cf269e60ad83b6efda10c7f40df490099c57bd03",
+        "bytes": 333
+      },
+      "docs/operator-redesign/qa/ordinary-console-1440.png": {
+        "sha256": "64132ddae9a6f30f426795f4866f61b9e3ded9b7fdd0217bfbd25a9bc0aaae74",
+        "bytes": 148968
+      },
+      "docs/operator-redesign/qa/project-unavailable.png": {
+        "sha256": "da78a776a4ec67939cca5edadcdb28c058d9c7437a7058a2f13968e3427ff91e",
+        "bytes": 43243
+      },
+      "docs/operator-redesign/qa/read-only-effects.json": {
+        "sha256": "1298ba85fa246910c300c86e71ada112637fbf3929b21b16f918b353ec216569",
+        "bytes": 1034
+      }
+    },
+    "files_removed": 86,
+    "png_files_removed": 66,
+    "bytes_removed": 8023125,
+    "historical_bytes_retained_and_verified": true,
+    "runtime_custody_catalog_preserved": "docs/operator-console/sources.json",
+    "updated_link_documents": [
+      "AGENTS.md",
+      "docs/ARCHITECTURE.md",
+      "docs/CAPABILITY_REQUIREMENTS.md",
+      "docs/CURRENT_STATE.md",
+      "docs/DECISIONS.md",
+      "docs/NEXT_STEPS.md",
+      "docs/OPERATOR_CONSOLE.md",
+      "docs/README.md",
+      "docs/ROADMAP.md"
+    ]
+  },
+  "entry_point": "docs/CURRENT_STATE.md",
+  "entry_document_lines": {
+    "README.md": {
+      "before": 1675,
+      "after": 64
+    },
+    "AGENTS.md": {
+      "before": 402,
+      "after": 132
+    },
+    "docs/README.md": {
+      "before": 111,
+      "after": 55
+    },
+    "docs/CURRENT_STATE.md": {
+      "before": 360,
+      "after": 108
+    },
+    "docs/NEXT_STEPS.md": {
+      "before": 271,
+      "after": 17
+    },
+    "docs/OPERATOR_CONSOLE.md": {
+      "before": 216,
+      "after": 82
+    }
+  },
+  "prior_files_changed": [
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "app/core/generation_proposal.py",
+    "app/core/model_effects.py",
+    "app/core/product_workflow.py",
+    "app/product_cli.py",
+    "docs/ARCHITECTURE.md",
+    "docs/AUDIT_FINDINGS.md",
+    "docs/CAPABILITY_REQUIREMENTS.md",
+    "docs/CURRENT_STATE.md",
+    "docs/DECISIONS.md",
+    "docs/NEXT_STEPS.md",
+    "docs/OPERATOR_CONSOLE.md",
+    "docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md",
+    "docs/README.md",
+    "docs/ROADMAP.md",
+    "docs/history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md"
+  ],
+  "workspace_files_preserved": 75,
+  "provider_ledgers_preserved": 4,
+  "original_contracts_preserved": 14,
+  "original_review_sequences": [
+    1,
+    1,
+    2
+  ],
+  "original_api_counts": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0
+  },
+  "coverage": {
+    "passed": 5,
+    "manual_hold": 2,
+    "deferred": 2
+  },
+  "capability_owners": 19,
+  "owner_scope_dependencies_deferrals_preserved": true,
+  "routing_qualification": {
+    "profile": "scenario-routing-controlled-qualification-v1",
+    "command": ".venv/Scripts/python.exe -B scripts/qualify_model_routing.py --output tmp/engineering-reset-20261112/final-routing",
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 53.151,
+    "matrix": [
+      {
+        "case": "primary_success",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 1,
+          "fallback": 0
+        },
+        "outcome": "CANDIDATE_REQUIRES_HUMAN_REVIEW",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "6b49d533-bd94-495e-8a55-926442d58a8e",
+            "disclosure_digest": "sha256:7e5d872e7cdd23c50a112080fff108694c82f2867327394a925e0111b958af49",
+            "state": {
+              "schema_version": 2,
+              "request_id": "9dcc196c-fe82-5c38-96c1-95e5b05a64bd",
+              "owner_epoch": 0,
+              "status": "candidate",
+              "consumed": {
+                "model_calls": 1,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "runtime_ms": 0,
+                "cost_microunits": 0
+              },
+              "held": {
+                "model_calls": 0,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "runtime_ms": 0,
+                "cost_microunits": 10000
+              },
+              "cancelled": false,
+              "code": "PROPOSAL_REQUIRES_HUMAN_REVIEW",
+              "candidate_digest": "sha256:85324dc4e614ba2f26838745d674e34fb205deec5f6822cdbb3d48157c61a440",
+              "usage": {
+                "provenance": "operational_http_mock",
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "total_tokens": 194,
+                "estimated_cost_microusd": 0,
+                "billed_cost_microusd": null,
+                "provider_request_id": "chatcmpl-fixture-1",
+                "response_digest": "sha256:4ccd8b119fcb910f1aa267b9a7a40d06f9c537731cf6251c6c2d02d6c96f2b05",
+                "settled_cost_microusd": null,
+                "settlement_evidence_digest": null,
+                "reasoning_tokens": null,
+                "completion_accounting": "includes_reasoning_unqualified"
+              }
+            }
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "ee68e9c3-b119-40c4-a0f7-65aa9a822e01",
+            "disclosure_digest": "sha256:b979e8fa1cbe582176167295faed814288e5d956a404a70d0e7eb337c590ee23",
+            "state": null
+          }
+        ]
+      },
+      {
+        "case": "primary_unavailable",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 0,
+          "fallback": 1
+        },
+        "outcome": "CANDIDATE_REQUIRES_HUMAN_REVIEW",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "UNAVAILABLE_BEFORE_SEND",
+            "retry_after_seconds": 0
+          },
+          {
+            "deployment_id": "fallback",
+            "index": 1,
+            "model_id": "beta-20261112",
+            "provider_id": "fixture-beta",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "ed24cabf-4d57-40e2-9035-8d01e7d54797",
+            "disclosure_digest": "sha256:7fc1cf690c1eafb4c3fc17b9da6e8407b2af7528182fa9baf554ac657857aa59",
+            "state": null
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "5d10da3a-37d9-470f-86b1-5e10a106fdf2",
+            "disclosure_digest": "sha256:6a88b52e45949f78b95d159a2954c3bd73607eaaaeab2e4f679a8a26dd672c02",
+            "state": {
+              "schema_version": 2,
+              "request_id": "cdcb71c4-ee31-575a-b608-75fbf900e43c",
+              "owner_epoch": 0,
+              "status": "candidate",
+              "consumed": {
+                "model_calls": 1,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "runtime_ms": 0,
+                "cost_microunits": 0
+              },
+              "held": {
+                "model_calls": 0,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "runtime_ms": 0,
+                "cost_microunits": 10000
+              },
+              "cancelled": false,
+              "code": "PROPOSAL_REQUIRES_HUMAN_REVIEW",
+              "candidate_digest": "sha256:85324dc4e614ba2f26838745d674e34fb205deec5f6822cdbb3d48157c61a440",
+              "usage": {
+                "provenance": "operational_http_mock",
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "total_tokens": 194,
+                "estimated_cost_microusd": 0,
+                "billed_cost_microusd": null,
+                "provider_request_id": "beta-result-1",
+                "response_digest": "sha256:e0955f10c879bbdc0ccc9ccf2f059780401e9ef861a30bfd6242898d849dbae4",
+                "settled_cost_microusd": null,
+                "settlement_evidence_digest": null,
+                "reasoning_tokens": null,
+                "completion_accounting": "includes_reasoning_unqualified"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "case": "rate_limited_preflight",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 0,
+          "fallback": 1
+        },
+        "outcome": "CANDIDATE_REQUIRES_HUMAN_REVIEW",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "RATE_LIMITED_BEFORE_SEND",
+            "retry_after_seconds": 60
+          },
+          {
+            "deployment_id": "fallback",
+            "index": 1,
+            "model_id": "beta-20261112",
+            "provider_id": "fixture-beta",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "140f3b77-edb0-4115-937e-a9537140888c",
+            "disclosure_digest": "sha256:da95759584d7baaa8cc4527f7f232742effa26022dec9f8ca36974c68ea4d1a6",
+            "state": null
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "642336d7-7a51-4636-b8f4-1d4861f0737c",
+            "disclosure_digest": "sha256:364a8004f4ee3bec897689554802e645b10b6fcecc68fc3a001198e33169a468",
+            "state": {
+              "schema_version": 2,
+              "request_id": "20c5b378-9866-5077-a0e6-3f220a7a4170",
+              "owner_epoch": 0,
+              "status": "candidate",
+              "consumed": {
+                "model_calls": 1,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "runtime_ms": 0,
+                "cost_microunits": 0
+              },
+              "held": {
+                "model_calls": 0,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "runtime_ms": 0,
+                "cost_microunits": 10000
+              },
+              "cancelled": false,
+              "code": "PROPOSAL_REQUIRES_HUMAN_REVIEW",
+              "candidate_digest": "sha256:85324dc4e614ba2f26838745d674e34fb205deec5f6822cdbb3d48157c61a440",
+              "usage": {
+                "provenance": "operational_http_mock",
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "total_tokens": 194,
+                "estimated_cost_microusd": 0,
+                "billed_cost_microusd": null,
+                "provider_request_id": "beta-result-1",
+                "response_digest": "sha256:e0955f10c879bbdc0ccc9ccf2f059780401e9ef861a30bfd6242898d849dbae4",
+                "settled_cost_microusd": null,
+                "settlement_evidence_digest": null,
+                "reasoning_tokens": null,
+                "completion_accounting": "includes_reasoning_unqualified"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "case": "paid_fallback",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 0,
+          "fallback": 0
+        },
+        "outcome": "NO_ELIGIBLE_PROVIDER",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "UNAVAILABLE_BEFORE_SEND",
+            "retry_after_seconds": 0
+          },
+          {
+            "deployment_id": "fallback",
+            "index": 1,
+            "model_id": "beta-20261112",
+            "provider_id": "fixture-beta",
+            "reason": "PAID_OR_UNKNOWN_BILLING_DENIED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "2a5577f0-f371-4594-bc06-d4099ef83bde",
+            "disclosure_digest": "sha256:d492dd6425498e61a88c21eb44d1f3485d8ada791c4a645066c8b186e7997f4c",
+            "state": null
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "5bb370fc-9095-4b94-ba4a-5670495ec3d0",
+            "disclosure_digest": "sha256:1d346fd006c6690f8146e2b1244938825a421023dbd2f6f17abc9b819db65ad8",
+            "state": null
+          }
+        ]
+      },
+      {
+        "case": "unauthorized_fallback",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 0,
+          "fallback": 0
+        },
+        "outcome": "MODEL_GRANT_REQUIRED",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "UNAVAILABLE_BEFORE_SEND",
+            "retry_after_seconds": 0
+          },
+          {
+            "deployment_id": "fallback",
+            "index": 1,
+            "model_id": "beta-20261112",
+            "provider_id": "fixture-beta",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "40a1a0e3-3734-46eb-85c8-3daf9bfd71cf",
+            "disclosure_digest": "sha256:d86ffc193ca093249181842d5e1e8d239185464bba3d27fb0174ce9021ed4380",
+            "state": null
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": null,
+            "disclosure_digest": "sha256:f3c508e287172dd5a8246f554d5ed17ac441d0284829682d5c55f9aa49c34490",
+            "state": null
+          }
+        ]
+      },
+      {
+        "case": "free_budget_empty",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 0,
+          "fallback": 0
+        },
+        "outcome": "NO_ELIGIBLE_PROVIDER",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "FREE_TIER_EXHAUSTED",
+            "retry_after_seconds": 0
+          },
+          {
+            "deployment_id": "fallback",
+            "index": 1,
+            "model_id": "beta-20261112",
+            "provider_id": "fixture-beta",
+            "reason": "FREE_TIER_EXHAUSTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "26ca0a1e-2950-4e97-947f-3ae6116a6cf1",
+            "disclosure_digest": "sha256:6d44ede414ddf07d02338cb35a41760c9327753be5c0d9660097dd8639d4df0a",
+            "state": null
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "cdc59ddc-57fa-41db-a080-14e57bb7710f",
+            "disclosure_digest": "sha256:a1616e4caf244dbff8045c5d495a3b1126f941e87688e13840ceb75ff8d36f23",
+            "state": null
+          }
+        ]
+      },
+      {
+        "case": "ambiguous_send",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 1,
+          "fallback": 0
+        },
+        "outcome": "SEND_OR_ACCOUNTING_UNCERTAIN",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "2dd01114-b08f-4897-a4a6-e1049ec2100a",
+            "disclosure_digest": "sha256:9ccb8447bc0b104ce5a755d444d57a004a875c098d29b5142e0c01d1dbaae07f",
+            "state": {
+              "schema_version": 2,
+              "request_id": "40481d3e-6558-506f-9f11-47968900987a",
+              "owner_epoch": 0,
+              "status": "uncertain",
+              "consumed": {
+                "model_calls": 1,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "runtime_ms": 0,
+                "cost_microunits": 0
+              },
+              "held": {
+                "model_calls": 0,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 16000,
+                "output_tokens": 2000,
+                "runtime_ms": 0,
+                "cost_microunits": 10000
+              },
+              "cancelled": false,
+              "code": "PROVIDER_TRANSPORT_UNKNOWN",
+              "candidate_digest": null,
+              "usage": {
+                "provenance": "unknown",
+                "input_tokens": null,
+                "output_tokens": null,
+                "total_tokens": null,
+                "estimated_cost_microusd": null,
+                "billed_cost_microusd": null,
+                "provider_request_id": null,
+                "response_digest": null,
+                "settled_cost_microusd": null,
+                "settlement_evidence_digest": null,
+                "reasoning_tokens": null,
+                "completion_accounting": "includes_reasoning_unqualified"
+              }
+            }
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "d693aac9-704b-41de-85c0-bb56c565f474",
+            "disclosure_digest": "sha256:8486af3f3c77daee586df3f51950e4095596d56edda88f9986a1b1ddb125b52e",
+            "state": null
+          }
+        ]
+      },
+      {
+        "case": "invalid_scenario",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 1,
+          "fallback": 0
+        },
+        "outcome": "INFERENCE_OUTPUT_REJECTED",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "95e2f45a-a04e-49aa-a17c-ced0088d8a7f",
+            "disclosure_digest": "sha256:5378bc2a602687be59aedefc21ff602b29005a5d6245988a278fb003e98894bf",
+            "state": {
+              "schema_version": 2,
+              "request_id": "ba30417b-2ba4-5a1d-bcbe-01a9bf9b15b2",
+              "owner_epoch": 0,
+              "status": "failed",
+              "consumed": {
+                "model_calls": 1,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "runtime_ms": 0,
+                "cost_microunits": 0
+              },
+              "held": {
+                "model_calls": 0,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "runtime_ms": 0,
+                "cost_microunits": 10000
+              },
+              "cancelled": false,
+              "code": "ORACLE_OR_CRITERION_MISMATCH",
+              "candidate_digest": null,
+              "usage": {
+                "provenance": "operational_http_mock",
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "total_tokens": 194,
+                "estimated_cost_microusd": 0,
+                "billed_cost_microusd": null,
+                "provider_request_id": "chatcmpl-fixture-1",
+                "response_digest": "sha256:b21d8ebe9bf1acbec4598a25a516c8d3a54fdfc0090e1ddadaf31f625cd4afdd",
+                "settled_cost_microusd": null,
+                "settlement_evidence_digest": null,
+                "reasoning_tokens": null,
+                "completion_accounting": "includes_reasoning_unqualified"
+              }
+            }
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "c773163b-ad03-42f9-b02e-5fc3ede4b64e",
+            "disclosure_digest": "sha256:8f8a14480d0bcfd916864a922aca73ff57de5e9a5f2049824318785fe63c4733",
+            "state": null
+          }
+        ]
+      },
+      {
+        "case": "revoked",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 0,
+          "fallback": 0
+        },
+        "outcome": "MODEL_GRANT_REVOKED",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "7be405ad-398b-42be-978e-dc533820c18e",
+            "disclosure_digest": "sha256:51c2c85a18d1a915aadbdbf4b02e92fb23e07bf172ea0cc805258b9b40cf1472",
+            "state": null
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "70693128-03a6-40fe-918c-452ec173a835",
+            "disclosure_digest": "sha256:ce0cdbd56024b4df37c54003b2c1b148a396bbd45e248499485cfed8b128d617",
+            "state": null
+          }
+        ]
+      },
+      {
+        "case": "restart_replay",
+        "provenance": "controlled_adapters_only",
+        "calls": {
+          "primary": 1,
+          "fallback": 0
+        },
+        "outcome": "CANDIDATE_REQUIRES_HUMAN_REVIEW",
+        "decisions": [
+          {
+            "deployment_id": "primary",
+            "index": 0,
+            "model_id": "alpha-20261112",
+            "provider_id": "fixture-alpha",
+            "reason": "SELECTED",
+            "retry_after_seconds": 0
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "fixture-alpha",
+            "model": "alpha-20261112",
+            "grant_id": "60aa1f76-14a9-490c-a03a-35093aa1f378",
+            "disclosure_digest": "sha256:a91657a059a2aa5f5d45bab97826a672969eb31f232b84b884a9f61bf55b4c9e",
+            "state": {
+              "schema_version": 2,
+              "request_id": "20b9c4f4-2d17-5a96-a3e8-fe2fd268f289",
+              "owner_epoch": 0,
+              "status": "candidate",
+              "consumed": {
+                "model_calls": 1,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "runtime_ms": 0,
+                "cost_microunits": 0
+              },
+              "held": {
+                "model_calls": 0,
+                "tool_calls": 0,
+                "generation_attempts": 0,
+                "execution_attempts": 0,
+                "retry_attempts": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "runtime_ms": 0,
+                "cost_microunits": 10000
+              },
+              "cancelled": false,
+              "code": "PROPOSAL_REQUIRES_HUMAN_REVIEW",
+              "candidate_digest": "sha256:85324dc4e614ba2f26838745d674e34fb205deec5f6822cdbb3d48157c61a440",
+              "usage": {
+                "provenance": "operational_http_mock",
+                "input_tokens": 140,
+                "output_tokens": 54,
+                "total_tokens": 194,
+                "estimated_cost_microusd": 0,
+                "billed_cost_microusd": null,
+                "provider_request_id": "chatcmpl-fixture-1",
+                "response_digest": "sha256:4ccd8b119fcb910f1aa267b9a7a40d06f9c537731cf6251c6c2d02d6c96f2b05",
+                "settled_cost_microusd": null,
+                "settlement_evidence_digest": null,
+                "reasoning_tokens": null,
+                "completion_accounting": "includes_reasoning_unqualified"
+              }
+            }
+          },
+          {
+            "provider": "fixture-beta",
+            "model": "beta-20261112",
+            "grant_id": "09c501b3-133d-4b7f-9c76-92e439f2495a",
+            "disclosure_digest": "sha256:7d3a1b6f3cbbea55b25f5c0c091c7da942a991eecdb395550f7fa3245526485f",
+            "state": null
+          }
+        ]
+      }
+    ],
+    "source_hashes": {
+      "app/routing_contracts.py": "7b9fb22c06ac5b1aed3dc5379a0e9a3a27dd8d7120765fabcad7f57fbeda5f77",
+      "app/core/model_routing.py": "b356b8f0559f2bd5ab2a649cc41dabc46d2201538b0af6c8d24f71a89bbf2159",
+      "app/core/routing_adapters.py": "c84810a76b4aebd04b79191254148770117acc1b4000d014ffd2cebf94a678f2",
+      "app/core/routing_fixtures.py": "0cf55f2812890acd5c42c507dbe8f6df61f99421e6630e0aa5607dddc30729de",
+      "app/core/model_effects.py": "9b7799da879aeddae88c4b2ca6b34e93401fb966691e0d70651e17f0b93873e1",
+      "app/core/generation_proposal.py": "51bc251c61ae7fe9c1ff3fd806f532ba4a4a1dc8df3af1b26fe3babeaf3c0733",
+      "app/core/product_workflow.py": "51933aed2278d923abae87c52ae83afc3b159a0cc8f3d0309a4cc450e9d00ff4",
+      "app/product_cli.py": "9ffdbb8265025dc777de91a80e0ee1628d97d9384abb6cd39188740b4c542072",
+      "tests/test_model_routing.py": "212aa197ebd3749baae2706f8fabc8d5c0f24a95ef6255288a6bff45d88a168d",
+      "tests/routing_process.py": "8688cf76b6f55fb836b6cc280819b253964bc9868f46828d576bacd4ff8b68ef"
+    },
+    "source_unchanged": true,
+    "forbidden_network_attempts": 0,
+    "real_provider_calls": 0,
+    "credential_lookups": 0,
+    "paid_inference": 0,
+    "target_requests": 0,
+    "docker_mutations": 0,
+    "scope": "Offline qualification only: two controlled protocols, synthetic source/approvals/budgets. No genuine second provider integration, real account quota, real billing, hard native deadline or model-quality claim."
+  },
+  "affected_regression": {
+    "modules": [
+      "test_model_routing",
+      "test_model_effects",
+      "test_model_effect_boundary",
+      "test_native_model_effect",
+      "test_native_model_tasks",
+      "test_product_ai_proposals",
+      "test_operator_console"
+    ],
+    "tests": 176,
+    "seconds": 21105.75,
+    "failures": 0,
+    "errors": 1,
+    "skips": 0,
+    "source_hashes": {
+      "app/core/model_effects.py": "9b7799da879aeddae88c4b2ca6b34e93401fb966691e0d70651e17f0b93873e1",
+      "app/core/generation_proposal.py": "51bc251c61ae7fe9c1ff3fd806f532ba4a4a1dc8df3af1b26fe3babeaf3c0733",
+      "app/core/model_routing.py": "c6cfe762810404d602c9469065a4c5845856dc7adac2b6dab7a72158beda7f9e",
+      "app/core/routing_adapters.py": "c84810a76b4aebd04b79191254148770117acc1b4000d014ffd2cebf94a678f2",
+      "app/core/routing_fixtures.py": "0cf55f2812890acd5c42c507dbe8f6df61f99421e6630e0aa5607dddc30729de",
+      "app/core/product_workflow.py": "51933aed2278d923abae87c52ae83afc3b159a0cc8f3d0309a4cc450e9d00ff4",
+      "app/product_cli.py": "9ffdbb8265025dc777de91a80e0ee1628d97d9384abb6cd39188740b4c542072",
+      "app/routing_contracts.py": "7b9fb22c06ac5b1aed3dc5379a0e9a3a27dd8d7120765fabcad7f57fbeda5f77",
+      "tests/test_model_routing.py": "178362ab914ab4252e5784916d18d171a245825ac0891813f6cd7110a4065c61",
+      "tests/routing_process.py": "8688cf76b6f55fb836b6cc280819b253964bc9868f46828d576bacd4ff8b68ef"
+    },
+    "source_unchanged": true
+  },
+  "isolated_expiry_rerun": {
+    "tests": 1,
+    "seconds": 2.069,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "test": "test_model_effects.ModelEffectsTests.test_cancel_before_reservation_is_durable_and_denies",
+    "assertions_unchanged": true
+  },
+  "legacy_regression": "Historical640/two failures remain; full suite not rerun",
+  "security_findings_open": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F11",
+    "F12",
+    "F18"
+  ],
+  "dependency_cve_scan": false,
+  "penetration_test": false,
+  "fit03": "OPEN",
+  "production_trust": false,
+  "source_files_before": 965,
+  "source_files_after": 887,
+  "markdown_files_before": 102,
+  "markdown_files_after": 98,
+  "local_service": "127.0.0.1:8765; read-only console",
+  "docker_containers": "read-only inspection: all nonrunning; no mutations",
+  "new_real_provider_calls": 0,
+  "real_credential_access": 0,
+  "target_requests": 0,
+  "docker_mutations": 0,
+  "installs": 0,
+  "links_checked": 1555,
+  "missing_link_files": [],
+  "legacy_anchor_ambiguities": [],
+  "secret_pattern_matches_only_reviewed_negative_tests": [
+    "tests/test_application_onboarding.py",
+    "tests/test_operator_console.py"
+  ],
+  "log_hashes": {
+    "tmp/engineering-reset-20261112/focused-tests.log": "a36341c0c2181f568c2e67259dcfd3e584336b86d7b41f669f30f0d88aea384a",
+    "tmp/engineering-reset-20261112/expiry-rerun.log": "2111bae2e6bfe67c07cdf9d0f2fdf09ec8d521ed39c3dc0ab7a2efca63fa1183",
+    "tmp/engineering-reset-20261112/final-routing/tests.log": "a7472419605d53dc7826d161bf48c39795e5afc288107acdb796f7748705568a"
+  },
+  "checkpoint_preparation": "source-only ZIP under ignored tmp; no staging or commit authority",
+  "release_readiness": false
+}

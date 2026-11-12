@@ -1,0 +1,70 @@
+{
+  "actual_review": {
+    "baseline_approval_sequence": 1,
+    "baseline_review": {
+      "active_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+      "decision_sequence": 1,
+      "head_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+      "project_id": "d9991deb-b1c3-5713-8cce-6aa1a78bdc4b",
+      "project_sequence": 1,
+      "schema_version": 1,
+      "status": "approved",
+      "subject_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6"
+    },
+    "blockers": [],
+    "closure_status": "unverified",
+    "disposition": "reviewed_for_selected_design",
+    "execution_authorized": false,
+    "latest_decision_sequence": 1,
+    "plan_approval_sequence": 1,
+    "plan_assessment": {
+      "automated_criteria": 5,
+      "baseline_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+      "deferred_criteria": 2,
+      "disposition": "ready_for_selected_review",
+      "execution_authorized": false,
+      "findings": [],
+      "manual_criteria": 2,
+      "plan_approved": false,
+      "plan_digest": "sha256:292fb3b3b41383dcaa806c3a4bbf66ca679f079ea023b0e48de8df06a4b6ee2a",
+      "policy_version": "m1-selected-design-v1",
+      "project_id": "d9991deb-b1c3-5713-8cce-6aa1a78bdc4b",
+      "schema_version": 1,
+      "selected_criteria": 7,
+      "selection_digest": "sha256:11e379426ae85f21547bf3255bccdfe4dc17754e8d68f1a7de87946a871f7649",
+      "total_criteria": 9,
+      "unselected_criteria": 2,
+      "unsupported_criteria": 0
+    },
+    "plan_review_effective": true,
+    "policy_version": "m2r-selected-design-v1",
+    "raw_status": "approved",
+    "review_sequence": 1,
+    "schema_version": 1,
+    "store_id": "59196a61-811b-4f9f-88f3-e384a6db782d",
+    "subject": {
+      "baseline_digest": "sha256:ad98870b238cdd2975550e66ca5c28803ca3112245a0ce327f6b4ed6543ad2c6",
+      "kind": "plan",
+      "plan_digest": "sha256:292fb3b3b41383dcaa806c3a4bbf66ca679f079ea023b0e48de8df06a4b6ee2a",
+      "project_id": "d9991deb-b1c3-5713-8cce-6aa1a78bdc4b",
+      "schema_version": 1,
+      "subject_digest": "sha256:292fb3b3b41383dcaa806c3a4bbf66ca679f079ea023b0e48de8df06a4b6ee2a"
+    }
+  },
+  "command": {
+    "decision": "approve",
+    "expected_m0_sequence": 1,
+    "expected_sequence": 0,
+    "kind": "plan",
+    "note": "Approve operator-authored selected design with Codex assistance only: seven criteria/eight scenarios; two UI/manual unresolved, two unselected deferred. No execution or selected-M2 authority; fixture partition is a proposal requiring separate qualification.",
+    "project_id": "d9991deb-b1c3-5713-8cce-6aa1a78bdc4b",
+    "request_id": "5e893424-d7d4-4ec8-9d20-b4daa3a75441",
+    "schema_version": 1,
+    "subject_digest": "sha256:292fb3b3b41383dcaa806c3a4bbf66ca679f079ea023b0e48de8df06a4b6ee2a"
+  },
+  "credential_lookups": 0,
+  "execution": "disabled",
+  "operator_authorization": "Direct reply to exact M1 decision: do the best choice; delegated design approval.",
+  "provider_sends": 0,
+  "scope": "Exact selected design only; separate package and execution reviews required."
+}

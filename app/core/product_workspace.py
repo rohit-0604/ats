@@ -25,6 +25,9 @@ from app.core import package_review_service as reviews
 from app.core.artifact_service import prepare_artifact
 from app.core.generation_proposal import GenerationInputV1, InertFileProposalAdapter
 from app.artifact_contracts import ArtifactPackageV1, canonical_artifact_bytes
+from app.selected_artifact_contracts import (
+    SelectedApiPackageV1, is_selected, canonical_package_bytes,
+)
 from app.plan_contracts import canonical_plan_bytes
 from app.plan_contracts import ScenarioPlanV1
 from app.core.selected_plan_policy import prepare_plan
@@ -311,7 +314,11 @@ class ProductWorkspace:
         raw = self.get(cursor.package_input_digest)  # Recheck immutable byte identity on every read.
         key = cursor.package_input_digest, plan.digest
         if self._package_cache is None or self._package_cache[:2] != key:
-            package = prepare_artifact(self.baseline, raw, plan)[0]
+            if isinstance(plan,SelectedPlanDraftV1) and is_selected(raw):
+                from app.core.selected_artifact_policy import freeze_selected
+                package = freeze_selected(raw, plan, self.snapshot(cursor.baseline_digest))
+            else:
+                package = prepare_artifact(self.baseline, raw, plan)[0]
             self._package_cache = (*key, package)
         # Only immutable content is memoized within the operator lock. Effective
         # reviews/assessment tokens are always freshly observed by M2-R.
@@ -319,7 +326,9 @@ class ProductWorkspace:
 
     def submit_package(self, cursor: ProductCursorV1, raw: bytes) -> ProductCursorV2:
         if isinstance(self.plan(cursor),SelectedPlanDraftV1):
-            raise ProductError('SELECTED_DESIGN_M2_UNQUALIFIED')
+            if not is_selected(raw):
+                raise ProductError('SELECTED_DESIGN_M2_UNQUALIFIED')
+            return self._submit_selected_package(cursor, raw)
         cursor = self.check_cursor(cursor)
         self.require_scenario_coverage(cursor)
         plan = self.plan(cursor)
@@ -335,6 +344,19 @@ class ProductWorkspace:
         # Registration grants no approval. Invalid/incomplete candidates never replace
         # the selected checkpoint; successful replay retains the exact package bytes.
         reviews.register_package(self.reviews, self.baseline, canonical_artifact_bytes(package))
+        reference = self._put_bytes(raw)
+        self._package_cache = (reference, plan.digest, package)
+        return upgrade_cursor(cursor).model_copy(update={
+            'package_input_digest': reference, 'pending_request_id': None})
+
+    def _submit_selected_package(self, cursor, raw):
+        from app.core.selected_artifact_policy import prepare_selected
+        cursor = self.check_cursor(cursor)
+        plan = self.plan(cursor)
+        package, assessment = prepare_selected(self.baseline, self.reviews, raw, plan)
+        if assessment.disposition != 'ready_for_review_design':
+            raise ProductError('PACKAGE_INCOMPLETE')
+        reviews.register_package(self.reviews, self.baseline, canonical_package_bytes(package))
         reference = self._put_bytes(raw)
         self._package_cache = (reference, plan.digest, package)
         return upgrade_cursor(cursor).model_copy(update={
@@ -433,7 +455,8 @@ class ProductWorkspace:
                 result.update(stage='plan_reviewed', generation='pending')
                 if isinstance(plan,SelectedPlanDraftV1):
                     result['generation']='blocked'
-                    blockers.append('SELECTED_DESIGN_M2_UNQUALIFIED')
+                    if package is None:
+                        blockers.append('SELECTED_API_PACKAGE_REQUIRED')
         elif active:
             result['stage'] = 'scenarios_required'
             blockers.append('SCENARIO_PROPOSAL_REQUIRED')

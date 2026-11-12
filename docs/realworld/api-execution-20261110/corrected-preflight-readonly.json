@@ -1,0 +1,29 @@
+{
+  "scope": "read-only corrected missing-resource checks; no creates, starts, HTTP or retry",
+  "checks": [
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "ats-api-022f8ec1-34f-target"
+      ],
+      "absent": true
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "ats-api-022f8ec1-34f-worker"
+      ],
+      "absent": true
+    },
+    {
+      "argv": [
+        "volume",
+        "inspect",
+        "ats-api-022f8ec1-34f-data"
+      ],
+      "absent": true
+    }
+  ]
+}

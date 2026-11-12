@@ -1,0 +1,1 @@
+{"cpu":1,"exit_code":0,"id":"c0b8a1158b91d698c5af7a4edfeecc5df0381c8adba38a3dbc9b9101b0363d94","image":"sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b","log_driver":"none","memory":1073741824,"name":"/ats-diag-c3587117-e7f-worker-2","network":"none","pids":128,"ports":[],"readonly":true,"run_id":"c3587117-e7f5-44ef-811b-d6b61c9dd21c","running":false}

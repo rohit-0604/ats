@@ -14,7 +14,11 @@ from pydantic import BaseModel
 from app.baseline_contracts import MAX_INPUT, MAX_SEQUENCE, ProjectRecordV1, M0Error, parse_json, validate_model
 from app.plan_contracts import canonical_plan_bytes, PlanError
 from app.selected_plan_contracts import parse_plan, SelectedPlanV1, SelectedStoredSubjectV1
-from app.artifact_contracts import parse_artifact_package, canonical_artifact_bytes, ArtifactError
+from app.artifact_contracts import ArtifactError
+from app.selected_artifact_contracts import (
+    parse_package as parse_artifact_package, canonical_package_bytes as canonical_artifact_bytes,
+    SelectedApiPackageV1, SelectedApiStoredSubjectV1,
+)
 from app.core.baseline_files import validate_path
 from app.core.review_store import ReviewStore
 from app.review_contracts import (
@@ -252,7 +256,8 @@ class PackageReviewStore:
                     raise ReviewError('INTEGRITY_ERROR')
                 subject = ReviewSubjectV1(schema_version=1, project_id=project, kind=row['kind'],
                     subject_digest=value.digest, baseline_digest=baseline, plan_digest=plan)
-                subject_class = SelectedStoredSubjectV1 if isinstance(value,SelectedPlanV1) else StoredReviewSubjectV1
+                subject_class = (SelectedStoredSubjectV1 if isinstance(value,SelectedPlanV1) else
+                    SelectedApiStoredSubjectV1 if isinstance(value,SelectedApiPackageV1) else StoredReviewSubjectV1)
                 subjects[row['kind'], value.digest] = subject_class(schema_version=1,
                     subject=subject, registered_at=row['registered_at'], canonical_content=raw)
             for stored in subjects.values():
@@ -307,7 +312,9 @@ class PackageReviewStore:
         return LocalReviewContext(m.project.project_id, m.store_id, m.project.reviewer_label)
 
     def register(self, stored: StoredReviewSubjectV1, project: ProjectRecordV1) -> RegistrationV1:
-        stored = (SelectedStoredSubjectV1 if type(stored) is SelectedStoredSubjectV1 else StoredReviewSubjectV1).model_validate(stored)
+        subject_class = (SelectedStoredSubjectV1 if type(stored) is SelectedStoredSubjectV1 else
+            SelectedApiStoredSubjectV1 if type(stored) is SelectedApiStoredSubjectV1 else StoredReviewSubjectV1)
+        stored = subject_class.model_validate(stored)
         with self._transaction() as con:
             view = self._load(con)
             s = stored.subject

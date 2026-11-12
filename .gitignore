@@ -83,3 +83,10 @@ temp/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Generated UI verification captures belong in ignored local artifacts, not source.
+/docs/operator-console/screenshots/
+/docs/operator-redesign/before/
+/docs/operator-redesign/after/
+/docs/operator-redesign/qa/*.png
+/artifacts/

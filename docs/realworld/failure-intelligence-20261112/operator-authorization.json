@@ -1,0 +1,10 @@
+{
+  "answer": "Approve this exact trial/package packet",
+  "batch_id": "13b526fc-e20e-464e-b23f-1969c9d9674e",
+  "decision_kind": "explicit_operator_experimental_package_review_and_one_batch_execution",
+  "historical_m0_m1_m2_reapproval": false,
+  "packet_digest": "sha256:a1ebf24ce4593d42c3737b29990c1c9270125563ad9ad041484d8936b2921b90",
+  "prior_grants_reused": false,
+  "question_item_id": "[\"request_user_input_async\",\"call_2aafc0a19dea49f082f0da1096c37ab3\",0]",
+  "scope": "exact source overlays, fresh resources, controls, probes, conditional repaired-package validation, stop/recovery and evidence; no retries"
+}

@@ -1,0 +1,10 @@
+{
+  "answer": "Approve this one fresh execution packet",
+  "decision_kind": "explicit_operator_execution_approval",
+  "new_m0_m1_m2_decision": false,
+  "packet_digest": "sha256:fb1b1ef1fd84df62c81d2587f4eba73773299b9f7380c0f5b3cee8bfd921ac38",
+  "prior_packet_authority_reused": false,
+  "question_item_id": "[\"request_user_input_async\",\"call_254fca0c41c946adbe7cc417f443873d\",0]",
+  "run_id": "d55a1a1f-38fa-4ef1-932c-3213149b6bbe",
+  "scope": "one exact setup, functional attempt, bounded state observation, stop/recovery and report; no retry"
+}

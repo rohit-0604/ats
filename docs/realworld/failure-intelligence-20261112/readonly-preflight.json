@@ -1,0 +1,25 @@
+{
+  "new_application_requests": 0,
+  "new_resource_names_absent": 15,
+  "new_resources_created": 0,
+  "pinned_image_present": true,
+  "preserved_containers": [
+    {
+      "name": "ats-api-d55a1a1f-38f-target",
+      "running": false
+    },
+    {
+      "name": "ats-api-d55a1a1f-38f-worker",
+      "running": false
+    },
+    {
+      "name": "ats-rw20261110-gw-api",
+      "running": false
+    },
+    {
+      "name": "ats-rw20261109a-api",
+      "running": false
+    }
+  ],
+  "source": "read-only daemon checks; no trial start or application HTTP"
+}

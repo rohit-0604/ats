@@ -1,5 +1,13 @@
 # Next bounded task: real POM candidates through existing M2/M2-R
 
+The active [API vertical slice](API_VERTICAL_SLICE.md) now has approved M1 and a real
+deterministically compiled multi-file API package approved through M2-R at sequence2.
+API helpers and fixtures are used; browser POM remains a broader requirement. This is
+not new external AI code generation. The narrow worker and selected M3 adapter are now
+demonstrated in [one actual6-pass API cycle](realworld/api-execution-20261111/ACTUAL_RESULT.md),
+with13requests and durable M3. Controlled diagnosis/safe-repair acceptance is next;
+no new execution is authorized by the consumed packet. Earlier narratives are historical.
+
 Latest2026-11-10: [intent/compiler experiment](SCENARIO_INTENT_RESULT.md) produced no
 valid new M1. Stop POM/generation work. Human review of a separately provenance-labelled
 operator revision is the next option; selected-automation M2 compatibility remains an

@@ -1,0 +1,23 @@
+{
+  "absence_evidence": "corrected-preflight-readonly.json",
+  "new_target": "absent",
+  "new_volume": "absent",
+  "new_worker": "absent",
+  "preserved_targets": [
+    {
+      "container_id": "e7a2f14e21b7090aa3cdef4abb79352ab248df1fd51deafc6089ddc48dcf0887",
+      "image_digest": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "name": "/ats-rw20261110-gw-api",
+      "running": false,
+      "status": "exited"
+    },
+    {
+      "container_id": "0cd51adc9427bd84852df561aa8636cbbf9d85e498bee5953b7268064223d40e",
+      "image_digest": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "name": "/ats-rw20261109a-api",
+      "running": false,
+      "status": "exited"
+    }
+  ],
+  "scope": "read-only old-container status; no start/stop/HTTP or volume modification"
+}

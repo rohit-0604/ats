@@ -1,0 +1,317 @@
+{
+  "head": "3878cac5f0630ab94570b46051fe626a25391491",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "1d125a53e2794bb9912207ceae2ec2422f05f60680750d21f895a5309700b9ba",
+      "bytes": 24342,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "app/core/model_effects.py",
+      "sha256": "a140539e8a4e6e1df122dd55ab9ea88a62d4efd5835faaaf226d15bee1c9ab51",
+      "bytes": 73398,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "app/core/scenario_grounding.py",
+      "sha256": "f0c15d04702bb766d7423718c1192b8b822d891b8367f4fcae08584cf796cf0d",
+      "bytes": 5172,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "app/core/scenario_intent.py",
+      "sha256": "ce169f7cd6f67f04756891ea2f43c67ccef513687a9732a8bce029ebf3b68bac",
+      "bytes": 20266,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "app/core/selected_plan_policy.py",
+      "sha256": "510423eca596e6b5ac70161c0b8cb6241eac0a2028dfadb39680dcc7331635bf",
+      "bytes": 7098,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "app/selected_plan_contracts.py",
+      "sha256": "e5bce14d45dee2ef2122341f41e6f5837e5e7573f91e1f280700fcf49f194aa0",
+      "bytes": 7368,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "c4771302138f755731045576bc51970ebb818349e5bf7270ee5c3e576a70d899",
+      "bytes": 54430,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/CAPABILITY_REQUIREMENTS.md",
+      "sha256": "622bee10fd3054decd80a2b2056f7c8cae3a37cc869e00189f9fde187d685877",
+      "bytes": 64847,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "sha256": "fe7846d3dcaa92a2fd766e5cfbe2f33e0246e0b7111c0b26c7a77057ca970481",
+      "bytes": 23008,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "0b7d55d52b76e0a8882866ec6f868b662c6aa75151ae71d9a666a9f70d1c92f6",
+      "bytes": 48053,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/ENTERPRISE_READINESS.md",
+      "sha256": "b7dd5a678c76a8a1904b541fb6542f6dddc990b23c7bc2bfa0f9ec55feb5f6fa",
+      "bytes": 22680,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/NEXT_STEPS.md",
+      "sha256": "9589a2ab98a52ff884576e64610c8a1384788e18032be9d79747261146aa9fcb",
+      "bytes": 16593,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/POM_GENERATION_NEXT.md",
+      "sha256": "e01d1e72144ec24e0c7436a766c3bec1df6961467ca1a70f8de5a39884131c57",
+      "bytes": 5440,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md",
+      "sha256": "4a762166eeb08e1fbb4e721605a74deeb559b45b1159e8b41961983e766dea2e",
+      "bytes": 75242,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "2539ec4dc8a115d6ab3b6271922b7ed2f684b7547926513d6534a74ef8893f50",
+      "bytes": 15375,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "42bb0c1dfb06516d83dc6a92bb6a629b3150a00ca9b397b095603ca120e769f1",
+      "bytes": 78233,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/SCENARIO_INTENT_BINDING.md",
+      "sha256": "01a91a29b0ab2540b7290b3d43177aa6b69165162b6655c109b72caaa18872df",
+      "bytes": 7163,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/SCENARIO_INTENT_RESULT.md",
+      "sha256": "a8e5f09b30320399ea31723ec24f6220dff3f187a67ac4ce6aabf95f454efb82",
+      "bytes": 11548,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/SELECTED_SCENARIO_DESIGN.md",
+      "sha256": "2bb9fbb6655358bbfe112caeeb72be8a2e21080f046d1db7539f57d9c2c2ee80",
+      "bytes": 6891,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/account-evidence.json",
+      "sha256": "63507186986a97290e03cd02e6b08dd3f9da47cf403ee3bdb90504494278a64e",
+      "bytes": 452,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/actual-allocation-and-grant.json",
+      "sha256": "ecad0ca66ce58b670cf14f768125dd71bb5f7901561a70f13bdcdbcb5a993a71",
+      "bytes": 18866,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/actual-current-product-state.json",
+      "sha256": "b1d9405bc586e217d5b2056d3acf45ea6220ccc738ff3d09d147b65ef028795d",
+      "bytes": 24238,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/actual-model-effect.json",
+      "sha256": "8e11c6200e6e4f8dab93640b234d7e898260e7de27935de21f4940c9f3c25a05",
+      "bytes": 21072,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/actual-product-result.json",
+      "sha256": "5fa991076c21d0934655e99462d8476506d7291a9e5c753fdb61396c1fbcafd9",
+      "bytes": 24289,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/actual-proposal.json",
+      "sha256": "4d9fe44333e736d1b46f4c42af5aa635bb11896e0855a6bef5e8af188dd5262f",
+      "bytes": 2041,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/actual-replay.json",
+      "sha256": "69ec5dc692a119a6a58721fa451d539fc37d0dff98a4bbbe09413a2f7fbe5081",
+      "bytes": 372,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/actual-response.json",
+      "sha256": "64155b995eb919d4a9c8e26422c0f33a2ff88c5e234099ad8068379fc53672a2",
+      "bytes": 2897,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/data-handling.json",
+      "sha256": "4cf2a3ad5663bc21d9714243eeb0275871c131ce65c87ec000adb70023be25e6",
+      "bytes": 773,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/final-verification.json",
+      "sha256": "0b95d842fe0194690a18d0eb42c6a21c72e8219486be8aac6ef1526d88362d51",
+      "bytes": 7515,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/focused-verification.json",
+      "sha256": "4e8a7f737627a7747f2245b41da259e0e5e077a40ceec8731bc6990ed6373301",
+      "bytes": 2002,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/grounding.json",
+      "sha256": "40c029d0fbf16a39fb1f6895674ac00c574741895c9bd546637045e08505ce71",
+      "bytes": 18994,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/independent-quality-review.json",
+      "sha256": "030fcac63e72f87499b686ffabcfa11ca5bc46a46251c7705b14f9e2f8e65379",
+      "bytes": 1556,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/independent-review.json",
+      "sha256": "ff1ccb51ca8beb243cbe6d7318fb960affe1120fbfe6bf75782275bb6c72f6f3",
+      "bytes": 1542,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/measurements.json",
+      "sha256": "140bf6ccb4da2ee10403462c9eef47541315a44317c0bce4528c0bfe3df1ff3d",
+      "bytes": 1438,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/operator-authorization.json",
+      "sha256": "653d1b20f687faf28019869c080c6acc4f19fde642f871d4438414d70d4a6d56",
+      "bytes": 446,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/operator-example-compiled.json",
+      "sha256": "9fb55276061a97723918fc00fe64933cda4e259d8b4161e56fcb5112602b2a9c",
+      "bytes": 7847,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/operator-example-trace.json",
+      "sha256": "79f4eaf6e5a0fe2e78ad4b388b440a036d38c501ab2d065beff6fdbf7bf1cb4c",
+      "bytes": 6726,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/operator-example.json",
+      "sha256": "d1265579de17c827650e5a36367e59eeec83d13d26bdb71772671afdd36d2b37",
+      "bytes": 4058,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/operator-inference-confirmation.json",
+      "sha256": "11e7d5759b40fb58bc73d2da31cfb948aac79a2a62e5b5b5497ff547525eaa12",
+      "bytes": 631,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/policy.json",
+      "sha256": "47d8d319d961443d1845c59af2706a8d5fc65a4324a0120070dc6691f0c7628e",
+      "bytes": 634,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/preflight.json",
+      "sha256": "debf9bc4fc1d51b4072d3fc816b728e29015d395b6280d14426ca4ac6c0ac5c8",
+      "bytes": 1254,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/preservation-before.json",
+      "sha256": "1db32a59fb79521ad18eca0f8d018ebf4f41294bf1c04295140e09cee338896f",
+      "bytes": 15691,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/preservation-detail-before.json",
+      "sha256": "4b033b0f023fd7bbed7ed6b5808f21fcb0a4932b802ba6eca8a0193e9b85940d",
+      "bytes": 5100,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/price.json",
+      "sha256": "faca56a6846d66beccdfacdb35bde719c3cbc173f17be37c36bf09ac6bdf552b",
+      "bytes": 253,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/public-source-refresh.json",
+      "sha256": "e1f1fd165bd4ffd554e1dcf0f219fd6193d446d51073a038133fecb567915366",
+      "bytes": 969,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/quality-assessment.json",
+      "sha256": "f7fcc25968519b926d1225403b496e1a63f85c4de0ea0d74f47a1167c0768946",
+      "bytes": 4440,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/request.json",
+      "sha256": "e394bf8c8dccc848641e795182eee32e6db4606c4702abe00134a0fcc522fb05",
+      "bytes": 2427,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/review-packet.json",
+      "sha256": "2c36e33217c88907940e097afa575e03d48c99472560bf1941fd9e918cd6f763",
+      "bytes": 4283,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/task-budget.json",
+      "sha256": "7445fe53356e043d4ee4dd7c969462d3f100c1c82e1416abe82ad26f93e0220b",
+      "bytes": 268,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/token-pins.json",
+      "sha256": "738941f5d98a9942a986832b17c9b5e31f63e5c313546c6ef86fa2a0483ad52c",
+      "bytes": 327,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "docs/realworld/scenario-intent-20261110/wire.json",
+      "sha256": "b67668d9e139ee7c5ee831d908c220b72e3fb4ecdebe8511eedaa9a5b71ef6fa",
+      "bytes": 7999,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    },
+    {
+      "path": "tests/test_scenario_intent.py",
+      "sha256": "c9d705016304ccc4003e3dfa39f999af43b2a123f4aed45723c835797e2731f3",
+      "bytes": 16276,
+      "security_review": "public source/test/docs/evidence; no secret pattern matches"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "credential_lookups": 0,
+  "execution": "disabled",
+  "package_digest": "sha256:a4b47f2896489082ad03a221808a1588168f2fb8ec36de86ab3de13677b2b3fd",
+  "provider_sends": 0,
+  "raw_status": "pending",
+  "review_sequence": 1,
+  "review_snapshot_unchanged": true
+}

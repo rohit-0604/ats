@@ -613,6 +613,9 @@ class ModelEffects:
                 b is None or details['reasoning_tokens'] > b))
         return details, known, overrun
 
+    def _proposal_adapter(self, request):
+        return GroqProposalAdapter(request.policy)
+
     def _finish(self, request_id, context):
         with self._open() as con:
             request = self._request(con, request_id)
@@ -627,7 +630,7 @@ class ModelEffects:
         status = 'uncertain' if body is None else 'failed'
         try:
             if body is not None and code == 'HTTP_RESPONSE_RECEIVED':
-                adapter = GroqProposalAdapter(request.policy)
+                adapter = self._proposal_adapter(request)
                 value, _, _ = adapter.response(body)
                 baseline = self._parent(request)
                 if getattr(request,'grounding_digest',None):
@@ -765,7 +768,12 @@ class OperationalModelEffects(ModelEffects):
             deployment_digest=proposal_digest(proposal_bytes(record)))
 
     def _validate_metadata(self, data):
-        deployment = ModelDeploymentV2.model_validate(data.get('deployment'))
+        raw = data.get('deployment')
+        if isinstance(raw,dict) and raw.get('profile')=='routing_fixture_v1':
+            from app.routing_contracts import RoutingLedgerDeploymentV2
+            deployment = RoutingLedgerDeploymentV2.model_validate(raw)
+        else:
+            deployment = ModelDeploymentV2.model_validate(raw)
         if proposal_digest(proposal_bytes(deployment)) != data.get('deployment_digest'):
             raise GenerationError('MODEL_DEPLOYMENT_MISMATCH')
         self.deployment = deployment
@@ -776,7 +784,12 @@ class OperationalModelEffects(ModelEffects):
         row=con.execute('SELECT content FROM requests WHERE request_id=?',(identity(request_id),)).fetchone()
         if row is None:raise GenerationError('MODEL_REQUEST_REQUIRED')
         value=decode(row[0])
-        request=(ModelNativeTaskRequestV2 if value.get('task_profile')=='grounded_scenarios_v1' else ModelNativeRequestV2 if value.get('admission')=='native_once' else ModelRequestV2).model_validate(value)
+        if value.get('admission') == 'controlled_route_once':
+            from app.routing_contracts import RoutedRequestV2
+            kind = RoutedRequestV2
+        else:
+            kind = ModelNativeTaskRequestV2 if value.get('task_profile')=='grounded_scenarios_v1' else ModelNativeRequestV2 if value.get('admission')=='native_once' else ModelRequestV2
+        request=kind.model_validate(value)
         if request.request_id!=request_id:raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
         return request
 
@@ -797,7 +810,8 @@ class OperationalModelEffects(ModelEffects):
         if isinstance(budget,ModelNativeTaskBudgetV2):
             return [ModelNativeStateV2.model_validate(v) for v in values if v['request_id']==budget.task_request_id]
         return [(ModelNativeStateV2 if native else ModelStateV2).model_validate(v)
-            for v in values if (v.get('admission')=='native_once')==native
+            for v in values if getattr(cls._request(con,v['request_id']),'admission',None) != 'controlled_route_once'
+            if (v.get('admission')=='native_once')==native
             and not isinstance(cls._request(con,v['request_id']),ModelNativeTaskRequestV2)]
 
     @staticmethod
@@ -872,6 +886,7 @@ class OperationalModelEffects(ModelEffects):
 
     def prepare_native(self, cursor, policy, pins, request_id, command_id, context, *, grounding=None):
         self._operator(context)
+        if not isinstance(self.deployment,ModelDeploymentV2):raise GenerationError('MODEL_DOMAIN_MISMATCH')
         from app.core.product_proposals import ProductProposals
         from app.core.groq_input_bound import PinnedGroqInputBound
         request_id=identity(request_id);cursor=self.workspace.check_cursor(cursor)
@@ -1012,12 +1027,14 @@ class OperationalModelEffects(ModelEffects):
         self._operator(context)
         with self._open() as con:request=self._request(con,request_id)
         if isinstance(request,ModelNativeRequestV2):raise GenerationError('NATIVE_GRANT_REQUIRED')
+        if getattr(request,'admission',None)=='controlled_route_once':raise GenerationError('ROUTED_GRANT_REQUIRED')
         return super().grant(request_id,grant_id,expires_at,disclosure_digest,command_id,context)
 
     def simulate(self, request_id, transport, context):
         self._operator(context)
         with self._open() as con:request=self._request(con,request_id)
         if isinstance(request,ModelNativeRequestV2):raise GenerationError('NATIVE_ADMISSION_REQUIRED')
+        if getattr(request,'admission',None)=='controlled_route_once':raise GenerationError('ROUTED_ADMISSION_REQUIRED')
         return super().simulate(request_id,transport,context)
 
     def _grant(self, con, request, stamp, budget):
@@ -1037,6 +1054,7 @@ class OperationalModelEffects(ModelEffects):
         return grant
 
     def _prepare_wire(self, policy, baseline, *, grounding=None):
+        if not isinstance(self.deployment,ModelDeploymentV2):raise GenerationError('MODEL_DOMAIN_MISMATCH')
         d = self.deployment
         output_limit=3500 if grounding is not None else 2048
         if (policy.provider_id != d.provider_id or policy.model_id != d.model_id

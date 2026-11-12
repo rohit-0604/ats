@@ -1,0 +1,228 @@
+{
+  "additional_application_requests": 0,
+  "containers": [
+    {
+      "case": "control",
+      "cpu": 1,
+      "exit_code": 2,
+      "id": "e9f24598da1a6da4a79061d9a676c7367bb5e62ff6dd2924664462cc90d72921",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-a37af96d-097-target",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "target",
+      "run_id": "a37af96d-097c-44c9-bd74-fc3ab4088637",
+      "running": false
+    },
+    {
+      "case": "application",
+      "cpu": 1,
+      "exit_code": 2,
+      "id": "4267acbaddd3c1dd7626e74bc58e5efd007e4964da7eab9cd768abdbaf544272",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-9f6679c7-c46-target",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "target",
+      "run_id": "9f6679c7-c46e-4dfa-aa90-1d978b7e0a90",
+      "running": false
+    },
+    {
+      "case": "application",
+      "cpu": 1,
+      "exit_code": 0,
+      "id": "60364ddb761b54a571554160ba01ef6f66c90670944c1a4344ea8dbed4de1d69",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-9f6679c7-c46-worker-1",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "worker",
+      "run_id": "9f6679c7-c46e-4dfa-aa90-1d978b7e0a90",
+      "running": false
+    },
+    {
+      "case": "automation",
+      "cpu": 1,
+      "exit_code": 2,
+      "id": "025a8fa858d0dd980f5c45a3474043b1271386dc3058f5ef14f639728e4ab664",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-c3587117-e7f-target",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "target",
+      "run_id": "c3587117-e7f5-44ef-811b-d6b61c9dd21c",
+      "running": false
+    },
+    {
+      "case": "automation",
+      "cpu": 1,
+      "exit_code": 0,
+      "id": "9a9c262b16e97f16594dd9249467d2eee36e5a2932dba6f8ea4057783b3fe26c",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-c3587117-e7f-worker-1",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "worker",
+      "run_id": "c3587117-e7f5-44ef-811b-d6b61c9dd21c",
+      "running": false
+    },
+    {
+      "case": "automation",
+      "cpu": 1,
+      "exit_code": 0,
+      "id": "c0b8a1158b91d698c5af7a4edfeecc5df0381c8adba38a3dbc9b9101b0363d94",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-c3587117-e7f-worker-2",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "worker",
+      "run_id": "c3587117-e7f5-44ef-811b-d6b61c9dd21c",
+      "running": false
+    },
+    {
+      "case": "repair_sensitivity",
+      "cpu": 1,
+      "exit_code": 2,
+      "id": "c67cc84eb29ce65ff33469b50b02cc903fd9e29ffd2ff8ed5246e54db445cf98",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-15cce36d-579-target",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "target",
+      "run_id": "15cce36d-579c-4e7c-abdd-6b41d0f35bc7",
+      "running": false
+    },
+    {
+      "case": "repair_sensitivity",
+      "cpu": 1,
+      "exit_code": 0,
+      "id": "51c3d15d1d2e5c7c7764951f21ff68e48ffaa2875ed73cd503a02059ea91e6f7",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-15cce36d-579-worker-1",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "worker",
+      "run_id": "15cce36d-579c-4e7c-abdd-6b41d0f35bc7",
+      "running": false
+    },
+    {
+      "case": "environment",
+      "cpu": 1,
+      "exit_code": 0,
+      "id": "336686643cd74b02d1d912ee70ac8bc08469b65bd4c9078cf2d944ef33a5f810",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-a2932dfd-8c9-target",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "target",
+      "run_id": "a2932dfd-8c97-49d4-957f-cce0a0a93ed4",
+      "running": false
+    },
+    {
+      "case": "environment",
+      "cpu": 1,
+      "exit_code": 0,
+      "id": "eb4f6e08cf23b4521962a61f88f6aefda986261dc7e8d3904be63f327bf8110e",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "name": "/ats-diag-a2932dfd-8c9-worker-1",
+      "network": "none",
+      "pids": 128,
+      "ports": [],
+      "readonly": true,
+      "role": "worker",
+      "run_id": "a2932dfd-8c97-49d4-957f-cce0a0a93ed4",
+      "running": false
+    }
+  ],
+  "packet_digest": "sha256:a1ebf24ce4593d42c3737b29990c1c9270125563ad9ad041484d8936b2921b90",
+  "preserved_containers": [
+    {
+      "name": "ats-api-d55a1a1f-38f-target",
+      "running": false
+    },
+    {
+      "name": "ats-api-d55a1a1f-38f-worker",
+      "running": false
+    },
+    {
+      "name": "ats-rw20261110-gw-api",
+      "running": false
+    },
+    {
+      "name": "ats-rw20261109a-api",
+      "running": false
+    }
+  ],
+  "resource_changes": 0,
+  "source": "read-only host post-run inspection",
+  "volumes": [
+    {
+      "case": "control",
+      "identity_verified": true,
+      "name": "ats-diag-a37af96d-097-data",
+      "retained": true
+    },
+    {
+      "case": "application",
+      "identity_verified": true,
+      "name": "ats-diag-9f6679c7-c46-data",
+      "retained": true
+    },
+    {
+      "case": "automation",
+      "identity_verified": true,
+      "name": "ats-diag-c3587117-e7f-data",
+      "retained": true
+    },
+    {
+      "case": "repair_sensitivity",
+      "identity_verified": true,
+      "name": "ats-diag-15cce36d-579-data",
+      "retained": true
+    },
+    {
+      "case": "environment",
+      "identity_verified": true,
+      "name": "ats-diag-a2932dfd-8c9-data",
+      "retained": true
+    }
+  ]
+}

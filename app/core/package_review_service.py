@@ -6,7 +6,11 @@ import os
 
 from app.baseline_contracts import M0Error, InspectionV1
 from app.plan_contracts import PlanError, canonical_plan_bytes
-from app.artifact_contracts import ArtifactError, parse_artifact_package, canonical_artifact_bytes
+from app.artifact_contracts import ArtifactError
+from app.selected_artifact_contracts import (
+    parse_package as parse_artifact_package, canonical_package_bytes as canonical_artifact_bytes,
+    SelectedApiPackageV1, SelectedApiStoredSubjectV1,
+)
 from app.core.selected_plan_policy import assess_plan, validate_plan_references
 from app.selected_plan_contracts import parse_plan, SelectedPlanV1, SelectedStoredSubjectV1
 from app.core.artifact_policy import assess_artifact, validate_artifact_references, checked_inspection
@@ -81,8 +85,19 @@ def register_package(store: PackageReviewStore, baseline: ReviewStore, raw: byte
     subject = ReviewSubjectV1(schema_version=1, project_id=package.manifest.project_id, kind='package',
         subject_digest=package.digest, baseline_digest=package.manifest.baseline_digest, plan_digest=plan.digest)
     observation = _observe(view, subject, baseline)
-    validate_artifact_references(package, plan, observation.snapshot)
-    stored = StoredReviewSubjectV1(schema_version=1, subject=subject, registered_at=now(),
+    if isinstance(package, SelectedApiPackageV1):
+        from app.core.selected_artifact_policy import validate_references
+        validate_references(package, plan, observation.snapshot)
+        parent_review = _plan_review(view, view.subject('plan', plan.digest), observation)
+        existing = view.subjects.get(('package', package.digest))
+        if existing is None and (not parent_review.plan_review_effective
+                or package.qualification.plan_approval_sequence != parent_review.plan_approval_sequence
+                or package.qualification.baseline_approval_sequence != parent_review.baseline_approval_sequence):
+            raise ReviewError('PARENT_NOT_REVIEWED')
+    else:
+        validate_artifact_references(package, plan, observation.snapshot)
+    stored_class = SelectedApiStoredSubjectV1 if isinstance(package, SelectedApiPackageV1) else StoredReviewSubjectV1
+    stored = stored_class(schema_version=1, subject=subject, registered_at=now(),
                                    canonical_content=canonical_artifact_bytes(package))
     return store.register(stored, observation.project)
 
@@ -122,6 +137,9 @@ def _plan_review(view, stored, observation) -> PlanReviewAssessmentV1:
 
 
 def _package_review(view, stored, observation) -> PackageReviewAssessmentV1:
+    if isinstance(parse_artifact_package(stored.canonical_content), SelectedApiPackageV1):
+        from app.core.selected_artifact_policy import package_review
+        return package_review(view, stored, observation)
     s = stored.subject
     parent = view.subject('plan', s.plan_digest)
     plan_review = _plan_review(view, parent, observation)
@@ -171,7 +189,16 @@ def approval_tokens(view: ReviewSnapshot, stored: StoredReviewSubjectV1,
     plan_review = _plan_review(view, parent, observation)
     if not plan_review.plan_review_effective:
         raise ReviewError('PARENT_NOT_REVIEWED')
-    package = assess_artifact(parse_artifact_package(stored.canonical_content), parse_plan(parent.canonical_content), observation)
+    subject_package = parse_artifact_package(stored.canonical_content)
+    if isinstance(subject_package, SelectedApiPackageV1):
+        from app.core.selected_artifact_policy import assess_selected
+        q = subject_package.qualification
+        if (q.plan_approval_sequence != plan_review.plan_approval_sequence
+                or q.baseline_approval_sequence != plan_review.baseline_approval_sequence):
+            raise ReviewError('STALE_AUTHORITY')
+        package = assess_selected(subject_package, parse_plan(parent.canonical_content), observation)
+    else:
+        package = assess_artifact(subject_package, parse_plan(parent.canonical_content), observation)
     if package.disposition != 'ready_for_review_design':
         raise ReviewError('NOT_APPROVABLE')
     return observation.review.decision_sequence, plan_review.plan_approval_sequence

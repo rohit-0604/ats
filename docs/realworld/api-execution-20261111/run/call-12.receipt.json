@@ -1,0 +1,1 @@
+{"actor":"a","checks":[{"expected":204,"kind":"status","observed":204,"passed":true}],"method":"DELETE","ordinal":12,"path":"/api/articles/ATS-API-d55a1a1f-38fa-4ef1-932c-3213149b6bbe-9c48c89b","response_bytes":0,"scenario_id":"13443859-4c91-504f-bfc9-3bcd83309c7a","session_bound":true,"status":204,"transport_ms":203.0}

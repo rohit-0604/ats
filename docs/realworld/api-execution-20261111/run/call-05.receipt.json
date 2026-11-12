@@ -1,0 +1,1 @@
+{"actor":"b","checks":[{"expected":200,"kind":"status","observed":200,"passed":true},{"expected":true,"observed":true,"operator":"nonempty","passed":true,"path":"user.token"}],"method":"POST","ordinal":5,"path":"/api/users/login","response_bytes":277,"scenario_id":"5b960f91-792a-58ac-9150-13135f5d4f55","session_bound":false,"status":200,"transport_ms":282.0}

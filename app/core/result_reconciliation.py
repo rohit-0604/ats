@@ -58,6 +58,15 @@ def _reconcile(baseline_bytes, plan_bytes, package_bytes, batch_bytes, raw_repor
     baseline=validate_model(BaselineSnapshotV1,parse_json(baseline_bytes))
     plan=parse_plan(plan_bytes);package=parse_artifact_package(package_bytes)
     validate_artifact_references(package,plan,baseline)
+    return _reconcile_inventory(baseline,plan,package,batch_bytes,raw_report_bytes,auxiliary_documents)
+
+
+def _reconcile_inventory(baseline,plan,package,batch_bytes,raw_report_bytes,auxiliary_documents,*,native_paths=None,decode_document=None):
+    """Shared accounting after each versioned ingress validates its own parents.
+
+    V1 keeps its original strict parsers. Selected API ingress validates the full
+    selected envelope and never converts its parent into a legacy plan.
+    """
     batch=ObservationBatchV1.model_validate(decode_result_json(batch_bytes))
     binding=batch.binding;context=binding.context;manifest=package.manifest
     if (context.project_id,context.baseline_digest,context.plan_digest,context.package_digest) != (
@@ -88,10 +97,11 @@ def _reconcile(baseline_bytes, plan_bytes, package_bytes, batch_bytes, raw_repor
             raise ResultError('INTEGRITY_ERROR')
     if total>MAX_AGGREGATE:
         raise ResultError('LIMIT_EXCEEDED')
-    raw=decode_result_json(raw_report_bytes)
+    decoder=decode_document or decode_result_json
+    raw=decoder(raw_report_bytes)
     documents={binding.raw_report_digest:raw}
     for h,body in auxiliary_documents.items():
-        documents[h]=decode_result_json(body)
+        documents[h]=decoder(body)
     for document in documents.values():
         _correlation(document,context)
     if batch.termination.evidence is not None:
@@ -119,7 +129,8 @@ def _reconcile(baseline_bytes, plan_bytes, package_bytes, batch_bytes, raw_repor
     else:
         if batch.observations or batch.runner_issues:
             raise ResultError('INVALID_INPUT')
-        observations,issues,discrepancies=read_playwright_report(raw,binding,{t.test_id:t.spec_path for t in manifest.tests})
+        observations,issues,discrepancies=read_playwright_report(raw,binding,
+            native_paths if native_paths is not None else {t.test_id:t.spec_path for t in manifest.tests},selected_api=native_paths is not None)
     if len(observations)>MAX_OBSERVATIONS or len(issues)>MAX_ISSUES or len(discrepancies)>MAX_DISCREPANCIES:
         raise ResultError('LIMIT_EXCEEDED')
     for record in (*observations,*issues,*discrepancies):

@@ -261,6 +261,24 @@ failures can be conflated with test failures. CI cannot reliably infer outcome.
 propagate runner/startup/infrastructure errors and incomplete evidence. Test success,
 application failure, invalid output, timeout, budget exhaustion, and cancellation.
 
+### F18 - Legacy model routing bypasses per-attempt authority and can reach paid fallback
+
+**Status: SOURCE, rechecked2026-11-12; OPEN. No provider call or exploitation performed.**
+
+[Legacy router](../app/llm/router.py#L153) retries rate-limit and generic exceptions,
+then traverses configured tier chains. [Codegen/reasoning chains](../app/llm/router.py#L87)
+include OpenRouter paid fallbacks. Provider availability is process-global and error
+classification uses text; this path does not use V2 disclosure/grant/reservation/
+custody accounting. Returning successful text does not establish valid scenario quality.
+
+The supported product routing path is the separate
+[controlled V2 boundary](../app/core/model_routing.py). Its fixture qualification does
+not repair or authorize the legacy SDK path. Do not expose the legacy runtime as a
+production service. Any live provider adapter needs bounded one-attempt transport,
+independent exact authority and retained unknown-send/cost holds before integration.
+F01/F02/F03/F04/F11/F12 remain open. This is a source-level finding, not proof of a
+remotely reachable exploit or a completed dependency-CVE/penetration audit.
+
 ## P2 and supporting architectural risks
 
 - **F14 - Misleading telemetry (SOURCE):** repair success counts accepted rewrites

@@ -1,5 +1,82 @@
 # Existing architecture
 
+## Provider-neutral scenario routing boundary
+
+2026-11-12: [routing qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification)
+adds a strict finite task/catalog/privacy policy and two controlled protocols over
+the existing V2 ledger. Routes/decisions/attempt grants are immutable V2 commands;
+existing reserve/launch/receipt/settle/recovery and LangGraph M1 review are reused.
+There is no new database, orchestrator, credential resolver or native HTTP path.
+The additive `controlled_route_once` request/grant and `routing_fixture_v1` ledger
+header discriminate offline records; old V1/V2 schemas, headers and rows are not
+migrated or promoted. Old dispatch/grant entry points reject routed requests.
+
+Only eligible, independently granted attempts can dispatch. Fallback is permitted
+for controlled pre-dispatch unavailability/rate limits; every post-dispatch outcome
+is terminal, including timeout,429, unknown usage and invalid scenarios. Original
+response bytes/usage/holds remain; model output cannot change approved oracle text.
+Genuine provider/tokenizer/privacy/account/deadline qualification remains separate.
+The [legacy router](../app/llm/router.py) is not used by this product path; F18 records
+its unguarded retries/paid fallback risk. A second unrelated application still needs
+qualified target/auth/data adapters, as the active state explains.
+
+
+2026-11-12 [operator console](OPERATOR_CONSOLE.md): a loopback HTTP adapter serves
+precompiled native-DOM TypeScript ES modules and a sanitized read projection through existing M0/M1/M2-R,
+API replay/custody and diagnostic inspection services. No new database, review
+engine, graph session or legacy configuration path is used. A local catalog pins
+existing custody manifests without storing counters or granting authority. Browser
+IDs only select verified in-memory data. Origin/session/path/action denials and
+text-node rendering guard this single-operator local boundary; no production or
+multi-user security claim. Historical M3/worker/review provenance remains distinct.
+The simpler CLI-only index did not satisfy the requested connected UI, while
+reusing the legacy dashboard would couple the product to unsafe heuristic runtime
+state. Existing services were sufficient; no backend redesign was required.
+The [redesign decision](OPERATOR_CONSOLE.md#historical-ui-qualification) keeps that boundary and splits
+presentation into typed DTOs, reusable safe DOM components and five view modules.
+The existing TypeScript5.9.3 compiler emits browser ES modules, with no framework
+runtime. React/Vite is deferred until complex write forms/state justify its costs.
+Only existing dependency aliases, synthetic request metadata and identity-checked
+claim admission times are added to the sanitized read model; no contract migrates.
+
+2026-11-12 [failure-intelligence path](FAILURE_INTELLIGENCE.md): a small typed evidence
+adapter verifies local stored M3/host references, preserves observations separately
+from deterministic hypotheses and immutable repair proposals, and abstains without
+independent controls. The new controlled-trial profile uses the existing pinned image,
+private pipe, authority guards and immutable exports; no new graph/database/provider
+framework. [One approved actual batch](realworld/failure-intelligence-20261112/ACTUAL_RESULT.md) distinguished three
+predeclared causes and validated the unchanged-oracle path repair against both builds;
+33application requests, bounded stop and0send replay. This is scoped seeded evidence,
+not general classification/repair accuracy. Inner M3 provenance remains unchanged;
+production trusted ingestion/independent audit are unqualified. The legacy repair
+path/F01 is not modified or invoked.
+
+Current API integration: [completion map](API_VERTICAL_SLICE.md). Selected packages
+retain existing M2-R stores/graph. The additive `owned-selected-api-worker-v1` profile
+uses existing authority guards, exact reviewed bytes, M4 usage types, exclusive effect
+claims and durable report references. M4 synthetic and M5 guest/fake dispatch remain
+unchanged. Separate network-none target/worker processes communicate only through
+a bounded private host-mediated pipe matching approved actor/method/path/payload.
+Generated code receives no Docker authority or host credentials; watchdogs, process
+limits, private captures and no-retry receipts were exercised on controlled fixtures.
+
+Selected M3 ingress validates the complete selected lineage, native paths/test IDs,
+host transcript and original expected outcomes. Its inner V1 evidence remains
+`untrusted_import`; host custody is a separate claim. Six tests/allnine criteria are
+retained, including manual HOLD/deferred scope. A simpler host runner would violate
+the generated-execution boundary; changing guest-only contracts would misstate their
+qualification. This small explicit profile avoids either migration or a new workflow.
+
+The [first actual API cycle](realworld/api-execution-20261111/ACTUAL_RESULT.md) completed under one fresh
+exact permission:6passed/13application requests/selected M3 with0discrepancies. Both
+containers stopped; the new volume is retained. Fresh-process replay cannot send.
+The original preflight-blocked attempt remains immutable. Cleanup now verifies run
+ownership before adopting a worker by name; qualification evidence can live in an
+explicit contained per-packet directory without replacing old evidence.74focused
+checks and real read-only daemon absence/collision/failure proof passed. Docker
+evidence is scoped containment, not complete sandbox, independent audit or production
+qualification. M3 V1 provenance and old dispatchers remain unchanged.
+
 For the supported product, start with [CURRENT_STATE](CURRENT_STATE.md) and the
 [integrated review workflow](#integrated-local-product-review-workflow) below.
 That fixed operator graph is separate from the [legacy runtime](#runtime-boundary).
@@ -113,6 +190,10 @@ and CAP-WORKFLOW modes, but none previously owned supported language/runner prof
 
 ### Model and provider interoperability
 
+The legacy-provider assessment below retains its original inspected scope. The
+provider-neutral controlled routing boundary above is additive, offline evidence;
+it does not qualify those legacy SDK paths or real cross-provider inference.
+
 Source inspected: all six files under `app/llm/` plus router and configuration
 declarations. Installed metadata reads (no imports) found OpenAI SDK 2.26.0,
 google-genai 1.67.0, LangGraph 1.1.1, Python Playwright 1.58.0 and Pydantic 2.12.5;
@@ -222,7 +303,7 @@ their reproducible evidence and intentional deferrals; no gate passes on code ex
 | FIT-11 Operations/recovery | PARTIAL: M0 crash/review tests; runtime effects/telemetry incomplete | Crash/reservation/cancel/uncertain-mutation drills, complete attempt usage including failures, bounded outputs/redaction and backup/restore/retention evidence | M4/M5/OBS/RECOVERY/DATA |
 | FIT-12 Portability | OPEN: Windows offline evidence only | Meet CAP-PORT.A1/A2 on at least two named profiles with equivalent authority/security/identity, migration and rollback; no universal cloud claim | PORT after supported runtime/worker contracts |
 | FIT-13 Documentation accuracy | PARTIAL: dated milestone records and scope gates; historical sections retained | Validate current links/anchors/inventory, separate old observations from current claims and source vs runtime evidence; update register/roadmap/decisions/handoff | Every change; this documentation pass |
-| FIT-14 Professional UX | OPEN: legacy review HTML/CLI, no professional product usability evidence | CAP-HITL representative review/manual/selection/challenge/resume tasks, truthful durable state, permission/stale-action tests and ROADMAP WCAG 2.2 AA checks | Private UI after authoritative services; SC-01 separate |
+| FIT-14 Professional UX | OPEN: connected read-only UI redesigned; scoped browser checks and independent rendered critique available, representative human review/cancel usability and full accessibility remain unqualified | CAP-HITL representative review/manual/selection/challenge/resume tasks, truthful durable state, permission/stale-action tests and ROADMAP WCAG 2.2 AA checks | Private UI after authoritative services; SC-01 separate |
 
 Fitness gates preserve all CAP workstreams, including MANUAL, AUTHENV, COVERAGE,
 FRAMEWORK/POM, MODEL, DIAG, black-box/source-aware WORKFLOW, HITL, OBS/EVAL/LAB,
@@ -253,6 +334,13 @@ provider/model invocation, generated compilation/execution or deployment was per
 Official documentation was accessed read-only; it does not qualify ATS adapters.
 
 ## Integrated local product review workflow
+
+2026-11-10 [operator M1 registration](OPERATOR_M1_REVIEW.md) uses existing CLI/graph/
+stores without source changes. Provenance and the explicit future qualification
+boundary are bound using existing inert source-reference content; no schema migration.
+Selected M1 `after` remains a design-order DAG, with manual consumers before shared
+cleanup. [API-only fixture instancing/selected M2](SELECTED_API_M2_PROPOSAL.md) is a
+proposal; there is no current executable-order projection or selected package authority.
 
 2026-11-10 [intent binding](SCENARIO_INTENT_BINDING.md) adds a small reference-only
 model profile compiled to the existing structured selected design. Reviewed requests

@@ -958,3 +958,90 @@ Ledger bounds are 64 requests and 4096 events; opens refuse a database already o
 fails closed; it does not establish remote cancellation. Offline contract success does
 not qualify an operational deployment. Stop after the one verified local checkpoint;
 no push or subsequent task is authorized.
+
+## Provider-neutral routing offline qualification
+
+2026-11-12. New [policy records](../app/routing_contracts.py),
+[V2 composition](../app/core/model_routing.py), [controlled protocols](../app/core/routing_adapters.py)
+and [data-only fixture scripts](../app/core/routing_fixtures.py) implement a minimum
+reusable scenario-routing path. Existing ledger transactions, review/binding guards,
+usage/unknown holds, raw-response custody, cancellation/recovery and LangGraph M1
+registration remain authoritative. No new database/orchestration engine.
+
+The versioned catalog binds provider/model/deployment/protocol, task/JSON/context
+capability, data class/region/no-training requirements, free-tier allowance and
+finite attempt token/time/cost/byte caps. Catalog entries do not grant permission.
+Each selected attempt has its own request, disclosure, review/authority digest,
+unique grant ID, reservation, launch claim and original provider-output receipt.
+Old metadata/rows are preserved; a provider-neutral fixture header is available for
+new offline workspaces. It cannot prepare native Groq calls or become live authority.
+
+Two distinct controlled adapters use chat `messages/choices` and messages
+`system/input/content` formats with different usage fields. Both normalize accounting
+without replacing original response bytes. They accept only exact MockTransport,
+use fixed `.invalid` destinations and have no SDK/key/native transport. This is
+**offline qualification**, not two genuine provider integrations or model quality.
+
+Fallback advances only for known controlled pre-send unavailability/rate limits
+or an ineligible catalog entry. A missing/revoked grant does not permit bypass to
+another provider. Any dispatched response is terminal: successful candidate,
+invalid scenario, non200/429, timeout, overrun or unknown accounting. Timeouts never
+prove no-send. Unknown usage denies candidate registration; unknown billing retains
+the worst-case hold. There is no quality-until-pass loop or automatic approval.
+
+Existing exact criterion/oracle/reference validation is shared across providers.
+The candidate enters the same pending M1 review through the existing graph; schema
+success still does not prove semantic quality. Actual Groq/cart and RealWorld intent
+responses remain preserved/rejected under their original evaluations; different
+tasks/prompts prevent a fair cross-provider ranking. No fresh quality call occurred.
+
+### Commands and exact evidence
+
+```powershell
+.venv/Scripts/python.exe -B scripts/qualify_model_routing.py --output tmp/model-routing-qualification/new-run
+```
+
+Use a new output directory. The developer harness creates only temporary synthetic
+workspaces and records test log, matrix and source fingerprints under ignored tmp.
+It opens no existing project/credential and starts no target/Docker operation.
+[Compact retained verification/cleanup record](checkpoints/engineering-reset-20261112.json).
+
+Product CLI adds `init-routing-qualification`, `prepare-scenario-route`,
+`authorize-fixture-route`, `grant-routed-attempt`, `simulate-scenario-route`,
+`inspect-scenario-route` and `cancel-scenario-route`; `--help` lists exact arguments.
+Prepare/inspect never issue grants or sends. Authorize the exact fixture route budget,
+then grant each eligible attempt's displayed disclosure independently. Simulation
+requires an explicit bounded fixture script; it never silently switches to real HTTP.
+
+Final qualification:27routing tests/ten controlled cases passed,0failures/errors/skips,
+53.151s; frozen source unchanged. Covers primary success, two preflight failure modes,
+eligible fallback, paid/privacy/capability/context/unauthorized denial, exhausted free
+budget, ambiguous send,429, invalid/unknown-usage output, oracle/tool rejection,
+revocation/inflight cancellation, old native hold preservation, CLI pending-M1 handoff,
+real two-process race, crash/restart and no-send replay. Zero real provider/key/paid/
+target/Docker effects. Original provider bytes and cost holds remain inspectable.
+
+One affected-regression run executed176checks:175passed,0assertion failures,1error,
+0skips; elapsed21105.749s. The error was `MODEL_AUTHORITY_EXPIRED` during an
+unexpectedly long elapsed interval, not an assertion changed to pass. The unchanged
+expiry case reran with a fresh fixture and passed in0.728s (2.069s including harness
+loading). The broad run is not relabelled a clean pass and was not repeated. Historical
+640/two failures remain separately open. Final27routing checks revalidated the small
+subsequent routed-inspection/grant-conflict changes; existing V1/V2 core source stayed
+at its recorded regression fingerprint. Logs and original results remain in ignored
+local recovery artifacts, with digests in the compact record.
+
+### Reconciliation and remaining gates
+
+CAP-MODEL partialA1/A3 and CAP-EXT/OBS/DATA/RECOVERY receive scoped policy/denial/
+custody/replay evidence. All19owners/requirements/dependencies/deferral triggers
+remain; no full A1..A5 or FIT-03 closure. Controlled counters/privacy/quota are fixture
+facts, not real account evidence. Callback elapsed/cap handling is not a qualified
+hard native deadline; genuine adapter/tokenizer/framing, late receipt, privacy/account/
+quota and exact live authority remain due before a real second-provider operation.
+Held-out equal-budget scenario quality remains due at MODEL/EVAL acceptance. No
+M0-M5/oracle/approval migration or original hold settlement/reset is performed.
+
+The next product acceptance is a second unrelated application without changing
+application-independent core. [Active engineering state](CURRENT_STATE.md) owns the
+minimum interface list, concrete RealWorld coupling and security/release blockers.

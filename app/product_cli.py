@@ -55,6 +55,24 @@ def parser() -> argparse.ArgumentParser:
     coverage.add_argument('--mapping',help='Explicit case/scenario IDs for a prior plan, never title matching')
     generation = actions.add_parser('propose-generation', help='Import inert ArtifactCandidateV1 JSON; no provider call')
     generation.add_argument('--file', required=True)
+    api_package = actions.add_parser('compile-api-package', help='Deterministic selected API package bytes; no execution or approval')
+    api_package.add_argument('--environment', required=True, help='Public proposed environment JSON; no credentials')
+    api_package.add_argument('--out', required=True)
+    api_execution=actions.add_parser('prepare-api-execution',help='Prepare one exact owned API packet; no grant or send')
+    api_execution.add_argument('--qualification',required=True)
+    api_execution.add_argument('--package',required=True)
+    for name in ('authorize-api-execution','run-api-package','inspect-api-run','cancel-api-run','recover-api-run'):
+        action=actions.add_parser(name,help='Separate explicit exact-packet action; existing guest/synthetic execution stays unchanged')
+        action.add_argument('--packet',required=True)
+    diagnosis=actions.add_parser('diagnose-api-run',help='Read-only deterministic diagnosis intake of an existing authentic selected run; no target effects')
+    diagnosis.add_argument('--packet',required=True)
+    diagnosis_view=actions.add_parser('inspect-diagnosis',help='Inspect an immutable diagnosis; no repair or execution')
+    diagnosis_view.add_argument('--digest',required=True)
+    diagnostic_prepare=actions.add_parser('prepare-diagnostic-trials',help='Prepare one exact controlled trial/experimental-package review packet; no authority')
+    diagnostic_prepare.add_argument('--qualification',required=True)
+    for name in ('authorize-diagnostic-trials','run-diagnostic-trials','inspect-diagnostic-trials','cancel-diagnostic-trials','recover-diagnostic-trials'):
+        action=actions.add_parser(name,help='Separate explicit exact diagnostic batch action; consumed grants never resend')
+        action.add_argument('--packet',required=True)
     for name in ('propose-scenarios-ai', 'propose-generation-ai'):
         ai = actions.add_parser(name, help='Provider proposal preparation; live dispatch disabled')
         ai.add_argument('--policy', required=True, help='Exact ProposalProviderPolicyV1 JSON; no credentials')
@@ -108,6 +126,19 @@ def parser() -> argparse.ArgumentParser:
     v2_simulate = actions.add_parser('simulate-operational-scenario', help='V2 admission and fake HTTP, then pending M1 review')
     v2_simulate.add_argument('--request-id', required=True)
     v2_simulate.add_argument('--response', required=True)
+    routing_init=actions.add_parser('init-routing-qualification',help='Provider-neutral V2 fixture header; no real provider authority')
+    routing_init.add_argument('--budget',required=True)
+    for name in ('prepare-scenario-route','authorize-fixture-route','grant-routed-attempt','inspect-scenario-route','simulate-scenario-route','cancel-scenario-route'):
+        route=actions.add_parser(name,help='Explicit controlled-adapter routing qualification; no live sends or automatic grants')
+        route.add_argument('--route-id',required=True)
+        if name=='prepare-scenario-route':route.add_argument('--policy',required=True)
+        if name=='authorize-fixture-route':route.add_argument('--budget',required=True)
+        if name in ('authorize-fixture-route','grant-routed-attempt'):route.add_argument('--review-evidence',required=True)
+        if name=='grant-routed-attempt':
+            route.add_argument('--index',required=True,type=int)
+            route.add_argument('--grant-id',required=True)
+            route.add_argument('--disclosure-digest',required=True)
+        if name=='simulate-scenario-route':route.add_argument('--fixture',required=True)
     native_prepare=actions.add_parser('prepare-native-scenario',help='Freeze native request with pinned local tokenizer/framing')
     native_prepare.add_argument('--policy',required=True)
     native_prepare.add_argument('--pins',required=True)
@@ -226,6 +257,25 @@ def main(argv: list[str] | None = None) -> int:
                 from app.core.baseline_files import read_bounded
                 service = ModelEffects.initialize(workflow.workspace, decode(read_bounded(args.budget, 16384)))
                 result = dict(store_id=service.store_id, domain='synthetic_http_qualification', live_dispatch='disabled')
+            elif args.action == 'init-routing-qualification':
+                from app.core.model_routing import RoutedModelEffects
+                from app.core.baseline_files import read_bounded
+                from app.core.model_effects import decode
+                service=RoutedModelEffects.initialize(workflow.workspace,decode(read_bounded(args.budget,16384)),deployment=dict(schema_version=2,profile='routing_fixture_v1'))
+                result=dict(store_id=service.store_id,provenance='controlled_adapters_only',live_dispatch='disabled')
+            elif args.action == 'prepare-scenario-route':
+                result=workflow.prepare_routed_scenarios(args.policy,args.route_id)
+            elif args.action == 'simulate-scenario-route':
+                result=workflow.simulate_routed_scenarios(args.route_id,args.fixture)
+            elif args.action in ('authorize-fixture-route','grant-routed-attempt','inspect-scenario-route','cancel-scenario-route'):
+                from app.core.model_routing import RoutedModelEffects
+                from app.core.baseline_files import read_bounded
+                from app.core.model_effects import decode
+                service=RoutedModelEffects(workflow.workspace);context=service.operator_context()
+                if args.action=='authorize-fixture-route':service.authorize_route(args.route_id,decode(read_bounded(args.budget,16384)),decode(read_bounded(args.review_evidence,16384)),context)
+                elif args.action=='grant-routed-attempt':service.grant_attempt(args.route_id,args.index,args.grant_id,args.disclosure_digest,decode(read_bounded(args.review_evidence,16384)),context)
+                elif args.action=='cancel-scenario-route':service.cancel_route(args.route_id,context)
+                result=service.inspect_route(args.route_id)
             elif args.action == 'prepare-scenario-effect':
                 result = workflow.prepare_model_effect(args.policy, args.request_id, args.command_id)
             elif args.action == 'simulate-scenario-effect':
@@ -250,6 +300,28 @@ def main(argv: list[str] | None = None) -> int:
                 result = workflow.submit_scenarios(args.file)
             elif args.action == 'propose-generation':
                 result = workflow.propose_generation(args.file)
+            elif args.action == 'compile-api-package':
+                result = workflow.compile_api_package(args.environment, args.out)
+            elif args.action == 'prepare-api-execution':
+                result = workflow.prepare_api_execution(args.qualification,args.package)
+            elif args.action == 'diagnose-api-run':
+                result = workflow.diagnose_api_run(args.packet)
+            elif args.action == 'inspect-diagnosis':
+                result = workflow.inspect_diagnosis(args.digest)
+            elif args.action == 'prepare-diagnostic-trials':
+                result = workflow.prepare_diagnostic_trials(args.qualification)
+            elif args.action in ('authorize-diagnostic-trials','run-diagnostic-trials','inspect-diagnostic-trials','cancel-diagnostic-trials','recover-diagnostic-trials'):
+                result = workflow.diagnostic_trials(args.action.split('-')[0],args.packet)
+            elif args.action == 'authorize-api-execution':
+                result = workflow.authorize_api_execution(args.packet)
+            elif args.action == 'run-api-package':
+                result = workflow.run_api_package(args.packet)
+            elif args.action == 'inspect-api-run':
+                result = workflow.inspect_api_run(args.packet)
+            elif args.action == 'cancel-api-run':
+                result = workflow.cancel_api_run(args.packet)
+            elif args.action == 'recover-api-run':
+                result = workflow.recover_api_run(args.packet)
             elif args.action in ('propose-scenarios-ai', 'propose-generation-ai'):
                 task = 'scenarios' if args.action == 'propose-scenarios-ai' else 'automation'
                 result = workflow.propose_ai(task, args.policy, args.request_id, dry_run_response=args.dry_run_response)
@@ -289,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 3 if outcome['status'] == 'blocked' else 2
         if args.action in ('simulate-scenario-effect', 'simulate-operational-scenario','simulate-native-scenario','send-native-scenario') and result['model_effect']['state']['status'] != 'candidate':
             return 2
+        if args.action=='simulate-scenario-route' and result['routing']['result']['outcome']!='CANDIDATE_REQUIRES_HUMAN_REVIEW':return 2
         return 0
     except (ProductError, M0Error, PlanError, ArtifactError, ReviewError) as exc:
         print(json.dumps({'error': exc.as_dict()}, ensure_ascii=True, sort_keys=True))

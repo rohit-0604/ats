@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "purpose": "Pins existing custody manifests only. No counters, review decision or execution authority. New sources require explicit local catalog maintenance.",
+  "sources": {
+    "run:d55a1a1f-38fa-4ef1-932c-3213149b6bbe": {
+      "manifest": "docs/realworld/api-execution-20261111/immutable-evidence.json",
+      "digest": "sha256:a1d60cbf0b397d7f3a1cb3f1344f747eaa87a36b1e48facf5bace24534c576a8"
+    },
+    "batch:13b526fc-e20e-464e-b23f-1969c9d9674e": {
+      "manifest": "docs/realworld/failure-intelligence-20261112/actual-custody.json",
+      "digest": "sha256:a984452438a928bdfd78bcf4fa8ddcf4f8ef8a024c256f8c5c6bc82ed4d09c91"
+    }
+  }
+}

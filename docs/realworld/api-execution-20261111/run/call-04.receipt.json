@@ -1,0 +1,1 @@
+{"actor":"a","checks":[{"expected":200,"kind":"status","observed":200,"passed":true},{"expected":"ats_d55a1a1f-38f_a","observed":"ats_d55a1a1f-38f_a","operator":"eq","passed":true,"path":"user.username"}],"method":"GET","ordinal":4,"path":"/api/user","response_bytes":284,"scenario_id":"8bed4454-1130-5f16-9fed-eb3dd2638731","session_bound":true,"status":200,"transport_ms":203.0}

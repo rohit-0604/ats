@@ -1,0 +1,35 @@
+{
+  "scope": "read-only reproduction of missing-resource preflight, no retry or target effects",
+  "checks": [
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "ats-api-022f8ec1-34f-target"
+      ],
+      "exit_code": 1,
+      "stdout": "[]\n",
+      "stderr": "Error response from daemon: No such container: ats-api-022f8ec1-34f-target\n"
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "ats-api-022f8ec1-34f-worker"
+      ],
+      "exit_code": 1,
+      "stdout": "[]\n",
+      "stderr": "Error response from daemon: No such container: ats-api-022f8ec1-34f-worker\n"
+    },
+    {
+      "argv": [
+        "volume",
+        "inspect",
+        "ats-api-022f8ec1-34f-data"
+      ],
+      "exit_code": 1,
+      "stdout": "[]\n",
+      "stderr": "Error response from daemon: get ats-api-022f8ec1-34f-data: no such volume\n"
+    }
+  ]
+}

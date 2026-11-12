@@ -1,0 +1,47 @@
+{
+  "additional_application_requests": 0,
+  "containers": {
+    "target": {
+      "capabilities": [],
+      "cpu": 1,
+      "exit_code": 2,
+      "id": "ab37aec85454ae1d5fc449eab4ad15345c2f3744b14496afc2ae3f93be631712",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "network": "none",
+      "pids": 128,
+      "readonly": true,
+      "running": false
+    },
+    "worker": {
+      "capabilities": [],
+      "cpu": 1,
+      "exit_code": 0,
+      "id": "f95553cba46cd9bd7fd48fd60d4d2ae7910c9aa7bfd6291e5a01b0bdc4b5501d",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "log_driver": "none",
+      "memory": 1073741824,
+      "network": "none",
+      "pids": 128,
+      "readonly": true,
+      "running": false
+    }
+  },
+  "new_data_volume": "ats-api-d55a1a1f-38f-data",
+  "old_targets": [
+    {
+      "name": "ats-rw20261110-gw-api",
+      "running": false
+    },
+    {
+      "name": "ats-rw20261109a-api",
+      "running": false
+    }
+  ],
+  "packet_digest": "sha256:fb1b1ef1fd84df62c81d2587f4eba73773299b9f7380c0f5b3cee8bfd921ac38",
+  "resource_changes": 0,
+  "source": "host_observed_readonly_post_run_inspection",
+  "volume_preserved": true,
+  "volume_run_label_matches": true
+}

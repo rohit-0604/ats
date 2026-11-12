@@ -1,0 +1,11 @@
+--- original/RealWorld/article-delete.mjs
++++ seeded/RealWorld/article-delete.mjs
+@@ -29,7 +29,7 @@
+   if (!existingArticle) {
+     throw new HttpException(404, { errors: { article: ["not found"] } });
+   }
+-  if (existingArticle.author.id !== auth.id) {
++  if (false && existingArticle.author.id !== auth.id) {
+     throw new HttpException(403, { errors: { article: ["forbidden"] } });
+   }
+   await usePrisma().article.delete({

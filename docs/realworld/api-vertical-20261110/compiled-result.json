@@ -1,0 +1,10 @@
+{
+  "authorship": "deterministic_intent_compiler_v1",
+  "candidate_digest": "sha256:a4b47f2896489082ad03a221808a1588168f2fb8ec36de86ab3de13677b2b3fd",
+  "execution": "disabled",
+  "files": 10,
+  "package_review": "not_registered",
+  "parent_plan_digest": "sha256:292fb3b3b41383dcaa806c3a4bbf66ca679f079ea023b0e48de8df06a4b6ee2a",
+  "profile": "selected_api_package_v1",
+  "tests": 6
+}

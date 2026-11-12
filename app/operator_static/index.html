@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111318">
+  <title>ATS / Engineering workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Project navigation">
+    <a class="brand" href="#/overview"><span class="brand-icon"><span class="icon icon-scan-line" aria-hidden="true"></span></span><span>ATS<span class="brand-caption">ENGINEERING WORKSPACE</span></span></a>
+    <div class="project-switch"><span class="project-label">CURRENT PROJECT</span><strong id="project-name">Verifying project...</strong><span class="small muted">Local evidence workspace</span></div>
+    <nav aria-label="Primary">
+      <a href="#/overview" data-section="Project"><span class="icon icon-layers" aria-hidden="true"></span>Project</a>
+      <a href="#/runs" data-section="Executions"><span class="icon icon-terminal" aria-hidden="true"></span>Executions</a>
+      <a href="#/coverage" data-section="Traceability"><span class="icon icon-git-branch" aria-hidden="true"></span>Traceability</a>
+      <a href="#/failures" data-section="Investigations"><span class="icon icon-activity" aria-hidden="true"></span>Investigations</a>
+      <a href="#/reviews" data-section="Reviews"><span class="icon icon-shield-check" aria-hidden="true"></span>Reviews</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="inline"><span class="icon icon-lock-keyhole" aria-hidden="true"></span>Inspection only</span><p>Recorded decisions and observations.<br>Execution authority is consumed.</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div id="breadcrumb">Local workspace</div><div class="top-actions"><button id="open-search" class="search-trigger" type="button" aria-label="Search project evidence"><span class="icon icon-search" aria-hidden="true"></span><span>Search evidence</span><kbd>Ctrl K</kbd></button><span class="read-only"><span class="icon icon-lock-keyhole" aria-hidden="true"></span>Read only</span><button id="refresh" type="button"><span class="icon icon-refresh-cw" aria-hidden="true"></span><span>Refresh</span></button></div></header>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <main id="main" tabindex="-1" aria-busy="true"><div class="loading" role="status">Verifying project evidence...</div></main>
+    <footer><span>ATS / LOCAL CUSTODY</span><span id="refresh-status">Verification pending</span><span>Production trust qualification remains open</span></footer>
+  </div>
+  <dialog id="command-search" aria-labelledby="command-title"><div class="command-heading"><h2 id="command-title">Search project evidence</h2><button type="button" id="close-search" class="icon-button" aria-label="Close search"><span class="icon icon-x" aria-hidden="true"></span></button></div><label class="command-input"><span class="icon icon-search" aria-hidden="true"></span><input id="command-input" type="search" placeholder="Test, criterion, investigation or ID..." aria-label="Search project evidence" autocomplete="off"></label><div id="command-results"></div><div class="command-footer"><span id="command-count"></span><span>Arrow keys to navigate / Enter to open / Esc to close</span></div></dialog>
+</body>
+</html>

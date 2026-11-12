@@ -1,0 +1,58 @@
+{
+  "elapsed_ms": 71672,
+  "exit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "interrupted": true,
+  "kind": "result",
+  "mode": "qualify_interrupted",
+  "node_version": "v22.23.4",
+  "observations": [
+    {
+      "actor": null,
+      "article_present": false,
+      "method": "POST",
+      "ordinal": 1,
+      "path": "/api/users/login",
+      "status": 200
+    },
+    {
+      "actor": "a",
+      "article_present": false,
+      "method": "GET",
+      "ordinal": 2,
+      "path": "/api/user",
+      "status": 200
+    },
+    {
+      "actor": null,
+      "article_present": false,
+      "method": "POST",
+      "ordinal": 3,
+      "path": "/api/users/login",
+      "status": 200
+    },
+    {
+      "actor": "b",
+      "article_present": false,
+      "method": "GET",
+      "ordinal": 4,
+      "path": "/api/user",
+      "status": 200
+    },
+    {
+      "actor": "a",
+      "article_present": true,
+      "method": "POST",
+      "ordinal": 5,
+      "path": "/api/articles",
+      "status": 201
+    }
+  ],
+  "protocol_failed": false,
+  "report": null,
+  "requests": 6,
+  "stderr_bytes": 0,
+  "stdout_bytes": 404
+}

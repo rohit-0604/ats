@@ -72,6 +72,15 @@ acceptance IDs `CAP-*.A1` etc. identify evidence obligations, not tests already 
 
 ## Coverage inventory and delivery map
 
+The [active API slice reconciliation](API_VERTICAL_SLICE.md#capability-and-fitness-reconciliation)
+records scoped package/worker/result-adapter delivery and review triggers across all19 owners.
+M1 is approved at sequence1; the selected API package is approved at review sequence2.
+The [first genuine API trial](realworld/api-execution-20261111/ACTUAL_RESULT.md) ran6tests successfully,
+with13requests and selected M3 reconciliation. Five API criteria have observed passes;
+two manual/UI HOLD and two unselected deferred remain. This qualifies only the owned
+API profile; broader execution/defect/UI/release obligations remain due. Historical
+capability observations below do not replace that current evidence or complete a CAP.
+
 "Prior coverage" describes documentation before this register. "Delivery" is proposed,
 not a date or permission. M1 references foundations only; it implements none of the
 deferred model, source, UI, worker or cloud integrations in this register.
@@ -82,7 +91,7 @@ deferred model, source, UI, worker or cloud integrations in this register.
 | CAP-DIAG | Documented, taxonomy/report criteria partial | Error heuristics and unsafe repair; no dependable adjudication | Safe repair after controlled evidence; ADR-05 |
 | CAP-WORKFLOW | Partial: source/API modes deferred | M0 authority and M1 offline planning verified; legacy black-box runtime unsafe | M2-M5 foundations, then source-aware expansion |
 | CAP-EFFICIENCY | Partial and scattered | Retries/cache/memory/async helpers; benefits and full limits unverified | M4 plus measured efficiency/retrieval work |
-| CAP-HITL | Documented UI direction, runtime guarantees partial | M0 and M2-R explicit offline reviews verified; legacy feedback unsafe; professional UI absent | M4 durable runtime state, then private UI |
+| CAP-HITL | Documented UI direction, runtime guarantees partial | M0/M2-R reviews and real read-only local operator console verified; legacy feedback unsafe; interactive review/execution and broader UX remain due | M4 durable runtime state, then private UI |
 | CAP-OBS | Documented proposed schema | Local JSONL/logs/dashboard; incomplete attempt accounting | OBS workstream after shared IDs; M4/M5 effects |
 | CAP-EVAL | Documented evaluation plan | 157 offline M0/M1/M2/M2-R unit/contracts verified; maintained runtime/model corpus absent | EVAL plus CAP-LAB; before adaptive promotion |
 | CAP-PORT | Missing as tested deliverable | Local Windows M0 verified; deployment portability unverified | PORT workstream and deployment/operations |
@@ -99,6 +108,13 @@ deferred model, source, UI, worker or cloud integrations in this register.
 | CAP-FRAMEWORK | Generic extension/POM requirements existed; named language/runner support and qualification gates missing | Legacy TS/Playwright Test only; Python Playwright discovery is not Python test generation; no Selenium runner adapters | FRAMEWORK profiles/adapters; M3 result vocabulary, M4 admission and M5 isolated qualification; CAP-EXT/POM/EVAL |
 
 ## CAP-MODEL - Adaptive model selection and routing
+
+2026-11-12 scoped implementation: [provider-neutral routing qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification)
+adds finite scenario task/catalog/privacy eligibility, exact per-attempt grants,
+V2 accounting/custody, two controlled protocols and no-send restart/race evidence.
+This covers part of A1/A3; it is not genuine multi-provider availability, adaptive
+quality selection, held-out evaluation or full A1..A5 closure. Existing consumed
+native grants/holds remain; live integrations require their own qualified authority.
 
 Latest scoped evidence: [intent binding result](SCENARIO_INTENT_RESULT.md) separates
 model intent from deterministic reviewed mechanics. One new actual schema-valid sample
@@ -195,6 +211,13 @@ records direct SDK vs compatible API vs optional gateway alternatives and curren
 
 ## CAP-DIAG - Evidence-driven failure intelligence
 
+2026-11-12 scoped increment: [typed deterministic diagnosis and proposal path](FAILURE_INTELLIGENCE.md)
+is implemented, with authentic good-run intake and102focused checks. [One actual
+approved batch](realworld/failure-intelligence-20261112/ACTUAL_RESULT.md) distinguished the three predeclared scoped causes
+and validated the unchanged-oracle repair on correct/seeded bad builds:33requests,
+0uncertain sends/retries. This supports a narrow DIAG/EVAL/LAB increment; it does not
+close F01, FIT-03 or the broader taxonomy/held-out/repair acceptance below.
+
 - **Problem/benefit:** a failure needs an actionable explanation without hiding a genuine
   application defect by changing the test.
 - **Required behavior:** distinguish script/locator defects, application behavior, test
@@ -285,7 +308,15 @@ records direct SDK vs compatible API vs optional gateway alternatives and curren
 - **Invariants:** no fabricated completion percentage, timeout approval or hidden default
   approval. Completion is not proof of requirement satisfaction. Stale feedback is rejected.
 - **Current evidence:** M0 and M2-R explicit offline reviews are verified; legacy review defaults/feedback
-  are unsafe (F04/F11); [professional UI](ROADMAP.md#professional-ui-and-ux) is proposed.
+  are unsafe (F04/F11). The [2026-11-12 local read-only console](OPERATOR_CONSOLE.md)
+  now provides actual project/run/test/criterion/manual/diagnostic/repair/review inspection,
+  filters and scoped browser/accessibility/security verification. The
+  [professional redesign](OPERATOR_CONSOLE.md#historical-ui-qualification) adds compact evidence
+  inspection, persistent filters, exact-copy/disclosure, keyboard search, responsive
+  comparisons and independent rendered critique/fixes. This is inspection evidence;
+  representative human tasks and full accessibility remain unqualified. Operator-initiated
+  review/execution, human usability and broader [professional UI](ROADMAP.md#professional-ui-and-ux)
+  acceptance remain due; this is not full CAP-HITL or FIT-14 closure.
   C32's [local operator workflow](PRODUCT_WORKFLOW_VERIFICATION.md) now demonstrates
   explicit baseline/whole-plan review, true blocked states and restart. C33 now adds
   [package/file inspection, whole-package review and failed-request recovery](PRODUCT_PACKAGE_VERIFICATION.md);
@@ -656,6 +687,11 @@ effect recovery and data governance from disappearing between other workstreams.
   policy; test integrations cannot select production credentials or weaken its defenses.
 
 ## CAP-MANUAL - Manual cases, incremental design and selective automation
+
+Latest scoped evidence: [operator-authored selected M1](OPERATOR_M1_REVIEW.md) is
+registered and pending, with both manual UI procedures explicitly unresolved/HOLD and
+two unselected criteria retained. No manual execution or full lifecycle completion;
+[separate API fixture/M2 semantics](SELECTED_API_M2_PROPOSAL.md) remain proposed only.
 
 2026-11-10 scoped evidence: [tagged selected-design M1](SELECTED_SCENARIO_DESIGN.md)
 implements explicit full-inventory selection/manual/deferred rationale and exact-subject

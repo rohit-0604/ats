@@ -1,0 +1,18 @@
+{
+  "elapsed_ms": 15944,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "interrupted": false,
+  "kind": "result",
+  "mode": "qualify_typecheck",
+  "node_version": "v22.23.4",
+  "observations": [],
+  "protocol_failed": false,
+  "report": null,
+  "requests": 0,
+  "stderr_bytes": 0,
+  "stdout_bytes": 0,
+  "type_diagnostics": ""
+}

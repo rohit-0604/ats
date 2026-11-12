@@ -1,0 +1,566 @@
+{
+  "elapsed_ms": 69209,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "interrupted": false,
+  "kind": "result",
+  "mode": "qualify_good",
+  "node_version": "v22.23.4",
+  "observations": [
+    {
+      "actor": null,
+      "article_present": false,
+      "method": "POST",
+      "ordinal": 1,
+      "path": "/api/users/login",
+      "status": 200
+    },
+    {
+      "actor": "a",
+      "article_present": false,
+      "method": "GET",
+      "ordinal": 2,
+      "path": "/api/user",
+      "status": 200
+    },
+    {
+      "actor": null,
+      "article_present": false,
+      "method": "POST",
+      "ordinal": 3,
+      "path": "/api/users/login",
+      "status": 200
+    },
+    {
+      "actor": "b",
+      "article_present": false,
+      "method": "GET",
+      "ordinal": 4,
+      "path": "/api/user",
+      "status": 200
+    },
+    {
+      "actor": "a",
+      "article_present": true,
+      "method": "POST",
+      "ordinal": 5,
+      "path": "/api/articles",
+      "status": 201
+    },
+    {
+      "actor": "b",
+      "article_present": true,
+      "method": "DELETE",
+      "ordinal": 6,
+      "path": "/api/articles/returned-fixture-slug",
+      "status": 403
+    },
+    {
+      "actor": "b",
+      "article_present": true,
+      "method": "GET",
+      "ordinal": 7,
+      "path": "/api/articles/returned-fixture-slug",
+      "status": 200
+    },
+    {
+      "actor": "b",
+      "article_present": true,
+      "method": "PUT",
+      "ordinal": 8,
+      "path": "/api/articles/returned-fixture-slug",
+      "status": 403
+    },
+    {
+      "actor": "b",
+      "article_present": true,
+      "method": "GET",
+      "ordinal": 9,
+      "path": "/api/articles/returned-fixture-slug",
+      "status": 200
+    },
+    {
+      "actor": "a",
+      "article_present": false,
+      "method": "DELETE",
+      "ordinal": 10,
+      "path": "/api/articles/returned-fixture-slug",
+      "status": 204
+    },
+    {
+      "actor": "a",
+      "article_present": false,
+      "method": "GET",
+      "ordinal": 11,
+      "path": "/api/articles/returned-fixture-slug",
+      "status": 404
+    }
+  ],
+  "protocol_failed": false,
+  "report": {
+    "config": {
+      "configFile": "/work/package/playwright.config.ts",
+      "forbidOnly": true,
+      "fullyParallel": false,
+      "globalSetup": null,
+      "globalTeardown": null,
+      "globalTimeout": 150000,
+      "grep": {},
+      "grepInvert": null,
+      "maxFailures": 0,
+      "metadata": {
+        "actualWorkers": 1
+      },
+      "preserveOutput": "always",
+      "projects": [
+        {
+          "id": "api",
+          "metadata": {
+            "actualWorkers": 1
+          },
+          "name": "api",
+          "outputDir": "/tmp/test-results",
+          "repeatEach": 1,
+          "retries": 0,
+          "testDir": "/work/package/specs",
+          "testIgnore": [],
+          "testMatch": [
+            "**/*.spec.ts"
+          ],
+          "timeout": 30000
+        }
+      ],
+      "quiet": false,
+      "reportSlowTests": {
+        "max": 5,
+        "threshold": 300000
+      },
+      "reporter": [
+        [
+          "json",
+          {
+            "outputFile": "evidence/playwright.json"
+          }
+        ]
+      ],
+      "rootDir": "/work/package/specs",
+      "runAgents": "none",
+      "shard": null,
+      "tags": [],
+      "updateSnapshots": "missing",
+      "updateSourceMethod": "patch",
+      "version": "1.58.2",
+      "webServer": null,
+      "workers": 1
+    },
+    "errors": [],
+    "stats": {
+      "duration": 33364.99,
+      "expected": 6,
+      "flaky": 0,
+      "skipped": 0,
+      "startTime": "2026-11-10T17:56:00.924Z",
+      "unexpected": 0
+    },
+    "suites": [
+      {
+        "column": 0,
+        "file": "ownership.spec.ts",
+        "line": 0,
+        "specs": [
+          {
+            "column": 5,
+            "file": "ownership.spec.ts",
+            "id": "d4d6a40ebc7c4dfca9d2-46771db9d510403b1acb",
+            "line": 7,
+            "ok": true,
+            "tags": [],
+            "tests": [
+              {
+                "annotations": [
+                  {
+                    "description": "afbd4570-0a50-5f01-b5ce-1a9287bc3eac",
+                    "location": {
+                      "column": 5,
+                      "file": "/work/package/specs/ownership.spec.ts",
+                      "line": 7
+                    },
+                    "type": "ats.test_id"
+                  }
+                ],
+                "expectedStatus": "passed",
+                "projectId": "api",
+                "projectName": "api",
+                "results": [
+                  {
+                    "annotations": [
+                      {
+                        "description": "afbd4570-0a50-5f01-b5ce-1a9287bc3eac",
+                        "location": {
+                          "column": 5,
+                          "file": "/work/package/specs/ownership.spec.ts",
+                          "line": 7
+                        },
+                        "type": "ats.test_id"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJsb2dpbiIsInN0YXR1cyI6MjAwLCJmaWVsZHMiOnsidXNlci50b2tlbiI6dHJ1ZX19",
+                        "contentType": "application/json",
+                        "name": "response-0"
+                      },
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJjdXJyZW50X3VzZXIiLCJzdGF0dXMiOjIwMCwiZmllbGRzIjp7InVzZXIudXNlcm5hbWUiOiJmaXh0dXJlX2EifX0=",
+                        "contentType": "application/json",
+                        "name": "response-1"
+                      }
+                    ],
+                    "duration": 76,
+                    "errors": [],
+                    "parallelIndex": 0,
+                    "retry": 0,
+                    "startTime": "2026-11-10T17:56:33.397Z",
+                    "status": "passed",
+                    "stderr": [],
+                    "stdout": [],
+                    "workerIndex": 0
+                  }
+                ],
+                "status": "expected",
+                "timeout": 30000
+              }
+            ],
+            "title": "authenticate_a"
+          },
+          {
+            "column": 5,
+            "file": "ownership.spec.ts",
+            "id": "d4d6a40ebc7c4dfca9d2-ff062d253a8e116c343b",
+            "line": 20,
+            "ok": true,
+            "tags": [],
+            "tests": [
+              {
+                "annotations": [
+                  {
+                    "description": "58efe63c-ebc9-52d4-b6fd-442c96e62c72",
+                    "location": {
+                      "column": 5,
+                      "file": "/work/package/specs/ownership.spec.ts",
+                      "line": 20
+                    },
+                    "type": "ats.test_id"
+                  }
+                ],
+                "expectedStatus": "passed",
+                "projectId": "api",
+                "projectName": "api",
+                "results": [
+                  {
+                    "annotations": [
+                      {
+                        "description": "58efe63c-ebc9-52d4-b6fd-442c96e62c72",
+                        "location": {
+                          "column": 5,
+                          "file": "/work/package/specs/ownership.spec.ts",
+                          "line": 20
+                        },
+                        "type": "ats.test_id"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJsb2dpbiIsInN0YXR1cyI6MjAwLCJmaWVsZHMiOnsidXNlci50b2tlbiI6dHJ1ZX19",
+                        "contentType": "application/json",
+                        "name": "response-0"
+                      },
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJjdXJyZW50X3VzZXIiLCJzdGF0dXMiOjIwMCwiZmllbGRzIjp7InVzZXIudXNlcm5hbWUiOiJmaXh0dXJlX2IifX0=",
+                        "contentType": "application/json",
+                        "name": "response-1"
+                      }
+                    ],
+                    "duration": 160,
+                    "errors": [],
+                    "parallelIndex": 0,
+                    "retry": 0,
+                    "startTime": "2026-11-10T17:56:33.655Z",
+                    "status": "passed",
+                    "stderr": [],
+                    "stdout": [],
+                    "workerIndex": 0
+                  }
+                ],
+                "status": "expected",
+                "timeout": 30000
+              }
+            ],
+            "title": "authenticate_b"
+          },
+          {
+            "column": 5,
+            "file": "ownership.spec.ts",
+            "id": "d4d6a40ebc7c4dfca9d2-826caff9dc1b132f4392",
+            "line": 33,
+            "ok": true,
+            "tags": [],
+            "tests": [
+              {
+                "annotations": [
+                  {
+                    "description": "1dc38de9-7ed5-59b7-9cd8-ec774576903f",
+                    "location": {
+                      "column": 5,
+                      "file": "/work/package/specs/ownership.spec.ts",
+                      "line": 33
+                    },
+                    "type": "ats.test_id"
+                  }
+                ],
+                "expectedStatus": "passed",
+                "projectId": "api",
+                "projectName": "api",
+                "results": [
+                  {
+                    "annotations": [
+                      {
+                        "description": "1dc38de9-7ed5-59b7-9cd8-ec774576903f",
+                        "location": {
+                          "column": 5,
+                          "file": "/work/package/specs/ownership.spec.ts",
+                          "line": 33
+                        },
+                        "type": "ats.test_id"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJjcmVhdGVfYXJ0aWNsZSIsInN0YXR1cyI6MjAxLCJmaWVsZHMiOnsiYXJ0aWNsZS50aXRsZSI6IkFQSSBjb250cm9sbGVkIGZpeHR1cmUiLCJhcnRpY2xlLmRlc2NyaXB0aW9uIjoiUXVhbGlmaWVkIG1lY2hhbmljcyIsImFydGljbGUuYm9keSI6Ik9yaWdpbmFsIGJvZHkiLCJhcnRpY2xlLmF1dGhvci51c2VybmFtZSI6ImZpeHR1cmVfYSIsImFydGljbGUuc2x1ZyI6dHJ1ZX19",
+                        "contentType": "application/json",
+                        "name": "response-0"
+                      }
+                    ],
+                    "duration": 25,
+                    "errors": [],
+                    "parallelIndex": 0,
+                    "retry": 0,
+                    "startTime": "2026-11-10T17:56:33.857Z",
+                    "status": "passed",
+                    "stderr": [],
+                    "stdout": [],
+                    "workerIndex": 0
+                  }
+                ],
+                "status": "expected",
+                "timeout": 30000
+              }
+            ],
+            "title": "create_bound_article"
+          },
+          {
+            "column": 5,
+            "file": "ownership.spec.ts",
+            "id": "d4d6a40ebc7c4dfca9d2-fa933df082834b574022",
+            "line": 46,
+            "ok": true,
+            "tags": [],
+            "tests": [
+              {
+                "annotations": [
+                  {
+                    "description": "98c633cb-55c0-554b-b224-d0a97e545aed",
+                    "location": {
+                      "column": 5,
+                      "file": "/work/package/specs/ownership.spec.ts",
+                      "line": 46
+                    },
+                    "type": "ats.test_id"
+                  }
+                ],
+                "expectedStatus": "passed",
+                "projectId": "api",
+                "projectName": "api",
+                "results": [
+                  {
+                    "annotations": [
+                      {
+                        "description": "98c633cb-55c0-554b-b224-d0a97e545aed",
+                        "location": {
+                          "column": 5,
+                          "file": "/work/package/specs/ownership.spec.ts",
+                          "line": 46
+                        },
+                        "type": "ats.test_id"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJkZWxldGVfYXJ0aWNsZSIsInN0YXR1cyI6NDAzLCJmaWVsZHMiOnsiZXJyb3JzLmFydGljbGVbMF0iOiJmb3JiaWRkZW4ifX0=",
+                        "contentType": "application/json",
+                        "name": "response-0"
+                      },
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJyZWFkX2FydGljbGUiLCJzdGF0dXMiOjIwMCwiZmllbGRzIjp7ImFydGljbGUuc2x1ZyI6InJldHVybmVkLWZpeHR1cmUtc2x1ZyJ9fQ==",
+                        "contentType": "application/json",
+                        "name": "response-1"
+                      }
+                    ],
+                    "duration": 48,
+                    "errors": [],
+                    "parallelIndex": 0,
+                    "retry": 0,
+                    "startTime": "2026-11-10T17:56:33.965Z",
+                    "status": "passed",
+                    "stderr": [],
+                    "stdout": [],
+                    "workerIndex": 0
+                  }
+                ],
+                "status": "expected",
+                "timeout": 30000
+              }
+            ],
+            "title": "deny_delete_article_survives"
+          },
+          {
+            "column": 5,
+            "file": "ownership.spec.ts",
+            "id": "d4d6a40ebc7c4dfca9d2-66be2c77d7cc58269bef",
+            "line": 58,
+            "ok": true,
+            "tags": [],
+            "tests": [
+              {
+                "annotations": [
+                  {
+                    "description": "223694f0-c879-5232-886e-3aa8e1451656",
+                    "location": {
+                      "column": 5,
+                      "file": "/work/package/specs/ownership.spec.ts",
+                      "line": 58
+                    },
+                    "type": "ats.test_id"
+                  }
+                ],
+                "expectedStatus": "passed",
+                "projectId": "api",
+                "projectName": "api",
+                "results": [
+                  {
+                    "annotations": [
+                      {
+                        "description": "223694f0-c879-5232-886e-3aa8e1451656",
+                        "location": {
+                          "column": 5,
+                          "file": "/work/package/specs/ownership.spec.ts",
+                          "line": 58
+                        },
+                        "type": "ats.test_id"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJ1cGRhdGVfYXJ0aWNsZSIsInN0YXR1cyI6NDAzLCJmaWVsZHMiOnsiZXJyb3JzLmFydGljbGVbMF0iOiJmb3JiaWRkZW4ifX0=",
+                        "contentType": "application/json",
+                        "name": "response-0"
+                      },
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJyZWFkX2FydGljbGUiLCJzdGF0dXMiOjIwMCwiZmllbGRzIjp7ImFydGljbGUuYm9keSI6Ik9yaWdpbmFsIGJvZHkifX0=",
+                        "contentType": "application/json",
+                        "name": "response-1"
+                      }
+                    ],
+                    "duration": 83,
+                    "errors": [],
+                    "parallelIndex": 0,
+                    "retry": 0,
+                    "startTime": "2026-11-10T17:56:34.053Z",
+                    "status": "passed",
+                    "stderr": [],
+                    "stdout": [],
+                    "workerIndex": 0
+                  }
+                ],
+                "status": "expected",
+                "timeout": 30000
+              }
+            ],
+            "title": "deny_update_retain_body"
+          },
+          {
+            "column": 5,
+            "file": "ownership.spec.ts",
+            "id": "d4d6a40ebc7c4dfca9d2-df05ad5ea4da438d5067",
+            "line": 70,
+            "ok": true,
+            "tags": [],
+            "tests": [
+              {
+                "annotations": [
+                  {
+                    "description": "3fd75246-9ca6-5812-ad44-d19666e9262e",
+                    "location": {
+                      "column": 5,
+                      "file": "/work/package/specs/ownership.spec.ts",
+                      "line": 70
+                    },
+                    "type": "ats.test_id"
+                  }
+                ],
+                "expectedStatus": "passed",
+                "projectId": "api",
+                "projectName": "api",
+                "results": [
+                  {
+                    "annotations": [
+                      {
+                        "description": "3fd75246-9ca6-5812-ad44-d19666e9262e",
+                        "location": {
+                          "column": 5,
+                          "file": "/work/package/specs/ownership.spec.ts",
+                          "line": 70
+                        },
+                        "type": "ats.test_id"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJkZWxldGVfYXJ0aWNsZSIsInN0YXR1cyI6MjA0LCJmaWVsZHMiOnt9fQ==",
+                        "contentType": "application/json",
+                        "name": "response-0"
+                      },
+                      {
+                        "body": "eyJvcGVyYXRpb24iOiJyZWFkX2FydGljbGUiLCJzdGF0dXMiOjQwNCwiZmllbGRzIjp7ImVycm9ycy5hcnRpY2xlWzBdIjoibm90IGZvdW5kIn19",
+                        "contentType": "application/json",
+                        "name": "response-1"
+                      }
+                    ],
+                    "duration": 36,
+                    "errors": [],
+                    "parallelIndex": 0,
+                    "retry": 0,
+                    "startTime": "2026-11-10T17:56:34.172Z",
+                    "status": "passed",
+                    "stderr": [],
+                    "stdout": [],
+                    "workerIndex": 0
+                  }
+                ],
+                "status": "expected",
+                "timeout": 30000
+              }
+            ],
+            "title": "owner_cleanup_and_absence"
+          }
+        ],
+        "title": "ownership.spec.ts"
+      }
+    ]
+  },
+  "requests": 11,
+  "stderr_bytes": 0,
+  "stdout_bytes": 627
+}

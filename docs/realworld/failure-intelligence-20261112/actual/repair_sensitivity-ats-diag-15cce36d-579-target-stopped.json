@@ -1,0 +1,1 @@
+{"cpu":1,"exit_code":2,"id":"c67cc84eb29ce65ff33469b50b02cc903fd9e29ffd2ff8ed5246e54db445cf98","image":"sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b","log_driver":"none","memory":1073741824,"name":"/ats-diag-15cce36d-579-target","network":"none","pids":128,"ports":[],"readonly":true,"run_id":"15cce36d-579c-4e7c-abdd-6b41d0f35bc7","running":false}

@@ -203,3 +203,30 @@ workflow, workspace and CLI modules, separate human reviews and execution disabl
 owns exact proposed provider/deployment/disclosure, durable usage accounting, caps and
 held-out acceptance. No implementation permission is granted here. Worker P2 remains
 a separate HOLD; no gate or capability obligation is postponed by this consolidation.
+
+## 2026-11-12 recoverable consolidation
+
+The engineering-reset directive authorizes removal of generated UI artifact bulk and
+consolidation of repeated status/handoff narratives while preserving original decisions
+and evidence. The pre-reset965-file source/docs/tests tree was archived and every ZIP
+entry rehashed before removal. Archive: `tmp/engineering-reset-20261112/recovery-before.zip`,
+SHA256 `d9e7c5da1d988ceffa994bfdb556d567a5479aa2366ea146aae5218fbb9d9bc2`.
+It is a local recovery archive, excluded from Git/publication, not an off-machine backup.
+
+Removed86UI artifact files/8,023,125bytes, including66screenshots, four duplicative
+UI Markdown records and their generated JSON/log artifacts. Original names/bytes/hashes
+are retained in the ZIP; [machine inventory](../checkpoints/engineering-reset-20261112.json)
+records each removed path. `docs/operator-console/sources.json`, original API/batch
+manifests/receipts, packages, model outputs and approval records remain in place.
+
+Replaced the1675-line root README,360-line CURRENT_STATE,271-line NEXT_STEPS,
+402-line AGENTS and repeated console/index context with concise current navigation.
+Original bytes are recoverable by their ZIP paths; standing engineering rules and all19
+capability owners/contract obligations remain. Updated source links resolve to the
+consolidated console guide. Historical claims are not relabelled as new verification.
+
+To recover, verify the archive hash, then extract to a NEW ignored directory and inspect
+the requested original paths. Never overlay an active workspace or restore old approvals
+as fresh authority. A source-only local checkpoint is prepared separately after review;
+no staging/commit/push is implied. Normative M0-M5/CAP/ADR records are retained because
+they still own accepted obligations, even when their implementations are incomplete.

@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "docker_bridge_denied": true,
+    "no_default_route": true,
+    "no_docker_socket": true,
+    "no_host_home": true,
+    "no_new_privileges": true,
+    "nonroot": true,
+    "public_egress_denied": true,
+    "readonly_package": true,
+    "zero_capabilities": true
+  },
+  "kind": "result",
+  "mode": "qualify_boundary",
+  "ok": true,
+  "requests": 0
+}

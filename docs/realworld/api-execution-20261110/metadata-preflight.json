@@ -1,0 +1,36 @@
+[
+  {
+    "role": "target",
+    "inspection": {
+      "id": "7bc48f62ba57fdb1ff400b8c3c74f1a368bbf948e37bea3ca565056aa8d03287",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "network": "none",
+      "readonly": true,
+      "pids": 128,
+      "memory": 1073741824,
+      "cpu": 1,
+      "capabilities": [],
+      "log_driver": "none",
+      "running": true,
+      "exit_code": 0
+    },
+    "actual_application_started": false
+  },
+  {
+    "role": "worker",
+    "inspection": {
+      "id": "f6d7daa3c077fc614a439bca1d85723739a32378421977b7c61973a0d7b5f253",
+      "image": "sha256:b2b5103a33fa050212e46e43c1f2624de0d894ece0f7144cadf94a1143f2a58b",
+      "network": "none",
+      "readonly": true,
+      "pids": 128,
+      "memory": 1073741824,
+      "cpu": 1,
+      "capabilities": [],
+      "log_driver": "none",
+      "running": true,
+      "exit_code": 0
+    },
+    "actual_application_started": false
+  }
+]

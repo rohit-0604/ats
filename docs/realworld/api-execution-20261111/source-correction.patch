@@ -1,0 +1,33 @@
+--- preflight-corrected/app/core/api_execution.py
++++ resume-qualified/app/core/api_execution.py
+@@ -32,7 +32,12 @@
+     modes=('typecheck','boundary','pipe','pipe_limits','list','good','fail','interrupted')
+     required={'qualification-'+mode+'.json' for mode in modes}|{'metadata-preflight.json','focused-verification.json'}
+     if set(q.get('evidence_digests',{}))!=required:raise ProductError('API_QUALIFICATION_INCOMPLETE')
+-    base=ROOT/'tmp/api-run-20261110'
++    directory=q.get('evidence_directory','tmp/api-run-20261110')
++    if not isinstance(directory,str):raise ProductError('API_QUALIFICATION_PATH')
++    logical=Path(directory)
++    if logical.is_absolute() or '..' in logical.parts or not logical.parts or logical.parts[0]!='tmp':raise ProductError('API_QUALIFICATION_PATH')
++    base=(ROOT/logical).resolve()
++    if not base.is_relative_to((ROOT/'tmp').resolve()):raise ProductError('API_QUALIFICATION_PATH')
+     for name,digest in q['evidence_digests'].items():
+         if file_digest(base/name)!=digest:raise ProductError('API_QUALIFICATION_EVIDENCE_CHANGED')
+     for mode in modes:
+@@ -436,10 +441,14 @@
+         finally:
+             for kind in ('worker','target'):
+                 identifier=self.container_ids.get(kind)
+-                if not identifier and kind=='worker':
++                if not identifier and kind=='worker' and self.worker is not None:
+                     try:identifier=docker(['inspect','--format','{{.Id}}',self.p.worker_name],missing=True)
+                     except ProductError:identifier=None
+-                    if identifier:identifier=identifier.decode().strip();self.container_ids[kind]=identifier
++                    if identifier:
++                        identifier=identifier.decode().strip()
++                        try:self.inspect(identifier)  # Verify this run's ownership before adopting by name.
++                        except ProductError:identifier=None
++                        if identifier:self.container_ids[kind]=identifier
+                 if identifier:
+                     try:
+                         docker(['stop','--time','5',identifier],seconds=10)

@@ -1,0 +1,9 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({
+  testDir: './specs', testMatch: '**/*.spec.ts', fullyParallel: false,
+  workers: 1, retries: 0, repeatEach: 1, forbidOnly: true,
+  timeout: 30000, globalTimeout: 150000,
+  reporter: [['json', { outputFile: 'evidence/playwright.json' }]],
+  projects: [{ name: 'api' }],
+  use: { trace: 'off', screenshot: 'off', video: 'off' },
+});

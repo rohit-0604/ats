@@ -1,0 +1,1276 @@
+[
+  {
+    "path": "docs/adr/01-versioned-baselines.md",
+    "bytes": 6329,
+    "headings": [
+      "# ADR-01 \u2014 Versioned requirements, acceptance criteria, and oracle authority \u2014 PROPOSED",
+      "## A. Problem",
+      "## B. Current architecture",
+      "## C. Failure scenario",
+      "## D. Alternatives",
+      "## E. Proposed decision and rationale",
+      "## F. Implementation design and migration",
+      "## G. Verification",
+      "## H. Reconsideration triggers",
+      "## I. Engineering understanding",
+      "## Dependencies and open boundaries"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/adr/02-deterministic-lifecycle.md",
+    "bytes": 5750,
+    "headings": [
+      "# ADR-02 \u2014 Deterministic lifecycle policy within LangGraph \u2014 PROPOSED",
+      "## A. Problem",
+      "## B. Current architecture",
+      "## C. Failure scenario",
+      "## D. Alternatives",
+      "## E. Proposed decision and rationale",
+      "## F. Implementation design and migration",
+      "## G. Verification",
+      "## H. Reconsideration triggers",
+      "## I. Engineering understanding",
+      "## Dependencies and open boundaries"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/adr/03-artifact-identity.md",
+    "bytes": 6294,
+    "headings": [
+      "# ADR-03 \u2014 Artifact identity, approval and result reconciliation \u2014 PROPOSED",
+      "## A. Problem",
+      "## B. Current architecture",
+      "## C. Failure scenario",
+      "## D. Alternatives",
+      "## E. Proposed decision and rationale",
+      "## F. Implementation design and migration",
+      "## G. Verification",
+      "## H. Reconsideration triggers",
+      "## I. Engineering understanding",
+      "## Dependencies and open boundaries"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/adr/04-isolated-execution.md",
+    "bytes": 5609,
+    "headings": [
+      "# ADR-04 \u2014 Isolated generated-code execution \u2014 PROPOSED",
+      "## A. Problem",
+      "## B. Current architecture",
+      "## C. Failure scenario",
+      "## D. Alternatives",
+      "## E. Proposed decision and rationale",
+      "## F. Implementation design and migration",
+      "## G. Verification",
+      "## H. Reconsideration triggers",
+      "## I. Engineering understanding",
+      "## Dependencies and open boundaries"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/adr/05-safe-repair.md",
+    "bytes": 5754,
+    "headings": [
+      "# ADR-05 \u2014 Failure classification and safe repair \u2014 PROPOSED",
+      "## A. Problem",
+      "## B. Current architecture",
+      "## C. Failure scenario",
+      "## D. Alternatives",
+      "## E. Proposed decision and rationale",
+      "## F. Implementation design and migration",
+      "## G. Verification",
+      "## H. Reconsideration triggers",
+      "## I. Engineering understanding",
+      "## Dependencies and open boundaries"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/adr/06-persistence-replay.md",
+    "bytes": 6168,
+    "headings": [
+      "# ADR-06 \u2014 Persistence, checkpoints, replay and execution evidence \u2014 PROPOSED",
+      "## A. Problem",
+      "## B. Current architecture",
+      "## C. Failure scenario",
+      "## D. Alternatives",
+      "## E. Proposed decision and rationale",
+      "## F. Implementation design and migration",
+      "## G. Verification",
+      "## H. Reconsideration triggers",
+      "## I. Engineering understanding",
+      "## Dependencies and open boundaries"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/adr/README.md",
+    "bytes": 8571,
+    "headings": [
+      "# Foundational architecture decision review",
+      "## ADR register",
+      "## Critical assessment of the previous recommendations",
+      "## Dependency and implementation order",
+      "## Engineering walkthrough",
+      "## Scope and evidence limits"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/APPLICATION_ONBOARDING.md",
+    "bytes": 8410,
+    "headings": [
+      "# Application onboarding and scoped journey input",
+      "## Three operating levels",
+      "## Minimum input and provenance",
+      "## Selection and permission rules",
+      "## Scoped discovery continuation"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/ARCHITECTURE.md",
+    "bytes": 54942,
+    "headings": [
+      "# Existing architecture",
+      "## Consolidated assurance review - 2026-10-25",
+      "### Architecture classification and agent boundaries",
+      "### Framework and language compatibility",
+      "### Model and provider interoperability",
+      "### Integration coherence, blockers and reconsideration",
+      "### Versioned architecture fitness and assurance matrix",
+      "### Documentation-only verification - C21",
+      "## Integrated local product review workflow",
+      "## Offline M5 P1 worker boundary",
+      "## Offline M4 lifecycle, admission and reservations",
+      "## Offline M3 deterministic result reconciliation",
+      "## Offline M2-R plan and whole-package review",
+      "## Offline M2 artifact packages",
+      "## Offline M0 baseline and review subsystem",
+      "## Offline M1 authority-bound scenario plans",
+      "## Runtime boundary",
+      "## Graph and state",
+      "## Components and data flow",
+      "## Provider routing and persistence"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/AUDIT_FINDINGS.md",
+    "bytes": 17915,
+    "headings": [
+      "# Audit findings",
+      "## Evidence labels",
+      "## P0 findings",
+      "### F01 - Repairs can change the test oracle and hide application defects",
+      "### F02 - Generated tests execute with host privileges and inherited environment",
+      "### F03 - Untrusted filenames and shared destructive artifact writes",
+      "### F04 - Human rejection and required review are not enforced",
+      "## P1 findings",
+      "### F05 - Result mapping and coverage are unsound",
+      "### F06 - Deduplication discards distinct requirements/scenarios",
+      "### F07 - Lifecycle and budget guards are incomplete",
+      "### F08 - Extract-only finalization and run listing fail",
+      "### F09 - Authentication configuration and test execution diverge",
+      "### F10 - Crawling lacks consistent destination and skip enforcement",
+      "### F11 - Review/report rendering and feedback are unsafe",
+      "### F12 - Dependency declarations do not reproduce the installed environment",
+      "### F13 - Completion status can report success despite unmet targets",
+      "## P2 and supporting architectural risks",
+      "## Probe provenance and reproduction contract",
+      "## Claims still unverified"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/CAPABILITY_REQUIREMENTS.md",
+    "bytes": 65187,
+    "headings": [
+      "# ATS capability requirements register",
+      "## Authority, evidence and maintenance",
+      "## Coverage inventory and delivery map",
+      "## CAP-MODEL - Adaptive model selection and routing",
+      "### CAP-MODEL interoperability additions - C21",
+      "## CAP-DIAG - Evidence-driven failure intelligence",
+      "## CAP-WORKFLOW - Capability-driven testing workflows",
+      "## CAP-EFFICIENCY - Context and execution efficiency",
+      "## CAP-HITL - Professional workflow UX and human review",
+      "## CAP-OBS - Observability and telemetry",
+      "## CAP-EVAL - Model, agent and system evaluations",
+      "## CAP-PORT - Cloud and infrastructure portability",
+      "## CAP-EXT - Plug-and-play extensibility",
+      "## CAP-FRAMEWORK - Versioned automation profiles and multi-language generation",
+      "## CAP-SHOWCASE - Public ATS showcase",
+      "## CAP-LAB - Controlled Test Lab",
+      "## Additional cross-cutting ownership found during reconciliation",
+      "## CAP-POM - Maintainable Playwright artifacts",
+      "## CAP-EXEC - Execution authorization and isolation",
+      "## CAP-RECOVERY - Durable effects and operational recovery",
+      "## CAP-DATA - Data lifecycle and project governance",
+      "## CAP-AUTHENV - Authentication-aware discovery and environment identity",
+      "## CAP-MANUAL - Manual cases, incremental design and selective automation",
+      "## CAP-COVERAGE - Test-design methods and truthful coverage",
+      "## Domain-specific additions to existing capability owners",
+      "## Approval boundary and open decisions"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest scoped evidence: [intent binding result](SCENARIO_INTENT_RESULT.md) separates",
+      "Latest scoped evidence: [operator-authored selected M1](OPERATOR_M1_REVIEW.md) is"
+    ]
+  },
+  {
+    "path": "docs/CHECKPOINT_2026-11-09.md",
+    "bytes": 7568,
+    "headings": [
+      "# Local checkpoint and fresh-session handoff",
+      "## Delivered and verified",
+      "## Restrictions and preserved state",
+      "## Exact next real-target task"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/CHECKPOINT_2026-11-10_REALWORLD.md",
+    "bytes": 2991,
+    "headings": [
+      "# RealWorld integration checkpoint ? 2026-11-10"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/CURRENT_STATE.md",
+    "bytes": 23951,
+    "headings": [
+      "# Current state",
+      "## Supported local workflow",
+      "## Execution and product limits",
+      "## Historical detail"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest2026-11-10 [operator M1 proposal](OPERATOR_M1_REVIEW.md) is registered through",
+      "Latest 2026-11-10 [intent binding result](SCENARIO_INTENT_RESULT.md): recovered61files"
+    ]
+  },
+  {
+    "path": "docs/DECISIONS.md",
+    "bytes": 48792,
+    "headings": [
+      "# Decisions and proposals",
+      "## Accepted constraints",
+      "## Foundational ADR register and implementation status",
+      "## Recommendations awaiting an implementation decision",
+      "### Consolidated architecture recommendations - C21",
+      "## Product-requirement preservation and M1 v2 review",
+      "## Unresolved decisions",
+      "## Updating decisions",
+      "## Existing research references"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest scope, 2026-11-09: user authorizes scoped authenticated discovery implementation",
+      "Latest exact-operation authorization, 2026-11-08: user permits trusted local-only"
+    ]
+  },
+  {
+    "path": "docs/discovery/20261109/qualified/regression/README.md",
+    "bytes": 2961,
+    "headings": [
+      "# Recorded full regression: immutable evidence bundle"
+    ],
+    "historical": true,
+    "current_labels": []
+  },
+  {
+    "path": "docs/DOMAIN_WORKFLOWS_REVIEW.md",
+    "bytes": 50715,
+    "headings": [
+      "# Domain workflows, authentication and coverage review",
+      "## Evidence and scope",
+      "## Current capability matrix",
+      "## Domain relationships and workflow recommendations",
+      "## Authentication and environment design",
+      "### Discovery, roles and session lifecycle",
+      "### Alternatives and authorized challenges",
+      "## Test-design methodology and coverage",
+      "### Proposed measurement policy: ATS-COVERAGE-2026-10-25-v1",
+      "### Evaluation design",
+      "## Graph, services and development harness",
+      "## Professional UI and HITL implications",
+      "## Consequential domain decisions",
+      "## Requirement changes and M2-R impact",
+      "## Documentation verification",
+      "## Remaining uncertainty and stop boundary"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/ENTERPRISE_READINESS.md",
+    "bytes": 23027,
+    "headings": [
+      "# Enterprise operating model and RealWorld readiness",
+      "## Evidence-backed fit and gaps",
+      "## Minimum operating model and design decision",
+      "## Independently documented application",
+      "## Actual operator demonstration",
+      "## Product acceptance evidence",
+      "## Verification and next action"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest2026-11-10 [operator M1 design](OPERATOR_M1_REVIEW.md) now has eight valid",
+      "Latest2026-11-10 [intent compiler result](SCENARIO_INTENT_RESULT.md): reference-only"
+    ]
+  },
+  {
+    "path": "docs/first-call/ACTUAL_RESULT.md",
+    "bytes": 10849,
+    "headings": [
+      "# First real Groq scenario result",
+      "## Actual operation",
+      "## Generated scenarios, unchanged",
+      "## Independent semantic evaluation",
+      "## Private setup and authority",
+      "## Restart/replay evidence and verification",
+      "## Product continuation"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/first-call/CREDENTIAL_LAUNCHER_REVIEW.md",
+    "bytes": 1785,
+    "headings": [
+      "# Scoped independent credential-launcher review"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/first-call/OPERATION_PREFLIGHT.md",
+    "bytes": 3036,
+    "headings": [
+      "# First operation preflight: stopped without sending"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/first-call/SECURITY_REVIEW.md",
+    "bytes": 3847,
+    "headings": [
+      "# Independent scoped Codex security review"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/FIRST_REAL_SCENARIO.md",
+    "bytes": 16419,
+    "headings": [
+      "# First real scenario: exact operation for approval",
+      "## Exact request and disclosure",
+      "## Genuine tokenizer and proposed framing",
+      "## Account, terms and one consolidated authorization",
+      "## Independent expectations and actual-output assessment",
+      "## Security review and applicable guidance",
+      "## Working-product sequence and next POM task",
+      "## Verification of this preparation"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest operation result, 2026-11-08: **[one real Groq response reached M1 review](first-call/ACTUAL_RESULT.md)**."
+    ]
+  },
+  {
+    "path": "docs/GIT_PREPARATION.md",
+    "bytes": 14045,
+    "headings": [
+      "# Local Git preparation and publication gate",
+      "## Completed publication and current boundary",
+      "## Historical provenance and authorization (2026-10-22)",
+      "## Exclusion decisions and sensitive-file assessment",
+      "## Validation and limitations",
+      "## Exact initial file inventory",
+      "## Historical proposed destination and safe publication sequence"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/history/CONTEXT_BEFORE_2026-10-25.md",
+    "bytes": 66276,
+    "headings": [
+      "# Preserved context before documentation refactor - 2026-10-25",
+      "## Snapshot: AGENTS.md",
+      "### ATS engineering instructions",
+      "#### Start here",
+      "#### Independent engineering judgment",
+      "#### Python and LangGraph",
+      "#### Requirements, Playwright, and POM",
+      "#### Security and permissions",
+      "#### Verification, research, and completion",
+      "#### Current authorization boundary",
+      "## Snapshot: docs/NEXT_STEPS.md",
+      "### Next steps and session handoff",
+      "#### Current stop point: consolidated architecture assurance review",
+      "#### Current stop point: domain review and updated requirements",
+      "#### Current handoff: M2 complete; stop after local checkpoint",
+      "#### Current task and stop point: M2 specification approval",
+      "#### Verified baseline",
+      "#### Git and authorization",
+      "#### Implemented API entry points",
+      "#### Resume without chat history",
+      "#### Remaining risks and next dependency",
+      "## Snapshot: docs/CURRENT_STATE.md",
+      "### Current state",
+      "#### Read this documentation",
+      "#### Repository provenance and scope",
+      "#### Capability inventory",
+      "#### Historical architecture and M0 specification assessment",
+      "#### Environment observed during the audit",
+      "#### Validation already performed",
+      "#### Architecture handoff verification (2026-10-23)",
+      "#### Historical artifact evidence",
+      "## Snapshot: docs/ROADMAP.md",
+      "### Product and engineering roadmap"
+    ],
+    "historical": true,
+    "current_labels": []
+  },
+  {
+    "path": "docs/history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md",
+    "bytes": 34146,
+    "headings": [
+      "# Documentation consolidation - 2026-11-07",
+      "## Classification and scope",
+      "## Consolidation and contradiction resolution",
+      "## Retention, archives and ambiguity",
+      "## Exact change inventory",
+      "## Verification boundary and results",
+      "## Next product task"
+    ],
+    "historical": true,
+    "current_labels": []
+  },
+  {
+    "path": "docs/history/DOCUMENTATION_REFACTOR_2026-10-25.md",
+    "bytes": 11456,
+    "headings": [
+      "# Documentation architecture refactor - 2026-10-25",
+      "## Findings and structure",
+      "## Always-read context measurement",
+      "## Before and after inventory",
+      "## Preservation and consolidation limits",
+      "## Verification",
+      "## Cross-reference inventory and authority boundaries"
+    ],
+    "historical": true,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M0_CONTRACTS_V1.md",
+    "bytes": 33313,
+    "headings": [
+      "# M0 V1 contracts and command semantics",
+      "## 1. Scope, authority and runtime boundary",
+      "## 2. V1 type rules and identity",
+      "## 3. Exact object fields",
+      "## 4. Canonical bytes and digest",
+      "## 5. Review lifecycle and lineage",
+      "## 6. SQLite and idempotent command rules",
+      "## 7. Bounded legacy import",
+      "## 8. Windows storage, CLI and errors",
+      "## 9. Proposed internal interfaces"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M0_DECISION_RATIONALE.md",
+    "bytes": 16946,
+    "headings": [
+      "# M0 approved decisions and rationale",
+      "## Evidence and comparison with the earlier specification",
+      "## M0-D01 - Single-operator reviewer authority",
+      "## M0-D02 - Whole-baseline approval",
+      "## M0-D03 - Mandatory legacy re-review",
+      "## M0-D04 - Unsupported and ambiguous criteria",
+      "## M0-D05 - Revocation, supersession and reactivation",
+      "## M0-D06 - Stable requirement and criterion identity",
+      "## M0-D07 - Immutable V1 contracts",
+      "## M0-D08 - Canonical serialization and digest",
+      "## M0-D09 - SQLite transactions and idempotent review commands",
+      "## M0-D10 - Legacy import limits and failures",
+      "## M0-D11 - Windows paths and offline CLI",
+      "## Approval boundary"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M0_VERIFICATION.md",
+    "bytes": 12237,
+    "headings": [
+      "# M0 implementation and verification record",
+      "## What was implemented",
+      "## Verification command and actual result",
+      "## Failure history and corrections",
+      "## Engineering decisions and trade-offs",
+      "## Local use and remaining limits"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M0_VERSIONED_BASELINES.md",
+    "bytes": 21208,
+    "headings": [
+      "# M0 - Versioned Baselines and Review Records",
+      "## Purpose",
+      "## Scope",
+      "## Non-goals",
+      "## Contracts",
+      "## Interfaces",
+      "## Persistence and canonicalization",
+      "## Security invariants",
+      "## Implementation files",
+      "## Acceptance tests",
+      "## Incremental sequence",
+      "## Definition of done",
+      "## Remaining risks and deliberately deferred decisions",
+      "## Explicit implementation approval checklist",
+      "## Next action"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M1_AUTHORITY_BOUND_PLANS.md",
+    "bytes": 33640,
+    "headings": [
+      "# M1 - Authority-bound scenario plans",
+      "## Revision history and capability compatibility",
+      "## Problem and intended outcome",
+      "## Scope and exclusions",
+      "## Authority and trust",
+      "## Approved V1 records",
+      "### Scenario identity",
+      "### Referential integrity and completeness",
+      "### Canonical plan bytes and limits",
+      "## Deterministic admission and command flow",
+      "### Internal interfaces",
+      "### Offline CLI",
+      "## Security and compatibility invariants",
+      "## Offline acceptance matrix",
+      "## Implementation files and sequence",
+      "## Accepted M1 decisions, alternatives and remaining unsafe behavior",
+      "## Implementation approval gate"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M1_VERIFICATION.md",
+    "bytes": 14281,
+    "headings": [
+      "# M1 implementation and verification record",
+      "## Result and exact command",
+      "## Implemented files and boundaries",
+      "## Acceptance evidence",
+      "## Failure history and corrections",
+      "## Decisions, compatibility and operational limits",
+      "## Local usage and handoff"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M2_ARTIFACT_PACKAGES.md",
+    "bytes": 40227,
+    "headings": [
+      "# M2: immutable artifact packages and mapping assessment",
+      "## V2 decoder correction and preflight",
+      "## Verified post-M1 starting point",
+      "## Dependency analysis and recommended boundary",
+      "## Consequential decisions and rationale",
+      "### M2-D01: separate custody from review and execution",
+      "### M2-D02: one canonical package, no directory materialization",
+      "### M2-D03: explicit test/configuration sets and retained gaps",
+      "### M2-D04: distinguish declared inventory from execution closure",
+      "### M2-D05: pin the oracle and preserve assertion evidence without claiming proof",
+      "### M2-D06: fresh authority observation, unchanged M0/M1",
+      "### M2-D07: correlation seam, not a premature run system",
+      "## Initial V1 contracts",
+      "### Package and identity",
+      "### Structural completeness and assessment",
+      "### Interfaces and CLI",
+      "### Future interfaces, not M2 implementation",
+      "## Offline acceptance matrix",
+      "## Capability impacts and intentional deferrals",
+      "## Approved affected files and implementation sequence",
+      "## Specification verification",
+      "## Remaining risks, blockers and approval gate"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M2_VERIFICATION.md",
+    "bytes": 15169,
+    "headings": [
+      "# M2 implementation and verification record",
+      "## Actual verification",
+      "## Implemented behavior and files",
+      "## Decoder correction and implementation choices",
+      "## Acceptance evidence",
+      "## Defects corrected and unchanged acceptance",
+      "## Operator use, limitations and handoff"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M2R_DURABLE_REVIEW.md",
+    "bytes": 30156,
+    "headings": [
+      "# M2-R - Durable Plan and Whole-Package Review",
+      "## Scope and preserved contracts",
+      "## Decisions and alternatives",
+      "## Identity, custody and local trust",
+      "## V1 commands and decision contracts",
+      "### Decisions, prerequisites and reapproval",
+      "## Transactions, idempotency and integrity",
+      "## Fresh effective review and race limits",
+      "## Public interfaces and safe CLI",
+      "## Offline acceptance matrix",
+      "## Traceability, fitness and deliberate deferrals",
+      "## Contract agreement and implementation sequence"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M2R_VERIFICATION.md",
+    "bytes": 13025,
+    "headings": [
+      "# M2-R implementation and verification record",
+      "## Actual verification",
+      "## Implemented boundaries",
+      "## Acceptance evidence",
+      "## Failures found and corrected",
+      "## Security, fitness and residual limits",
+      "## Local usage and checkpoint"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M3_RESULT_RECONCILIATION.md",
+    "bytes": 45047,
+    "headings": [
+      "# M3 - Deterministic Result Reconciliation",
+      "## Starting evidence and scope",
+      "## Consequential decisions",
+      "## Identity and attempt correlation",
+      "## Status taxonomy and deterministic reconciliation",
+      "## Accounting, criterion rollups and history",
+      "## Framework-specific observation boundary",
+      "## Bounds, provenance and deterministic errors",
+      "## Offline acceptance matrix",
+      "## Proposed modules and implementation sequence",
+      "## Architecture fitness, risks and approval gate",
+      "## Public repository safety inventory and specification verification"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M3_VERIFICATION.md",
+    "bytes": 11285,
+    "headings": [
+      "# M3 implementation and verification",
+      "## Preflight and actual tests",
+      "## Implemented behavior and decisions",
+      "## Defects corrected without weakening acceptance",
+      "## Acceptance and capability traceability",
+      "## Compatibility, safety and remaining risks"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M4_LIFECYCLE_RESERVATIONS.md",
+    "bytes": 48110,
+    "headings": [
+      "# M4 - Lifecycle, admission and durable effect reservations",
+      "## Starting evidence, scope and non-goals",
+      "## Consequential decisions",
+      "## Contract and identity model",
+      "## Lifecycle and requested-stop policy",
+      "## Admission, transaction boundaries and revocation",
+      "## Budgets, effects, recovery and cancellation",
+      "## Events, evidence and LangGraph boundary",
+      "## Offline acceptance and failure matrix",
+      "## Proposed modules and incremental implementation",
+      "## Capability review, fitness, risks and approval"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M4_VERIFICATION.md",
+    "bytes": 15733,
+    "headings": [
+      "# M4 offline implementation and verification",
+      "## Preflight and mandatory feasibility gate",
+      "## Actual commands and results",
+      "## Implemented interfaces and inventory",
+      "## Acceptance evidence",
+      "## Corrections, limits and engineering trade-offs",
+      "## Capability, fitness and checkpoint boundary"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M5_ISOLATED_WORKER.md",
+    "bytes": 59054,
+    "headings": [
+      "# M5 - Isolation, Artifact Closure and Trusted Worker",
+      "## Baseline, scope and evidence",
+      "## Threat model and platform choice",
+      "## Consequential decisions",
+      "## Compatibility and the versioned lifecycle bridge",
+      "## Proposed bounded contracts",
+      "## Closure and the first qualified profile",
+      "## Execution, network, identity and limits",
+      "## Admission, T, cancellation and recovery",
+      "## Receipts, evidence and result accounting",
+      "## Acceptance matrix and approval separation",
+      "## Modules, phases and independent release gates",
+      "## Blockers and explicit approval checklist",
+      "## This specification pass"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M5_P2_READINESS.md",
+    "bytes": 38809,
+    "headings": [
+      "# M5 P2 practical readiness and platform feasibility",
+      "## 1. Measured host inventory",
+      "## 2. Control feasibility and security concerns",
+      "## 3. Exact candidate image and toolchain inputs",
+      "## 4. Resource budget, storage and operations",
+      "## 5. Trusted qualification order and independent review",
+      "## 6. Fail-closed blockers and exact next approval scope",
+      "## 7. Capability reconciliation and verification"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/M5_VERIFICATION.md",
+    "bytes": 26250,
+    "headings": [
+      "# M5 P1 offline verification",
+      "## Actual verification",
+      "## Implemented boundary and inventory",
+      "## O evidence and remaining I/L families",
+      "## Corrections and deliberate limits",
+      "## Capability and fitness reconciliation",
+      "## P2 approval prerequisites",
+      "## Final checkpoint review"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/NEXT_STEPS.md",
+    "bytes": 17482,
+    "headings": [
+      "# Next steps and session handoff",
+      "### Single next implementation slice",
+      "## Current scope and stop point",
+      "### Exact next action and approval boundary",
+      "### Prior checkpoint",
+      "## Prior checkpoint next action (M0 decision now superseded)",
+      "## Completed M2-R specification scope",
+      "## Historical handoffs"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest stop, 2026-11-10: [intent compiler and actual failed proposal](SCENARIO_INTENT_RESULT.md).",
+      "survives. Latest checkpoint11d2613615e246040439da18999193534595703a; new slice unstaged."
+    ]
+  },
+  {
+    "path": "docs/OPERATOR_M1_REVIEW.md",
+    "bytes": 9765,
+    "headings": [
+      "# Exact operator-authored M1 review",
+      "## What is being reviewed",
+      "## Provenance and exact bytes",
+      "## Shared resource and manual/API order",
+      "## Verification and checkpoint",
+      "## Exact human decision and stop"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/POM_GENERATION_NEXT.md",
+    "bytes": 5854,
+    "headings": [
+      "# Next bounded task: real POM candidates through existing M2/M2-R"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest2026-11-10: [valid operator M1 design](OPERATOR_M1_REVIEW.md) is PENDING human",
+      "Latest2026-11-10: [intent/compiler experiment](SCENARIO_INTENT_RESULT.md) produced no",
+      "Latest2026-11-10: [new scenario response](REALWORLD_SCENARIO_REVISION_RESULT.md) is"
+    ]
+  },
+  {
+    "path": "docs/POST_M0_FOUNDATIONS.md",
+    "bytes": 24573,
+    "headings": [
+      "# Post-M0 foundation sequence",
+      "## Verified starting point",
+      "### Implemented interfaces inspected",
+      "### Relevant runtime evidence",
+      "## Recommendation and dependency analysis",
+      "## Why not M1A policy, M1B manifests/eligibility, M1C results?",
+      "## Milestone boundaries, evidence and residual risk",
+      "### M1 - Authority-bound scenario plans",
+      "### M2 - Final bundles and static eligibility",
+      "### M3 - Complete offline result reconciliation",
+      "### M4 - Deterministic lifecycle and durable reservations",
+      "### M5 - Worker boundary and controlled execution readiness",
+      "## Product continuity and unresolved decisions"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/PRODUCT_AI_PROPOSAL_VERIFICATION.md",
+    "bytes": 22194,
+    "headings": [
+      "# Scenario and POM provider proposals in the existing product",
+      "## Scope, alternatives and exact source",
+      "## Operator behavior and wire identity",
+      "# review-plan uses the displayed exact digest/sequences and an explicit human decision.",
+      "# review-package uses the displayed exact digest/sequences and an explicit human decision.",
+      "## Custody, budgets and recovery limits",
+      "## Acceptance and actual verification",
+      "## Reviewed inventory and preservation",
+      "## Exact boundary before the first real model call",
+      "## Capability and assurance reconciliation"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/PRODUCT_INTEGRATION_PLAN.md",
+    "bytes": 25436,
+    "headings": [
+      "# ATS product continuity: integration gaps and delivery plan",
+      "## Concrete journey and integration-gap matrix",
+      "## Orchestration decisions and reuse",
+      "## GitHub Actions: CI first, execution only after separate qualification",
+      "## Prioritized vertical slices",
+      "## First implementation task: local intake-to-approved-plan journey",
+      "## Capability continuity and assessment validation"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/PRODUCT_MODEL_EFFECT_VERIFICATION.md",
+    "bytes": 75242,
+    "headings": [
+      "# Durable scenario model-effect admission and offline qualification",
+      "## C38 one-call native boundary offline qualification",
+      "### C38 review-finding closure",
+      "### C38 original implementation evidence",
+      "### Corrections and additive native authority",
+      "### Token qualification, transport and disclosure",
+      "### Source inventory and offline acceptance",
+      "### C38 independent review and first-operation gate",
+      "## C37 first-live-boundary offline qualification",
+      "### Scope, version transition and authority",
+      "### Reproduced defects, corrections and linearization",
+      "### HTTP profile, usage and exact proposed disclosure",
+      "### Reproduction, acceptance and results",
+      "### Independent review and separate first-request authorization",
+      "## C36 historical implementation and evidence",
+      "## Delivered boundary and simpler alternative",
+      "## Exact source and versioned records",
+      "## HTTP, custody and recovery semantics",
+      "## Reproducible operator qualification",
+      "## Acceptance and execution evidence",
+      "## Capability, assurance and first-live-call gate"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest2026-11-10 [intent experiment](SCENARIO_INTENT_RESULT.md): one fresh reviewed and",
+      "Latest operation, 2026-11-08: [the first real Groq scenario response](first-call/ACTUAL_RESULT.md)"
+    ]
+  },
+  {
+    "path": "docs/PRODUCT_PACKAGE_VERIFICATION.md",
+    "bytes": 20658,
+    "headings": [
+      "# Integrated generation candidates and package review",
+      "## Implementation and compatibility",
+      "## Inert cart bundle and review surface",
+      "## Operator commands and separate-process demonstration",
+      "# The directory already contains the C32-reviewed plan; no init command here.",
+      "# Copy subject and sequences from the fresh inspection; supply a stable new UUID.",
+      "## Verification evidence and limits",
+      "## Immediate next authorization boundary",
+      "## Capability and assurance reconciliation",
+      "## Reviewed source and checkpoint inventory"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/PRODUCT_WORKFLOW_VERIFICATION.md",
+    "bytes": 16655,
+    "headings": [
+      "# First integrated product workflow - verification and operator guide",
+      "## Implemented path and authority",
+      "## Actual CLI demonstration",
+      "## Verification evidence",
+      "## Limits, capability reconciliation and next increment",
+      "## Final document and checkpoint inventory checks"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/README.md",
+    "bytes": 15648,
+    "headings": [
+      "# ATS documentation index",
+      "## Level 1 - always-read context",
+      "## Level 2 - task-specific authorities",
+      "## Level 3 - historical evidence"
+    ],
+    "historical": false,
+    "current_labels": [
+      "| Latest recovered scenario work / intent compiler | [Actual one-call failure and stop](SCENARIO_INTENT_RESULT.md), [reference-only intent and deterministic binding](SCENARIO_INTENT_BINDING.md). Local checkpoint3878cac; new work unstaged, original M1 pending; no retry/POM |"
+    ]
+  },
+  {
+    "path": "docs/realworld/20261109/regression/README.md",
+    "bytes": 1628,
+    "headings": [
+      "# RealWorld integration regression evidence"
+    ],
+    "historical": true,
+    "current_labels": []
+  },
+  {
+    "path": "docs/realworld/operator-m1-20261110/HUMAN_DECISION.md",
+    "bytes": 2105,
+    "headings": [
+      "# Human M1 decision - pending, not executed"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/realworld/operator-m1-20261110/SCENARIOS.md",
+    "bytes": 8344,
+    "headings": [
+      "# Operator-authored selected M1 proposal",
+      "## Authenticate A and verify current-user identity",
+      "## Authenticate B and verify current-user identity",
+      "## Create fresh article owned by A",
+      "## B cannot update A article and original body survives",
+      "## B cannot delete A article and article survives",
+      "## Manual design for rendered article and returned URL",
+      "## Manual design for absent nonowner controls",
+      "## A deletes article after consumers, then retrieval is absent",
+      "## Retained exclusions"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_API_ACTUAL_RESULT.md",
+    "bytes": 8024,
+    "headings": [
+      "# First authentic RealWorld API observation",
+      "## Actual product result",
+      "## Authority, evidence and real network path",
+      "## Verification and limits",
+      "## Exact next product slice"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_DISCOVERY_OPERATION.md",
+    "bytes": 6224,
+    "headings": [
+      "# First self-hosted RealWorld observation packet",
+      "## Exact existing inputs",
+      "## Proposed single observation",
+      "## Why this packet cannot run yet"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_INGRESS_OPERATION.md",
+    "bytes": 6553,
+    "headings": [
+      "# Exact revised RealWorld ingress and setup operation",
+      "## Chosen change and alternatives",
+      "## Two distinct approvals and bounded effects",
+      "## Actual verification and remaining gates"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_INTEGRATION_VERIFICATION.md",
+    "bytes": 8676,
+    "headings": [
+      "# RealWorld API integration: implemented, target ingress blocked",
+      "## Human authority and actual target result",
+      "## Implemented product capability",
+      "## Verification and independent review",
+      "## Preservation, limits and next operation"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_LOCAL_SETUP.md",
+    "bytes": 9338,
+    "headings": [
+      "# Exact proposed local RealWorld API setup",
+      "## Source compatibility and real blockers",
+      "## Reproducible proposed operation",
+      "## ATS API and SPA continuation"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_M0_REVIEW.md",
+    "bytes": 7521,
+    "headings": [
+      "# RealWorld M0: exact human review packet",
+      "## 1. Create an article as its author \u2014 SELECTED",
+      "## 2. Show the created article content \u2014 SELECTED",
+      "## 3. Allow the author to delete the article \u2014 SELECTED",
+      "## 4. Reject an empty article title \u2014 UNSELECTED",
+      "## 5. Reject unauthenticated creation \u2014 UNSELECTED",
+      "## 6. Prevent another member from deleting an article \u2014 SELECTED",
+      "## 7. Hide article editing and deletion from other members \u2014 SELECTED",
+      "## 8. Sign in and identify the current user \u2014 SELECTED",
+      "## 9. Prevent another member from updating an article \u2014 SELECTED"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_NETWORK_BLOCKER.md",
+    "bytes": 1918,
+    "headings": [
+      "# RealWorld networking blocker and next bounded task"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_SCENARIO_ACTUAL_RESULT.md",
+    "bytes": 14923,
+    "headings": [
+      "# RealWorld AI scenarios: actual result and explicit M1 revision",
+      "## Independent design assessment",
+      "## Actual generated scenarios ? unchanged",
+      "### 1. Create an article with valid synthetic data",
+      "### 2. Visit the created article detail page",
+      "### 3. Delete own article and confirm deletion",
+      "### 4. Member B attempts to delete A's article",
+      "### 5. Member B visits article detail page without edit/delete controls",
+      "### 6. Authenticate A and B and verify current-user resource",
+      "### 7. Member B attempts to update A's article body",
+      "## Explicitly unselected",
+      "## Call, accounting and replay",
+      "## Implementation and verification",
+      "## Stop point"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/REALWORLD_SCENARIO_REVISION_RESULT.md",
+    "bytes": 18846,
+    "headings": [
+      "# RealWorld scenario correction: actual one-call result",
+      "## Repository checkpoint and preserved evidence",
+      "## What the new call actually produced",
+      "## Actual M1 and selected-scope review state",
+      "## Provider, replay and review evidence",
+      "## Reviewable evidence",
+      "## Complete actual generated scenario fields",
+      "### 1. Create article as A",
+      "### 2. Render article page for A",
+      "### 3. Delete article as A",
+      "### 4. B cannot delete A's article",
+      "### 5. Authenticate actor A",
+      "### 6. B cannot update A's article body",
+      "### All actual criterion dispositions"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/ROADMAP.md",
+    "bytes": 79008,
+    "headings": [
+      "# Product and engineering roadmap",
+      "## Product definition and missing requirements",
+      "## Domain workflows and test-design delivery",
+      "## Product architecture and the three system boundaries",
+      "## Software and agentic architecture",
+      "## Professional UI and UX",
+      "## Public showcase",
+      "### SC-01 - Separately trackable public showcase deliverable",
+      "## Controlled Test Lab",
+      "## Observability and telemetry architecture",
+      "## Model and agent evaluation",
+      "## Security and reliability gates",
+      "## SDD and development-harness design",
+      "## POM, source understanding, memory and agentic expansion",
+      "## MODEL - Adaptive routing workstream",
+      "## FRAMEWORK - Qualified language and runner profiles",
+      "## PORT - Tested deployment portability workstream",
+      "## Capability ownership across existing workstreams",
+      "## Persistent capability delivery tracker",
+      "### First controlled working-product gate",
+      "### Initial product release gate",
+      "## Dependency-aware delivery order",
+      "## Open product and operational decisions"
+    ],
+    "historical": false,
+    "current_labels": [
+      "Latest 2026-11-08 increment: [one real Groq response reached existing M1 review](first-call/ACTUAL_RESULT.md)"
+    ]
+  },
+  {
+    "path": "docs/scenario-quality/INDEPENDENT_REVIEW.md",
+    "bytes": 3139,
+    "headings": [
+      "# Independent scoped coverage review"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/SCENARIO_INTENT_BINDING.md",
+    "bytes": 7163,
+    "headings": [
+      "# Scenario intent and deterministic contract binding"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/SCENARIO_INTENT_RESULT.md",
+    "bytes": 11548,
+    "headings": [
+      "# Scenario intent binding: actual result and stop",
+      "## Git recovery and checkpoint",
+      "## What changed and why",
+      "## The one actual inference",
+      "## Raw quality versus compiled validity",
+      "## Verification, preservation and current M1",
+      "## Stop and concrete next step"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/SCENARIO_QUALITY_VERIFICATION.md",
+    "bytes": 14262,
+    "headings": [
+      "# Scenario coverage planning and M1 revision",
+      "## Diagnosis: evidence versus hypotheses",
+      "## Delivered behavior and simpler alternative",
+      "## Original and improved candidates",
+      "## Why no additional real inference",
+      "## Actual operator workflow and preservation",
+      "## Verification and limits",
+      "## Capability and next review"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/SCOPED_DISCOVERY_VERIFICATION.md",
+    "bytes": 18581,
+    "headings": [
+      "# Scoped authenticated discovery: static loopback qualification",
+      "## Delivered path and authority",
+      "## Enforced profile and trust limits",
+      "## Reuse and simpler alternative",
+      "## Actual operator result",
+      "## Independent findings and permanent regressions",
+      "## Verification and continuation"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/SELECTED_API_M2_PROPOSAL.md",
+    "bytes": 9236,
+    "headings": [
+      "# Proposed selected API package qualification",
+      "## Smallest next implementation action after M1 approval",
+      "## Capability and assurance review"
+    ],
+    "historical": false,
+    "current_labels": []
+  },
+  {
+    "path": "docs/SELECTED_SCENARIO_DESIGN.md",
+    "bytes": 7156,
+    "headings": [
+      "# Structured scenario design and selected-scope M1 review",
+      "## Explicit additive contracts",
+      "## Grounding and deterministic checks",
+      "## Existing human review and recovery",
+      "## Verification and remaining gates"
+    ],
+    "historical": false,
+    "current_labels": []
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "mode": "typecheck",
+    "seconds": 21.85,
+    "requests": 0,
+    "container": "ats-api-qual-20261110-typecheck-003",
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "passed": true
+  },
+  {
+    "mode": "boundary",
+    "seconds": 0.763,
+    "requests": 0,
+    "container": "ats-api-qual-20261110-boundary-003",
+    "exit": null,
+    "passed": true
+  },
+  {
+    "mode": "pipe",
+    "seconds": 1.257,
+    "requests": 2,
+    "container": "ats-api-qual-20261110-pipe-003",
+    "exit": null,
+    "passed": true
+  },
+  {
+    "mode": "pipe_limits",
+    "seconds": 1.115,
+    "requests": 1,
+    "container": "ats-api-qual-20261110-pipe_limits-003",
+    "exit": null,
+    "passed": true
+  },
+  {
+    "mode": "list",
+    "seconds": 36.649,
+    "requests": 0,
+    "container": "ats-api-qual-20261110-list-003",
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "passed": true
+  },
+  {
+    "mode": "good",
+    "seconds": 70.04,
+    "requests": 11,
+    "container": "ats-api-qual-20261110-good-003",
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "passed": true
+  },
+  {
+    "mode": "fail",
+    "seconds": 69.141,
+    "requests": 6,
+    "container": "ats-api-qual-20261110-fail-003",
+    "exit": {
+      "code": 1,
+      "signal": null
+    },
+    "passed": true
+  },
+  {
+    "mode": "interrupted",
+    "seconds": 72.459,
+    "requests": 6,
+    "container": "ats-api-qual-20261110-interrupted-003",
+    "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "passed": true
+  }
+]

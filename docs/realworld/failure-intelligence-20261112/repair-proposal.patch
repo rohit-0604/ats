@@ -1,0 +1,11 @@
+--- broken/probe.json
++++ proposed/probe.json
+@@ -9,7 +9,7 @@
+   "oracle_digest": "sha256:08adc0c84d35b305e3fa8834a6138e520a92480ea6df5e478fd437e9656b5f8d",
+   "parent_package_digest": "sha256:a4b47f2896489082ad03a221808a1588168f2fb8ec36de86ab3de13677b2b3fd",
+   "profile": "diagnostic-delete-probe-v1",
+-  "resource_suffix": "-ats-missing",
++  "resource_suffix": "",
+   "schema_version": 1,
+   "test_id": "98c633cb-55c0-554b-b224-d0a97e545aed"
+ }

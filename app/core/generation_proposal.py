@@ -281,7 +281,8 @@ class GroqProposalAdapter:
             estimated_cost_microusd=cost, billed_cost_microusd=None, source='simulated_provider_claim',
             reservation_hold_microusd=self.policy.max_cost_microusd)  # No invoice/release proof.
 
-    def candidate(self, task, value, baseline, plan=None) -> bytes:
+    @staticmethod
+    def candidate(task, value, baseline, plan=None) -> bytes:
         try:
             criteria = {c.criterion_id: c for c in baseline.criteria}
             if task == 'scenarios':

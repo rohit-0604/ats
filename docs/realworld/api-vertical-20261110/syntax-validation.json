@@ -1,0 +1,10 @@
+{
+  "command": "node tmp/api-vertical/parse_typescript.cjs tmp/api-vertical/approved-design-package/package-files",
+  "compiler": "5.9.3",
+  "checked": "syntax only; no generated module evaluation",
+  "files": 4,
+  "errors": [],
+  "typecheck": "unverified; existing dependency tree lacks Node type declarations",
+  "collection": "not performed",
+  "execution": "disabled"
+}

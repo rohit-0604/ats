@@ -15,7 +15,8 @@ from app.core.product_workspace import ProductWorkspace
 from app.core.product_proposals import ProductProposals
 from app.core.generation_proposal import LIVE_BLOCKERS, MAX_PROVIDER_RESPONSE
 from app.plan_contracts import canonical_plan_bytes
-from app.artifact_contracts import canonical_artifact_bytes, decode_payload
+from app.artifact_contracts import decode_payload
+from app.selected_artifact_contracts import canonical_package_bytes as canonical_artifact_bytes
 from app.product_contracts import ProductCursorV1, ProductError
 
 
@@ -193,6 +194,39 @@ class ProductWorkflow:
                 key: request_id, 'last_'+key: request_id}, self.config)
             return {**self.workspace.observe(self._cursor(graph)), 'model_effect': service.inspect(request_id)}
 
+    def prepare_routed_scenarios(self, policy_path, route_id):
+        from app.core.model_routing import RoutedModelEffects
+        from app.core.generation_proposal import decode_provider_json
+        policy=decode_provider_json(read_bounded(policy_path,65536))
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            service=RoutedModelEffects(self.workspace)
+            return service.prepare_route(cursor,policy,route_id,service.operator_context())
+
+    def simulate_routed_scenarios(self, route_id, fixture_path):
+        from app.core.model_routing import RoutedModelEffects
+        from app.core.routing_fixtures import fixtures
+        transports,availability=fixtures(read_bounded(fixture_path,262144))
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            values=graph.get_state(self.config).values
+            if cursor.pending_request_id or any(values.get(k) for k in ('ai_request_id','model_effect_id','operational_model_effect_id')):
+                raise ProductError('AI_REQUEST_RECOVERY_REQUIRED')
+        service=RoutedModelEffects(self.workspace)
+        result=service.run_route(route_id,transports,availability,service.operator_context())
+        selected=result['result']['candidate_request_id']
+        if selected:
+            with self.session() as (graph,_):
+                # Recheck the current selection after the separately locked effect.
+                cursor=self._cursor(graph)
+                graph.invoke(dict(cursor=cursor.model_dump(mode='json'),ai_request_id=None,
+                    operational_model_effect_id=selected,last_operational_model_effect_id=selected),self.config)
+                status=self.workspace.observe(self._cursor(graph))
+        else:status=self.status()
+        return {**status,'routing':result}
+
     def prepare_native_scenario(self, policy_path, pins_path, request_id, command_id, grounding_path=None):
         from app.core.model_effects import OperationalModelEffects, decode
         policy=decode(read_bounded(policy_path,16384));pins=decode(read_bounded(pins_path,16384))
@@ -349,6 +383,84 @@ class ProductWorkflow:
             updated = self.workspace.submit_package(cursor, raw)
             graph.invoke({'cursor': updated.model_dump(mode='json'), 'ai_request_id': None}, self.config)
             return self.workspace.observe(self._cursor(graph))
+
+    def compile_api_package(self, environment_path: str, output_path: str) -> dict:
+        """Compile inert exact bytes only; registration and human review stay separate."""
+        from app.core.baseline_files import write_export
+        from app.core.selected_api_compiler import build_candidate
+        from app.selected_artifact_contracts import canonical_package_bytes, selected_digest
+        environment = read_bounded(environment_path, 16384)
+        with self.session() as (graph, _):
+            cursor = self._cursor(graph)
+            if cursor is None:
+                raise ProductError('REQUIREMENTS_REQUIRED')
+            plan = self.workspace.plan(cursor)
+            if plan is None:
+                raise ProductError('SCENARIO_PROPOSAL_REQUIRED')
+            parent = reviews.assess_plan_review(self.workspace.reviews, self.workspace.baseline, plan.digest)
+            if not parent.plan_review_effective:
+                raise ProductError('PLAN_NOT_REVIEWED')
+            candidate = build_candidate(plan, self.workspace.snapshot(cursor.baseline_digest), parent, environment)
+            raw = canonical_package_bytes(candidate)
+            write_export(output_path, raw)
+            return dict(profile=candidate.profile, authorship=candidate.qualification.authorship,
+                parent_plan_digest=plan.digest, candidate_digest=selected_digest(candidate.qualification, candidate.artifact),
+                files=len(candidate.manifest.files), tests=len(candidate.manifest.tests),
+                package_review='not_registered', execution='disabled')
+
+    def prepare_api_execution(self, qualification_path: str, package_digest: str) -> dict:
+        from app.core.api_execution import APIExecution
+        with self.session() as (graph, _):
+            cursor=self._cursor(graph)
+            package=self.workspace.package(cursor) if cursor else None
+            if package is None or package.digest!=package_digest:raise ProductError('SUBJECT_MISMATCH')
+            packet,digest=APIExecution(self.workspace).prepare(qualification_path,package_digest)
+            return dict(packet_digest=digest,packet=packet.model_dump(mode='json'),authority='not_issued',execution='not_started')
+
+    def diagnose_api_run(self, packet_digest: str) -> dict:
+        from app.core.diagnosis_service import DiagnosisService
+        with self.workspace.locked():return DiagnosisService(self.workspace).diagnose_selected_run(packet_digest)
+
+    def inspect_diagnosis(self, digest: str) -> dict:
+        from app.core.diagnosis_service import DiagnosisService
+        return DiagnosisService(self.workspace).inspect(digest)
+
+    def prepare_diagnostic_trials(self, qualification_path: str) -> dict:
+        from app.core.diagnostic_trials import DiagnosticTrials
+        with self.workspace.locked():return DiagnosticTrials(self.workspace).prepare(qualification_path)
+
+    def diagnostic_trials(self, action: str, digest: str) -> dict:
+        from app.core.diagnostic_trials import DiagnosticTrials
+        service=DiagnosticTrials(self.workspace)
+        if action=='inspect':return service.inspect(digest)
+        if action=='cancel':return service.cancel(digest,self.workspace.reviews.local_context())
+        if action=='recover':return service.recover(digest,self.workspace.reviews.local_context())
+        with self.workspace.locked():
+            if action=='authorize':return service.authorize(digest,self.workspace.reviews.local_context())
+            if action=='run':return service.execute(digest)
+        raise ProductError('INVALID_ARGUMENTS')
+
+    def authorize_api_execution(self, packet_digest: str) -> dict:
+        from app.core.api_execution import APIExecution
+        with self.session() as (graph, _):
+            return APIExecution(self.workspace).authorize(packet_digest,self.workspace.reviews.local_context())
+
+    def run_api_package(self, packet_digest: str) -> dict:
+        from app.core.api_execution import APIExecution
+        with self.workspace.locked():
+            return APIExecution(self.workspace).execute(packet_digest)
+
+    def inspect_api_run(self, packet_digest: str) -> dict:
+        from app.core.api_execution import APIExecution
+        return APIExecution(self.workspace).replay(packet_digest)
+
+    def cancel_api_run(self, packet_digest: str) -> dict:
+        from app.core.api_execution import APIExecution
+        return APIExecution(self.workspace).cancel(packet_digest,self.workspace.reviews.local_context())
+
+    def recover_api_run(self, packet_digest: str) -> dict:
+        from app.core.api_execution import APIExecution
+        return APIExecution(self.workspace).recover(packet_digest,self.workspace.reviews.local_context())
 
     def propose_ai(self, task: str, policy_path: str, request_id: str, *, dry_run_response: str | None = None) -> dict:
         policy = read_bounded(policy_path, 16384)
