@@ -1,4 +1,4 @@
-# Context engineering and reviewed task binding
+# Context engineering and witnessed domain proposals
 
 2026-11-13. Implementation and offline evaluation only. No model/target execution,
 credential lookup, install, Docker mutation, paid service, UI change or publication.
@@ -345,7 +345,8 @@ The identical failure occurs on an isolated starting-commit snapshot. Neither th
 assertion nor product eligibility was changed; the selected-package workflow owner
 must reconcile the historical status expectation at its next compatibility review.
 
-## Next witnessed domain-understanding interface
+<a id="next-witnessed-domain-understanding-interface"></a>
+## Witnessed domain understanding
 
 `TaskContextService.witnesses(ContextManifestV2)` revalidates a ready task, retains
 its manifest in existing custody and returns `TaskWitnessReferenceV1` values.
@@ -355,16 +356,239 @@ the retained manifest and reconstructs current admission/spans; forged, expired,
 revoked or changed references fail. A source-free task returns no domain witnesses.
 These are references only, with no inference or business/model/execution authority.
 
-The next proposed contract is a typed non-authorizing domain proposal containing
-these verified witnesses for source facts. It must separately label observed facts,
-inferred relationships, unknowns and contradictions, and distinguish actors and
-permissions, entities/states, workflows/transitions, invariants/business constraints
-and testing risks. Record confidence, reviewer/adjudication and provenance separately.
-Inferences need explicit evidence/reasoning and independent
-adjudication; unknowns cannot masquerade as witnessed facts. Compare against the
-simpler operator-authored source inventory on held-out labels before model trials.
-No such proposal system or M0 promotion is implemented here. Any proposed rule
-requires a separate M0 revision/review. N03 evaluation follows that seam rather than
-duplicating existing actor/resource/capture mechanics. Retrieval/RAG, verified memory,
-reasoning, orchestration, drift and controlled improvement remain required work;
-knowledge graphs remain conditional on measured retrieval need.
+The next increment is now implemented **within the offline controlled scope**:
+[DomainUnderstanding](../app/core/domain_understanding.py) extracts evidence,
+prepares structured interpretation prompts, assesses controlled model candidates,
+retains original responses and supports explicit human advisory adjudication.
+Actual model reasoning/accuracy remains unqualified. No legacy classifier,
+retrieval, routing, execution or memory module is reactivated.
+
+### Source intake and compatibility
+
+`AnalysisRequestV1` declares `application_analysis`; reviewed requests/manifests
+remain `ContextRequestV2/ContextManifestV2`. Additive `TaskContextBindingV2` contains
+exact `AnalysisSourceV1` documents, baseline evidence links and an independently
+authored assessment-policy digest. Existing task-review/revocation commands,
+workspace custody, M0 authority and finite review timestamps are reused.
+V1 scenario bindings and serialized records retain their fields/values.
+
+An unfamiliar application needs no catalog conditional: each source must have the
+exact task subject, selected criteria, allowed class, source revision and full
+UTF-8 digest. Its bytes, reference and excerpt must resolve approved M0 source
+evidence, and each selected criterion needs a matching grounding row. Evidence
+cannot acquire an application association merely by changing a label. The operator
+explicitly reviews this source-bound task. Generic intake currently uses the
+existing **M0 JSON source artifact**: bundle authorized requirements/specification/
+source extracts into that artifact before its separate M0 review. It does not read
+arbitrary PDFs, crawl URLs, fetch repositories or infer target/session authority.
+Different upstream source versions require fresh evidence/task review; no upstream
+polling or automatic migration is claimed.
+
+Bounds are 32 evidence documents/64 KiB combined text, 512 observations, 128 witness
+references and 128 proposal claims, in addition to existing context/wire budgets.
+An analysis needs the complete selected source spans; source truncation, stale data,
+recognized injection or missing evidence blocks the domain path. Original scenario
+retrieval completeness rules are unchanged. These limits favor an inspectable first
+slice; larger-source structural ingestion remains unqualified. Controlled model
+routing is qualified here for `public_synthetic` fixtures only; internal-data native
+disclosure adapters remain behind separate privacy/transport qualification.
+
+Of the 18 reset-era contract files, 17 remain byte-identical. The sole intentional
+change is adding `domain_analysis` to the task literals in
+[routing contracts](../app/routing_contracts.py); existing request/grant fields and
+scenario values are unchanged. Original M0-M5 contracts, reviews and oracles are
+byte-identical. No database or cursor-schema migration occurs. The existing graph
+gets only an optional serializable domain-proposal bookmark; its orchestration is
+retained. A domain candidate explicitly cannot register as an M1 scenario plan.
+
+### Extraction, interpretation and adjudication
+
+[Evidence extraction](../app/core/domain_evidence.py) reads JSON/OpenAPI/Swagger
+structures, symbolic wire profiles and a finite documented-sentence grammar. It
+recovers roles/permissions, resource identifiers, schema entities, request envelopes,
+workflows/source dependencies, states/transitions and explicit constraints. Raw
+unrecognized prose remains quoted observations for interpretation; absence of a
+recognized business fact produces an unknown, never a category stereotype.
+Extraction records source assertions, not independently established business truth.
+
+[DomainProposalV1](../app/domain_contracts.py) covers purpose, actors/permissions,
+entities/identifiers/relationships, workflows, states/transitions, invariants,
+integrations, testing risks and unknowns. Each claim has a typed atom and polarity,
+claim ID, explicit/inferred/contradicted/unknown status, supporting/conflicting
+observation IDs, missing evidence, reasoning, confidence provenance/self-report and
+pending review status. The proposal fixes task/binding/manifest/application/build
+scope. Observation IDs resolve exact source quotes/selectors and verified task
+witnesses; model-provided foreign references fail.
+
+The actual V2 analysis wire requests business interpretation of those observations,
+not just a category or schema. Both controlled provider protocols use the same
+proposal task, effect ledger, route eligibility, grants, reservation, launch,
+raw-response custody, accounting and terminal/no-send replay. Assessment policy
+labels are excluded from the model wire. The fixed system role treats source
+instructions as data and grants no tool capability. Failed or incomplete output is
+terminal with its original response retained, without repair or automatic retry.
+
+[Independent assessment code](../app/core/domain_assessment.py) imports no extractor
+or corpus. It compares normalized claim atoms/polarity against source observations
+and a separately reviewed obligation inventory. It rejects invented facts,
+unsupported references and concealed opposite statements. Multi-observation
+interpretations need separately labelled support; valid novel interpretations
+outside that inventory are held for adjudication rather than accepted automatically.
+Unparsed prose can support a separately labelled interpretation. Required omissions,
+conflicts and correct abstention are separately reported. This is bounded semantic
+grounding/completeness relative to that inventory, not general natural-language
+entailment or proof that the inventory itself is complete. N03 remains open for
+broader independent obligations and representative human validation.
+
+Host receipts record actual origin, exact model/deployment/route/request identity,
+manifest/evidence/proposal/policy versions and raw-response digest. Model confidence
+or claimed provenance never becomes calibrated confidence or authority. Identical
+proposal bytes can have different deterministic/model receipts: each assessment is
+immutable and separately addressed; inspection lists multiple receipts rather than
+silently choosing an origin. Human adjudication requires the exact assessment
+digest and current task witnesses. It may accept supported advisory claims, reject
+claims or request evidence; unknowns and contradictions cannot be accepted as facts.
+The export retains proposal linkage and literal false approval/execution flags.
+
+The sequence is intake -> existing M0 review -> explicit task/source review ->
+deterministic proposal and optional V2 interpretation -> witness/semantic assessment
+-> explicit human adjudication -> advisory requirements/scenario analysis. No claim
+silently becomes an oracle, model-disclosure grant, execution permission, selected
+test or trusted long-term memory. New requirements still need a separate M0 revision
+and review. Existing mechanism/capture validators are not duplicated.
+
+```powershell
+.venv/Scripts/python.exe -B -m app.product_cli --workspace <project> prepare-domain-task --request <analysis-template.json> --evidence <source-evidence.json> --assessment-policy <independent-policy.json> --output <binding.json>
+# Review binding.json with the existing review-context-task command above.
+.venv/Scripts/python.exe -B -m app.product_cli --workspace <project> prepare-domain-proposal --request <bound-request.json>
+# Optional --routing-policy <domain-routing.json> --route-id <UUID> prepares an inert V2 route.
+# Existing route authority and per-attempt grants are still separate prerequisites.
+.venv/Scripts/python.exe -B -m app.product_cli --workspace <project> simulate-domain-route --route-id <UUID> --fixture <controlled-response.json>
+.venv/Scripts/python.exe -B -m app.product_cli --workspace <project> inspect-domain-proposal --digest <proposal-digest>
+.venv/Scripts/python.exe -B -m app.product_cli --workspace <project> adjudicate-domain-proposal --digest <proposal-digest> --expected-assessment <assessment-digest> --decisions <claim-decisions.json> --reason <reason>
+.venv/Scripts/python.exe -B -m app.product_cli --workspace <project> export-domain-advisory --digest <proposal-digest> --output <advisory.json>
+```
+
+### Domain evaluation and actual limitations
+
+[The frozen unfamiliar-domain corpus](../tests/fixtures/domain/heldout.json), SHA256
+`fab6857e970144ba25fce270c177244ed7757e093562a3fdf502c4966951faee`, describes a
+**synthetic instrument-calibration application**. Its entities, roles, rules and
+labels are absent from production code and prompts. It was authored separately
+from development fixtures and frozen before its evaluation; same-author visible
+labels are not blind independent human review. No held-out real-model generalization
+claim follows. [The evaluator](../scripts/evaluate_domain_understanding.py) compares
+operator-authored/source-backed, deterministic and controlled response proposals.
+
+Final evaluation: **15/15 expected dispositions in 14.391 seconds**: four reviewable,
+eight rejected, one incomplete and two blocked. These cover role/entity/dependency/
+invariant identification, negative polarity, conflicting sources, missing context,
+plausible unsupported permissions, foreign scope/provenance, stereotypes, inflated
+confidence and recognized synthetic injection/sensitive content.
+
+| Comparison | Semantic cases | Macro supported precision / obligation recall | Unsupported / missed obligations | Correct conflicts / abstentions | Valid provenance cases |
+| --- | --- | --- | --- | --- | --- |
+| Operator source-backed baseline | 13 | 1.000 / 0.8983 | 0 / 24 | 4 / 13 | 13 |
+| Deterministic proposal | 13 | 1.000 / 0.8475 | 0 / 36 | 4 / 22 | 13 |
+| Controlled responses, including deliberate faults | 12 | 0.9678 / 0.9632 | 7 / 8 | 3 / 12 | 11 |
+
+Controlled responses additionally have one scope rejection; two source cases are
+blocked before any model path. These are explicit separate counts, not excluded
+successful trials. The responses contain deliberately injected faults, so the
+figures do not rank AI against operators or measure genuine model reasoning.
+The deterministic proposal misses both business inferences and a specifically
+labelled unknown topic; no inference benefit is established by scripted completions.
+
+Focused command:
+
+```powershell
+.venv/Scripts/python.exe -B scripts/qualify_domain_understanding.py --output tmp/domain-understanding-20261113/final-acceptance
+```
+
+**45 tests in 77.619 seconds: 43 passed, the same two historical failures, zero
+errors/skips; source fingerprints unchanged.** All 16 domain tests pass, including
+both application/protocol integrations, full CLI prepare/review/inspect/adjudication/
+export, original response custody, malformed/unsupported claims, terminal replay,
+revocation, stale evidence and sensitive-output inspection. Seventeen unchanged V1
+retrieval assertions and 12 selected N01/M0/M1/V2/intent compatibility assertions run.
+The two failures remain the `.gitignore` pre-M2 blanket byte policy and the expected
+`SELECTED_DESIGN_M2_UNQUALIFIED` versus observed `SELECTED_API_PACKAGE_REQUIRED`.
+Neither is suppressed or reclassified; exit 1 is retained. This is not a full suite.
+
+Ignored final `result.json` SHA256 is
+`2c3ab09f9b4d2f5f75b1b1541306dd1e0593cbe2106a28b9c18640abf32bebb8`;
+`tests.log` is `97e84dc46fde43c7bcd2d90111c7bce725f5866b69eb5fd1b2e32628dc981911`.
+The earlier 44-test acceptance also had only the two known failures in 85.737 seconds;
+the final run adds a code-review-driven sensitive-output withholding check. Initial
+development runs exposed operator-context instance mismatch and same-proposal receipt
+collision; both are fixed without weakening assertions. The first corpus run had
+11/15 expected matches because its builder overattached state/transition observations;
+the builder now selects the exact atom. Corpus labels and assessor checks are unchanged.
+
+A retained local controlled demo is at
+`tmp/domain-understanding-20261113/retained-demo`: `proposal.json`, `evidence.json`,
+`manifest.json`, `advisory.json`, `summary.json` and its private fixture workspace.
+The evaluated 18-claim proposal has 17 explicitly adjudicated advisory claims and
+an unresolved retention question, original raw response custody, a 10,000-microunit
+unknown-cost hold and zero new replay sends. Its proposal digest is
+`sha256:276da8a33ae09fe1985bd4acf5ddb3f5b1dda2c0149f5c83f2e1c3acfdd05486`.
+Only temporary synthetic M0/task approvals were issued; no original project changed.
+The ignored demo is local evidence, not a portable grant or clean-checkout fixture;
+its task review expires. The tracked qualifier recreates fresh reviewed fixtures.
+
+| Example from the frozen fixtures | Epistemic status / support |
+| --- | --- |
+| Calibration job has UUID identifiers and belongs to an instrument | Explicit source sentences |
+| Report release depends on measurement | Inferred from release -> approval and approval -> measurement; pending advisory review |
+| Technician certification permission has both allowed and denied statements | Contradicted; retain both witnesses, no automatic resolution |
+| Data-retention rule | Unknown; evidence absent |
+
+N02 stays open: opaque secrets, semantic injection, malicious but well-formed source
+claims and poisoned labels are not solved by pattern matching. Recognizable
+sensitive output is retained in private raw custody but withheld from proposal/CLI
+inspection; this is a specific tested property, not complete DLP. Model-output and
+lesson documents are denied by generic analysis intake; no historical-memory import
+or autonomous learning is added. Source statements can still be false; human
+adjudication and independent validation remain necessary. FIT-03 and production
+tenancy/security, clean install/CI, portability and real model accuracy remain open.
+
+All 19 owners remain in the [delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker).
+Due MODEL/EVAL/WORKFLOW/EXT/DATA/AUTHENV/OBS/RECOVERY/EFFICIENCY proposal/witness/
+assessment/custody/replay obligations receive scoped offline evidence (DU-01..10
+are the latest user acceptance items, covered by the 16 domain tests and corpus).
+
+| Acceptance | Concrete verification |
+| --- | --- |
+| DU-01 reviewed evidence/witnesses | Exact M0 source digest/reference/excerpt, task review and witness round trips |
+| DU-02 structured business proposal | Roles, entities, workflows, states and invariants in extraction and the 18-claim controlled example |
+| DU-03 epistemic distinctions | Explicit/inferred/contradicted/unknown claims, opposite-polarity and abstention fixtures |
+| DU-04 deterministic evidence checks | Reconstructed exact manifests/observations, stale/revoked/foreign-source denials |
+| DU-05 controlled V2 AI path | Both protocols, exact raw custody/model identity, grants/holds and no-send replay |
+| DU-06 independent assessment | Separate assessor, prompt-excluded source-backed labels, 15-case precision/recall/omission comparison |
+| DU-07 isolation | Wrong application/task scope and foreign observation rejection |
+| DU-08 unsupported claims | Invented permissions, stereotypes, inflated confidence, missing evidence and contradictory facts |
+| DU-09 authority/effects | Domain-to-scenario registration denied; advisory-only adjudication; no original M0/M1 or external effects |
+| DU-10 reproducibility/limits | Tracked qualifier/corpus, exact logs/fingerprints, same-author and real-inference limits retained |
+
+DIAG/COVERAGE retain oracles and gain advisory risks, not defect-detection proof.
+POM/FRAMEWORK/EXEC remain blocked by package/target/worker qualification; review before
+second-app execution. MANUAL/HITL retain explicit manual/adjudication boundaries;
+representative usability/accessibility is deferred to the operator increment.
+PORT/LAB/SHOWCASE retain clean-environment, independently owned ground truth and
+release/SC-01 gates. FIT-01/02/06/07/08/09/11/13 receive bounded evidence; independent
+review, general obligation completeness and production acceptance are not completed.
+
+The simpler alternative is the measured operator/source-extracted proposal alone.
+It remains useful and avoids inference risks; controlled completions justify only
+the integration seam, not model adoption or quality claims. No KG, vector DB, second
+orchestrator or approval DB is justified. Reconsider richer retrieval/entailment only
+after unseen-source failures with independently reviewed labels demonstrate a need.
+
+Next real-trial gate: independently review this implementation and source/obligation
+labels, choose a precise model/deployment and quality thresholds, qualify its native
+transport/schema/tokenizer/full-wire framing and privacy/account/free-tier handling
+against the shared domain wire/intake, then obtain a fresh task review, V2 budget,
+exact disclosure/grant and explicit single-send authorization. `send()` remains
+disabled for this routing profile. Historical grants cannot be reused. Preserve
+original responses and compare blind assessments against the same simple baseline;
+no automatic retry, inference promotion or oracle evolution is authorized.

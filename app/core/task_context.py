@@ -17,6 +17,7 @@ from app.generation_contracts import GenerationError
 from app.task_context_contracts import (
     TaskContextBindingV1,TaskContextReviewV1,TaskContextRevocationV1,SourceFreeEvidenceV1,
     ContextRequestV2,ContextManifestV2,TaskWitnessReferenceV1,parse_context_request,retrieval_request,
+    TaskContextBindingV2,AnalysisRequestV1,AnalysisSourceV1,parse_task_binding,
 )
 
 
@@ -74,7 +75,9 @@ class TaskContextService:
     def _definition(self,binding,snapshot):
         if sensitive_content(binding):raise GenerationError('CONTEXT_SECRET_DENIED')
         request=binding.request
-        if binding.source_free:
+        if isinstance(binding,TaskContextBindingV2):
+            apps,grounding,docs=self._analysis_plan(binding.request,binding.evidence,snapshot)
+        elif binding.source_free:
             self._source_free(snapshot,request,binding.source_free);apps=();grounding=();docs=()
         else:
             from app.adapters.context_sources import task_source_plan
@@ -91,7 +94,7 @@ class TaskContextService:
         return docs
 
     def review(self,binding,expected_digest,review_id,expected_m0_sequence,expires_at,reason,context):
-        binding=TaskContextBindingV1.model_validate(binding);_uuid(review_id)
+        binding=parse_task_binding(binding);_uuid(review_id)
         if context!=self.workspace.reviews.local_context():raise GenerationError('TASK_LOCAL_OPERATOR_REQUIRED')
         raw=proposal_bytes(binding);digest=proposal_digest(raw)
         if expected_digest!=digest:raise GenerationError('TASK_REVIEW_DIGEST_MISMATCH')
@@ -131,11 +134,60 @@ class TaskContextService:
         if self._path(request.task_id,True).exists():raise GenerationError('TASK_AUTHORITY_REVOKED')
         stamp=now()
         if not record.reviewed_at<=stamp<record.expires_at:raise GenerationError('TASK_AUTHORITY_EXPIRED_OR_CLOCK_UNSAFE')
-        binding=TaskContextBindingV1.model_validate(decode_provider_json(self.workspace.get(record.binding_digest),1048576))
+        binding=parse_task_binding(decode_provider_json(self.workspace.get(record.binding_digest),1048576))
         current=self._baseline(request)
         if (current.review.project_sequence,current.review.decision_sequence)!=(record.baseline_project_sequence,record.baseline_approval_sequence):
             raise GenerationError('TASK_BASELINE_AUTHORITY_CHANGED')
         return request,binding,record,current
+
+    @staticmethod
+    def _analysis_plan(request,evidence,snapshot):
+        from app.task_context_contracts import TaskApplicationV1,TaskGroundingV1
+        selected=set(request.selected_criterion_ids);sources={s.evidence_id:s for s in snapshot.sources}
+        criteria={c.criterion_id:c for c in snapshot.criteria};docs=[];rows=[]
+        if not selected<=criteria.keys():raise GenerationError('TASK_CRITERION_PROFILE_MISMATCH')
+        for row in evidence:
+            d=row.document
+            if (d.subject!=request.subject or d.kind not in ('api','permission','document','observation')
+                    or not set(d.criterion_ids)<=selected or not d.criterion_ids
+                    or d.classification not in request.allowed_data_classes):raise GenerationError('TASK_ANALYSIS_SOURCE_SCOPE')
+            # Source text is the exact approved artifact, not a caller-labelled projection.
+            if d.representation!='source_text' or d.source_digest!=proposal_digest(d.text.encode()):raise GenerationError('TASK_ANALYSIS_SOURCE_DIGEST')
+            for key in row.baseline_source_ids:
+                s=sources.get(key)
+                if s is None or s.content_digest!=d.source_digest or s.reference!=d.reference or s.excerpt not in d.text:
+                    raise GenerationError('TASK_BASELINE_WITNESS_MISMATCH')
+            docs.append(d)
+        if len({d.source_id for d in docs})!=len(docs) or sum(len(d.text.encode()) for d in docs)>65536:
+            raise GenerationError('TASK_ANALYSIS_SOURCE_LIMIT')
+        for key in sorted(selected):
+            matching=[r for r in evidence if key in r.document.criterion_ids and set(r.baseline_source_ids)&set(criteria[key].source_ids)]
+            if not matching:raise GenerationError('TASK_GROUNDING_REQUIRED')
+            rows.append(TaskGroundingV1(criterion_id=key,profile_id=request.subject.application_id,
+                baseline_source_ids=tuple(sorted({s for r in matching for s in r.baseline_source_ids})),
+                required_source_ids=tuple(sorted(r.document.source_id for r in matching))))
+        app=TaskApplicationV1(profile_id=request.subject.application_id,profile_revision='reviewed-evidence-v1',
+            profile_digest=proposal_digest(proposal_bytes([r.model_dump(mode='json') for r in evidence])),criterion_ids=tuple(sorted(selected)))
+        return (app,),tuple(rows),tuple(sorted(docs,key=lambda d:d.source_id))
+
+    def prepare_analysis(self,request,evidence,policy,*,build_digest=None):
+        from app.domain_contracts import DomainAssessmentPolicyV1
+        request=AnalysisRequestV1.model_validate(request);current=self._baseline(request)
+        evidence=tuple(AnalysisSourceV1.model_validate(r) for r in evidence)
+        policy=DomainAssessmentPolicyV1.model_validate(policy)
+        if sensitive_content(policy):raise GenerationError('CONTEXT_SECRET_DENIED')
+        apps,grounding,docs=self._analysis_plan(request,evidence,current.snapshot)
+        pins=tuple(SourcePinV1(source_id=d.source_id,revision=d.revision,document_digest=document_digest(d)) for d in docs)
+        required=tuple(p.source_id for p in pins)
+        request=request.model_copy(update=dict(source_pins=pins,required_source_ids=required,exact_source_ids=required))
+        policy_raw=proposal_bytes(policy)
+        binding=TaskContextBindingV2(schema_version=2,request=request,build_digest=build_digest,applications=apps,
+            grounding=grounding,source_set_digest=source_set_digest(pins),source_free=None,evidence=evidence,
+            assessment_policy_digest=proposal_digest(policy_raw))
+        self._definition(binding,current.snapshot)
+        self.workspace._put_bytes(policy_raw)
+        return dict(binding=binding.model_dump(mode='json'),binding_digest=proposal_digest(proposal_bytes(binding)),
+            baseline_project_sequence=current.review.project_sequence,review_required=True)
 
     def documents(self,request):
         request,binding,record,current=self._load(request)

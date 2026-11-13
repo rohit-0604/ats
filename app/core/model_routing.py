@@ -47,6 +47,9 @@ class RoutedModelEffects(OperationalModelEffects):
         from app.core.context_engineering import assemble_context,sensitive_content
         from app.task_context_contracts import parse_context_request
         request=parse_context_request(request);policy=RoutingPolicy.model_validate(policy)
+        task='domain_analysis' if request.task_type=='application_analysis' else 'scenarios'
+        if policy.capabilities.task!=task:raise GenerationError('CONTEXT_TASK_POLICY_MISMATCH')
+        if task=='domain_analysis' and (intent_grounding or evaluation_rules):raise GenerationError('DOMAIN_SCENARIO_INPUT_DENIED')
         if set(request.allowed_data_classes)!={policy.data_class}:raise GenerationError('CONTEXT_DISCLOSURE_MISMATCH')
         if (request.subject.project_id,request.baseline_digest)!=(cursor.project_id,cursor.baseline_digest):
             raise GenerationError('CONTEXT_PARENT_MISMATCH')
@@ -88,6 +91,10 @@ class RoutedModelEffects(OperationalModelEffects):
             if manifest.status!='ready':raise GenerationError('CONTEXT_NOT_READY')
             bundle=dict(manifest=manifest.model_dump(mode='json'),intent_grounding=intent_grounding,evaluation_rules=evaluation_rules,
                 requested_context_digest=proposal_digest(proposal_bytes(requested)),packing_passes=packing_pass+1)
+            if task=='domain_analysis':
+                from app.core.domain_understanding import DomainUnderstanding
+                domain=DomainUnderstanding(self.workspace);evidence=domain.evidence(manifest);domain.policy(manifest,evidence)
+                bundle['domain_evidence']=evidence.model_dump(mode='json')
             reserves={m.deployment_id:m.framing_reserve for m in request.models};fits=True;wire_counts={}
             for key in policy.chain:
                 entry=next(d for d in policy.deployments if d.deployment_id==key)
@@ -110,6 +117,7 @@ class RoutedModelEffects(OperationalModelEffects):
 
     def _prepare_route(self, cursor, policy, route_id, context, *, context_bundle=None):
         self._operator(context);route_id=identity(route_id);policy=RoutingPolicy.model_validate(policy)
+        if policy.capabilities.task=='domain_analysis' and context_bundle is None:raise GenerationError('DOMAIN_TASK_REQUIRED')
         cursor=self.workspace.check_cursor(cursor)
         from app.core.product_proposals import ProductProposals
         baseline,_,sequence,_=ProductProposals(self.workspace)._parent(cursor,'scenarios')
@@ -196,6 +204,10 @@ class RoutedModelEffects(OperationalModelEffects):
                 or manifest.request_digest!=proposal_digest(proposal_bytes(manifest.request))
                 or manifest_digest(fresh)!=manifest_digest(manifest)):
             raise GenerationError('CONTEXT_SEALED_BINDING_MISMATCH')
+        if manifest.request.task_type=='application_analysis':
+            from app.core.domain_understanding import DomainUnderstanding
+            domain=DomainUnderstanding(self.workspace);evidence=domain.evidence(manifest);domain.policy(manifest,evidence)
+            if proposal_bytes(evidence)!=proposal_bytes(bundle.get('domain_evidence')):raise GenerationError('DOMAIN_EVIDENCE_CHANGED')
         return bundle
 
     def _parent(self,request):
@@ -297,6 +309,23 @@ class RoutedModelEffects(OperationalModelEffects):
         if not route.get('context_bundle_digest'):return super()._candidate_bytes(request,adapter,value,baseline)
         from app.core.context_model_tasks import context_assessment
         bundle=self._context_bundle(route,baseline)
+        if bundle['manifest']['request']['task_type']=='application_analysis':
+            from app.core.domain_understanding import DomainUnderstanding
+            from app.task_context_contracts import ContextManifestV2
+            from app.domain_contracts import DomainEvidenceV1
+            with self._open() as con:body=con.execute('SELECT body FROM receipts WHERE request_id=?',(request.request_id,)).fetchone()[0]
+            result=DomainUnderstanding(self.workspace).assess(ContextManifestV2.model_validate(bundle['manifest']),
+                DomainEvidenceV1.model_validate(bundle['domain_evidence']),value,origin='controlled_ai_response',
+                model_identity=dict(provider_id=request.policy.provider_id,model_id=request.policy.model_id,deployment_id=request.policy.deployment_id,
+                    route_id=request.route_id,request_id=request.request_id),raw_response_digest=proposal_digest(body))
+            assessment=dict(schema_version=1,task_id=result['receipt']['task_id'],manifest_digest=result['receipt']['manifest_digest'],
+                proposal_digest=result['proposal_digest'],assessment_digest=result['assessment_digest'],kind='domain_analysis',evaluation=result['receipt']['evaluation'],
+                approval_issued=False,execution_authorized=False)
+            def domain_record(con,budget,stamp):return dict(code='OK',assessment=assessment),'usage_settled'
+            self._ok(self._command(command_id(request.request_id,'context-assessment'),'context_assessment',request.request_id,
+                dict(manifest_digest=assessment['manifest_digest'],proposal_digest=assessment['proposal_digest']),self.operator_context(),domain_record)[0])
+            if assessment['evaluation']['status']!='reviewable':raise GenerationError('DOMAIN_PROPOSAL_NOT_GROUNDED_OR_COMPLETE')
+            return proposal_bytes(value)
         failure=None
         try:raw,assessment=context_assessment(value,baseline,bundle)
         except GenerationError as error:
@@ -342,7 +371,7 @@ class RoutedModelEffects(OperationalModelEffects):
 
     def _eligible(self, con, policy, entry):
         c=policy.capabilities
-        if 'scenarios' not in entry.tasks or not entry.structured_json:return 'CAPABILITY_INELIGIBLE'
+        if c.task not in entry.tasks or not entry.structured_json:return 'CAPABILITY_INELIGIBLE'
         if entry.context_tokens<c.input_tokens+c.output_tokens or entry.output_tokens<c.output_tokens:return 'CONTEXT_INELIGIBLE'
         if policy.data_class not in entry.data_classes or entry.region not in policy.allowed_regions or policy.require_no_training and not entry.no_training:return 'PRIVACY_INELIGIBLE'
         if entry.billing!='free':return 'PAID_OR_UNKNOWN_BILLING_DENIED'
@@ -438,3 +467,9 @@ class RoutedModelEffects(OperationalModelEffects):
 
     def send(self,*args,**kwargs):
         raise GenerationError('LIVE_ROUTING_NOT_QUALIFIED')
+
+    def register(self,cursor,request_id):
+        request=self.inspect(request_id)['request']
+        if request.get('route_id') and self.route(request['route_id'])['policy']['capabilities']['task']=='domain_analysis':
+            raise GenerationError('DOMAIN_CANNOT_REGISTER_SCENARIOS')
+        return super().register(cursor,request_id)

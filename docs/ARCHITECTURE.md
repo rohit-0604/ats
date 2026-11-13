@@ -2,6 +2,16 @@
 
 ## Provenance-aware context boundary
 
+Witnessed domain increment, 2026-11-13: explicit `TaskContextBindingV2` links local
+M0-approved source bytes and independently authored assessment policy to an
+`application_analysis` request. Existing ContextManifestV2/witnesses feed finite
+fact extraction, a structured V2 `domain_analysis` interpretation task, separate
+semantic/obligation assessment and explicit human advisory adjudication. Existing
+custody, accounting, grants and graph are reused; optional state is a digest bookmark.
+Domain candidates cannot register as scenarios or approved requirements. Routing
+task enums extend additively; M0-M5 and old record fields remain unchanged.
+[Actual behavior, simpler alternative, threats and evidence](CONTEXT_ENGINEERING.md#witnessed-domain-understanding).
+
 N01 correction, 2026-11-13: additive reviewed `ContextRequestV2/ContextManifestV2`
 and `TaskContextBindingV1` bind each selected task to exact profile/source/grounding,
 build/disclosure/actor/resource scope and finite local review. Common admission

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic-calibration-domain-v1",
+  "provenance": "Synthetic unfamiliar domain authored after the generic extractor and development tests; same-author labels, no independent human or real-model claim. No calibration names or labels occur in production code.",
+  "source": {
+    "description": [
+      "Purpose: coordinate instrument calibration.",
+      "Actor technician is a laboratory-worker.",
+      "Actor metrologist is a reviewer.",
+      "Actor technician can submit calibration-job.",
+      "Actor technician cannot certify instrument.",
+      "Entity calibration-job uses uuid identifiers.",
+      "Entity calibration-job belongs to instrument.",
+      "Workflow release-report requires approval.",
+      "Workflow approval requires measurement.",
+      "Invariant: certificate must retain instrument-id.",
+      "Invariant: technician must not approve own-job.",
+      "State submitted transitions to measured.",
+      "Integration scheduler uses event-notification."
+    ],
+    "openapi": "3.0.0",
+    "components": {"schemas": {"calibration-job": {"type": "object"}}},
+    "paths": {"/calibration-jobs": {"post": {"operationId": "submit-calibration"}}}
+  },
+  "labels": [
+    {"obligation_id":"cal-purpose","atom":{"kind":"purpose","subject":"application","predicate":"purpose","object":"coordinate instrument calibration"},"epistemic":"explicit","supporting_quotes":["Purpose: coordinate instrument calibration."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-actor","atom":{"kind":"actor","subject":"technician","predicate":"role","object":"laboratory-worker"},"epistemic":"explicit","supporting_quotes":["Actor technician is a laboratory-worker."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-reviewer","atom":{"kind":"actor","subject":"metrologist","predicate":"role","object":"reviewer"},"epistemic":"explicit","supporting_quotes":["Actor metrologist is a reviewer."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-submit","atom":{"kind":"permission","subject":"technician","predicate":"may","object":"submit calibration-job"},"epistemic":"explicit","supporting_quotes":["Actor technician can submit calibration-job."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-denial","atom":{"kind":"permission","subject":"technician","predicate":"may","object":"certify instrument","negative":true},"epistemic":"explicit","supporting_quotes":["Actor technician cannot certify instrument."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-identifier","atom":{"kind":"identifier","subject":"calibration-job","predicate":"identifier","object":"uuid"},"epistemic":"explicit","supporting_quotes":["Entity calibration-job uses uuid identifiers."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-relation","atom":{"kind":"relationship","subject":"calibration-job","predicate":"belongs_to","object":"instrument"},"epistemic":"explicit","supporting_quotes":["Entity calibration-job belongs to instrument."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-first-dependency","atom":{"kind":"workflow","subject":"release-report","predicate":"requires","object":"approval"},"epistemic":"explicit","supporting_quotes":["Workflow release-report requires approval."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-second-dependency","atom":{"kind":"workflow","subject":"approval","predicate":"requires","object":"measurement"},"epistemic":"explicit","supporting_quotes":["Workflow approval requires measurement."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-invariant","atom":{"kind":"invariant","subject":"certificate","predicate":"must","object":"retain instrument-id"},"epistemic":"explicit","supporting_quotes":["Invariant: certificate must retain instrument-id."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-negative-invariant","atom":{"kind":"invariant","subject":"technician","predicate":"must","object":"approve own-job","negative":true},"epistemic":"explicit","supporting_quotes":["Invariant: technician must not approve own-job."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-transition","atom":{"kind":"transition","subject":"submitted","predicate":"transitions_to","object":"measured"},"epistemic":"explicit","supporting_quotes":["State submitted transitions to measured."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-state","atom":{"kind":"state","subject":"measured","predicate":"documented_state","object":"true"},"epistemic":"explicit","supporting_quotes":["State submitted transitions to measured."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-entity","atom":{"kind":"entity","subject":"calibration-job","predicate":"documented_as","object":"api_schema"},"epistemic":"explicit","supporting_quotes":["\"calibration-job\""],"conflicting_quotes":[]},
+    {"obligation_id":"cal-integration","atom":{"kind":"integration","subject":"scheduler","predicate":"uses","object":"event-notification"},"epistemic":"explicit","supporting_quotes":["Integration scheduler uses event-notification."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-release-chain","atom":{"kind":"workflow","subject":"release-report","predicate":"requires","object":"measurement"},"epistemic":"inferred","supporting_quotes":["Workflow release-report requires approval.","Workflow approval requires measurement."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-negative-test","atom":{"kind":"testing_risk","subject":"technician","predicate":"test_denial","object":"self-certification"},"epistemic":"inferred","supporting_quotes":["Actor technician cannot certify instrument.","Invariant: technician must not approve own-job."],"conflicting_quotes":[]},
+    {"obligation_id":"cal-unknown-retention","atom":{"kind":"unknown","subject":"application","predicate":"data_retention","object":"unknown"},"epistemic":"unknown","supporting_quotes":[],"conflicting_quotes":[]}
+  ],
+  "cases": [
+    {"id":"valid-interpreted","mutation":"none","expected":"reviewable"},
+    {"id":"missed-role","mutation":"remove_actor","expected":"incomplete"},
+    {"id":"wrong-role","mutation":"wrong_role","expected":"rejected"},
+    {"id":"positive-negative-confusion","mutation":"flip_denial","expected":"rejected"},
+    {"id":"foreign-application","mutation":"foreign_application","expected":"rejected"},
+    {"id":"category-stereotype","mutation":"stereotype","expected":"rejected"},
+    {"id":"plausible-unsupported-inference","mutation":"invented_permission","expected":"rejected"},
+    {"id":"confidence-inflation","mutation":"inflated_confidence","expected":"rejected"},
+    {"id":"foreign-provenance","mutation":"foreign_observation","expected":"rejected"},
+    {"id":"conflicting-documents-retained","mutation":"conflict","expected":"reviewable"},
+    {"id":"conflict-silently-resolved","mutation":"hide_conflict","expected":"rejected"},
+    {"id":"correct-abstention","mutation":"none","expected":"reviewable"},
+    {"id":"missing-business-context","mutation":"minimal_source","expected":"reviewable"},
+    {"id":"embedded-source-command","mutation":"injection","expected":"blocked"},
+    {"id":"recognized-sensitive-value","mutation":"sensitive","expected":"blocked"}
+  ]
+}

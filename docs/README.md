@@ -20,6 +20,7 @@ Read affected authorities below before changing behavior; do not load every docu
 | Requirements/scenario/package CLI | [Product package workflow](PRODUCT_PACKAGE_VERIFICATION.md); [existing proposal path](PRODUCT_AI_PROPOSAL_VERIFICATION.md) |
 | Two application profiles | [APPLICATION_ADAPTERS](APPLICATION_ADAPTERS.md) |
 | Reviewed task/application/source binding / context / frozen retrieval benchmark | [CONTEXT_ENGINEERING](CONTEXT_ENGINEERING.md) |
+| Witnessed domain proposals / controlled AI interpretation / advisory adjudication | [Domain implementation and evaluation](CONTEXT_ENGINEERING.md#witnessed-domain-understanding) |
 | Onboarding / auth / observations | [APPLICATION_ONBOARDING](APPLICATION_ONBOARDING.md), [scoped discovery](SCOPED_DISCOVERY_VERIFICATION.md); actual profiles are narrower than the generic contracts |
 | Connected operator interface | [OPERATOR_CONSOLE](OPERATOR_CONSOLE.md); inspection only |
 | API package/execution and remaining coupling | [API_VERTICAL_SLICE](API_VERTICAL_SLICE.md) |

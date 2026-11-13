@@ -6,10 +6,12 @@ own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The latest increment implements the assessed N01 task/application/source-binding
-correction through existing context/V2/graph/review services. Exact reviewed tasks
-now precede context readiness, sealing and dispatch; explicit multi-app and
-source-free tasks are supported. [Contract, before/after and limits](CONTEXT_ENGINEERING.md#exact-task-admission-n01-correction).
+The latest increment implements witnessed application-understanding proposals:
+reviewed local evidence -> deterministic extraction -> optional controlled V2 AI
+interpretation -> independent grounding/obligation assessment -> explicit human
+advisory adjudication. [Implementation, evaluation and limits](CONTEXT_ENGINEERING.md#witnessed-domain-understanding).
+N01 task/source review, scenario authority and all original oracles remain intact.
+Actual model inference accuracy is unqualified; no live inference is enabled.
 A reviewed nonsecret local commit is authorized. No actual model/credential operation,
 target/Docker mutation, install, migration, new infrastructure, UI redesign or push.
 Existing business oracles, original evidence, approvals and billing holds survive.
@@ -25,6 +27,7 @@ Existing business oracles, original evidence, approvals and billing holds surviv
 | Model effects and routing | Existing V2 grant/reservation/launch/custody/accounting plus provider-neutral finite scenario policy, two distinct controlled adapters, per-attempt disclosure/grant and no-send replay. [Qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification) |
 | Two application adapters | Static source-checked profiles; Token/envelopes/string slug vs Bearer/flat payloads/integer task IDs; offline fixtures only. Vikunja M0 input is inferred/pending, not approved or executed |
 | Scenario context | Reviewed V2 task/profile/source-set/grounding/disclosure binding, finite local review/revocation, exact/dependency/lexical retrieval; both domains and mixed task through controlled V2 to pending M1. [Admission, frozen benchmark and limits](CONTEXT_ENGINEERING.md) |
+| Domain understanding proposals | Explicit unfamiliar-source analysis binding; JSON/API/prose facts and unknowns; structured V2 interpretation task, exact witnesses, separately labelled assessment and human advisory export. Both controlled protocols and a synthetic calibration-domain corpus verified; no actual model reasoning/accuracy or automatic M0/M1 promotion |
 | Legacy containment | main/config/router/controller/evaluator/repair/HITL deny import before configuration, secrets or effects. Underlying findings remain open |
 
 Real scenario-generation attempts retain their original raw outputs and rejected
@@ -77,6 +80,17 @@ quality, full accessibility and representative human usability remain open.
 
 ## Latest scoped verification
 
+Domain increment: **45 focused tests in 77.619 seconds: 43 passed, the two unchanged
+historical failures, zero errors/skips**; all 16 new domain checks pass. Frozen
+unfamiliar-domain evaluation: **15/15 expected outcomes in 14.391 seconds**, with
+operator/extraction/controlled-response comparisons and no real-model claim.
+Source fingerprints stayed unchanged during testing. [Exact commands, metrics,
+failures, retained example and limitations](CONTEXT_ENGINEERING.md#domain-evaluation-and-actual-limitations).
+Original 75 project files, four ledgers/holds and 499 historical public artifacts
+are unchanged. Of 18 reset-era contract files, 17 are byte-identical; routing gains
+only the additive `domain_analysis` task literal. Original M0-M5 schemas/oracles
+remain unchanged. No provider/target/credential/Docker effects occurred.
+
 Task binding: **146 focused tests in 953.295 seconds: 144 passed, the same two
 historical failures, zero errors/skips**. New binding 21/21, context workflow 9/9,
 M0/M1 product 31/31, routing 27/27 and native V2 10/10 passed. Source fingerprints
@@ -99,8 +113,9 @@ byte bounds are not measured native tokens. No broad suite was rerun.
 The unchanged pre-M2 blanket source-byte assertion conflicts with authorized later
 source changes; the development harness must adjudicate/version its policy before
 CI/green-suite claims. [Previous adapter counts](checkpoints/application-adapters-20261112.json)
-remain dated evidence. All18 existing contracts and original private artifacts/
-ledgers remain unchanged; the seven legacy bodies retain only denial guards.
+remain dated evidence. At that checkpoint all 18 existing contracts were unchanged;
+the latest domain-routing enum extension is recorded above. Original private
+artifacts/ledgers remain unchanged; seven legacy bodies retain only denial guards.
 The focused run also exposes an intent test expecting the former M2 blocker name;
 the same failure was reproduced on the starting commit. Its assertion remains
 unchanged, pending the selected-package workflow owner's compatibility review.
@@ -110,6 +125,7 @@ unchanged, pending the selected-package workflow owner's compatibility review.
 The context increment started clean at `2d22b5126191eb6bc6ea64424fe660cd871a3125`;
 this assessment started clean at `63d8588073dc77ac89ec1f09e944711463eb8c5c`.
 The task-binding implementation started clean at `7123ea8bb7c93eaea6fc24326b6af4870203e40f`.
+The domain increment started clean at `da03e674d1dc5c0b3bea5b941f8b7962996fedf4`.
 Reviewed reset baseline is LOCAL commit `e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`;
 query `git log -2`/`git status` for the completion checkpoint. All75original project
 files, four provider ledgers/holds, original reviews1/1/2, package/oracle bytes and
@@ -127,13 +143,13 @@ Replaced repeated active handoffs with this page and short navigation pointers.
 
 ## Next evaluation slice and actual execution gate
 
-Next: a non-authorizing witnessed domain proposal using the implemented
-`TaskWitnessReferenceV1` and `TaskContextService.witnesses/verify_witness` seam.
-[Exact next interface and epistemic distinctions](CONTEXT_ENGINEERING.md#next-witnessed-domain-understanding-interface)
-precede independent grounding/obligation evaluation. [Assessment priorities](AI_SYSTEMS_ASSESSMENT.md#prioritized-reconciliation-and-next-three-increments)
-remain a proposal, not fresh execution or inference authorization.
+Next: independently reviewed unseen-source obligations and a precisely scoped real
+domain-inference trial, after native transport/tokenizer/privacy/account qualification
+and fresh per-attempt authorization. [Exact gate and epistemic limitations](CONTEXT_ENGINEERING.md#witnessed-domain-understanding).
+The implemented controlled path and same-author synthetic corpus are not actual
+model reasoning, blind independent human review or general obligation completeness.
 Existing intent/structured compilers already validate actor/resource order and captures;
-another checker of the same mechanics would duplicate them. N02/N03, FIT-03 and
+another checker of the same mechanics would duplicate them. N02, broader N03, FIT-03 and
 production trust remain open; all 19 owners and existing execution gates remain.
 
 Full second-app acceptance remains a future gated requirement: reviewed M0/scope,

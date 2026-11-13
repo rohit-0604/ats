@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 from pydantic import Field, model_validator
 
 from app.baseline_contracts import Digest, SourceKey, UUIDText, Timestamp, ShortText
-from app.context_contracts import ContextRequestV1, ContextManifestV1, SourcePinV1
+from app.context_contracts import ContextRequestV1, ContextManifestV1, KnowledgeDocumentV1
 from app.plan_contracts import PlanModel,PlanError,_tuple_tree
 from app.product_contracts import ProductError
 
@@ -25,6 +25,16 @@ class TaskGroundingV1(PlanModel):
 class SourceFreeEvidenceV1(PlanModel):
     reason: ShortText
     baseline_source_ids: Annotated[tuple[UUIDText, ...], Field(min_length=1, max_length=64)]
+
+
+class AnalysisRequestV1(ContextRequestV1):
+    task_type: Literal['application_analysis']
+
+
+def parse_task_template(value):
+    if hasattr(value,'model_dump'):value=value.model_dump(mode='json')
+    cls=AnalysisRequestV1 if isinstance(value,dict) and value.get('task_type')=='application_analysis' else ContextRequestV1
+    return cls.model_validate(value)
 
 
 class TaskContextBindingV1(PlanModel):
@@ -94,6 +104,7 @@ def _v2_boundary(cls,value):
 
 class ContextRequestV2(ContextRequestV1):
     schema_version: Literal[2]
+    task_type: Literal['scenario_generation','application_analysis']
     task_binding_digest: Digest
     task_review_id: UUIDText
     task_review_digest: Digest
@@ -113,6 +124,32 @@ class ContextManifestV2(ContextManifestV1):
     @model_validator(mode='before')
     @classmethod
     def boundary(cls,value):return _v2_boundary(cls,value)
+
+
+class AnalysisRetrievalManifestV1(ContextManifestV1):
+    request: AnalysisRequestV1
+
+
+class AnalysisSourceV1(PlanModel):
+    document: KnowledgeDocumentV1
+    baseline_source_ids: Annotated[tuple[UUIDText,...],Field(min_length=1,max_length=64)]
+
+
+class TaskContextBindingV2(TaskContextBindingV1):
+    """Explicit local evidence profile; no inferred application/source association."""
+    schema_version: Literal[2]
+    request: AnalysisRequestV1
+    evidence: Annotated[tuple[AnalysisSourceV1,...],Field(min_length=1,max_length=32)]
+    assessment_policy_digest: Digest
+
+    @model_validator(mode='before')
+    @classmethod
+    def boundary(cls,value):return _v2_boundary(cls,value)
+
+
+def parse_task_binding(value):
+    if hasattr(value,'model_dump'):value=value.model_dump(mode='json')
+    return (TaskContextBindingV2 if value.get('schema_version')==2 else TaskContextBindingV1).model_validate(value)
 
 
 class TaskWitnessReferenceV1(PlanModel):
@@ -145,4 +182,4 @@ def parse_context_manifest(value):
 def retrieval_request(value: ContextRequestV2) -> ContextRequestV1:
     data=value.model_dump(mode='json',exclude={'task_binding_digest','task_review_id','task_review_digest','build_digest'})
     data['schema_version']=1
-    return ContextRequestV1.model_validate(data)
+    return parse_task_template(data)

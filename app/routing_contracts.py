@@ -9,7 +9,7 @@ Count = Annotated[StrictInt, Field(ge=1, le=32768)]
 
 
 class TaskCapabilities(ProposalRecord):
-    task: Literal['scenarios'] = 'scenarios'
+    task: Literal['scenarios','domain_analysis'] = 'scenarios'
     structured_json: Literal[True] = True
     preserve_oracles: Literal[True] = True
     input_tokens: Count
@@ -21,7 +21,7 @@ class RoutingDeployment(ProposalRecord):
     provider_id: SourceKey
     model_id: Annotated[str, Field(pattern=r'^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$')]
     adapter: Literal['controlled_chat_v1', 'controlled_messages_v1']
-    tasks: tuple[Literal['scenarios'], ...]
+    tasks: tuple[Literal['scenarios','domain_analysis'], ...]
     structured_json: StrictBool
     context_tokens: Count
     output_tokens: Count

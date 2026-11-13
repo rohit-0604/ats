@@ -117,10 +117,12 @@
 
 ## Current authorization boundary
 
-The latest user request authorizes the N01 exact reviewed task/application/source
-binding implementation and focused offline verification through existing context/
-V2/graph/review services, plus a reviewed nonsecret LOCAL commit. No push. Future
-domain-understanding proposals are a documented seam, not inference authorization.
+The latest user request authorizes witnessed domain proposals: deterministic
+evidence extraction, structured controlled V2 AI interpretation, source-backed
+assessment, explicit human advisory adjudication and focused offline verification
+through existing context/V2/graph/review services. A reviewed nonsecret LOCAL commit
+is authorized. No real inference, push or deployment. N02 and broader N03 stay open;
+controlled responses do not establish actual model reasoning/accuracy.
 See [active engineering state](docs/CURRENT_STATE.md) and [context boundary](docs/CONTEXT_ENGINEERING.md).
 Preserve original M0-M5 contracts, approved oracles, real evidence, all four provider
 ledgers/unknown holds and all 19 capability owners. Historical grants remain consumed.

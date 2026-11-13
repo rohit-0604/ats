@@ -135,7 +135,8 @@ def _retrieve_context_v1(store, request, documents, *, counters=(),applications=
     Its V1 completeness status is not a supported task admission or sealed context.
     Public preparation and model routing must call assemble_context instead.
     """
-    request=ContextRequestV1.model_validate(request)
+    from app.task_context_contracts import parse_task_template
+    request=parse_task_template(request)
     if sensitive_content(request):
         raise ProductError('CONTEXT_SECRET_DENIED')
     inspection=store.inspect(request.subject.project_id,request.baseline_digest)
@@ -252,7 +253,9 @@ def _retrieve_context_v1(store, request, documents, *, counters=(),applications=
         visible='';unresolved.append('mandatory_approved_content_exceeds_budget');status='blocked'
     else:
         visible=render(evidence);status='partial' if unresolved else 'ready'
-    return ContextManifestV1(schema_version=1,request=request,baseline_approval_sequence=inspection.review.decision_sequence,
+    from app.task_context_contracts import AnalysisRetrievalManifestV1
+    manifest_type=AnalysisRetrievalManifestV1 if request.task_type=='application_analysis' else ContextManifestV1
+    return manifest_type(schema_version=1,request=request,baseline_approval_sequence=inspection.review.decision_sequence,
         request_digest=proposal_digest(proposal_bytes(request)),status=status,approved_oracle_digests=oracle_digests,
         selected_spans=spans,omissions=sorted(omitted,key=lambda r:(r['source_id'],r.get('start_byte',-1),r['reason'])),
         unresolved=sorted(set(unresolved)),budgets=_budgets(visible,request,counters),model_visible_context=visible,

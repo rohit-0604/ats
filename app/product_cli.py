@@ -47,6 +47,22 @@ def parser() -> argparse.ArgumentParser:
     task_prepare.add_argument('--source-free-evidence',help='Explicit reason and approved baseline evidence IDs')
     task_prepare.add_argument('--build-digest')
     task_prepare.add_argument('--output',required=True)
+    analysis=actions.add_parser('prepare-domain-task',help='Prepare exact local evidence and independent assessment policy for existing task review')
+    for arg in ('request','evidence','assessment-policy','output'):analysis.add_argument('--'+arg,required=True)
+    analysis.add_argument('--build-digest')
+    domain=actions.add_parser('prepare-domain-proposal',help='Extract witnessed domain facts and optionally prepare an inert V2 analysis route')
+    domain.add_argument('--request',required=True)
+    domain.add_argument('--routing-policy')
+    domain.add_argument('--route-id')
+    domain_run=actions.add_parser('simulate-domain-route',help='Explicit controlled response intake only; no live effects or M1 registration')
+    domain_run.add_argument('--route-id',required=True)
+    domain_run.add_argument('--fixture',required=True)
+    for name in ('inspect-domain-proposal','adjudicate-domain-proposal','export-domain-advisory'):
+        action=actions.add_parser(name,help='Witnessed proposal inspection or explicit advisory adjudication; never M0 approval')
+        action.add_argument('--digest',required=True)
+        if name=='adjudicate-domain-proposal':
+            for arg in ('expected-assessment','decisions','reason'):action.add_argument('--'+arg,required=True)
+        if name=='export-domain-advisory':action.add_argument('--output',required=True)
     task_review=actions.add_parser('review-context-task',help='Explicit exact-digest local context review only; no model grant')
     for arg in ('binding','expected-digest','review-id','expires-at','reason','output'):
         task_review.add_argument('--'+arg,required=True)
@@ -215,13 +231,16 @@ def main(argv: list[str] | None = None) -> int:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':
                 result = workflow.import_requirements(args.source, args.draft)
-            elif args.action in ('prepare-context-task','review-context-task','revoke-context-task'):
+            elif args.action in ('prepare-domain-task','prepare-context-task','review-context-task','revoke-context-task'):
                 from app.core.task_context import TaskContextService
                 from app.core.baseline_files import read_bounded,write_export
                 from app.core.generation_proposal import proposal_bytes,decode_provider_json
                 service=TaskContextService(workflow.workspace)
                 read=lambda path:decode_provider_json(read_bounded(path,1048576),1048576)
-                if args.action=='prepare-context-task':
+                if args.action=='prepare-domain-task':
+                    result=service.prepare_analysis(read(args.request),read(args.evidence),read(args.assessment_policy),build_digest=args.build_digest)
+                    write_export(args.output,proposal_bytes(result['binding']))
+                elif args.action=='prepare-context-task':
                     result=service.prepare(read(args.request),read(args.applications) if args.applications else None,
                         build_digest=args.build_digest,source_free=read(args.source_free_evidence) if args.source_free_evidence else None)
                     write_export(args.output,proposal_bytes(result['binding']))
@@ -230,6 +249,20 @@ def main(argv: list[str] | None = None) -> int:
                         args.expires_at,args.reason,workflow.workspace.reviews.local_context())
                     write_export(args.output,proposal_bytes(result['request']))
                 else:result=service.revoke(read(args.request),args.reason,workflow.workspace.reviews.local_context())
+            elif args.action=='prepare-domain-proposal':
+                if bool(args.routing_policy)!=bool(args.route_id):raise ProductError('INVALID_ARGUMENTS')
+                result=workflow.prepare_domain_proposal(args.request,policy_path=args.routing_policy,route_id=args.route_id)
+            elif args.action=='simulate-domain-route':result=workflow.simulate_domain_route(args.route_id,args.fixture)
+            elif args.action in ('inspect-domain-proposal','adjudicate-domain-proposal','export-domain-advisory'):
+                from app.core.domain_understanding import DomainUnderstanding
+                from app.core.baseline_files import read_bounded,write_export
+                from app.core.generation_proposal import proposal_bytes,decode_provider_json
+                service=DomainUnderstanding(workflow.workspace)
+                if args.action=='inspect-domain-proposal':result=service.inspect(args.digest)
+                elif args.action=='adjudicate-domain-proposal':
+                    result=service.adjudicate(args.digest,args.expected_assessment,decode_provider_json(read_bounded(args.decisions)),args.reason,workflow.workspace.reviews.local_context())
+                else:
+                    result=service.advisory(args.digest);write_export(args.output,proposal_bytes(result))
             elif args.action == 'assemble-scenario-context':
                 from app.core.baseline_files import write_export
                 from app.core.generation_proposal import proposal_bytes

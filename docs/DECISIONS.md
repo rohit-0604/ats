@@ -7,6 +7,21 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-13 domain implementation: user authorizes witnessed domain proposal
+extraction, structured controlled V2 AI interpretation, independent source-backed
+evaluation, human advisory adjudication and a reviewed nonsecret LOCAL commit.
+No real model/crawler/target/credential effect, install, UI redesign, new framework/
+DB, publication or deployment. Reuse the existing task review, manifest/witnesses,
+M0 authority, V2 ledger and LangGraph. Source intake remains explicit approved JSON
+artifacts; unfamiliar applications need an operator-reviewed evidence profile rather
+than a hardcoded domain classifier. A separate task kind prevents scenario/M0
+promotion. Immutable advisory decisions use existing workspace custody, never a new
+approval database. Exact reviewed obligation labels stay outside model prompts.
+The simpler operator/source-extracted proposal is the comparison; controlled fixture
+improvements do not establish genuine reasoning or justify a model-quality claim.
+N02, general N03 validity and FIT-03 remain open. [Trade-offs, named acceptance,
+actual results and next live gate](CONTEXT_ENGINEERING.md#witnessed-domain-understanding).
+
 2026-11-13 N01 implementation: user authorizes the smallest additive exact reviewed
 task/application/source binding, focused offline tests and a reviewed nonsecret
 LOCAL commit, no push or actual effects. Keep M0/M2-R schemas and existing model

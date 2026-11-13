@@ -7,6 +7,12 @@ evidence, dependencies and due/blocked/deferred review triggers. Milestone verif
 records own historical counts. CAP-REG v3 and every requirement/acceptance ID remain
 unchanged by documentation consolidation; dated review notes below retain provenance.
 
+2026-11-13 domain slice: [witnessed domain proposals and all-owner reconciliation](CONTEXT_ENGINEERING.md#witnessed-domain-understanding)
+add evidence extraction, controlled V2 interpretation, separate obligation/grounding
+assessment, advisory adjudication and replay/custody evidence. All 19 owners and
+requirements survive. This is not actual-model accuracy, completed domain inference,
+general obligation validity, production security or automatic business authority.
+
 2026-11-13 N01 scoped delivery: [reviewed task/source admission](CONTEXT_ENGINEERING.md#capability-and-assurance-reconciliation)
 adds explicit task/profile/grounding/disclosure review and revocation/replay evidence.
 Every CAP and all 19 owners/acceptance obligations survive. Domain inference and

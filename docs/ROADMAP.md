@@ -482,6 +482,16 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-13 witnessed-domain completion within controlled scope:
+[due/completed/blocked/deferred dispositions](CONTEXT_ENGINEERING.md#witnessed-domain-understanding)
+record MODEL/EVAL/WORKFLOW/EXT/DATA/AUTHENV/OBS/RECOVERY/EFFICIENCY evidence.
+DIAG/COVERAGE retain approved oracles; POM/FRAMEWORK/EXEC need package/target/worker
+qualification; MANUAL/HITL need representative usability/manual acceptance;
+PORT/LAB/SHOWCASE keep environment/ground-truth/release triggers. All 19 owners
+below remain. Next: independent unseen-source labels and exact native qualification
+before a fresh authorized model trial. N02, broader N03, FIT-03 and both historical
+compatibility conflicts remain open; no indefinite or silent requirement removal.
+
 2026-11-13 N01 completion: [task-binding reconciliation](CONTEXT_ENGINEERING.md#capability-and-assurance-reconciliation)
 records due/completed task/source/review and denial evidence for MODEL/EVAL/
 EFFICIENCY/WORKFLOW/EXT/DATA/AUTHENV/RECOVERY/OBS, retaining all 19 owners below.

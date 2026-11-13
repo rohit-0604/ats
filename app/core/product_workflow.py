@@ -28,6 +28,7 @@ class ProductState(TypedDict):
     last_model_effect_id: NotRequired[str | None]
     operational_model_effect_id: NotRequired[str | None]
     last_operational_model_effect_id: NotRequired[str | None]
+    last_domain_proposal_digest: NotRequired[str | None]
 
 
 def build_graph(workspace: ProductWorkspace) -> StateGraph:
@@ -210,6 +211,7 @@ class ProductWorkflow:
         from app.core.context_engineering import assemble_context,manifest_digest
         from app.core.generation_proposal import decode_provider_json
         request=parse_context_request(decode_provider_json(read_bounded(request_path),1048576))
+        if request.task_type!='scenario_generation':raise ProductError('SCENARIO_TASK_REQUIRED')
         with self.session() as (graph,_):
             cursor=self._cursor(graph)
             if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
@@ -236,6 +238,7 @@ class ProductWorkflow:
             if cursor.pending_request_id or any(values.get(k) for k in ('ai_request_id','model_effect_id','operational_model_effect_id')):
                 raise ProductError('AI_REQUEST_RECOVERY_REQUIRED')
         service=RoutedModelEffects(self.workspace)
+        if service.route(route_id)['policy']['capabilities']['task']!='scenarios':raise ProductError('SCENARIO_TASK_REQUIRED')
         result=service.run_route(route_id,transports,availability,service.operator_context())
         selected=result['result']['candidate_request_id']
         if selected:
@@ -247,6 +250,37 @@ class ProductWorkflow:
                 status=self.workspace.observe(self._cursor(graph))
         else:status=self.status()
         return {**status,'routing':result}
+
+    def prepare_domain_proposal(self,request_path,*,policy_path=None,route_id=None):
+        from app.core.domain_understanding import DomainUnderstanding
+        from app.core.generation_proposal import decode_provider_json
+        from app.task_context_contracts import parse_context_request
+        from app.core.model_routing import RoutedModelEffects
+        request=parse_context_request(decode_provider_json(read_bounded(request_path),1048576))
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None or (cursor.project_id,cursor.baseline_digest)!=(request.subject.project_id,request.baseline_digest):raise ProductError('CONTEXT_PARENT_MISMATCH')
+            domain=DomainUnderstanding(self.workspace);result=domain.prepare(request)
+            graph.update_state(self.config,dict(last_domain_proposal_digest=result['proposal_digest']))
+            if policy_path:
+                policy=decode_provider_json(read_bounded(policy_path),1048576)
+                effects=RoutedModelEffects(self.workspace)
+                result['routing']=effects.prepare_context_route(cursor,policy,route_id,request,
+                    domain.tasks.documents(request),effects.operator_context())
+            return result
+
+    def simulate_domain_route(self,route_id,fixture_path):
+        from app.core.model_routing import RoutedModelEffects
+        from app.core.routing_fixtures import fixtures
+        service=RoutedModelEffects(self.workspace)
+        if service.route(route_id)['policy']['capabilities']['task']!='domain_analysis':raise ProductError('DOMAIN_TASK_REQUIRED')
+        transports,availability=fixtures(read_bounded(fixture_path,262144))
+        result=service.run_route(route_id,transports,availability,service.operator_context())
+        selected=result['result']['candidate_request_id']
+        if selected:
+            with self.session() as (graph,_):
+                graph.update_state(self.config,dict(last_domain_proposal_digest=service.inspect(selected)['state']['candidate_digest']))
+        return dict(stage='domain_review_required' if selected else 'domain_evidence_required',routing=result,approval_issued=False,execution_authorized=False)
 
     def prepare_native_scenario(self, policy_path, pins_path, request_id, command_id, grounding_path=None):
         from app.core.model_effects import OperationalModelEffects, decode
