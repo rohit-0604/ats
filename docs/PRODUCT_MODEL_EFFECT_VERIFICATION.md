@@ -1,5 +1,10 @@
 # Durable scenario model-effect admission and offline qualification
 
+Current 2026-11-13: [native multi-model routing and actual experiments](#native-multi-model-routing-and-actual-experiments)
+add Groq/Gemini native inference under a separately delegated, bounded V2 experiment.
+Six actual calls: five model responses, one post-send HTTP 503; no accepted proposal.
+The experiment is closed, all holds retained. Earlier entries below are historical.
+
 2026-11-13 domain readiness: additive native-domain request identity reuses this V2
 boundary for exact task/evidence/policy custody and assessment, with no M1 registration.
 Six new native/packet tests and eight selected existing native regressions pass in
@@ -1054,3 +1059,225 @@ M0-M5/oracle/approval migration or original hold settlement/reset is performed.
 The next product acceptance is a second unrelated application without changing
 application-independent core. [Active engineering state](CURRENT_STATE.md) owns the
 minimum interface list, concrete RealWorld coupling and security/release blockers.
+
+## Native multi-model routing and actual experiments
+
+2026-11-13; started clean at `cf358f8c307b921018fb8b172e4200007470c333`.
+The latest user request explicitly delegates configured-key resolution and genuine
+public/synthetic inference: **16 requests maximum, two distinct model attempts per
+reviewed task, 120,000 combined tokens, zero paid spend**. It accepts the owner's
+no-billing-access assertion unless concrete evidence contradicts it. This supersedes
+the previous no-send instruction for this bounded development experiment, not for
+production or unrelated data. User-request digest:
+`sha256:0753b2395e56dcd9cbcd02a477642338e22fdbdd45e51aeec4e888444a91f477`.
+Local reviewed nonsecret commits are authorized; no push/deployment.
+
+### Implementation and authority
+
+[NativeRoutedEffects](../app/core/native_routing.py) reuses the existing V2 SQLite
+tables, ModelOperator seal, immutable commands/events, exact grants, reserve/launch,
+receipt/settlement, cancellation, closing quotas and recovery. The additive
+`native_routing_v2` metadata/request/grant profile does not flip old qualification
+metadata into live authority. Existing readers reject this new profile; old records,
+M0-M5 contracts, native singleton/task budgets and ledgers remain unchanged. There is
+one new experiment workspace using one existing-format V2 ledger across all tasks,
+not a new database engine or approval/orchestration framework.
+
+The genuine local operator records the delegated authorization, then fresh exact
+request/disclosure/task-review grants. Only an acknowledged original launch issues
+the existing in-process single-use transport permit. Fixture authority cannot send
+live or resolve real credentials. Registration into M1 is denied. The LangGraph
+stores only an optional route-digest bookmark; receipts own actual effects.
+
+The smaller alternative, two direct SDK scripts with a model list, would duplicate
+or omit authority, replay, custody and uncertain-send accounting. Small provider
+adapters plus deterministic selection over the existing ledger meet the observed
+requirement; a learned selector/framework/DB has no supporting evidence. Reconsider
+selection weights only on independently assessed, representative per-task data.
+
+[Provider adapters](../app/core/native_providers.py) share the existing bounded
+one-shot HTTP engine through endpoint/header/credential/validation hooks. Retained
+old Groq policy checks are unchanged in meaning. TLS/environment/logging checks,
+fixed destinations, no redirects/proxies/SDK retries, bounded output, independent
+deadline/cancellation and pre-custody credential-echo filtering remain. API keys
+are loaded by a [fixed-source runtime resolver](../app/core/provider_credentials.py),
+never legacy config, prompts, arguments, persistent environment writes or receipts.
+Groq's two conflicting local sources require an explicit source selection; this
+experiment selects `Models_Apis.md`. Gemini selects `.env`. Values were never printed.
+
+[Public registry](../examples/model-routing/registry.public.json) separates declared
+task/strength priors, official references, fresh model-discovery evidence, local
+protocol/token checks and actual quality records. Expiry makes stale profiles
+ineligible. The registry contains model IDs; application business logic does not.
+Endpoints and protocols are fixed per qualified provider adapter. OpenRouter support
+is preliminary; its tokenizer is unqualified and it made no inference calls.
+
+### Discovery, billing and disclosure
+
+| Provider/model | Evidence and actual eligibility |
+| --- | --- |
+| Groq `openai/gpt-oss-20b` | Authenticated models discovery returned active; [official model](https://console.groq.com/docs/model/openai/gpt-oss-20b) documents JSON and 131,072 context/65,536 completion limits. Free-account eligibility relies on the explicit owner assertion plus [free/developer policy](https://console.groq.com/docs/billing-faqs); no plan/billing write or contradictory evidence |
+| Gemini `gemini-3.8-flash` | Authenticated discovery lists generateContent/countTokens, 1,048,576 input/65,536 output. [Official pricing](https://aistudio.google.com/docs/pricing) lists free input/output; [reasoning guide](https://aistudio.google.com/docs/whats-new-gemini-3.8?generate-content=true) supports low thinking and rejects minimal. Low was used; no paid tools |
+| OpenRouter | Key metadata reports `is_free_tier=true`, zero reported prior usage; no billing mutation. Large authenticated catalog hit the conservative disclosure inspection guard, not proof of an actual key echo. No qualified native counter or inference. [Free variants](https://openrouter.ai/docs/guides/routing/model-variants/free) and [provider restrictions](https://openrouter.ai/docs/guides/routing/provider-selection) prohibit relying on paid fallback |
+| Mistral/NVIDIA | Credential format available; non-billable deployment not qualified, therefore ineligible |
+| Cerebras/local | No unambiguous supported credential; no Ollama/llama-server runtime found. GPU tooling alone does not qualify a local model; no install/start |
+
+Public discovery: four metadata requests (including the guarded catalog response).
+Gemini native counting: three separate, non-generating public-data preflights.
+Inference: six requests. Public documents are not account quota/plan attestations.
+Groq [data policy](https://console.groq.com/docs/your-data) retains exceptions; Gemini
+free-tier content may improve Google products. Only explicitly reviewed public or
+synthetic data was disclosed, never employer/client inputs or runtime sessions.
+No billing-enabled/paid-only endpoint, upgrade or contradictory account evidence
+was observed. **$0 paid spend was authorized; no invoice/actual bill is verified.**
+
+### Task policy, fallback and efficiency
+
+Seven task policies select deterministic work first: classification/extraction,
+domain understanding, requirements/ambiguity, scenarios, code generation,
+diagnosis/repair and model evaluation. Existing schema/mechanism/known-diagnosis
+checks retain their roles. Models supply advisory proposals where those checks are
+insufficient; generated files are inert proposals, never host execution/packages.
+Only classification/domain/scenario tasks have live observations in this experiment.
+The other policies/typed source-witness advisory interface are implementation scope,
+not measured task quality or qualified repair/code generation.
+
+Eligibility precedes ranking: task/JSON/privacy/free policy, fresh evidence, context,
+credential availability, quota/cooldown; then operator preference, measured task
+quality, documented strength prior, measured latency and stable identity. Every
+candidate receives explicit rejection/selection reasons. Priors are not measured
+quality. Health and quality use immutable existing ledger commands. Actual 429/auth
+denials create cooldown/review holds; local six-second spacing is conservative,
+not a claim about remaining account quota. No remaining-quota attestation exists.
+
+Fault injection demonstrates a confirmed **pre-send** unavailable preferred
+deployment selecting one eligible alternative. No real outage is claimed for that
+fixture. Completed known-usage semantic failures may receive one explicitly enabled
+distinct comparison with a new grant. Unknown sends/usage never silently retry or
+hop provider. Replay, including a crash after outcome but before route publication,
+reuses existing exact request IDs and performs zero new sends/key/count requests.
+
+Groq uses the pinned data-only BPE and unchanged conservative 2,048 framing reserve
+with a new experimental 12,288 input/4,096 output cap, within documented context.
+This does not edit the old 4,096-token packet. Its three actual prompt counts exceed
+local content counts by 102 tokens, below the reserve; three observations do not
+prove universal framing. Gemini's [countTokens](https://ai.google.dev/api/rest/v1/models/countTokens)
+binds the exact generation request including system instruction, with a 32-token
+reserve. Counts exactly matched both successful Gemini prompt receipts. Reasoning
+tokens are included once in output accounting; totals are checked independently.
+
+The trial's quote-to-hash projection saved 21 BPE tokens on Snipe-IT but added 59 on
+Vikunja. The final projection removes duplicate quote fields while retaining full
+mandatory source text, atoms, selectors and observation/witness identities in host
+custody. Local counts improve 2,500 -> 2,434 and 2,798 -> 2,730 respectively. This
+post-trial overhead correction has contract/local-token evidence, **no live quality
+claim**. Old wires/receipts remain unchanged. Deterministic-domain caching keys exact
+manifest/evidence/policy/code hashes and revalidates current review/evidence before
+reuse; it never caches model output as trusted memory or bypasses revocation.
+
+### Actual results and assessment limits
+
+[Public per-task comparison](../examples/model-routing/actual-comparison.public.json)
+retains complete metrics, bounds, response digests and separately labelled review
+notes. Original normal envelopes, exact wires, assessments, route decisions and
+the V2 ledger remain under `tmp/multimodel-20261113/experiment`; they are not staged.
+
+| Task | Provider | Input/output tokens (reasoning included) | HTTP ms | Original outcome |
+| --- | --- | --- | --- | --- |
+| Simple public classification | Groq | 2,031 / 288 | 1,312 | `ADVISORY_WITNESS_INVALID` |
+| Snipe-IT permission/domain | Gemini | 2,995 / 977 | 9,030 | Domain schema/abstention rejection |
+| Same Snipe-IT task | Groq | 2,581 / 382 | 1,406 | Unsupported/incomplete domain proposal |
+| Vikunja rights/workflow | Gemini | 3,555 / 791 | 9,109 | Finite atom/obligation mismatch |
+| Same Vikunja task | Groq | 2,959 / 554 | 1,717 | Finite atom/obligation mismatch |
+| RealWorld scenario design | Gemini | Unknown; counted preflight 7,362 | 2,594 | Actual post-send HTTP 503; no alternative |
+
+Six requests in 83.755 seconds; five model envelopes, one credential-safe HTTP error
+receipt. The latter retains status, original 198-byte envelope digest/size and empty
+usage, not original error text. Known usage is **17,113 tokens**; unresolved token
+reservation **11,490**. All six **10,000 micro-USD cost holds** survive (60,000 total),
+with no synthetic settlement into a purported real invoice. No approved candidate,
+M1 registration, oracle edit, package execution or target mutation occurred.
+
+Strict validator quality scores are zero; tokens per accepted result are undefined.
+This is not evidence that all model statements are false. Same-author source review
+finds source-consistent Gemini paraphrases and Groq extractive Vikunja statements,
+which do not match the finite atom vocabulary; required unknowns remain missing.
+Gemini's Snipe-IT uncertainty violates explicit abstention schema constraints.
+Groq invents a permission name absent from the excerpt. The classification quote
+matches decoded PHP, while its validator expects serialized JSON source bytes.
+These representation/schema/unsupported-content causes remain separate. No model
+output, labels, validator or original outcome was repaired to manufacture acceptance.
+Human-independent semantic assessment/FIT-03 is still absent; latency comparisons
+are exploratory matched-case observations, not a statistically significant ranking.
+
+The genuine `close-native-experiment` CLI closed future admission at
+`2026-11-13T15:58:46.921363Z`, preserving every hold. Unused budget does not authorize
+another future increment. First fresh replay took 3.354 seconds with sends, key
+lookups and count requests explicitly patched to fail if invoked; all stayed zero.
+
+### Reproduction, assurance and owner reconciliation
+
+```powershell
+.venv/Scripts/python.exe -B scripts/qualify_domain_understanding.py --output tmp/multimodel-20261113/preflight-qualification
+.venv/Scripts/python.exe -B scripts/run_native_benchmark.py --benchmark tmp/multimodel-20261113/experiment/benchmark.json --execute
+.venv/Scripts/python.exe -B scripts/run_native_benchmark.py --benchmark tmp/multimodel-20261113/experiment/benchmark.json --replay-only
+.venv/Scripts/python.exe -B scripts/qualify_domain_understanding.py --output tmp/multimodel-20261113/final-qualification
+```
+
+Preflight: 79 tests, **77 pass/two unchanged historical failures/zero errors or skips**,
+147.009 seconds, unchanged fingerprints. The 15-case synthetic calibration rerun
+remains development evidence. Subsequent focused checks cover CLI initialization/
+authorization/closure, deterministic caching, crash recovery and final compaction.
+Final frozen verification: **84 tests in 683.750 seconds, 82 passed, the same two
+historical failures, zero errors/skips, all 156 source hashes unchanged**. All 19
+new routing tests pass. The unchanged failures are the pre-M2 `.gitignore` byte
+policy and `SELECTED_DESIGN_M2_UNQUALIFIED` vs `SELECTED_API_PACKAGE_REQUIRED`.
+Calibration is 15/15 expected development dispositions, 63.747 seconds.
+Final result/log SHA256:
+`4a19f9577577bb10430a52b39f47a8ef3466e94703b3c5cff8c932dadaa21afe` /
+`4d1d5584f06dd2d91103adb07bd5600abf3b7d31ea6bde16ad8793ac1069dd16`.
+Final review then found fixture assessments using the live origin label despite
+correct `mock_native` usage. The branch now derives assessment origin from the
+actual fixture/live authority. Two targeted native protocol/alternative/replay
+checks pass in 7.784 seconds, zero errors/skips; four original live domain receipts
+retain `native_model_response`. The two changed source/test files are fingerprinted
+by that follow-up; 153 other frozen hashes remain current. Staged whitespace review
+also removed one extra contract EOF blank line with identical Python AST. No real call, model
+input/output, original receipt or strict assessment was changed by this correction.
+Verification also preserves all 23 pre-existing contract files, 75 original project
+files, four historical provider ledgers/holds, 499 public artifacts and the old
+packet/wire byte-for-byte. Fresh closed replay inspects all four tasks/six attempts
+in 3.075 seconds with zero sends/key/count calls and the model ledger hash unchanged.
+The public comparison's `source_commit` identifies the starting Git baseline;
+actual inference code is pinned by the preflight source hashes. Subsequent closure,
+cache/CLI corrections and compaction have final test evidence; no new live send.
+Initial development failures exposed cursor identity, nested Pydantic serialization,
+dict-versus-validated evidence and a shared validator's envelope-limit parameter;
+all were corrected without changing assertions or model outputs. The CLI workspace
+binding was also corrected and tested through genuine init/authorize/close actions.
+An initial token asset inspection used the Windows default encoding; UTF-8 reading
+corrected that reporting helper without changing token assets or measurements.
+No repeated full multi-hour regression, dependency install or new CI/lint/type claim.
+
+The existing import path now accepts an explicitly tagged public evidence bundle,
+checking every document digest and rejecting extra/mismatched materials. This permits
+one M0 review and shared V2 budget without cross-application prompt contamination.
+The old single-document check and original M0 schemas/oracles are preserved. All
+task/M0 reviews are genuine delegated local qualification actions, not independent
+human attestations or approvals of production business requirements.
+
+Due/completed slice: MODEL/EXT/WORKFLOW native protocols/selection and integration;
+EVAL actual matched-case observations with failed outcomes; EFFICIENCY local/native
+counts and deterministic cache; DATA/AUTHENV public disclosure/secret checks;
+OBS/RECOVERY grants, holds, crash/replay and closure. Broader acceptance stays partial.
+Blocked: the RealWorld comparison after 503, independent semantics/source-witness
+representation, account quota/invoice and production trust. Next review is a fresh,
+separately scoped held-out task after independent source/obligation review, not a retry
+of these rejected responses. FIT-01/02/06/07/08/09/11/13 gain scoped evidence; FIT-03
+remains open. FIT-04/05/10/12/14 keep clean install/CI/defect/portability/UX owners and
+existing review triggers. N02/N03 and all original security findings remain open.
+DIAG/COVERAGE preserve oracles and seeded-defect gates; EXEC/POM/FRAMEWORK preserve
+package/worker/target gates; MANUAL/HITL preserve human adjudication/usability;
+PORT/LAB/SHOWCASE preserve environment/independent ground truth/release/SC-01 triggers.
+All 19 capability owners and full acceptance obligations remain; none is silently
+removed, indefinitely postponed or completed by one exploratory provider response.

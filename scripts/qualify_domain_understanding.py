@@ -31,9 +31,11 @@ COMPATIBILITY=(
 def fingerprints():
     paths=list((ROOT/'app').rglob('*.py'))+list((ROOT/'tests/fixtures/domain').glob('*.json'))
     paths+=list((ROOT/'app/adapters/profiles').glob('*.json'))
-    paths += [ROOT/'tests'/name for name in ('test_domain_understanding.py','test_domain_readiness.py','test_native_domain.py','domain_support.py','test_task_context_binding.py','test_context_workflow.py')]
+    paths += [ROOT/'tests'/name for name in ('test_domain_understanding.py','test_domain_readiness.py','test_native_domain.py','test_native_routing.py','domain_support.py','test_task_context_binding.py','test_context_workflow.py')]
     paths += [ROOT/'scripts/evaluate_domain_understanding.py',ROOT/'scripts/evaluate_public_domain.py',ROOT/'scripts/prepare_public_domain_trial.py',Path(__file__).resolve()]
     paths += list((ROOT/'examples/domain-trial').glob('*.json'))
+    paths += list((ROOT/'examples/model-routing').glob('*.json'))
+    paths += [ROOT/'scripts/prepare_native_benchmark.py',ROOT/'scripts/run_native_benchmark.py']
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 def main():
@@ -43,6 +45,7 @@ def main():
     out.mkdir(parents=True);before=fingerprints();loader=unittest.TestLoader()
     suite=unittest.TestSuite([loader.discover(str(ROOT/'tests'),pattern='test_domain_understanding.py'),
         loader.discover(str(ROOT/'tests'),pattern='test_domain_readiness.py'),loader.discover(str(ROOT/'tests'),pattern='test_native_domain.py'),
+        loader.discover(str(ROOT/'tests'),pattern='test_native_routing.py'),
         loader.discover(str(ROOT/'tests'),pattern='test_context_engineering.py'),loader.loadTestsFromNames(COMPATIBILITY)])
     started=time.perf_counter()
     with (out/'tests.log').open('w',encoding='utf-8') as stream:result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)

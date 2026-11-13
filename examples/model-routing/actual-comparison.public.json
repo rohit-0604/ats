@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "source_commit": "cf358f8c307b921018fb8b172e4200007470c333",
+  "authorization_request_digest": "sha256:0753b2395e56dcd9cbcd02a477642338e22fdbdd45e51aeec4e888444a91f477",
+  "actual_inference_calls": 6,
+  "normal_model_responses": 5,
+  "http_errors": 1,
+  "provider_ids": [
+    "gemini",
+    "groq"
+  ],
+  "known_combined_tokens": 17113,
+  "unresolved_token_reservations": 11490,
+  "unknown_cost_holds_microusd": 60000,
+  "paid_spend_authorized": 0,
+  "billing_invoice_verified": false,
+  "live_seconds": 83.755,
+  "first_zero_send_replay_seconds": 3.354,
+  "token_efficiency": [
+    {
+      "case_id": "snipeit-requestable",
+      "method": "same pinned BPE on message contents, excluding unchanged framing reserve",
+      "before_content_tokens": 2500,
+      "actual_trial_content_tokens": 2479,
+      "actual_trial_delta_tokens": -21,
+      "final_projection_content_tokens": 2434,
+      "final_projection_delta_tokens": -66,
+      "mandatory_context_identical": true,
+      "final_projection_live_tested": false,
+      "limitation": "Post-trial overhead correction only; no additional inference or held-out quality claim"
+    },
+    {
+      "case_id": "vikunja-rights",
+      "method": "same pinned BPE on message contents, excluding unchanged framing reserve",
+      "before_content_tokens": 2798,
+      "actual_trial_content_tokens": 2857,
+      "actual_trial_delta_tokens": 59,
+      "final_projection_content_tokens": 2730,
+      "final_projection_delta_tokens": -68,
+      "mandatory_context_identical": true,
+      "final_projection_live_tested": false,
+      "limitation": "Post-trial overhead correction only; no additional inference or held-out quality claim"
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "simple-classification",
+      "task": "classification",
+      "task_id": "65844080-55eb-4028-886f-4fcb6d3269e6",
+      "request_id": "3a64ce4b-8367-4776-9d9c-19b7c8f1cfe3",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "deployment": "groq-oss20-public",
+      "wire_digest": "sha256:1efabd3d7f3b629fb816d83377611cbcca9c8a429816f0f58da0bea58b6484a4",
+      "disclosure_digest": "sha256:da2cf826ba70afd1fcc8dac4c9c186f1156f394a9ad5a881dcf14c5c54a01772",
+      "bundle_digest": "sha256:62c2148d58cf6a77f76754ad1f2a32e3eee846c199022598c142fc85bdbdc310",
+      "status": "failed",
+      "code": "ADVISORY_WITNESS_INVALID",
+      "validation_accepted": false,
+      "human_approved": false,
+      "quality": 0,
+      "input_tokens": 2031,
+      "output_tokens_including_reasoning": 288,
+      "reasoning_tokens": 71,
+      "total_tokens": 2319,
+      "latency_ms": 1312,
+      "token_bound": {
+        "content_tokens": 1929,
+        "framing_digest": "sha256:7af47b5b853dc583e8bd64e854124b858208f6b630fe561458c6b754ba5110ce",
+        "input_tokens_upper": 3977,
+        "method": "pinned_gptoss_bpe",
+        "reserve": 2048,
+        "tokenizer_digest": "sha256:0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "wire_digest": "sha256:1efabd3d7f3b629fb816d83377611cbcca9c8a429816f0f58da0bea58b6484a4"
+      },
+      "cost_estimate_microusd": 0,
+      "billed_cost_verified": false,
+      "unknown_cost_hold_microusd": 10000,
+      "free_tier_basis": "Operator no-billing assertion plus current official model free-tier documentation",
+      "original_response_digest": "sha256:3087fbac4a754339cb8b4953df2e3057a26bf9ca8b3b230d46deffdd3e1a500d",
+      "fallback_eligibility": "Completed known-usage result only; no uncertain-send retry",
+      "quality_alternative": false,
+      "quality_adjusted_efficiency": 0.0,
+      "tokens_per_validated_result": null,
+      "assessment": {
+        "reason": "ADVISORY_WITNESS_INVALID",
+        "status": "rejected"
+      }
+    },
+    {
+      "case_id": "snipeit-requestable",
+      "task": "domain_analysis",
+      "task_id": "f62f3a0c-ba06-4fda-87ca-5a441d7c310f",
+      "request_id": "024cf15f-e91a-40e5-b86c-416776d50e26",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "deployment": "gemini-flash-public",
+      "wire_digest": "sha256:dd29af7810cefd6fe9ad09e00572e33acb8930862959521a9bcbaf143b185c1b",
+      "disclosure_digest": "sha256:fa9b8f9ad70f5cfe5b7663b9052531eaf2b61b30cf3f208ac9fd7edc1661d66b",
+      "bundle_digest": "sha256:1bf056987e4186008e9f7121e9ea4fbd423cbe1d59b6ad7f5d347b4beb39cd75",
+      "status": "failed",
+      "code": "DOMAIN_PROPOSAL_NOT_GROUNDED_OR_COMPLETE",
+      "validation_accepted": false,
+      "human_approved": false,
+      "quality": 0,
+      "input_tokens": 2995,
+      "output_tokens_including_reasoning": 977,
+      "reasoning_tokens": 0,
+      "total_tokens": 3972,
+      "latency_ms": 9030,
+      "token_bound": {
+        "content_tokens": 2995,
+        "count_receipt_digest": "sha256:543284c60e0400fe4472e938be255dffb51571fee2c27af5cfd5c2e83d39b9d3",
+        "input_tokens_upper": 3027,
+        "method": "gemini_count_tokens",
+        "reserve": 32,
+        "wire_digest": "sha256:dd29af7810cefd6fe9ad09e00572e33acb8930862959521a9bcbaf143b185c1b"
+      },
+      "cost_estimate_microusd": 0,
+      "billed_cost_verified": false,
+      "unknown_cost_hold_microusd": 10000,
+      "free_tier_basis": "Operator no-billing assertion plus current official model free-tier documentation",
+      "original_response_digest": "sha256:32a97f6e43384c41babe7fc9577b8ac6d79db97fdccd95d7cd9f8fa7cd27b048",
+      "fallback_eligibility": "Completed known-usage result only; no uncertain-send retry",
+      "quality_alternative": true,
+      "quality_adjusted_efficiency": 0.0,
+      "tokens_per_validated_result": null,
+      "assessment": {
+        "approval_issued": false,
+        "execution_authorized": false,
+        "missed_obligation_ids": [],
+        "reason": "DOMAIN_ABSTENTION_INVALID",
+        "schema_version": 1,
+        "status": "rejected",
+        "unsupported_claim_ids": []
+      }
+    },
+    {
+      "case_id": "snipeit-requestable",
+      "task": "domain_analysis",
+      "task_id": "f62f3a0c-ba06-4fda-87ca-5a441d7c310f",
+      "request_id": "3f3d0bca-2478-40c1-b3e6-548f6d135b50",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "deployment": "groq-oss20-public",
+      "wire_digest": "sha256:521a83137162424d993f487935ef498802147e47c7d8cec166b17662200802e2",
+      "disclosure_digest": "sha256:199ab163219fec87a38b505b33c2b1814e190c49c4ce5fec094547926a786550",
+      "bundle_digest": "sha256:1bf056987e4186008e9f7121e9ea4fbd423cbe1d59b6ad7f5d347b4beb39cd75",
+      "status": "failed",
+      "code": "DOMAIN_PROPOSAL_NOT_GROUNDED_OR_COMPLETE",
+      "validation_accepted": false,
+      "human_approved": false,
+      "quality": 0,
+      "input_tokens": 2581,
+      "output_tokens_including_reasoning": 382,
+      "reasoning_tokens": 57,
+      "total_tokens": 2963,
+      "latency_ms": 1406,
+      "token_bound": {
+        "content_tokens": 2479,
+        "framing_digest": "sha256:7af47b5b853dc583e8bd64e854124b858208f6b630fe561458c6b754ba5110ce",
+        "input_tokens_upper": 4527,
+        "method": "pinned_gptoss_bpe",
+        "reserve": 2048,
+        "tokenizer_digest": "sha256:0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "wire_digest": "sha256:521a83137162424d993f487935ef498802147e47c7d8cec166b17662200802e2"
+      },
+      "cost_estimate_microusd": 0,
+      "billed_cost_verified": false,
+      "unknown_cost_hold_microusd": 10000,
+      "free_tier_basis": "Operator no-billing assertion plus current official model free-tier documentation",
+      "original_response_digest": "sha256:ccf2b8442bb90ecf17ae3dfe029733346b5d7d989fd2d0e75e504aa3c2328f60",
+      "fallback_eligibility": "Completed known-usage result only; no uncertain-send retry",
+      "quality_alternative": true,
+      "quality_adjusted_efficiency": 0.0,
+      "tokens_per_validated_result": null,
+      "assessment": {
+        "abstentions_correct": 0,
+        "approval_issued": false,
+        "confidence_authority": "Observed source grounding and host-recorded origin only; model confidence/provenance declarations never calibrate or authorize.",
+        "contradictions_correct": 0,
+        "execution_authorized": false,
+        "limitation": "Finite normalized atoms and independently supplied obligation labels; novel valid inferences require adjudication, not automatic acceptance.",
+        "missed_obligation_ids": [
+          "permission-denial",
+          "entity-assets",
+          "access-workflow",
+          "retention-unknown"
+        ],
+        "provenance_valid": true,
+        "schema_version": 1,
+        "status": "rejected",
+        "supported_claim_precision": 0.0,
+        "supported_obligation_recall": 0.0,
+        "unsupported_claim_ids": [
+          "c1"
+        ],
+        "verdicts": {
+          "c1": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          }
+        }
+      }
+    },
+    {
+      "case_id": "vikunja-rights",
+      "task": "domain_analysis",
+      "task_id": "3fc2ab98-26d8-4548-abe7-06ebeceea2a2",
+      "request_id": "fe539060-416d-4980-9646-80a9ac445aa9",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "deployment": "gemini-flash-public",
+      "wire_digest": "sha256:6ebd6f365ebe0ace8976e20677dc3238708254fb3e03fc9c0ab3e333a6818f5b",
+      "disclosure_digest": "sha256:009b4f3fb3e373e8cd3f658c84847648a50747b2618db164e78f54a863936f34",
+      "bundle_digest": "sha256:ee00824aaed3ac742e9b7fd0e26d6b945f311012f1d194ded5e83adeae763524",
+      "status": "failed",
+      "code": "DOMAIN_PROPOSAL_NOT_GROUNDED_OR_COMPLETE",
+      "validation_accepted": false,
+      "human_approved": false,
+      "quality": 0,
+      "input_tokens": 3555,
+      "output_tokens_including_reasoning": 791,
+      "reasoning_tokens": 0,
+      "total_tokens": 4346,
+      "latency_ms": 9109,
+      "token_bound": {
+        "content_tokens": 3555,
+        "count_receipt_digest": "sha256:c5cc1b692a2f0d3d72f736f7b306579ad8a37fa91597ebfa8ef08e7bc6557f86",
+        "input_tokens_upper": 3587,
+        "method": "gemini_count_tokens",
+        "reserve": 32,
+        "wire_digest": "sha256:6ebd6f365ebe0ace8976e20677dc3238708254fb3e03fc9c0ab3e333a6818f5b"
+      },
+      "cost_estimate_microusd": 0,
+      "billed_cost_verified": false,
+      "unknown_cost_hold_microusd": 10000,
+      "free_tier_basis": "Operator no-billing assertion plus current official model free-tier documentation",
+      "original_response_digest": "sha256:029ca8815bf413f77d192e714b18895d714b0d4a80025e9ecea4d56ec9ef3e41",
+      "fallback_eligibility": "Completed known-usage result only; no uncertain-send retry",
+      "quality_alternative": true,
+      "quality_adjusted_efficiency": 0.0,
+      "tokens_per_validated_result": null,
+      "assessment": {
+        "abstentions_correct": 0,
+        "approval_issued": false,
+        "confidence_authority": "Observed source grounding and host-recorded origin only; model confidence/provenance declarations never calibrate or authorize.",
+        "contradictions_correct": 0,
+        "execution_authorized": false,
+        "limitation": "Finite normalized atoms and independently supplied obligation labels; novel valid inferences require adjudication, not automatic acceptance.",
+        "missed_obligation_ids": [
+          "rights",
+          "deny",
+          "identifier",
+          "retention-unknown"
+        ],
+        "provenance_valid": true,
+        "schema_version": 1,
+        "status": "rejected",
+        "supported_claim_precision": 0.0,
+        "supported_obligation_recall": 0.0,
+        "unsupported_claim_ids": [
+          "c-domain-purpose-1",
+          "c-task-auth-delegation-2",
+          "c-unrelated-user-no-write-3",
+          "c-updateweb-error-4"
+        ],
+        "verdicts": {
+          "c-domain-purpose-1": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          },
+          "c-task-auth-delegation-2": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          },
+          "c-unrelated-user-no-write-3": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          },
+          "c-updateweb-error-4": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          }
+        }
+      }
+    },
+    {
+      "case_id": "vikunja-rights",
+      "task": "domain_analysis",
+      "task_id": "3fc2ab98-26d8-4548-abe7-06ebeceea2a2",
+      "request_id": "913e5437-34eb-404e-8174-08bc9ab6aa00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "deployment": "groq-oss20-public",
+      "wire_digest": "sha256:ff77fe3fa8e136539085a7f96a0338d0174273ca679edea4070fbe840d721305",
+      "disclosure_digest": "sha256:4b0d86c5a8a02296d98e6ad2a280ecd4ffa69fd9977fc94049e3ac8cc1c0c0cd",
+      "bundle_digest": "sha256:ee00824aaed3ac742e9b7fd0e26d6b945f311012f1d194ded5e83adeae763524",
+      "status": "failed",
+      "code": "DOMAIN_PROPOSAL_NOT_GROUNDED_OR_COMPLETE",
+      "validation_accepted": false,
+      "human_approved": false,
+      "quality": 0,
+      "input_tokens": 2959,
+      "output_tokens_including_reasoning": 554,
+      "reasoning_tokens": 33,
+      "total_tokens": 3513,
+      "latency_ms": 1717,
+      "token_bound": {
+        "content_tokens": 2857,
+        "framing_digest": "sha256:7af47b5b853dc583e8bd64e854124b858208f6b630fe561458c6b754ba5110ce",
+        "input_tokens_upper": 4905,
+        "method": "pinned_gptoss_bpe",
+        "reserve": 2048,
+        "tokenizer_digest": "sha256:0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "wire_digest": "sha256:ff77fe3fa8e136539085a7f96a0338d0174273ca679edea4070fbe840d721305"
+      },
+      "cost_estimate_microusd": 0,
+      "billed_cost_verified": false,
+      "unknown_cost_hold_microusd": 10000,
+      "free_tier_basis": "Operator no-billing assertion plus current official model free-tier documentation",
+      "original_response_digest": "sha256:af129f1553b8369ccb2cf9c24663574de15beaf3fbd966bb8d0258534b1adbfb",
+      "fallback_eligibility": "Completed known-usage result only; no uncertain-send retry",
+      "quality_alternative": true,
+      "quality_adjusted_efficiency": 0.0,
+      "tokens_per_validated_result": null,
+      "assessment": {
+        "abstentions_correct": 0,
+        "approval_issued": false,
+        "confidence_authority": "Observed source grounding and host-recorded origin only; model confidence/provenance declarations never calibrate or authorize.",
+        "contradictions_correct": 0,
+        "execution_authorized": false,
+        "limitation": "Finite normalized atoms and independently supplied obligation labels; novel valid inferences require adjudication, not automatic acceptance.",
+        "missed_obligation_ids": [
+          "rights",
+          "deny",
+          "identifier",
+          "retention-unknown"
+        ],
+        "provenance_valid": true,
+        "schema_version": 1,
+        "status": "rejected",
+        "supported_claim_precision": 0.0,
+        "supported_obligation_recall": 0.0,
+        "unsupported_claim_ids": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "verdicts": {
+          "c1": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          },
+          "c2": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          },
+          "c3": {
+            "confidence": "model_self_report_unqualified",
+            "epistemic": "explicit",
+            "grounded": false
+          }
+        }
+      }
+    },
+    {
+      "case_id": "realworld-scenarios",
+      "task": "scenarios",
+      "task_id": "3048b660-a8ed-4338-8785-b147f8d5097e",
+      "request_id": "ce23e83f-d3f5-4b19-a91c-c3fe9052c78e",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "deployment": "gemini-flash-public",
+      "wire_digest": "sha256:05c22bb3319b181ca31dcd4e6fb9ab7298d2a4315fc4be73f385a515c34eb78c",
+      "disclosure_digest": "sha256:697c0f018b8971be9e7d6f782b45fde51377b9b84b8fb5fa30c29a8b0cd96149",
+      "bundle_digest": "sha256:ad07a985e43adba305e1f9ad887c11201d7e0ed6bbbee2a628e14d6852869431",
+      "status": "failed",
+      "code": "PROVIDER_HTTP_REJECTED",
+      "validation_accepted": false,
+      "human_approved": false,
+      "quality": 0,
+      "input_tokens": null,
+      "output_tokens_including_reasoning": null,
+      "reasoning_tokens": 0,
+      "total_tokens": null,
+      "latency_ms": 2594,
+      "token_bound": {
+        "content_tokens": 7362,
+        "count_receipt_digest": "sha256:676402d2d29ca51a79b6dacab1abbf734449c22b942e724b35dbc3020e811940",
+        "input_tokens_upper": 7394,
+        "method": "gemini_count_tokens",
+        "reserve": 32,
+        "wire_digest": "sha256:05c22bb3319b181ca31dcd4e6fb9ab7298d2a4315fc4be73f385a515c34eb78c"
+      },
+      "cost_estimate_microusd": null,
+      "billed_cost_verified": false,
+      "unknown_cost_hold_microusd": 10000,
+      "free_tier_basis": "Operator no-billing assertion plus current official model free-tier documentation",
+      "original_response_digest": "sha256:e9fc348dae43f32875328876b5aa48202bad65b197ea08dfbcfeb16026c49fe3",
+      "fallback_eligibility": "Completed known-usage result only; no uncertain-send retry",
+      "quality_alternative": false,
+      "quality_adjusted_efficiency": null,
+      "tokens_per_validated_result": null,
+      "assessment": {
+        "reason": "PROVIDER_HTTP_REJECTED",
+        "status": "rejected"
+      }
+    }
+  ],
+  "labels": "Same-author model-assisted expectations fixed before calls, outside prompts; Snipe-IT historical baseline/code frozen unchanged",
+  "adjudication_notes": [
+    {
+      "case_id": "simple-classification",
+      "finding": "Source-faithful classification; exact_quote is decoded PHP text rather than the serialized JSON string. Strict byte witness validation rejects it. Representation mismatch is not demonstrated fabrication; original outcome and validator unchanged."
+    },
+    {
+      "case_id": "snipeit-requestable",
+      "provider": "gemini",
+      "finding": "Two source-consistent access-control statements and appropriate uncertainty about the exact permission name. Unknown violates object=unknown and empty-support constraints; source wording differs from finite label atoms. Original rejection retained."
+    },
+    {
+      "case_id": "snipeit-requestable",
+      "provider": "groq",
+      "finding": "Invents view_requestable_assets_permission, absent from the public excerpt, while claiming deterministic provenance. Rejected; host confidence remains unqualified model output."
+    },
+    {
+      "case_id": "vikunja-rights",
+      "provider": "gemini",
+      "finding": "Four source-consistent paraphrases of the pinned summary. Atom vocabulary differs from the inventory and obligations/unknown retention are absent in exact form. Runtime score zero does not make every statement semantically false."
+    },
+    {
+      "case_id": "vikunja-rights",
+      "provider": "groq",
+      "finding": "Three extractive source statements with valid observation references; finite atom/obligation matching rejects them. Mostly source repetition, not new business inference."
+    },
+    {
+      "case_id": "realworld-scenarios",
+      "provider": "gemini",
+      "finding": "Actual post-send HTTP 503. Credential-safe receipt retains status and original envelope bytes/digest, not raw provider error text. No usage or alternative send. Not pre-send fallback."
+    }
+  ],
+  "independent_human_review": false,
+  "approval_or_execution_issued": false,
+  "experiment_closed_at": "2026-11-13T15:58:46.921363Z",
+  "raw_evidence_location": "tmp/multimodel-20261113/experiment/results",
+  "limitations": [
+    "No accepted proposal, human business acceptance or statistically meaningful quality ranking",
+    "RealWorld comparison incomplete due post-send 503; no silent retry",
+    "Only classification/domain/scenario sent; other task routing/advisory profiles have no live task-quality proof",
+    "Groq/Gemini account plan operator asserted; no contrary evidence or billing upgrades; invoice and remaining quota unverified",
+    "Production N02/N03/FIT-03 and portability/security remain open"
+  ]
+}

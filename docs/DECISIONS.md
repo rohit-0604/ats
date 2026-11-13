@@ -7,6 +7,20 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-13 native multi-model increment: user explicitly delegates existing-key
+resolution, public/synthetic real inference, comparisons and finite fallback within
+16 calls, two distinct attempts per reviewed task, 120,000 combined tokens and $0
+paid spend. Owner asserts no billing access; verify safe available properties and
+deny concrete contrary evidence/unqualified paid deployments. Record genuine local
+operator authority and exact fresh per-attempt V2 grants without repeated per-call
+questions. Reviewed nonsecret LOCAL commits authorized, no push/deployment. This
+supersedes the preceding no-send scope only for the bounded experiment. Reuse the
+V2 lifecycle/HTTP engine and configurable profiles rather than direct SDK scripts,
+a learned router or new framework/DB. Actual six-call outcomes remain raw/rejected;
+the post-send HTTP 503 has no alternative. Close further admission without releasing
+holds. No claims of independent human adjudication, general accuracy or production
+trust. [Trade-offs, actual results and next acceptance](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments).
+
 2026-11-13 first real domain-trial readiness: user authorizes critical review/narrow
 demonstrated fixes, new public-source evaluation, deterministic measurement, native
 qualification or explicit blockers, an exact trial packet and a reviewed nonsecret

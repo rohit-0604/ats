@@ -1,5 +1,13 @@
 # ATS AI systems, domain intelligence, security and scalability assessment
 
+Subsequent scoped evidence: [native multi-model implementation and actual comparison](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments)
+demonstrate real Groq/Gemini protocols/counters and six bounded public inference
+requests, with no accepted proposal and one post-send HTTP 503. The experiment is
+closed and all holds preserved. This updates native-provider implementation status;
+it does not close N02/N03/FIT-03, independently validate semantics or establish
+production security. The source assessment and fresh-run claims below retain their
+original dated scope; they are not a rerun of the new implementation.
+
 Assessment date: 2026-11-13. Source baseline: local commit
 `63d8588073dc77ac89ec1f09e944711463eb8c5c`, initially clean with an empty index.
 This is an assessment, not authorization to implement the proposed increments.

@@ -482,6 +482,17 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-13 native multi-model completion: [due/completed/blocked/deferred record](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments)
+adds real MODEL/EXT/WORKFLOW protocols/selection, EVAL failed matched-case responses,
+EFFICIENCY counters/cache and DATA/AUTHENV/OBS/RECOVERY grants/custody/holds/replay.
+Actual six-call experiment is closed. RealWorld comparison is blocked after 503;
+general model quality, independent source semantics, quota/invoice and production
+trust remain due. Review at the next independently assessed held-out task, not a
+retry of these outputs. DIAG/COVERAGE retain oracles/defect gates; EXEC/POM/FRAMEWORK
+retain package/worker/target qualification; MANUAL/HITL retain human acceptance;
+PORT/LAB/SHOWCASE retain environment/ground-truth/release triggers. All 19 rows and
+full requirements survive; neither historical failure nor FIT-03 is waived.
+
 2026-11-13 first real-trial readiness: [scoped reconciliation](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness)
 completes narrow review fixes, public-source corpus/baseline, mock-native integration
 and an ungranted inspection packet for MODEL/EVAL/EXT/WORKFLOW/DATA/AUTHENV/OBS/

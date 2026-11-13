@@ -2,6 +2,17 @@
 
 ## Provenance-aware context boundary
 
+Native multi-model increment, 2026-11-13: additive `native_routing_v2` metadata,
+request/grant/budget/authorization records reuse the existing V2 tables and effect
+lifecycle. Configured Groq/Gemini native adapters share one bounded HTTP engine;
+deterministic eligibility/ranking explains task/privacy/free/context/health/quality
+decisions. CountTokens and pinned BPE/framing proofs bind exact requests. The fixed
+LangGraph records a route digest; no new orchestrator/database. An explicit tagged
+multi-document import checks all material digests before existing M0 review, so all
+benchmark tasks share one V2 budget without mixing application prompts. Six real
+calls produced five rejected model responses and one post-send 503; no M1 promotion.
+The experiment is closed; holds and replay safety survive. [Actual evidence and limits](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments).
+
 Domain trial readiness, 2026-11-13: additive `ModelNativeDomainRequestV2` freezes
 task/manifest/evidence/policy identity within the existing native V2 ledger,
 authority, one-send transport and raw custody. Shared domain messages feed the

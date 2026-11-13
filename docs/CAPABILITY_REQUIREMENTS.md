@@ -7,6 +7,13 @@ evidence, dependencies and due/blocked/deferred review triggers. Milestone verif
 records own historical counts. CAP-REG v3 and every requirement/acceptance ID remain
 unchanged by documentation consolidation; dated review notes below retain provenance.
 
+2026-11-13 native multi-model slice: [actual protocols, comparison and owner reconciliation](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments)
+add bounded real Groq/Gemini MODEL/EXT/WORKFLOW/EVAL evidence and EFFICIENCY/DATA/
+AUTHENV/OBS/RECOVERY checks. Six calls, no accepted proposal, one post-send 503;
+closed authority and unchanged holds. All 19 owners/acceptance IDs survive. General
+semantics, N02/N03/FIT-03, account quota/invoice, runtime and release remain due at
+their existing review triggers and the next independently reviewed held-out task.
+
 2026-11-13 trial readiness: [public-source baseline, native integration and owner dispositions](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness)
 add scoped MODEL/EVAL/EXT/WORKFLOW/DATA/AUTHENV/OBS/RECOVERY/EFFICIENCY evidence.
 The exact real draft is token-blocked; independent review, account/privacy and fresh

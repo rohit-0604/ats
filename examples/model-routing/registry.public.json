@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "profile": "native_routing_v2",
+  "deployments": [
+    {
+      "tasks": [
+        "classification",
+        "domain_analysis",
+        "requirements_analysis",
+        "scenarios",
+        "code_generation",
+        "diagnosis_repair",
+        "model_evaluation"
+      ],
+      "input_tokens": 12288,
+      "output_tokens": 4096,
+      "deadline_seconds": 30,
+      "max_input_bytes": 65536,
+      "max_output_bytes": 65536,
+      "billing": "free_operator_asserted",
+      "structured_json": true,
+      "data_classes": [
+        "public_synthetic"
+      ],
+      "verified_at": "2026-11-13T15:40:14.270174Z",
+      "expires_at": "2026-11-13T19:40:14.270174Z",
+      "minimum_interval_seconds": 6,
+      "deployment_id": "groq-oss20-public",
+      "provider_id": "groq",
+      "model_id": "openai/gpt-oss-20b",
+      "credential_source": "Models_Apis.md",
+      "context_tokens": 131072,
+      "token_counter": "pinned_gptoss_bpe",
+      "tokenizer_digest": "sha256:0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "framing_digest": "sha256:7af47b5b853dc583e8bd64e854124b858208f6b630fe561458c6b754ba5110ce",
+      "framing_reserve": 2048,
+      "reasoning": "low",
+      "documented_evidence": [
+        "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+        "https://console.groq.com/docs/rate-limits",
+        "https://console.groq.com/docs/your-data"
+      ],
+      "discovery_digest": "sha256:9757ca22fca883809d44656107d33aed6b7b47350428c698ab9f75ce16aff882",
+      "declared_strength": "small"
+    },
+    {
+      "tasks": [
+        "classification",
+        "domain_analysis",
+        "requirements_analysis",
+        "scenarios",
+        "code_generation",
+        "diagnosis_repair",
+        "model_evaluation"
+      ],
+      "input_tokens": 12288,
+      "output_tokens": 4096,
+      "deadline_seconds": 30,
+      "max_input_bytes": 65536,
+      "max_output_bytes": 65536,
+      "billing": "free_operator_asserted",
+      "structured_json": true,
+      "data_classes": [
+        "public_synthetic"
+      ],
+      "verified_at": "2026-11-13T15:40:14.270174Z",
+      "expires_at": "2026-11-13T19:40:14.270174Z",
+      "minimum_interval_seconds": 6,
+      "deployment_id": "gemini-flash-public",
+      "provider_id": "gemini",
+      "model_id": "gemini-3.8-flash",
+      "credential_source": ".env",
+      "context_tokens": 1048576,
+      "token_counter": "gemini_count_tokens",
+      "framing_reserve": 32,
+      "reasoning": "low",
+      "documented_evidence": [
+        "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+        "https://aistudio.google.com/docs/pricing",
+        "https://ai.google.dev/api/rest/v1/models/countTokens",
+        "https://aistudio.google.com/docs/whats-new-gemini-3.8?generate-content=true"
+      ],
+      "discovery_digest": "sha256:6b2bbc160bed79902ff464f069e6a24da3de52ba0d3aa8c9b1342f7d306493a9",
+      "declared_strength": "reasoning"
+    }
+  ]
+}

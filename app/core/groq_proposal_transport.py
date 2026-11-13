@@ -70,6 +70,12 @@ def _contains_credential(raw, secret):
 
 
 class GroqOneShotTransport:
+    def _endpoint(self,policy):return GroqProposalAdapter.endpoint
+
+    def _auth_headers(self,secret):return {"Authorization":"Bearer "+secret} if secret is not None else {}
+
+    def _secret(self,access):return self._resolve_credential("ATS_GROQ_FIRST_CALL_KEY",access)
+
     def send(self, *args, **kwargs):
         raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
 
@@ -174,29 +180,13 @@ class GroqOneShotTransport:
                   envelope_limit,cancelled,late_receipt,access,provenance,task_profile=None):
         if access is None and type(transport) is not httpx.MockTransport:
             raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
-        policy=ProposalProviderPolicyV1.model_validate(policy)
+        policy=self._validate_exchange(policy,wire,access,task_profile,envelope_limit)
         overall=policy.deadline_seconds if overall_seconds is None else overall_seconds
         if (not 0<overall<=policy.deadline_seconds or not 0<connect_seconds<=60
                 or not 0<read_seconds<=60 or envelope_limit not in (65536,262144)):
             raise GenerationError('INVALID_TRANSPORT_DEADLINE')
         if type(wire) is not bytes or len(wire)>policy.max_input_bytes:
             raise GenerationError('PROVIDER_INPUT_LIMIT')
-        request=decode_provider_json(wire,policy.max_input_bytes)
-        if (not isinstance(request,dict) or request.get('model')!=policy.model_id
-                or request.get('stream') is not False or request.get('n')!=1
-                or request.get('max_completion_tokens')!=policy.max_output_tokens
-                or request.get('tools') or request.get('functions')):
-            raise GenerationError('PROVIDER_REQUEST_MISMATCH')
-        output_limit=3500 if task_profile=='grounded_scenarios_v1' else 2048
-        if access is not None and (policy.model_id!='openai/gpt-oss-20b' or policy.max_input_tokens>4096
-                or policy.max_output_tokens>output_limit or policy.max_total_tokens>4096+output_limit
-                or policy.max_input_bytes>16384 or policy.max_output_bytes>32768
-                or policy.max_cost_microusd>10000 or policy.deadline_seconds>30 or envelope_limit!=65536
-                or request.get('reasoning_effort')!='low' or request.get('include_reasoning') is not False
-                or request.get('response_format')!={'type':'json_object'}
-                or set(request)!={'model','messages','response_format','max_completion_tokens','temperature',
-                    'n','stream','reasoning_effort','include_reasoning'}):
-            raise GenerationError('MODEL_DEPLOYMENT_POLICY_MISMATCH')
         started=time.monotonic();deadline=started+overall
         result=queue.Queue(maxsize=1);stopped=threading.Event();finished=threading.Event()
         channel_lock=threading.Lock()
@@ -222,7 +212,7 @@ class GroqOneShotTransport:
             if stopped.is_set() or time.monotonic()>=deadline:
                 raise asyncio.CancelledError()
             headers={'Content-Type':'application/json','Accept-Encoding':'identity'}
-            if secret is not None:headers['Authorization']='Bearer '+secret
+            headers.update(self._auth_headers(secret))
             remaining=max(.001,deadline-time.monotonic())
             timeout=httpx.Timeout(min(read_seconds,remaining),connect=min(connect_seconds,remaining),
                 write=min(connect_seconds,remaining),pool=min(connect_seconds,remaining))
@@ -230,7 +220,7 @@ class GroqOneShotTransport:
                     follow_redirects=False,timeout=timeout) as client:
                 if stopped.is_set() or time.monotonic()>=deadline:
                     raise asyncio.CancelledError()
-                async with client.stream('POST',GroqProposalAdapter.endpoint,content=wire,headers=headers) as response:
+                async with client.stream('POST',self._endpoint(policy),content=wire,headers=headers) as response:
                     status=response.status_code;identity=response.headers.get('x-request-id')
                     if _contains_credential(identity or '',secret):
                         return proposal_bytes(dict(http_status=status,response_bytes=0,category='credential_echo_denied')),'PROVIDER_CREDENTIAL_ECHO_DENIED',0
@@ -290,7 +280,7 @@ class GroqOneShotTransport:
                     raise GenerationError('PROVIDER_CLIENT_LOGGING_UNSAFE')
                 if access is not None:self._check_tls_environment()
                 active=self._native_transport() if transport is None else transport
-                secret=self._resolve_credential('ATS_GROQ_FIRST_CALL_KEY',access) if access is not None else None
+                secret=self._secret(access) if access is not None else None
                 from langsmith.run_helpers import tracing_context
                 with tracing_context(enabled=False,parent=False):
                     body,code,size=asyncio.run(once(secret,active))
@@ -336,3 +326,23 @@ class GroqOneShotTransport:
             except queue.Empty:pending_result=None
         if pending_result is not None and pending_result.body is not None:publish_late(pending_result)
         return HTTPObservation(None,reason[0],elapsed(),provenance,0)
+
+    def _validate_exchange(self,policy,wire,access,task_profile,envelope_limit):
+        policy=ProposalProviderPolicyV1.model_validate(policy)
+        request=decode_provider_json(wire,policy.max_input_bytes)
+        if (not isinstance(request,dict) or request.get('model')!=policy.model_id
+                or request.get('stream') is not False or request.get('n')!=1
+                or request.get('max_completion_tokens')!=policy.max_output_tokens
+                or request.get('tools') or request.get('functions')):
+            raise GenerationError('PROVIDER_REQUEST_MISMATCH')
+        output_limit=3500 if task_profile=='grounded_scenarios_v1' else 2048
+        if access is not None and (policy.model_id!='openai/gpt-oss-20b' or policy.max_input_tokens>4096
+                or policy.max_output_tokens>output_limit or policy.max_total_tokens>4096+output_limit
+                or policy.max_input_bytes>16384 or policy.max_output_bytes>32768
+                or policy.max_cost_microusd>10000 or policy.deadline_seconds>30 or envelope_limit!=65536
+                or request.get('reasoning_effort')!='low' or request.get('include_reasoning') is not False
+                or request.get('response_format')!={'type':'json_object'}
+                or set(request)!={'model','messages','response_format','max_completion_tokens','temperature',
+                    'n','stream','reasoning_effort','include_reasoning'}):
+            raise GenerationError('MODEL_DEPLOYMENT_POLICY_MISMATCH')
+        return policy

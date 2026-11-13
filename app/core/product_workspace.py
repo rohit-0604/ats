@@ -182,6 +182,14 @@ class ProductWorkspace:
     @staticmethod
     def check_source(snapshot: BaselineSnapshotV1, source: bytes) -> None:
         documents = [s for s in snapshot.sources if s.kind == 'document']
+        value=parse_json(source)
+        if isinstance(value,dict) and value.get('format')=='ats_public_evidence_bundle_v1':
+            from app.evidence_bundle_contracts import PublicEvidenceBundle
+            bundle=PublicEvidenceBundle.model_validate(value)
+            if (not documents or set(bundle.materials)!={s.content_digest for s in documents}
+                    or any(byte_digest(text.encode())!=digest for digest,text in bundle.materials.items())):
+                raise ProductError('SOURCE_DIGEST_MISMATCH')
+            return
         if not documents or any(s.content_digest != byte_digest(source) for s in documents):
             raise ProductError('SOURCE_DIGEST_MISMATCH')
 

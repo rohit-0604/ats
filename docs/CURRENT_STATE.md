@@ -6,16 +6,18 @@ own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The latest increment critically reviews the domain path, freezes an authentic public
-Snipe-IT evaluation set, measures the deterministic baseline and adds domain tasks
-to the existing native V2 boundary. [Readiness findings, results and exact packet](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
-The exact draft is BLOCKED: 4,261 input tokens exceed the unchanged 4,096 cap.
-Native integration is mock-qualified; real domain inference remains untested.
-N01 task/source review, scenario authority and all original oracles remain intact.
-Read-only public research and a reviewed nonsecret local commit are authorized.
-Separate explicit authorization is required for any provider request or credential
-access; no inference grant was issued. No actual model/credential operation,
-target/Docker mutation, install, migration, new infrastructure, UI redesign or push.
+The latest increment implements task-aware native Groq/Gemini inference through
+the existing V2 ledger, genuine delegated operator authorization and fresh exact
+attempt grants. [Implementation, six actual calls and limitations](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments).
+Five model responses were rejected; RealWorld received HTTP 503 after sending,
+with unknown usage and no provider hop. No proposal was approved or promoted.
+The explicit 16-call/120,000-token/public-only/free-only experiment is now CLOSED
+after six calls; every unknown-cost/token hold survives. Replay performs zero sends,
+key lookups or token-count API requests. All original oracles and N01 binding remain.
+The old 4,096-token packet and frozen Snipe-IT baseline are unchanged historical
+artifacts; new deployment caps do not rewrite them. The latest request authorized
+secure credential resolution and bounded real inference; a reviewed nonsecret local
+commit is authorized. No target/Docker mutation, install, infrastructure, UI redesign or push.
 Existing business oracles, original evidence, approvals and billing holds survive.
 
 ## Implemented and demonstrated
@@ -26,10 +28,10 @@ Existing business oracles, original evidence, approvals and billing holds surviv
 | Real API lifecycle | One owned RealWorld package,6pass/0fail/0skip/0not-run,13historical requests;5API criteria passed,2manual/UI HOLD,2deferred. [Actual result](realworld/api-execution-20261111/ACTUAL_RESULT.md) |
 | Diagnosis/repair | One33-request seeded batch; application/automation/environment causes distinguished; one-field repair passes correct build and still detects defective build. [Actual result](realworld/failure-intelligence-20261112/ACTUAL_RESULT.md) |
 | Operator console | Connected persistent inspection, search/filter/test/criterion/control/diff/review views; read-only loopback. [Guide](OPERATOR_CONSOLE.md) |
-| Model effects and routing | Existing V2 grant/reservation/launch/custody/accounting plus provider-neutral finite scenario policy, two distinct controlled adapters, per-attempt disclosure/grant and no-send replay. [Qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification) |
+| Model effects and routing | Task-aware native Groq/Gemini adapters, exact per-attempt grants/custody/accounting, finite pre-send fallback and explicit distinct quality alternative. Six actual calls; no accepted proposal, one post-send 503. Closed shared experiment and no-send replay. Earlier controlled adapters remain separate qualification evidence |
 | Two application adapters | Static source-checked profiles; Token/envelopes/string slug vs Bearer/flat payloads/integer task IDs; offline fixtures only. Vikunja M0 input is inferred/pending, not approved or executed |
 | Scenario context | Reviewed V2 task/profile/source-set/grounding/disclosure binding, finite local review/revocation, exact/dependency/lexical retrieval; both domains and mixed task through controlled V2 to pending M1. [Admission, frozen benchmark and limits](CONTEXT_ENGINEERING.md) |
-| Domain understanding proposals | Reviewed evidence, controlled/native V2 interpretation, witnessed assessment and human advisory export. Six demonstrated defects fixed; native path mock-qualified. Frozen authentic-source baseline misses all 22 factual obligations; exact real-trial draft blocked by token admission and independent/account/privacy/authorization gates. No actual domain-model reasoning or automatic M0/M1 promotion |
+| Domain understanding proposals | Four actual matched-case Snipe-IT/Vikunja responses, all rejected under existing schema/atom/obligation policy; source-consistent paraphrases and unsupported permission invention distinguished. Finite vocabulary/abstention/witness gaps remain N03. Frozen baseline misses 22 obligations. No general model-quality or automatic M0/M1 promotion claim |
 | Legacy containment | main/config/router/controller/evaluator/repair/HITL deny import before configuration, secrets or effects. Underlying findings remain open |
 
 Real scenario-generation attempts retain their original raw outputs and rejected
@@ -49,7 +51,7 @@ C=implementation/qualification required; D=optional technique without demonstrat
 | Different auth and test data | A offline / C runtime | Source-backed auth/envelopes/resource types and lifecycle definitions qualified with mocks; actual session/reset/isolation and new package runtime remain blocked |
 | Multiple test types | C | API execution demonstrated; manual/UI designs are HOLD. Browser/mobile/performance/security test profiles are not execution-qualified |
 | Multiple provider policy | A, offline only | Two different controlled wire/response protocols exercise eligibility, privacy, grants, bounds, failover and replay in V2 |
-| Genuine multiple providers | C | One Groq integration/consumed real attempts exist; no second real provider/tokenizer/disclosure/account qualification or live failover |
+| Genuine multiple providers | A bounded native / C general quality | Groq GPT-OSS 20B and Gemini 3.8 Flash return genuine public responses through distinct native protocols/counters. Six-call exploratory comparison, no accepted output; account plan operator asserted, invoice/quota/general quality unverified |
 | Human/model-authored workflow | A, scoped | Operator design and preserved/rejected model proposals use the same existing review stores; no automatic approval |
 | Context engineering/retrieval | A offline / C quality | Source-reference retrieval, deterministic manifests and no-send replay verified on fixtures; semantic fact recall, real tokenizer/model quality and production trust remain unqualified |
 | Application source unavailable | B | Requirements and scoped-observation inputs do not require source. No unrelated black-box full lifecycle is demonstrated |
@@ -83,7 +85,24 @@ quality, full accessibility and representative human usability remain open.
 
 ## Latest scoped verification
 
-Trial readiness: **65 tests in 116.904 seconds: 63 passed, the two unchanged
+Native multi-model final qualification: **84 tests in 683.750 seconds: 82 passed,
+two unchanged historical failures, zero errors/skips; source fingerprints stayed
+unchanged during that run**. All 19 new routing checks pass, including closure/CLI/caching/crash
+recovery and compaction. Calibration remains 15/15 development outcomes (63.747 s).
+Final review corrected fixture assessment origin; two targeted protocol/alternative
+checks pass in 7.784 seconds, and four existing live domain receipts retain their
+correct origin. Those two file hashes and the other 153 frozen files match current
+source; one contract EOF formatting cleanup has an identical Python AST. No new
+inference or changed model outcome follows.
+Preflight was 79 tests/147.009 s with the same two failures. Actual inference: **six calls, five normal model
+envelopes, one HTTP 503**, 83.755 seconds including local preparation/spacing.
+Known tokens 17,113; unresolved reservation 11,490; unknown cost holds 60,000 micro-USD.
+Paid spend authorized $0; provider invoice and remaining quota unverified. First
+fresh no-send/key/count replay: 3.354 seconds. [Per-case metrics and assessments](../examples/model-routing/actual-comparison.public.json).
+All original contracts, reviews/oracles and historical artifacts remain; original
+model outputs and strict rejections are retained without repair or evaluator tuning.
+
+Previous trial readiness: **65 tests in 116.904 seconds: 63 passed, the two unchanged
 historical failures, zero errors/skips**. All six defect repros and six new native
 tests pass; tested source fingerprints stayed unchanged. Frozen public-source
 baseline: eight cases in 9.983 seconds, **0/1 factual claims supported, 22 missed
@@ -143,6 +162,7 @@ this assessment started clean at `63d8588073dc77ac89ec1f09e944711463eb8c5c`.
 The task-binding implementation started clean at `7123ea8bb7c93eaea6fc24326b6af4870203e40f`.
 The domain increment started clean at `da03e674d1dc5c0b3bea5b941f8b7962996fedf4`.
 This trial-readiness increment started clean at `a22a72cce848bc945f89d70b63b1c9b0f900653d`.
+The native multi-model increment started clean at `cf358f8c307b921018fb8b172e4200007470c333`.
 Reviewed reset baseline is LOCAL commit `e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`;
 query `git log -2`/`git status` for the completion checkpoint. All75original project
 files, four provider ledgers/holds, original reviews1/1/2, package/oracle bytes and
@@ -160,14 +180,15 @@ Replaced repeated active handoffs with this page and short navigation pointers.
 
 ## Next evaluation slice and actual execution gate
 
-Next: review the blocked exact packet, resolve exact input/framing admission, obtain
-independent adjudication and separately authorize account/privacy/credential work.
-Only a subsequently admissible, explicitly approved exact packet may receive one
-fresh native grant/send. Any wire/model/budget/source change requires a new packet.
-[Exact gate and conditional authorization text](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
-The public-source labels are same-author/model-assisted, not blind human ground
-truth. Mock responses and calibration data do not demonstrate actual model reasoning
-or general obligation completeness. No send is authorized by this checkpoint.
+Next: independently review the source-witness representation and finite atom/
+obligation semantics before a fresh held-out product acceptance task. Preserve the
+decoded-quote false negative, schema-invalid abstention, unsupported permission and
+post-send 503 as distinct evidence. No model ranking/general accuracy follows from
+these samples. The six-call experiment is closed; no retry of these responses or
+reuse of historical grants follows from unused budget. New inference needs fresh
+scoped authorization/authority, current profiles/disclosure and exact grants.
+[Actual results, next acceptance and blockers](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments).
+Source labels/review notes remain same-author/model-assisted, not blind human truth.
 Existing intent/structured compilers already validate actor/resource order and captures;
 another checker of the same mechanics would duplicate them. N02, broader N03, FIT-03 and
 production trust remain open; all 19 owners and existing execution gates remain.

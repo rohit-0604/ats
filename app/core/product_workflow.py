@@ -29,6 +29,7 @@ class ProductState(TypedDict):
     operational_model_effect_id: NotRequired[str | None]
     last_operational_model_effect_id: NotRequired[str | None]
     last_domain_proposal_digest: NotRequired[str | None]
+    last_native_route_digest: NotRequired[str | None]
 
 
 def build_graph(workspace: ProductWorkspace) -> StateGraph:
@@ -309,6 +310,28 @@ class ProductWorkflow:
             service.prepare_native(cursor,decode(read_bounded(policy_path)),decode(read_bounded(pins_path)),request_id,command_id,
                 service.operator_context(),domain_manifest=manifest)
             return service.inspect(request_id)
+
+    def run_native_route(self,request_path,task,*,preference=None,quality_alternative=False,rules_path=None):
+        from app.core.native_routing import NativeRoutedEffects,decode
+        from app.core.provider_credentials import RuntimeCredentials
+        from app.task_context_contracts import parse_context_request
+        request=parse_context_request(decode(read_bounded(request_path)))
+        rules=decode(read_bounded(rules_path)) if rules_path else None
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            service=NativeRoutedEffects(self.workspace);credentials=RuntimeCredentials();availability={}
+            # Historical route inspection/replay must never read credentials or
+            # count tokens. The service returns only existing durable outcomes.
+            with service._open() as con:replay=any(r['route']['task_id']==request.task_id for r in service._record(con,'native_route'))
+            if not replay:
+                for profile in service.registry.deployments:
+                    try:credentials.resolve(profile.provider_id,profile.credential_source);availability[profile.deployment_id]=True
+                    except ProductError:availability[profile.deployment_id]=False
+            result=service.run_task(cursor,request,task,service.operator_context(),credential_availability=availability,
+                preference=preference,quality_alternative=quality_alternative,rules=rules,count_remote=True)
+            graph.update_state(self.config,dict(last_native_route_digest=result['route_digest']))
+            return dict(stage='native_advisory_review_required',routing=result,approval_issued=False,execution_authorized=False)
 
     def prepare_domain_trial(self,request_path,policy_path,output,pins_path=None):
         from app.core.domain_trial import prepare_trial_packet

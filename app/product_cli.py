@@ -58,6 +58,15 @@ def parser() -> argparse.ArgumentParser:
     domain_run.add_argument('--route-id',required=True)
     domain_run.add_argument('--fixture',required=True)
     native_domain=actions.add_parser('prepare-native-domain',help='Inert exact native domain request; no authority, grant, credential lookup or send')
+    native_init=actions.add_parser('initialize-native-routing',help='Initialize a fresh tagged V2 registry/budget; no inference authority')
+    native_init.add_argument('--registry',required=True);native_init.add_argument('--budget',required=True)
+    native_auth=actions.add_parser('authorize-native-experiment',help='Genuine local operator action recording delegated bounded experiment authorization')
+    native_auth.add_argument('--authorization',required=True)
+    native_close=actions.add_parser('close-native-experiment',help='Close future admission while preserving consumed usage and unknown holds')
+    native_close.add_argument('--reason',required=True)
+    native_run=actions.add_parser('run-native-route',help='One native task and optional distinct comparison inside recorded free-only authority')
+    native_run.add_argument('--request',required=True);native_run.add_argument('--task',required=True)
+    native_run.add_argument('--preference');native_run.add_argument('--rules');native_run.add_argument('--quality-alternative',action='store_true')
     for arg in ('request','policy','pins','request-id','command-id'):native_domain.add_argument('--'+arg,required=True)
     trial=actions.add_parser('prepare-domain-trial',help='Inspect exact blocked native trial packet; never issues authority/grants or sends')
     for arg in ('request','policy','output'):trial.add_argument('--'+arg,required=True)
@@ -263,6 +272,16 @@ def main(argv: list[str] | None = None) -> int:
                 result=workflow.prepare_domain_proposal(args.request,policy_path=args.routing_policy,route_id=args.route_id)
             elif args.action=='simulate-domain-route':result=workflow.simulate_domain_route(args.route_id,args.fixture)
             elif args.action=='prepare-native-domain':result=workflow.prepare_native_domain(args.request,args.policy,args.pins,args.request_id,args.command_id)
+            elif args.action in ('initialize-native-routing','authorize-native-experiment','close-native-experiment'):
+                from app.core.native_routing import NativeRoutedEffects,decode
+                from app.core.baseline_files import read_bounded
+                if args.action=='initialize-native-routing':
+                    service=NativeRoutedEffects.initialize(workflow.workspace,decode(read_bounded(args.budget)),deployment=decode(read_bounded(args.registry)))
+                    result=dict(stage='native_routing_initialized',registry_digest=service.registry_digest,inference_authority=False)
+                else:
+                    service=NativeRoutedEffects(workflow.workspace)
+                    result=service.close_experiment(args.reason,service.operator_context()) if args.action=='close-native-experiment' else service.authorize_experiment(decode(read_bounded(args.authorization)),service.operator_context())
+            elif args.action=='run-native-route':result=workflow.run_native_route(args.request,args.task,preference=args.preference,quality_alternative=args.quality_alternative,rules_path=args.rules)
             elif args.action=='prepare-domain-trial':result=workflow.prepare_domain_trial(args.request,args.policy,args.output,args.pins)
             elif args.action in ('simulate-native-domain','send-native-domain'):result=workflow.native_domain(args.request_id,args.response if args.action=='simulate-native-domain' else None)
             elif args.action in ('inspect-domain-proposal','adjudicate-domain-proposal','export-domain-advisory'):

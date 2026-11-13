@@ -595,6 +595,12 @@ no automatic retry, inference promotion or oracle evolution is authorized.
 
 ## First real domain trial readiness
 
+Historical `cf358f8` readiness record. The subsequent [native multi-model increment](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments)
+received separate bounded authorization and real provider responses. This old packet,
+its request/grants/limits, frozen baseline and measured code hashes are not rewritten
+or reused as fresh authority. Later source changes intentionally supersede its
+qualification fingerprints; the original code-hash-current statement below is dated.
+
 2026-11-13, starting clean at `a22a72cce848bc945f89d70b63b1c9b0f900653d`.
 The latest user request authorizes scoped review/fixes, public-source research,
 new evaluation, native preparation and a reviewed LOCAL checkpoint. It explicitly

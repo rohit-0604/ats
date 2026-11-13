@@ -13,16 +13,19 @@ records scoped results and the two unchanged historical regression conflicts.
 Witnessed domain proposals, controlled V2 interpretation, independent labelled
 assessment and explicit human advisory export are now implemented offline.
 [Measured domain acceptance and retained example](CONTEXT_ENGINEERING.md#witnessed-domain-understanding).
-The new authentic-source baseline recovered none of 22 labelled factual obligations;
-its labels are same-author/model-assisted, and the old corpus is development only.
-[Exact real-trial readiness packet](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness)
-is BLOCKED: 4,261 input tokens exceed the unchanged 4,096 cap. Resolve input/framing
-admission and obtain independent review before proposing a sendable replacement.
-Account/free-tier/billing, disclosure and credential work require separate explicit
-authorization. A subsequent exact packet needs task adoption and one fresh native
-authority/grant/send; this checkpoint issues none. Native mocks do not establish
-provider compatibility or actual model reasoning/accuracy. No retries or tuning of
-the held-out set into a purported unbiased evaluation.
+The deterministic public baseline recovered none of 22 factual obligations. The
+[native multi-model increment](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments)
+now provides real Groq/Gemini response evidence: six calls, five model responses,
+one post-send RealWorld HTTP 503. Every proposal was rejected. The comparison is
+exploratory, not an accuracy ranking; labels remain same-author/model-assisted.
+Next: independently review decoded-source witnesses, finite semantic vocabulary,
+abstention schema and obligation completeness, then define a fresh held-out product
+task with equal evidence/expectations and explicit acceptance. Do not repair these
+model outputs or retune on the same set and call it unbiased evaluation.
+The shared experiment is closed, every hold retained; RealWorld was not retried or
+sent to another provider. New inference needs fresh scope/authority/grants and
+current account/disclosure/model evidence. Existing blocked trial bytes remain
+historical, not a new request to send. No paid fallback or automatic promotion.
 [The assessment](AI_SYSTEMS_ASSESSMENT.md#prioritized-reconciliation-and-next-three-increments)
 sequences broader independent grounding/obligation evaluation, reusing the existing
 mechanism compiler. N02, broader N03 and FIT-03 remain open. No fresh model-call
