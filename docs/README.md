@@ -11,6 +11,7 @@ Read affected authorities below before changing behavior; do not load every docu
 | Question | Authority |
 | --- | --- |
 | Actual engineering state / next acceptance | [CURRENT_STATE](CURRENT_STATE.md); [NEXT_STEPS](NEXT_STEPS.md) is a short pointer |
+| AI capability reality / domain inference / threat model / scale priorities | [AI_SYSTEMS_ASSESSMENT](AI_SYSTEMS_ASSESSMENT.md), source baseline 63d8588; proposed increments do not authorize implementation |
 | Component boundaries / ATS-FIT | [ARCHITECTURE](ARCHITECTURE.md); old C21/runtime sections retain dated scope |
 | Full requirements /19owners | [CAPABILITY_REQUIREMENTS](CAPABILITY_REQUIREMENTS.md), [ROADMAP delivery tracker](ROADMAP.md#persistent-capability-delivery-tracker) |
 | Decisions / permissions | [DECISIONS](DECISIONS.md); historical grants do not renew authority |

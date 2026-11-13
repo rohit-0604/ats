@@ -6,12 +6,12 @@ own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The engineering reset and two-application adapters are preserved. The latest
-increment implements provenance-aware scenario context, deterministic retrieval
-and a frozen two-domain offline benchmark through existing V2/graph/review services.
-A safe reviewed local commit is authorized; no push. No UI redesign, actual model/
-credential operation, target/Docker mutation, install, new orchestrator/database or
-deployment. [Context behavior, evaluation and limitations](CONTEXT_ENGINEERING.md).
+The completed context increment adds deterministic retrieval and a frozen two-domain
+offline benchmark through existing V2/graph/review services. The latest task is a
+[source-based AI/security/scalability assessment](AI_SYSTEMS_ASSESSMENT.md), with
+documentation-only changes and a safe reviewed local documentation commit authorized.
+No business behavior change, actual model/credential operation, target/Docker mutation,
+install, migration, new infrastructure, deployment or push. Existing evidence/holds survive.
 
 ## Implemented and demonstrated
 
@@ -76,8 +76,14 @@ quality, full accessibility and representative human usability remain open.
 
 ## Latest scoped verification
 
-[Context qualification record](checkpoints/context-engineering-20261113.json) owns
-the latest focused command/counts, before/after retrieval metrics and provenance
+[Latest assessment](AI_SYSTEMS_ASSESSMENT.md#measured-facts-and-code-limits): 96 focused
+tests, 94 passed, the same two retained failures, zero errors/skips; 43.510 s tests /
+47.210 s including bounded local load probes. No new actual model/target operations.
+Its new wrong-application fixture returned ready context with an unrelated source;
+canonical task/baseline/application/source binding is the next correctness gate.
+
+[Context qualification record](checkpoints/context-engineering-20261113.json) retains
+that increment's focused command/counts, before/after retrieval metrics and provenance
 example. Reference recall is not semantic fact recall or improved LLM quality;
 byte bounds are not measured native tokens. No broad suite was rerun.
 The unchanged pre-M2 blanket source-byte assertion conflicts with authorized later
@@ -91,7 +97,8 @@ unchanged, pending the selected-package workflow owner's compatibility review.
 
 ## Recovery and repository hygiene
 
-This increment started clean at `2d22b5126191eb6bc6ea64424fe660cd871a3125`.
+The context increment started clean at `2d22b5126191eb6bc6ea64424fe660cd871a3125`;
+this assessment started clean at `63d8588073dc77ac89ec1f09e944711463eb8c5c`.
 Reviewed reset baseline is LOCAL commit `e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`;
 query `git log -2`/`git status` for the completion checkpoint. All75original project
 files, four provider ledgers/holds, original reviews1/1/2, package/oracle bytes and
@@ -109,12 +116,13 @@ Replaced repeated active handoffs with this page and short navigation pointers.
 
 ## Next evaluation slice and actual execution gate
 
-Next: a held-out scenario-mechanism evaluator for actor/resource dependencies and
-required observations beyond literal wording, compared with the current gate over
-the same retained V2 outputs. The context/benchmark slice previously proposed in
-[the adapter handoff](APPLICATION_ADAPTERS.md#context-engineering-precise-next-slice)
-is implemented offline; broader retrieval generalization/model comparison is due
-at the next MODEL/EVAL increment. No new live effect is authorized.
+Next: exact task/baseline/application/source-set binding must reject the assessed
+RealWorld/Vikunja mismatch while retaining legitimate offline context/V2/M1 paths,
+required-evidence denials and no-send replay. [Priorities and three proposed increments](AI_SYSTEMS_ASSESSMENT.md#prioritized-reconciliation-and-next-three-increments)
+then address witnessed domain proposals and independent grounding/obligation evaluation.
+Existing intent/structured compilers already validate actor/resource order and captures;
+another checker of the same mechanics would duplicate them. No implementation or live
+effect is authorized by this assessment; all 19 owners and existing execution gates remain.
 
 Full second-app acceptance remains a future gated requirement: reviewed M0/scope,
 scenario generation/M1 review, a package runtime qualified for Bearer and integer
