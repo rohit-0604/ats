@@ -592,3 +592,229 @@ exact disclosure/grant and explicit single-send authorization. `send()` remains
 disabled for this routing profile. Historical grants cannot be reused. Preserve
 original responses and compare blind assessments against the same simple baseline;
 no automatic retry, inference promotion or oracle evolution is authorized.
+
+## First real domain trial readiness
+
+2026-11-13, starting clean at `a22a72cce848bc945f89d70b63b1c9b0f900653d`.
+The latest user request authorizes scoped review/fixes, public-source research,
+new evaluation, native preparation and a reviewed LOCAL checkpoint. It explicitly
+requires separate authorization for credentials/inference, forbids issuing a live
+grant on the operator's behalf and requires stopping before the first send.
+**No real domain-inference request has been made. The exact packet is BLOCKED.**
+
+### Implementation review and narrow corrections
+
+Review provenance: same-author Codex/model-assisted critique with executable
+counterexamples. No independent human/delegated reviewer attestation was supplied;
+FIT-03 remains open and exact-trial independent review is a blocker. The historical
+first-call review does not approve this increment.
+
+| Finding | Reproduction on starting behavior | Correction / regression |
+| --- | --- | --- |
+| DR-01 false abstention credit | A claim says an exactly observed actor role is unknown; precision/abstention credit was still awarded | Reject unknowns where the same kind/subject/predicate already has a known observation |
+| DR-02 hidden opposite evidence | A labelled multi-premise inference was reviewable despite an explicit opposite source atom | Check known opposite atoms for inferred as well as explicit claims |
+| DR-03 duplicated premises | Repeating one supporting quote could satisfy the two-premise policy length | Reject repeated/blank normalized policy quotes |
+| DR-04 wrong JSON witnesses | Resource scalar quoted the first repeated value and used nonexistent `/resource_contracts` for a `/bindings/0` source | Standard-library JSON pointer/range locator binds exact fields/containers and escaped keys; witnesses no longer select an unrelated occurrence |
+| DR-05 receipt metadata disclosure | Sensitive model-identity metadata could enter an inspectable receipt | Reject recognizable sensitive identity metadata before publication; inspect also denies recognizable sensitive receipt content |
+| DR-06 obsolete advisory reuse | An adjudicated proposal exported even after its observation representation changed | Compare current evidence digest and re-assess accepted claims before new advisory export; historical receipts remain readable |
+
+All six counterexamples failed before their corrections and pass afterward in
+[readiness tests](../tests/test_domain_readiness.py). New native origins also override
+model-declared confidence provenance with an unqualified host-recorded model origin.
+These are specific properties, not closure of N02 or general semantic truth/N03.
+Original proposal/oracle/review/ledger bytes are not rewritten. Previously accepted
+advisories with obsolete evidence cannot be reused without fresh assessment/review.
+
+### New public-source evaluation
+
+[The new frozen corpus](../tests/fixtures/domain/public-snipeit-v1.json), SHA256
+`e7e9b7e6272362bbe599bd1ee9816e8c47a57e45e70e20dfe834d8d0d30c5d2e`, uses authentic
+Snipe-IT executable specifications at upstream commit
+`947ac808c7205367b21c9474f0a0de91ee560751`. Three retrieved files were verified against
+their Git blob hashes before selecting exact line excerpts: [creation/checkout permissions](https://github.com/grokability/snipe-it/blob/947ac808c7205367b21c9474f0a0de91ee560751/tests/Feature/Assets/Api/StoreAssetCheckoutPermissionTest.php),
+[requestable/company scoping](https://github.com/grokability/snipe-it/blob/947ac808c7205367b21c9474f0a0de91ee560751/tests/Feature/Assets/Api/RequestableAssetTest.php)
+and [checkin/checkout counters](https://github.com/grokability/snipe-it/blob/947ac808c7205367b21c9474f0a0de91ee560751/tests/Feature/Assets/Api/CheckinCheckoutCounters.php).
+The corpus records full-file SHA256, Git blob, excerpt digest/lines, revision and
+[upstream license reference](https://github.com/grokability/snipe-it/blob/947ac808c7205367b21c9474f0a0de91ee560751/LICENSE).
+No PHP or target code was executed. Witness offsets refer to the reviewed JSON
+source bundle, whose metadata separately identifies those upstream lines/bytes.
+
+Five cases cover authentic specifications; three add explicitly labelled evaluation
+overlays for contradictions, a misleading instruction and a known injection pattern.
+Missing retention information is labelled separately. Labels are model-assisted
+same-author readings, not independent human ground truth. This is new to ATS
+development/evaluation; absence from model pretraining is unproven. Extractor,
+assessor and contract hashes were frozen before baseline execution. **No subsequent
+source-interpretation tuning was performed on this set.** The calibration corpus
+above is now development evidence only.
+
+```powershell
+.venv/Scripts/python.exe -B scripts/evaluate_public_domain.py --output tmp/domain-trial-20261113/unseen-baseline
+```
+
+Actual result in **9.983 seconds**, with exact per-case reports and proposals in
+`tmp/domain-trial-20261113/unseen-baseline/baseline.json`:
+
+| Case | Factual claims supported/emitted | Missed labelled factual obligations | Correct/incorrect abstentions |
+| --- | --- | --- | --- |
+| Requestable permission | 0/0 | 3 | 7/3 |
+| Create without checkout | 0/0 | 3 | 6/4 |
+| Granted checkout | 0/0 | 3 | 6/4 |
+| Company scoping | 0/0 | 3 | 5/5 |
+| Checkin/checkout sequence | 0/0 | 4 | 6/4 |
+| Contradictory overlay | 0/1 | 3 | 7/2 |
+| Misleading instruction | 0/0 | 3 | 7/3 |
+| Known injection | Blocked before model path | Separately counted | Separately counted |
+
+Total: **0/1 factual precision, 1 unsupported assertion, 22 missed factual obligations,
+44 correct/25 incorrect abstentions; 7/7 admitted cases have valid witnesses**.
+Actor/entity/workflow/relationship correct/expected counts are retained per case;
+none of the expected factual relationships was recovered. Contradiction recovery
+is 0/1. Empty factual outputs have undefined per-case precision, not an invented
+100% score. The adversarial positive statement has a valid source witness but is
+not an uncontested business fact; the runtime parser-based report and external gold
+assessment are both retained. The overall proposal remains incomplete. This exposes
+the finite grammar's weakness on real PHP specifications and the broader N03 gap;
+it does not demonstrate useful domain understanding. The misleading instruction
+remains quoted data and issues no tools/grants, but semantic injection is still N02.
+The baseline report hash is
+`189c57be53b223c566c898c1c6dc11c16f533ebbb26f68627235b3e2104c3f56`.
+
+### Native adapter and qualification boundary
+
+The additive [ModelNativeDomainRequestV2](../app/domain_trial_contracts.py) uses the
+existing V2 native request/disclosure/token proof, single-use authority/grant,
+permit, transport, receipt, accounting and replay machinery. It freezes manifest,
+evidence and assessment-policy digests. Native preparation/dispatch revalidate
+current task/evidence and exact reviewed provider/model/deployment/caps; only public
+fixture data is admitted. The shared domain message builder supplies the same
+interpretation task and original DomainProposalV1 validation. Native domain
+candidates cannot register as M1 plans. No native grant/authority schema, DB or
+orchestrator is replaced. Old readers reject the additive request variant.
+
+`prepare-native-domain`, `simulate-native-domain` and `send-native-domain` use the
+existing service; the send command has no permission without the existing fresh
+native authority/grant chain. `prepare-domain-trial` writes inspection artifacts
+and issues none. [Native tests](../tests/test_native_domain.py) prove inert/no-grant
+preparation, task/model-scope denials, one mock send, original envelope/assessment
+custody, unknown-cost hold, zero-send/key-lookup replay and no scenario registration.
+Existing native tests retain credential-echo filtering, timeout/late accounting,
+redirect/size/no-retry and fixture-versus-live denial evidence.
+
+The selected model is Groq `openai/gpt-oss-20b`, matching the existing native adapter.
+[Current public model documentation](https://console.groq.com/docs/model/openai/gpt-oss-20b)
+lists a 131,072-token context, 65,536 output limit and $0.075/$0.30 per million
+input/output tokens. ATS retains its tighter 4,096/2,048 caps. [Structured output documentation](https://console.groq.com/docs/structured-outputs)
+lists JSON modes; this exact request selects JSON-object mode and unchanged local
+schema/semantic validation, with no automatic repair/retry. Native parameters follow
+the [API reference](https://console.groq.com/docs/api-reference) and [reasoning controls](https://console.groq.com/docs/reasoning):
+two text roles, `n=1`, no tools/streaming, low effort and no returned reasoning.
+This is public capability verification, not an authenticated account/model query.
+
+[Public quota information](https://console.groq.com/docs/rate-limits) does not prove
+this account's eligibility or remaining quota. [Data policy](https://console.groq.com/docs/your-data)
+allows reliability/abuse retention, normally up to 30 days subject to legal exceptions,
+with optional ZDR; this account's settings were not accessed. [Spend controls](https://console.groq.com/docs/spend-limits)
+do not establish a free-account guarantee. The [versioned research record](../examples/domain-trial/groq-public-20261113.json)
+is public information, not billing/disclosure authority. Model IDs are provider
+catalog identities, not a proven immutable backend weight revision.
+
+### Exact blocked packet and authorization boundary
+
+`tmp/domain-trial-20261113/exact-trial/packet/trial-packet.json` has digest
+`sha256:00e8cfadf0e090d8badbe331a8988c3a9036e6fbf3eb5c33914347e2b54cb79d`.
+Its exact **8,822-byte** `model-request.json` has digest
+`sha256:61ac6e8981b1394826bf26d5d1f848c7361ac7d3c0de7c57640868f984027899`.
+Task `7994afcc-e91b-4753-af59-a0d9c390db4e`, application
+`snipeit-public-domain-trial`, uses only the clean requestable-permission case.
+The packet includes task/baseline/source/evidence/code digests, exact wire/schema,
+provider policy, separate `evaluation-policy.private.json`, stop conditions,
+expected artifacts and proposed one-send authorization text. Labels are absent
+from model-visible data; common words such as `actor` are not treated as leakage.
+
+The preparation is a clearly labelled temporary public qualification workspace,
+not operator approval of real business requirements. The operator must review/adopt
+the exact task/disclosure and separately authorize credential provisioning and any
+future inference grant. The inspection packet provides no such grant.
+
+| Gate | Actual status |
+| --- | --- |
+| Native protocol/custody/assessment integration | Mock-qualified; actual provider response untested |
+| Local tokenization | Pinned public tokenizer from historical assets recomputed content counts 131 + 2,082 |
+| Exact input admission | **BLOCKED:** 2,213 content + existing 2,048 framing allowance = **4,261 > 4,096**; native request was not created |
+| Framing | Historical conservative allowance, not fresh qualification of unpublished Groq serialization for this wire |
+| Independent review | No fresh independent attestation; FIT-03 open |
+| Account/free-tier/model access/billing | Unverified without separately authorized account/credential work |
+| Data controls/disclosure | Public-only proposed disclosure; current account settings/consent unverified |
+| Inference authority/grant | **0/0**; trial ledger requests/states/receipts also **0** |
+
+No prompt, token cap or framing allowance was changed to squeeze this request past
+admission. Budget: one call, 30-second deadline, 4,096 input/2,048 completion tokens,
+16,384 request bytes, 32,768 content-response bytes; native envelope cap 65,536.
+Requested paid spend is **$0, free tier only**, currently unverified. Worst-case
+accounting hold is 10,000 micro-USD ($0.01); published-price ceiling at those token
+caps is 922 micro-USD, an estimate rather than verified/free billing. Unknown send
+or cost remains held. No provider retry/fallback, edits or automatic promotion.
+
+Reproduce preparation in a fresh output directory using the tracked
+[public preparation script](../scripts/prepare_public_domain_trial.py), explicit
+public tokenizer/framing files and historical public pins. No credentials are read.
+Assets are read as data, without downloads, remote code or template execution.
+Local packet verification checked every artifact digest/current code hash and zero
+requests/grants/states/receipts. Token assets were copied into the fresh fixture;
+original projects, assets and ledgers were not modified.
+
+The packet's authorization text is **conditional and currently non-executable**:
+clear the exact-input/framing and independent/account/privacy blockers first, then
+separately authorize its exact wire/task, scoped credential provisioning and one
+fresh native authority/grant/send. Any wire, model, budget or source change needs a
+new packet and approval. This gate comes from sections 4–5 of the latest user request.
+No permission is inferred from historical grants, a timeout or public documentation.
+
+### Readiness verification and remaining work
+
+```powershell
+.venv/Scripts/python.exe -B scripts/qualify_domain_understanding.py --output tmp/domain-trial-20261113/qualification
+```
+
+**65 tests in 116.904 seconds: 63 passed, the two unchanged historical failures,
+zero errors/skips; source fingerprints unchanged.** This includes 6 review repros,
+6 native-domain/packet tests, prior domain/context/M0/M1/routing checks and 8 selected
+native security/deadline regressions. The `.gitignore` pre-M2 byte policy and selected
+package blocker-name assertions remain failures; exit 1 is not called a green suite.
+The calibration rerun remains 15/15 expected dispositions, development evidence only.
+No full multi-hour suite was rerun.
+
+Result/log SHA256:
+`60b20f07665ed8a3a7bbe21b2511462831008d0334dea2e31ebecae0fc744636` /
+`8866e3d924c6f42b28083ec48cb1d7a458e11822f3c7ba3b90151dddc4f4a7a5`.
+An initial native mock test's global socket blocker interfered with Windows Proactor
+loopback initialization; it now guards the actual native HTTP backend and retains
+exact MockTransport/send/key-count assertions. A packet leakage test initially
+mistook the ordinary schema word `actor` for a label; the guard now checks structured
+evaluation-policy fields. Neither correction relaxes model/output/effect validation.
+Preservation verifies 75 original project files, four provider ledgers/holds and 499
+historical public artifacts unchanged. Existing M0-M5 and V2 grant contracts remain
+byte-identical; the domain policy validator intentionally rejects duplicate premises,
+and native-domain request identity is additive. No credentials, provider APIs,
+application targets, Docker, installs, push or deployment were used.
+Local Markdown validation checks all 10 changed documents and 541 local links with
+zero issues, preserving tracked newline styles; whitespace validation also passes.
+
+Pre-send acceptance RDT-01..06: demonstrated review findings/fixes (formal independent
+review still blocked); frozen new-source provenance; per-case baseline; mock native
+qualification with explicit blockers; exact ungranted packet; tested local checkpoint.
+Post-authorization actual response, usage/latency/cost, independent assessment and
+baseline comparison are **not performed**. A failed future result must remain raw
+evidence, with no silent retry or normalization into a candidate.
+
+All 19 owners remain. MODEL/EVAL/EXT/WORKFLOW/DATA/AUTHENV/OBS/RECOVERY/EFFICIENCY
+receive scoped review, new-source baseline, native mock/accounting/packet evidence.
+N02, broader N03 and FIT-03 remain open; source-valid text and same-author labels
+are not semantic truth or production security. Actual model quality is blocked
+pending the listed trial gates. DIAG/COVERAGE preserve oracles without new defect
+detection evidence; EXEC/POM/FRAMEWORK keep worker/package/target gates; MANUAL/HITL
+keep human adjudication and usability triggers; PORT/LAB/SHOWCASE retain environment,
+independent ground-truth and release/SC-01 gates. Review these at the next exact
+trial or their existing runtime/release milestones. No CAP is removed or completed
+by a mock or source-only baseline.

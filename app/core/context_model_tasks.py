@@ -20,18 +20,45 @@ DOMAIN_SYSTEM = ('Return a DomainProposalV1 JSON application-understanding propo
     'request credentials, grant disclosure or write trusted memory. All claims await human adjudication.')
 
 
+def domain_messages(manifest,evidence):
+    from app.domain_contracts import DomainProposalV1,DomainEvidenceV1
+    manifest=ContextManifestV2.model_validate(manifest);evidence=DomainEvidenceV1.model_validate(evidence)
+    if (manifest.request.task_type!='application_analysis' or evidence.task_id!=manifest.request.task_id
+            or evidence.manifest_digest!=proposal_digest(proposal_bytes(manifest))):raise GenerationError('DOMAIN_PROPOSAL_SCOPE_MISMATCH')
+    user=dict(task='domain_analysis',scope=dict(task_id=manifest.request.task_id,task_binding_digest=manifest.task_binding_digest,
+        manifest_digest=evidence.manifest_digest,application_id=manifest.request.subject.application_id,build_digest=manifest.request.build_digest),
+        context=decode_provider_json(manifest.model_visible_context.encode(),1048576),
+        observations=[o.model_dump(mode='json') for o in evidence.observations],response_schema=DomainProposalV1.model_json_schema())
+    return [dict(role='system',content=DOMAIN_SYSTEM),dict(role='user',content=proposal_bytes(user).decode())]
+
+
+def native_domain_wire(policy,manifest,evidence,*,check_budget=True):
+    """Same domain task, exact existing native framing; no transport or permission."""
+    from app.generation_contracts import ProposalProviderPolicyV1
+    policy=ProposalProviderPolicyV1.model_validate(policy)
+    manifest=ContextManifestV2.model_validate(manifest)
+    reviewed=[m for m in manifest.request.models if (m.provider_id,m.model_id,m.deployment_id)==(policy.provider_id,policy.model_id,policy.deployment_id)]
+    if (len(reviewed)!=1 or policy.max_input_tokens>reviewed[0].input_tokens or policy.max_output_tokens>reviewed[0].output_tokens
+            or set(manifest.request.allowed_data_classes)!={'public_synthetic'}):raise GenerationError('CONTEXT_MODEL_BINDING_MISMATCH')
+    if (policy.provider_id!='groq' or policy.model_id!='openai/gpt-oss-20b' or policy.max_input_tokens>4096
+            or policy.max_output_tokens>2048 or policy.max_total_tokens>6144 or policy.max_input_bytes>16384
+            or policy.max_output_bytes>32768 or policy.deadline_seconds>30 or policy.max_cost_microusd>10000
+            or policy.input_microusd_per_million<75000 or policy.output_microusd_per_million<300000):
+        raise GenerationError('MODEL_DEPLOYMENT_POLICY_MISMATCH')
+    wire=proposal_bytes(dict(model=policy.model_id,messages=domain_messages(manifest,evidence),response_format={'type':'json_object'},
+        max_completion_tokens=policy.max_output_tokens,temperature=0,n=1,stream=False,reasoning_effort='low',include_reasoning=False))
+    # Inspection can export a blocked draft; every preparation/dispatch path uses
+    # the default check and independently revalidates exact native byte/token caps.
+    if check_budget and len(wire)>policy.max_input_bytes:raise GenerationError('PROVIDER_INPUT_LIMIT')
+    return wire
+
+
 def context_wire(adapter, policy, bundle, *, check_budget=True):
     manifest=ContextManifestV2.model_validate(bundle['manifest'])
     grounding=bundle.get('intent_grounding')
     if manifest.request.task_type=='application_analysis':
-        from app.domain_contracts import DomainProposalV1,DomainEvidenceV1
-        evidence=DomainEvidenceV1.model_validate(bundle['domain_evidence'])
-        user=dict(task='domain_analysis',scope=dict(task_id=manifest.request.task_id,task_binding_digest=manifest.task_binding_digest,
-            manifest_digest=evidence.manifest_digest,application_id=manifest.request.subject.application_id,build_digest=manifest.request.build_digest),
-            context=decode_provider_json(manifest.model_visible_context.encode(),1048576),
-            observations=[o.model_dump(mode='json') for o in evidence.observations],
-            response_schema=DomainProposalV1.model_json_schema())
-        system=DOMAIN_SYSTEM
+        messages=domain_messages(manifest,bundle['domain_evidence'])
+        user=decode_provider_json(messages[1]['content'].encode(),1048576);system=messages[0]['content']
     elif grounding:
         from app.core.scenario_intent import intent_wire
         facade=SimpleNamespace(policy=SimpleNamespace(model_id=policy.model_id,max_output_tokens=policy.max_output_tokens,max_input_bytes=1048576))

@@ -117,12 +117,15 @@
 
 ## Current authorization boundary
 
-The latest user request authorizes witnessed domain proposals: deterministic
-evidence extraction, structured controlled V2 AI interpretation, source-backed
-assessment, explicit human advisory adjudication and focused offline verification
-through existing context/V2/graph/review services. A reviewed nonsecret LOCAL commit
-is authorized. No real inference, push or deployment. N02 and broader N03 stay open;
-controlled responses do not establish actual model reasoning/accuracy.
+The latest user request authorizes first real domain-trial readiness: critical review
+and narrow demonstrated fixes, authentic public-source evaluation, deterministic
+baseline, native V2 qualification or explicit blockers, exact inspection packet and
+focused offline verification. Read-only public research and a reviewed nonsecret
+LOCAL commit are authorized. Sections 4-5 require separate explicit authorization
+for any new provider request or credential access; do not issue an inference grant
+on the user's behalf. The exact draft is blocked by input admission and independent/
+account/privacy review. No real inference, push or deployment. N02/N03 and FIT-03
+stay open; mock responses do not establish actual model reasoning/accuracy.
 See [active engineering state](docs/CURRENT_STATE.md) and [context boundary](docs/CONTEXT_ENGINEERING.md).
 Preserve original M0-M5 contracts, approved oracles, real evidence, all four provider
 ledgers/unknown holds and all 19 capability owners. Historical grants remain consumed.

@@ -293,6 +293,50 @@ class ProductWorkflow:
             service.prepare_native(cursor,policy,pins,request_id,command_id,service.operator_context(),grounding=grounding)
             return service.inspect(request_id)
 
+    def prepare_native_domain(self,request_path,policy_path,pins_path,request_id,command_id):
+        from app.core.model_effects import OperationalModelEffects,decode
+        from app.core.domain_understanding import DomainUnderstanding
+        from app.core.context_engineering import assemble_context
+        from app.task_context_contracts import parse_context_request
+        request=parse_context_request(decode(read_bounded(request_path)))
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            domain=DomainUnderstanding(self.workspace)
+            manifest=assemble_context(self.workspace.baseline,request,domain.tasks.documents(request),workspace=self.workspace)
+            domain.policy(manifest,domain.evidence(manifest))
+            service=OperationalModelEffects(self.workspace)
+            service.prepare_native(cursor,decode(read_bounded(policy_path)),decode(read_bounded(pins_path)),request_id,command_id,
+                service.operator_context(),domain_manifest=manifest)
+            return service.inspect(request_id)
+
+    def prepare_domain_trial(self,request_path,policy_path,output,pins_path=None):
+        from app.core.domain_trial import prepare_trial_packet
+        from app.core.model_effects import decode
+        from app.task_context_contracts import parse_context_request
+        request=parse_context_request(decode(read_bounded(request_path)));policy=decode(read_bounded(policy_path))
+        pins=decode(read_bounded(pins_path)) if pins_path else None
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            return prepare_trial_packet(self.workspace,cursor,request,policy,output,pins)
+
+    def native_domain(self,request_id,response_path=None):
+        import httpx
+        from app.core.model_effects import OperationalModelEffects
+        from app.core.groq_proposal_transport import FixtureSecretResolver
+        with self.session() as (graph,_):
+            service=OperationalModelEffects(self.workspace);context=service.operator_context()
+            if service.inspect(request_id)['request'].get('task_profile')!='domain_analysis_v1':raise ProductError('DOMAIN_TASK_REQUIRED')
+            if response_path is None:result=service.send(request_id,context)
+            else:
+                raw=read_bounded(response_path,65536)
+                result=service.simulate_native(request_id,httpx.MockTransport(lambda _:httpx.Response(200,content=raw)),
+                    FixtureSecretResolver('ATS_NATIVE_DOMAIN_FIXTURE_ONLY'),context)
+            candidate=result['state'].get('candidate_digest') if result['state'] else None
+            if candidate:graph.update_state(self.config,dict(last_domain_proposal_digest=candidate))
+            return dict(stage='domain_review_required' if candidate else 'domain_evidence_required',model_effect=result,approval_issued=False,execution_authorized=False)
+
     def simulate_native_scenario(self, request_id, response_path):
         return self._native_scenario(request_id,read_bounded(response_path,65536))
 
@@ -312,6 +356,7 @@ class ProductWorkflow:
                     or values.get('operational_model_effect_id')):
                 raise ProductError('AI_REQUEST_RECOVERY_REQUIRED')
             service=OperationalModelEffects(self.workspace);context=service.operator_context()
+            if service.inspect(request_id)['request'].get('task_profile')=='domain_analysis_v1':raise ProductError('SCENARIO_TASK_REQUIRED')
             if fake_response is None:
                 service.send(request_id,context)
             else:

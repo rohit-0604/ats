@@ -1,0 +1,28 @@
+{
+  "record_id": "groq-domain-public-research-20261113-v1",
+  "checked_on": "2026-11-13",
+  "provider": "groq",
+  "model_id": "openai/gpt-oss-20b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "documented_context_tokens": 131072,
+  "documented_max_output_tokens": 65536,
+  "input_microusd_per_million": 75000,
+  "output_microusd_per_million": 300000,
+  "structured_modes_documented": ["json_object", "json_schema"],
+  "selected_mode": "json_object_with_unchanged_local_DomainProposalV1_validation",
+  "privacy": "Public docs describe reliability/abuse retention exceptions up to 30 days and optional ZDR. This account's settings are unverified.",
+  "free_tier": "Public model quota listing is not proof of this account's plan, model access or remaining quota.",
+  "account_accessed": false,
+  "credentials_accessed": false,
+  "provider_api_requested": false,
+  "sources": [
+    "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+    "https://console.groq.com/docs/structured-outputs",
+    "https://console.groq.com/docs/api-reference",
+    "https://console.groq.com/docs/reasoning",
+    "https://console.groq.com/docs/rate-limits",
+    "https://console.groq.com/docs/your-data",
+    "https://console.groq.com/docs/spend-limits"
+  ],
+  "live_authority": false
+}

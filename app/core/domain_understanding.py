@@ -58,6 +58,7 @@ class DomainUnderstanding:
         return self.assess(manifest,evidence,proposal,origin='deterministic_source_extraction')
 
     def assess(self,manifest,evidence,value,*,origin,model_identity=None,raw_response_digest=None):
+        if sensitive_content(model_identity):raise GenerationError('CONTEXT_SECRET_DENIED')
         manifest=ContextManifestV2.model_validate(manifest)
         fresh=self.evidence(manifest)
         if proposal_bytes(fresh)!=proposal_bytes(evidence):raise GenerationError('DOMAIN_EVIDENCE_CHANGED')
@@ -71,7 +72,7 @@ class DomainUnderstanding:
                     manifest.request.task_id,manifest.task_binding_digest,evidence.manifest_digest,manifest.request.subject.application_id,manifest.request.build_digest):
                 raise GenerationError('DOMAIN_PROPOSAL_SCOPE_MISMATCH')
             report=assess_domain(proposal,evidence,policy)
-            if origin=='controlled_ai_response':
+            if origin in ('controlled_ai_response','native_model_response','native_fixture_response'):
                 for verdict in report['verdicts'].values():verdict['confidence']='model_self_report_unqualified'
             report['confidence_authority']='Observed source grounding and host-recorded origin only; model confidence/provenance declarations never calibrate or authorize.'
         except (PlanError,GenerationError) as error:
@@ -103,6 +104,7 @@ class DomainUnderstanding:
                 assessments.append(dict(assessment_digest=child['assessment_digest'],receipt=child['receipt']))
             return dict(proposal_digest=digest,proposal=self._proposal_view(digest),assessment_digest=None,receipt=None,assessments=assessments)
         receipt=decode_provider_json(read_bounded(paths[0]),1048576)
+        if sensitive_content(receipt):raise GenerationError('CONTEXT_SECRET_DENIED')
         custody=self.workspace.get(proposal_digest(proposal_bytes(receipt)))
         if custody!=proposal_bytes(receipt) or receipt['proposal_digest']!=digest:raise GenerationError('DOMAIN_RECEIPT_INTEGRITY')
         result=dict(proposal_digest=digest,assessment_digest=proposal_digest(custody),receipt=receipt,proposal=self._proposal_view(digest),adjudication=None)
@@ -138,9 +140,14 @@ class DomainUnderstanding:
         if not path.exists():raise GenerationError('DOMAIN_ADJUDICATION_REQUIRED')
         record=DomainAdjudicationV1.model_validate(decode_provider_json(read_bounded(path)))
         current=self.inspect(digest,record.assessment_digest)
-        self.evidence(ContextManifestV2.model_validate(self._json(current['receipt']['manifest_digest'])))
+        manifest=ContextManifestV2.model_validate(self._json(current['receipt']['manifest_digest']))
+        fresh=self.evidence(manifest)
+        if proposal_digest(proposal_bytes(fresh))!=current['receipt']['evidence_digest']:raise GenerationError('DOMAIN_EVIDENCE_CHANGED')
         proposal=DomainProposalV1.model_validate(current['proposal'])
         accepted=current['adjudication']['decisions']
+        report=assess_domain(proposal,fresh,self.policy(manifest,fresh))
+        if any(value=='accept_advisory' and not report['verdicts'][key]['grounded'] for key,value in accepted.items()):
+            raise GenerationError('DOMAIN_UNSUPPORTED_ADJUDICATION')
         return dict(schema_version=1,proposal_digest=digest,task_binding_digest=proposal.task_binding_digest,
             claims=[c.model_dump(mode='json') for c in proposal.claims if accepted[c.claim_id]=='accept_advisory'],
             authority='reviewed_advisory_only_separate_M0_revision_required',approval_issued=False,execution_authorized=False)

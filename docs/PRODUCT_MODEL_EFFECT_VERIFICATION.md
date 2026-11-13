@@ -1,5 +1,14 @@
 # Durable scenario model-effect admission and offline qualification
 
+2026-11-13 domain readiness: additive native-domain request identity reuses this V2
+boundary for exact task/evidence/policy custody and assessment, with no M1 registration.
+Six new native/packet tests and eight selected existing native regressions pass in
+the 65-test focused run (two unrelated historical failures remain). No actual domain
+provider call is qualified. The exact public draft fails input admission at 4,261 >
+4,096 tokens; zero native requests/grants/states/receipts, no credential lookup.
+[Actual evidence, public model research and conditional gate](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
+All earlier experiments/results below retain their historical scope and consumed grants.
+
 Latest2026-11-10 [intent experiment](SCENARIO_INTENT_RESULT.md): one fresh reviewed and
 directly approved V2 task used existing issuer/grant/credential helper; normal provider
 response, durable `INTENT_DESIGN_REJECTED`, original M1 unchanged. No retry/edits/new

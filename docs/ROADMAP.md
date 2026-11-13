@@ -482,6 +482,17 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-13 first real-trial readiness: [scoped reconciliation](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness)
+completes narrow review fixes, public-source corpus/baseline, mock-native integration
+and an ungranted inspection packet for MODEL/EVAL/EXT/WORKFLOW/DATA/AUTHENV/OBS/
+RECOVERY/EFFICIENCY. Actual inference is blocked by 4,261 > 4,096 input admission,
+exact framing, independent review, account/privacy and fresh authorization. Review
+these at the next exact-packet decision; never silently raise caps or recycle grants.
+DIAG/COVERAGE retain oracles; EXEC/POM/FRAMEWORK retain worker/package/target gates;
+MANUAL/HITL retain human acceptance; PORT/LAB/SHOWCASE retain environment, independent
+ground-truth and release triggers. All 19 rows/requirements survive. N02, broader
+N03, FIT-03, actual model quality and both historical failures remain open.
+
 2026-11-13 witnessed-domain completion within controlled scope:
 [due/completed/blocked/deferred dispositions](CONTEXT_ENGINEERING.md#witnessed-domain-understanding)
 record MODEL/EVAL/WORKFLOW/EXT/DATA/AUTHENV/OBS/RECOVERY/EFFICIENCY evidence.

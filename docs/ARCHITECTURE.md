@@ -2,6 +2,18 @@
 
 ## Provenance-aware context boundary
 
+Domain trial readiness, 2026-11-13: additive `ModelNativeDomainRequestV2` freezes
+task/manifest/evidence/policy identity within the existing native V2 ledger,
+authority, one-send transport and raw custody. Shared domain messages feed the
+existing assessor before advisory review; domain candidates cannot register as M1.
+No new orchestrator, grant schema or ledger migration. Narrow review fixes reject
+false abstentions, opposing inferred claims, duplicate premises and stale/sensitive
+advisory data, and correct exact JSON witness ranges. Native mocks pass; the exact
+real draft fails input admission (4,261 > 4,096), so no native request/grant/send
+exists. The finite extractor fails the frozen authentic-source baseline; formal
+independence, N02/N03, FIT-03 and actual model quality remain unqualified.
+[Review, simpler alternative, public-source results and exact gates](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
+
 Witnessed domain increment, 2026-11-13: explicit `TaskContextBindingV2` links local
 M0-approved source bytes and independently authored assessment policy to an
 `application_analysis` request. Existing ContextManifestV2/witnesses feed finite

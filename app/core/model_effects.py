@@ -617,6 +617,21 @@ class ModelEffects:
         return GroqProposalAdapter(request.policy)
 
     def _candidate_bytes(self, request, adapter, value, baseline):
+        if getattr(request,'task_profile',None)=='domain_analysis_v1':
+            from app.core.domain_understanding import DomainUnderstanding
+            from app.task_context_contracts import ContextManifestV2
+            from app.domain_contracts import DomainEvidenceV1
+            with self._open() as con:
+                body=con.execute('SELECT body FROM receipts WHERE request_id=?',(request.request_id,)).fetchone()[0]
+                authority=self._native_authority(con,request.request_id)
+            result=DomainUnderstanding(self.workspace).assess(
+                ContextManifestV2.model_validate(decode(self.workspace.get(request.manifest_digest))),
+                DomainEvidenceV1.model_validate(decode(self.workspace.get(request.evidence_digest))),value,
+                origin='native_model_response' if authority.domain=='live_native_once' else 'native_fixture_response',
+                model_identity=dict(provider_id=request.policy.provider_id,model_id=request.policy.model_id,deployment_id=request.policy.deployment_id,request_id=request.request_id),
+                raw_response_digest=proposal_digest(body))
+            if result['receipt']['evaluation']['status']!='reviewable':raise GenerationError('DOMAIN_PROPOSAL_NOT_GROUNDED_OR_COMPLETE')
+            return proposal_bytes(value)
         grounding=decode(self.workspace.get(request.grounding_digest)) if getattr(request,'grounding_digest',None) else None
         if grounding and grounding.get('design_profile')=='intent_binding_v1':
             from app.core.scenario_intent import intent_candidate
@@ -699,6 +714,7 @@ class ModelEffects:
         self._checkpoint('before_registration_claim')
         def claim(con, budget, stamp):
             request = self._request(con, request_id)
+            if getattr(request,'task_profile',None)=='domain_analysis_v1':raise GenerationError('DOMAIN_CANNOT_REGISTER_SCENARIOS')
             state = self._state(con, request_id)
             revoked = con.execute('SELECT revoked FROM grants WHERE request_id=?', (request_id,)).fetchone()
             if state is None or state.status != 'candidate' or state.cancelled or not revoked or revoked[0]:
@@ -788,6 +804,9 @@ class OperationalModelEffects(ModelEffects):
         if value.get('admission') == 'controlled_route_once':
             from app.routing_contracts import RoutedRequestV2
             kind = RoutedRequestV2
+        elif value.get('task_profile')=='domain_analysis_v1':
+            from app.domain_trial_contracts import ModelNativeDomainRequestV2
+            kind=ModelNativeDomainRequestV2
         else:
             kind = ModelNativeTaskRequestV2 if value.get('task_profile')=='grounded_scenarios_v1' else ModelNativeRequestV2 if value.get('admission')=='native_once' else ModelRequestV2
         request=kind.model_validate(value)
@@ -878,6 +897,16 @@ class OperationalModelEffects(ModelEffects):
         proof=PinnedGroqInputBound(self.workspace,request.input_bound.pins).bound(self.workspace.get(request.wire_digest))
         if proof!=request.input_bound or proof.input_tokens_upper>request.policy.max_input_tokens:
             raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
+        if getattr(request,'task_profile',None)=='domain_analysis_v1':
+            from app.core.domain_understanding import DomainUnderstanding
+            from app.core.context_model_tasks import native_domain_wire
+            from app.task_context_contracts import ContextManifestV2
+            manifest=ContextManifestV2.model_validate(decode(self.workspace.get(request.manifest_digest)))
+            domain=DomainUnderstanding(self.workspace);evidence=domain.evidence(manifest);policy=domain.policy(manifest,evidence)
+            if (proposal_digest(proposal_bytes(evidence))!=request.evidence_digest
+                    or proposal_digest(proposal_bytes(policy))!=request.assessment_policy_digest
+                    or proposal_digest(native_domain_wire(request.policy,manifest,evidence))!=request.wire_digest):
+                raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
         if isinstance(request,ModelNativeTaskRequestV2):
             from app.core.scenario_grounding import parse_grounding
             grounding=parse_grounding(decode(self.workspace.get(request.grounding_digest)))
@@ -885,7 +914,7 @@ class OperationalModelEffects(ModelEffects):
             if proposal_digest(wire)!=request.wire_digest:
                 raise GenerationError('MODEL_REQUEST_IDENTITY_MISMATCH')
 
-    def prepare_native(self, cursor, policy, pins, request_id, command_id, context, *, grounding=None):
+    def prepare_native(self, cursor, policy, pins, request_id, command_id, context, *, grounding=None,domain_manifest=None):
         self._operator(context)
         if not isinstance(self.deployment,ModelDeploymentV2):raise GenerationError('MODEL_DOMAIN_MISMATCH')
         from app.core.product_proposals import ProductProposals
@@ -898,7 +927,23 @@ class OperationalModelEffects(ModelEffects):
             grounding=parse_grounding(grounding)
             if getattr(grounding,'design_profile',None) in ('structured_interactions_v1','intent_binding_v1') and grounding.selection.baseline_approval_sequence!=token:
                 raise GenerationError('MODEL_BASELINE_AUTHORITY_CHANGED')
-        wire,extra=self._prepare_wire(policy,baseline,grounding=grounding)
+        domain_extra={}
+        if domain_manifest is not None:
+            if grounding is not None:raise GenerationError('DOMAIN_SCENARIO_INPUT_DENIED')
+            from app.core.domain_understanding import DomainUnderstanding
+            from app.core.context_model_tasks import native_domain_wire
+            from app.task_context_contracts import ContextManifestV2
+            domain_manifest=ContextManifestV2.model_validate(domain_manifest)
+            if (domain_manifest.request.subject.project_id,domain_manifest.request.baseline_digest)!=(baseline.project_id,baseline.digest):raise GenerationError('CONTEXT_PARENT_MISMATCH')
+            deployment=self.deployment
+            if (policy.provider_id,policy.model_id,policy.environment_id,policy.deployment_id,policy.secret_ref)!=(deployment.provider_id,deployment.model_id,deployment.environment_id,deployment.deployment_id,deployment.secret_ref):
+                raise GenerationError('MODEL_DEPLOYMENT_POLICY_MISMATCH')
+            domain=DomainUnderstanding(self.workspace);evidence=domain.evidence(domain_manifest);assessment_policy=domain.policy(domain_manifest,evidence)
+            wire=native_domain_wire(policy,domain_manifest,evidence)
+            domain_extra=dict(manifest_digest=self.workspace._put_bytes(proposal_bytes(domain_manifest)),evidence_digest=self.workspace._put_bytes(proposal_bytes(evidence)),
+                assessment_policy_digest=proposal_digest(proposal_bytes(assessment_policy)))
+            extra=dict(deployment_digest=self.deployment_digest,reasoning_effort='low',include_reasoning=False)
+        else:wire,extra=self._prepare_wire(policy,baseline,grounding=grounding)
         bound=PinnedGroqInputBound(self.workspace,pins).bound(wire)
         if bound.input_tokens_upper>policy.max_input_tokens:
             raise GenerationError('PROVIDER_INPUT_TOKEN_LIMIT')
@@ -906,6 +951,9 @@ class OperationalModelEffects(ModelEffects):
         digest=self.workspace._put_bytes(wire)
         kind=ModelNativeRequestV2
         disclosure_extra={}
+        if domain_manifest is not None:
+            from app.domain_trial_contracts import ModelNativeDomainRequestV2
+            kind=ModelNativeDomainRequestV2;extra.update(domain_extra);disclosure_extra=dict(task_profile='domain_analysis_v1',**domain_extra)
         if grounding is not None:
             kind=ModelNativeTaskRequestV2
             extra['grounding_digest']=self.workspace._put_bytes(proposal_bytes(grounding))
@@ -1083,6 +1131,13 @@ class OperationalModelEffects(ModelEffects):
     def _parent(self, request):
         if request.deployment_digest != self.deployment_digest:
             raise GenerationError('MODEL_DEPLOYMENT_MISMATCH')
+        if getattr(request,'task_profile',None)=='domain_analysis_v1':
+            from app.core.domain_understanding import DomainUnderstanding
+            from app.task_context_contracts import ContextManifestV2
+            manifest=ContextManifestV2.model_validate(decode(self.workspace.get(request.manifest_digest)))
+            domain=DomainUnderstanding(self.workspace);evidence=domain.evidence(manifest);policy=domain.policy(manifest,evidence)
+            if proposal_digest(proposal_bytes(evidence))!=request.evidence_digest or proposal_digest(proposal_bytes(policy))!=request.assessment_policy_digest:
+                raise GenerationError('DOMAIN_EVIDENCE_CHANGED')
         return super()._parent(request)
 
     def _transport(self, request, wire, transport):

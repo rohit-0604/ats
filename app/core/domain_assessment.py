@@ -18,19 +18,21 @@ def assess_domain(proposal,evidence,policy):
         conflict=[observations[k] for k in claim.conflicting_observation_ids if k in observations]
         valid=len(support)==len(claim.supporting_observation_ids) and len(conflict)==len(claim.conflicting_observation_ids)
         matching=[o for o in policy.obligations if atom_key(o.atom)==target and o.epistemic==claim.epistemic]
+        opposed=any(atom_key(o.atom)==target[:-1]+(not target[-1],) for o in observations.values())
         def covers(quotes,rows):return all(any(q in row.quote for row in rows) for q in quotes)
         if claim.epistemic=='unknown':
             valid=valid and claim.atom.object=='unknown' and not support and not conflict and bool(claim.missing_evidence)
+            valid=valid and not any(atom_key(o.atom)[:3]==target[:3] and o.atom.object!='unknown' for o in observations.values())
         elif claim.epistemic=='explicit':
             licensed=any(o.supporting_quotes and covers(o.supporting_quotes,support) for o in matching)
             valid=valid and bool(support) and all(atom_key(o.atom)==target or o.atom.predicate=='quoted_statement' and licensed for o in support) and not conflict
             # A known opposite source statement cannot be hidden by calling this a fact.
-            valid=valid and not any(atom_key(o.atom)==target[:-1]+(not target[-1],) for o in observations.values())
+            valid=valid and not opposed
         elif claim.epistemic=='contradicted':
             valid=valid and bool(support) and bool(conflict) and bool(claim.missing_evidence)
             valid=valid and all(atom_key(o.atom)==target for o in support) and all(atom_key(o.atom)==target[:-1]+(not target[-1],) for o in conflict)
         else:
-            valid=valid and len(support)>=2 and not conflict and any(len(o.supporting_quotes)>=2 and covers(o.supporting_quotes,support) for o in matching)
+            valid=valid and len(support)>=2 and not conflict and not opposed and any(len(o.supporting_quotes)>=2 and covers(o.supporting_quotes,support) for o in matching)
         if valid:
             found.update(o.obligation_id for o in matching if covers(o.supporting_quotes,support) and covers(o.conflicting_quotes,conflict))
         else:unsupported.append(claim.claim_id)

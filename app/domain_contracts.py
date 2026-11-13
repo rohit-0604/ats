@@ -75,6 +75,14 @@ class DomainObligationV1(PlanModel):
     conflicting_quotes: tuple[Term,...]
     required: bool=True
 
+    @model_validator(mode='after')
+    def distinct_premises(self):
+        for quotes in (self.supporting_quotes,self.conflicting_quotes):
+            normalized=[' '.join(q.split()) for q in quotes]
+            if any(not q for q in normalized) or len(normalized)!=len(set(normalized)):
+                raise GenerationError('DOMAIN_DUPLICATE_PREMISE')
+        return self
+
 
 class DomainAssessmentPolicyV1(PlanModel):
     schema_version: Literal[1]

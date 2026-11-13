@@ -57,6 +57,15 @@ def parser() -> argparse.ArgumentParser:
     domain_run=actions.add_parser('simulate-domain-route',help='Explicit controlled response intake only; no live effects or M1 registration')
     domain_run.add_argument('--route-id',required=True)
     domain_run.add_argument('--fixture',required=True)
+    native_domain=actions.add_parser('prepare-native-domain',help='Inert exact native domain request; no authority, grant, credential lookup or send')
+    for arg in ('request','policy','pins','request-id','command-id'):native_domain.add_argument('--'+arg,required=True)
+    trial=actions.add_parser('prepare-domain-trial',help='Inspect exact blocked native trial packet; never issues authority/grants or sends')
+    for arg in ('request','policy','output'):trial.add_argument('--'+arg,required=True)
+    trial.add_argument('--pins')
+    for name in ('simulate-native-domain','send-native-domain'):
+        action=actions.add_parser(name,help='Separate exact domain action; native authority and grant required, no M1 registration')
+        action.add_argument('--request-id',required=True)
+        if name=='simulate-native-domain':action.add_argument('--response',required=True)
     for name in ('inspect-domain-proposal','adjudicate-domain-proposal','export-domain-advisory'):
         action=actions.add_parser(name,help='Witnessed proposal inspection or explicit advisory adjudication; never M0 approval')
         action.add_argument('--digest',required=True)
@@ -253,6 +262,9 @@ def main(argv: list[str] | None = None) -> int:
                 if bool(args.routing_policy)!=bool(args.route_id):raise ProductError('INVALID_ARGUMENTS')
                 result=workflow.prepare_domain_proposal(args.request,policy_path=args.routing_policy,route_id=args.route_id)
             elif args.action=='simulate-domain-route':result=workflow.simulate_domain_route(args.route_id,args.fixture)
+            elif args.action=='prepare-native-domain':result=workflow.prepare_native_domain(args.request,args.policy,args.pins,args.request_id,args.command_id)
+            elif args.action=='prepare-domain-trial':result=workflow.prepare_domain_trial(args.request,args.policy,args.output,args.pins)
+            elif args.action in ('simulate-native-domain','send-native-domain'):result=workflow.native_domain(args.request_id,args.response if args.action=='simulate-native-domain' else None)
             elif args.action in ('inspect-domain-proposal','adjudicate-domain-proposal','export-domain-advisory'):
                 from app.core.domain_understanding import DomainUnderstanding
                 from app.core.baseline_files import read_bounded,write_export
@@ -445,6 +457,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.action in ('simulate-scenario-effect', 'simulate-operational-scenario','simulate-native-scenario','send-native-scenario') and result['model_effect']['state']['status'] != 'candidate':
             return 2
         if args.action=='simulate-scenario-route' and result['routing']['result']['outcome']!='CANDIDATE_REQUIRES_HUMAN_REVIEW':return 2
+        if args.action in ('simulate-native-domain','send-native-domain') and result['stage']!='domain_review_required':return 2
         return 0
     except (ProductError, M0Error, PlanError, ArtifactError, ReviewError) as exc:
         print(json.dumps({'error': exc.as_dict()}, ensure_ascii=True, sort_keys=True))

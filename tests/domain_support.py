@@ -30,7 +30,7 @@ def policy_for(source=None):
     ])
 
 
-def make_task(folder,source=None,policy=None,application='development-work',review=True):
+def make_task(folder,source=None,policy=None,application='development-work',review=True,models=None):
     folder=Path(folder);source=copy.deepcopy(source or DEVELOPMENT_SOURCE);raw=proposal_bytes(source)
     project=str(uuid4());criterion=str(uuid4());evidence=str(uuid4());requirement=str(uuid4())
     reference='fixture://'+application+'/reviewed-source';excerpt=next(iter(source))
@@ -49,7 +49,7 @@ def make_task(folder,source=None,policy=None,application='development-work',revi
         subject=dict(project_id=project,application_id=application,environment_id='offline-fixture',tenant_id='fixture',actor_ids=['editor','guest'],resource_ids=['work']),
         baseline_digest=status['baseline_digest'],selected_criterion_ids=[criterion],source_pins=[],exact_source_ids=[],required_source_ids=[],verified_evidence_digests=[],
         allowed_data_classes=['public_synthetic'],as_of='2026-11-13T00:00:00.000000Z',max_age_seconds=86400,chunk_bytes=4096,
-        models=[dict(provider_id='fixture-alpha',model_id='alpha-20261112',deployment_id='primary',context_tokens=32768,input_tokens=28000,output_tokens=2000,framing_reserve=2048)])
+        models=models or [dict(provider_id='fixture-alpha',model_id='alpha-20261112',deployment_id='primary',context_tokens=32768,input_tokens=28000,output_tokens=2000,framing_reserve=2048)])
     document=dict(schema_version=1,source_id='reviewed-local-source',subject=request.subject.model_dump(mode='json'),revision='fixture-v1',source_digest=proposal_digest(raw),
         projection_inputs={},reference=reference,selector='/',representation='source_text',kind='document',classification='public_synthetic',
         observed_at=request.as_of,criterion_ids=[criterion],dependencies=[],verification_digest=None,text=raw.decode())

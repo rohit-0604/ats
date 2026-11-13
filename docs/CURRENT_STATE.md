@@ -6,13 +6,15 @@ own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The latest increment implements witnessed application-understanding proposals:
-reviewed local evidence -> deterministic extraction -> optional controlled V2 AI
-interpretation -> independent grounding/obligation assessment -> explicit human
-advisory adjudication. [Implementation, evaluation and limits](CONTEXT_ENGINEERING.md#witnessed-domain-understanding).
+The latest increment critically reviews the domain path, freezes an authentic public
+Snipe-IT evaluation set, measures the deterministic baseline and adds domain tasks
+to the existing native V2 boundary. [Readiness findings, results and exact packet](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
+The exact draft is BLOCKED: 4,261 input tokens exceed the unchanged 4,096 cap.
+Native integration is mock-qualified; real domain inference remains untested.
 N01 task/source review, scenario authority and all original oracles remain intact.
-Actual model inference accuracy is unqualified; no live inference is enabled.
-A reviewed nonsecret local commit is authorized. No actual model/credential operation,
+Read-only public research and a reviewed nonsecret local commit are authorized.
+Separate explicit authorization is required for any provider request or credential
+access; no inference grant was issued. No actual model/credential operation,
 target/Docker mutation, install, migration, new infrastructure, UI redesign or push.
 Existing business oracles, original evidence, approvals and billing holds survive.
 
@@ -27,7 +29,7 @@ Existing business oracles, original evidence, approvals and billing holds surviv
 | Model effects and routing | Existing V2 grant/reservation/launch/custody/accounting plus provider-neutral finite scenario policy, two distinct controlled adapters, per-attempt disclosure/grant and no-send replay. [Qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification) |
 | Two application adapters | Static source-checked profiles; Token/envelopes/string slug vs Bearer/flat payloads/integer task IDs; offline fixtures only. Vikunja M0 input is inferred/pending, not approved or executed |
 | Scenario context | Reviewed V2 task/profile/source-set/grounding/disclosure binding, finite local review/revocation, exact/dependency/lexical retrieval; both domains and mixed task through controlled V2 to pending M1. [Admission, frozen benchmark and limits](CONTEXT_ENGINEERING.md) |
-| Domain understanding proposals | Explicit unfamiliar-source analysis binding; JSON/API/prose facts and unknowns; structured V2 interpretation task, exact witnesses, separately labelled assessment and human advisory export. Both controlled protocols and a synthetic calibration-domain corpus verified; no actual model reasoning/accuracy or automatic M0/M1 promotion |
+| Domain understanding proposals | Reviewed evidence, controlled/native V2 interpretation, witnessed assessment and human advisory export. Six demonstrated defects fixed; native path mock-qualified. Frozen authentic-source baseline misses all 22 factual obligations; exact real-trial draft blocked by token admission and independent/account/privacy/authorization gates. No actual domain-model reasoning or automatic M0/M1 promotion |
 | Legacy containment | main/config/router/controller/evaluator/repair/HITL deny import before configuration, secrets or effects. Underlying findings remain open |
 
 Real scenario-generation attempts retain their original raw outputs and rejected
@@ -65,8 +67,9 @@ handling (F01/F02/F03/F04/F11); F18's retry/paid routing is also retained and di
 Containment does not fix those implementations or establish hostile same-user security.
 
 The current console is loopback/read-only with origin/session/path/method/CSP checks;
-it is not authenticated hosting or a hostile same-user isolation boundary. The new
-routing path has no native transport, credential lookup or SDK retry. A timeout,
+it is not authenticated hosting or a hostile same-user isolation boundary. Controlled
+routing has no native transport or credential lookup. The additive native domain
+path requires the existing separate authority/grant boundary and has no SDK retry. A timeout,
 post-dispatch429, malformed/unknown accounting or invalid scenario never triggers
 another provider. [Canonical findings](AUDIT_FINDINGS.md).
 
@@ -80,7 +83,20 @@ quality, full accessibility and representative human usability remain open.
 
 ## Latest scoped verification
 
-Domain increment: **45 focused tests in 77.619 seconds: 43 passed, the two unchanged
+Trial readiness: **65 tests in 116.904 seconds: 63 passed, the two unchanged
+historical failures, zero errors/skips**. All six defect repros and six new native
+tests pass; tested source fingerprints stayed unchanged. Frozen public-source
+baseline: eight cases in 9.983 seconds, **0/1 factual claims supported, 22 missed
+obligations, 44 correct/25 incorrect abstentions**, seven valid witnessed cases
+and one known injection blocked. No tuning followed this measurement. Calibration
+15/15 is development evidence only. [Commands, per-case metrics, hashes and limits](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
+Packet verification records zero native requests/grants/states/receipts. Original
+75 project files, four ledgers/holds and 499 historical public artifacts remain
+unchanged. M0-M5/V2 grant contracts are preserved; the domain duplicate-premise
+validator changes intentionally and the native-domain request type is additive.
+Public documents/assets were read; no provider API, credentials or targets accessed.
+
+Previous domain increment: **45 focused tests in 77.619 seconds: 43 passed, the two unchanged
 historical failures, zero errors/skips**; all 16 new domain checks pass. Frozen
 unfamiliar-domain evaluation: **15/15 expected outcomes in 14.391 seconds**, with
 operator/extraction/controlled-response comparisons and no real-model claim.
@@ -126,6 +142,7 @@ The context increment started clean at `2d22b5126191eb6bc6ea64424fe660cd871a3125
 this assessment started clean at `63d8588073dc77ac89ec1f09e944711463eb8c5c`.
 The task-binding implementation started clean at `7123ea8bb7c93eaea6fc24326b6af4870203e40f`.
 The domain increment started clean at `da03e674d1dc5c0b3bea5b941f8b7962996fedf4`.
+This trial-readiness increment started clean at `a22a72cce848bc945f89d70b63b1c9b0f900653d`.
 Reviewed reset baseline is LOCAL commit `e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`;
 query `git log -2`/`git status` for the completion checkpoint. All75original project
 files, four provider ledgers/holds, original reviews1/1/2, package/oracle bytes and
@@ -143,11 +160,14 @@ Replaced repeated active handoffs with this page and short navigation pointers.
 
 ## Next evaluation slice and actual execution gate
 
-Next: independently reviewed unseen-source obligations and a precisely scoped real
-domain-inference trial, after native transport/tokenizer/privacy/account qualification
-and fresh per-attempt authorization. [Exact gate and epistemic limitations](CONTEXT_ENGINEERING.md#witnessed-domain-understanding).
-The implemented controlled path and same-author synthetic corpus are not actual
-model reasoning, blind independent human review or general obligation completeness.
+Next: review the blocked exact packet, resolve exact input/framing admission, obtain
+independent adjudication and separately authorize account/privacy/credential work.
+Only a subsequently admissible, explicitly approved exact packet may receive one
+fresh native grant/send. Any wire/model/budget/source change requires a new packet.
+[Exact gate and conditional authorization text](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
+The public-source labels are same-author/model-assisted, not blind human ground
+truth. Mock responses and calibration data do not demonstrate actual model reasoning
+or general obligation completeness. No send is authorized by this checkpoint.
 Existing intent/structured compilers already validate actor/resource order and captures;
 another checker of the same mechanics would duplicate them. N02, broader N03, FIT-03 and
 production trust remain open; all 19 owners and existing execution gates remain.

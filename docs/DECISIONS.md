@@ -7,6 +7,22 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-13 first real domain-trial readiness: user authorizes critical review/narrow
+demonstrated fixes, new public-source evaluation, deterministic measurement, native
+qualification or explicit blockers, an exact trial packet and a reviewed nonsecret
+LOCAL commit. No provider request or credential access without separate explicit
+authorization, and no inference grant issued on the user's behalf. No push/deploy.
+Reuse the existing Groq native one-send boundary rather than add a provider/framework;
+public documentation verifies advertised capability, not account eligibility or
+live behavior. The simpler deterministic proposal remains the frozen comparison.
+Its held-out failure justifies testing genuine reasoning, not tuning labels or
+weakening validators. Existing caps/framing are not reduced/bypassed to admit the
+4,261-token draft. Native integration remains mock-qualified and the draft blocked.
+Independent review, exact framing/input, account/billing/privacy and fresh task/
+grant authorization remain due. Same-author/model-assisted labels are explicitly
+limited; real output quality is unknown. [Findings, trade-offs, actual evidence and
+conditional authorization](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness).
+
 2026-11-13 domain implementation: user authorizes witnessed domain proposal
 extraction, structured controlled V2 AI interpretation, independent source-backed
 evaluation, human advisory adjudication and a reviewed nonsecret LOCAL commit.

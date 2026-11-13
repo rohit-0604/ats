@@ -7,6 +7,13 @@ evidence, dependencies and due/blocked/deferred review triggers. Milestone verif
 records own historical counts. CAP-REG v3 and every requirement/acceptance ID remain
 unchanged by documentation consolidation; dated review notes below retain provenance.
 
+2026-11-13 trial readiness: [public-source baseline, native integration and owner dispositions](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness)
+add scoped MODEL/EVAL/EXT/WORKFLOW/DATA/AUTHENV/OBS/RECOVERY/EFFICIENCY evidence.
+The exact real draft is token-blocked; independent review, account/privacy and fresh
+authorization remain due. All 19 owners/acceptance IDs and runtime/release review
+triggers survive. No real inference, semantic completeness, N02/N03/FIT-03 closure
+or production-security claim follows from mocks or the poor deterministic baseline.
+
 2026-11-13 domain slice: [witnessed domain proposals and all-owner reconciliation](CONTEXT_ENGINEERING.md#witnessed-domain-understanding)
 add evidence extraction, controlled V2 interpretation, separate obligation/grounding
 assessment, advisory adjudication and replay/custody evidence. All 19 owners and

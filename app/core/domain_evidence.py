@@ -12,6 +12,42 @@ from app.generation_contracts import GenerationError
 def key(prefix,value):return prefix+proposal_digest(proposal_bytes(value))[7:31]
 
 
+def _json_ranges(text):
+    """Exact JSON-pointer field/container spans, including object property names.
+
+    Uses the standard decoder, not an executing template or application parser.
+    Source size/depth is already bounded by task/M0 admission.
+    """
+    decoder=json.JSONDecoder();ranges={}
+    def whitespace(i):
+        while i<len(text) and text[i].isspace():i+=1
+        return i
+    def scan(i,pointer):
+        i=whitespace(i);start=i
+        if text[i]=='{':
+            i=whitespace(i+1)
+            while text[i]!='}':
+                field_start=i;name,end=decoder.raw_decode(text,i);i=whitespace(end)
+                if not isinstance(name,str) or text[i]!=':':raise ValueError()
+                child=pointer+'/'+name.replace('~','~0').replace('/','~1')
+                i=scan(i+1,child);ranges[child]=(field_start,i);i=whitespace(i)
+                if text[i]==',':i=whitespace(i+1)
+                elif text[i]!='}':raise ValueError()
+            i+=1
+        elif text[i]=='[':
+            i=whitespace(i+1);index=0
+            while text[i]!=']':
+                i=scan(i,pointer+'/'+str(index));index+=1;i=whitespace(i)
+                if text[i]==',':i=whitespace(i+1)
+                elif text[i]!=']':raise ValueError()
+            i+=1
+        else:_,i=decoder.raw_decode(text,i)
+        ranges[pointer]=(start,i);return i
+    end=scan(0,'')
+    if whitespace(end)!=len(text):raise ValueError()
+    return ranges
+
+
 def extract_evidence(manifest,witnesses):
     refs={key('w_',w):w for w in witnesses};observations={};unparsed=0
     grouped={}
@@ -21,10 +57,16 @@ def extract_evidence(manifest,witnesses):
         if spans[0].start_byte!=0 or any(a.end_byte!=b.start_byte for a,b in zip(spans,spans[1:])):
             raise GenerationError('DOMAIN_EVIDENCE_INCOMPLETE')
         text=''.join(s.text for s in spans)
+        try:parsed=json.loads(text);ranges=_json_ranges(text)
+        except (json.JSONDecodeError,ValueError,IndexError):parsed=None;ranges={}
         def add(kind,subject,predicate,obj,quote,selector,mode='json_field',negative=False):
             atom=DomainAtomV1(kind=kind,subject=str(subject),predicate=predicate,object=str(obj),negative=negative)
-            if quote not in text:raise GenerationError('DOMAIN_QUOTE_NOT_EXACT')
-            start=text.encode().find(quote.encode());end=start+len(quote.encode())
+            if selector in ranges:
+                char_start,char_end=ranges[selector];quote=text[char_start:char_end];start=len(text[:char_start].encode())
+            else:
+                if quote not in text:raise GenerationError('DOMAIN_QUOTE_NOT_EXACT')
+                start=text.encode().find(quote.encode())
+            end=start+len(quote.encode())
             ids=tuple(k for k,w in refs.items() if w.source_id==source and w.start_byte<end and w.end_byte>start)
             row=dict(atom=atom.model_dump(mode='json'),source_id=source,selector=selector,quote=quote,witness_ids=ids,extraction=mode)
             oid=key('o_',row);observations[oid]=DomainObservationV1(observation_id=oid,**row)
@@ -64,15 +106,18 @@ def extract_evidence(manifest,witnesses):
                         add('unknown','source','quoted_statement',sentence[:512],literal(sentence),selector,'json_field')
         def walk(value,pointer=''):
             if isinstance(value,dict):
-                scheme=value.get('authorization_scheme',value.get('authentication'))
+                scheme_key='authorization_scheme' if 'authorization_scheme' in value else 'authentication'
+                scheme=value.get(scheme_key)
                 if isinstance(scheme,str):
-                    add('integration','authentication','scheme',scheme,literal(scheme),pointer+'/authentication')
+                    add('integration','authentication','scheme',scheme,literal(scheme),pointer+'/'+scheme_key)
                 resources=value.get('resource_contracts',[]);bindings=value.get('bindings',[])
                 resources=resources if isinstance(resources,list) else []
                 bindings=bindings if isinstance(bindings,list) else []
-                for resource in [*resources,*[b for b in bindings if isinstance(b,dict) and b.get('kind')=='resource']]:
+                resource_rows=[(r,pointer+'/resource_contracts/'+str(i)) for i,r in enumerate(resources)]
+                resource_rows += [(b,pointer+'/bindings/'+str(i)) for i,b in enumerate(bindings) if isinstance(b,dict) and b.get('kind')=='resource']
+                for resource,resource_pointer in resource_rows:
                     if isinstance(resource,dict) and isinstance(resource.get('key'),str) and isinstance(resource.get('scalar'),str):
-                        add('identifier',resource['key'],'scalar',resource['scalar'],literal(resource['key']),pointer+'/resource_contracts')
+                        add('identifier',resource['key'],'scalar',resource['scalar'],literal(resource['key']),resource_pointer)
                 if all(isinstance(value.get(k),str) for k in ('key','method','path','effect')):
                     add('workflow',value['key'],'endpoint',value['method']+' '+value['path'],literal(value['path']),pointer,'api_structure')
                     add('entity',value['key'],'effect',value['effect'],literal(value['effect']),pointer+'/effect','api_structure')
@@ -87,17 +132,19 @@ def extract_evidence(manifest,witnesses):
                         if not isinstance(methods,dict):continue
                         for method,operation in methods.items():
                             if method.lower() in ('get','post','put','patch','delete') and isinstance(operation,dict):
-                                add('workflow',operation.get('operationId',method+' '+path),'endpoint',method.upper()+' '+path,literal(path),pointer+'/paths','api_structure')
+                                path_pointer=pointer+'/paths/'+path.replace('~','~0').replace('/','~1')+'/'+method
+                                add('workflow',operation.get('operationId',method+' '+path),'endpoint',method.upper()+' '+path,literal(path),path_pointer,'api_structure')
                 components=value.get('components',{});components=components if isinstance(components,dict) else {}
                 definitions=value.get('definitions') or components.get('schemas',{})
                 if isinstance(definitions,dict):
-                    for name in definitions:add('entity',name,'documented_as','api_schema',literal(name),pointer+'/schemas','api_structure')
-                for k,v in value.items():walk(v,pointer+'/'+str(k))
+                    prefix='/definitions/' if value.get('definitions') else '/components/schemas/'
+                    for name in definitions:add('entity',name,'documented_as','api_schema',literal(name),pointer+prefix+name.replace('~','~0').replace('/','~1'),'api_structure')
+                for k,v in value.items():walk(v,pointer+'/'+str(k).replace('~','~0').replace('/','~1'))
             elif isinstance(value,list):
                 for i,v in enumerate(value):walk(v,pointer+'/'+str(i))
             elif isinstance(value,str):sentences(value,pointer)
-        try:walk(json.loads(text))
-        except json.JSONDecodeError:sentences(text,'/text')
+        if ranges:walk(parsed)
+        else:sentences(text,'/text')
         # Registered operation dependencies are exact source metadata, not guessed order.
         for dep in sorted({d for s in spans for d in s.dependencies}):
             add('workflow',source,'requires_source',dep,text if len(text)<=512 else text[:512],'/dependencies','api_structure')

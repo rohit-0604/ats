@@ -21,6 +21,7 @@ Read affected authorities below before changing behavior; do not load every docu
 | Two application profiles | [APPLICATION_ADAPTERS](APPLICATION_ADAPTERS.md) |
 | Reviewed task/application/source binding / context / frozen retrieval benchmark | [CONTEXT_ENGINEERING](CONTEXT_ENGINEERING.md) |
 | Witnessed domain proposals / controlled AI interpretation / advisory adjudication | [Domain implementation and evaluation](CONTEXT_ENGINEERING.md#witnessed-domain-understanding) |
+| Authentic-source baseline / native domain trial / exact blocked authorization packet | [First real-trial readiness](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness) |
 | Onboarding / auth / observations | [APPLICATION_ONBOARDING](APPLICATION_ONBOARDING.md), [scoped discovery](SCOPED_DISCOVERY_VERIFICATION.md); actual profiles are narrower than the generic contracts |
 | Connected operator interface | [OPERATOR_CONSOLE](OPERATOR_CONSOLE.md); inspection only |
 | API package/execution and remaining coupling | [API_VERTICAL_SLICE](API_VERTICAL_SLICE.md) |
