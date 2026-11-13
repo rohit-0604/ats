@@ -41,6 +41,19 @@ def parser() -> argparse.ArgumentParser:
     application.add_argument('--file', required=True)
     profile = actions.add_parser('inspect-application-profile', help='Inspect a registered offline wire/lifecycle profile; no credentials or authority')
     profile.add_argument('--profile', required=True)
+    task_prepare=actions.add_parser('prepare-context-task',help='Build an exact task binding for explicit review; no model/target authority')
+    task_prepare.add_argument('--request',required=True,help='Unbound ContextRequestV1 template')
+    task_prepare.add_argument('--applications',help='Explicit JSON mapping profile IDs to selected criterion IDs')
+    task_prepare.add_argument('--source-free-evidence',help='Explicit reason and approved baseline evidence IDs')
+    task_prepare.add_argument('--build-digest')
+    task_prepare.add_argument('--output',required=True)
+    task_review=actions.add_parser('review-context-task',help='Explicit exact-digest local context review only; no model grant')
+    for arg in ('binding','expected-digest','review-id','expires-at','reason','output'):
+        task_review.add_argument('--'+arg,required=True)
+    task_review.add_argument('--expected-m0-sequence',required=True,type=int)
+    task_revoke=actions.add_parser('revoke-context-task',help='Terminal revocation of this exact task context authority')
+    task_revoke.add_argument('--request',required=True)
+    task_revoke.add_argument('--reason',required=True)
     for name in ('assemble-scenario-context','prepare-context-scenario-route'):
         context_action=actions.add_parser(name,help='Pinned public-profile context through existing M0/V2; no live sends')
         context_action.add_argument('--request',required=True)
@@ -202,6 +215,21 @@ def main(argv: list[str] | None = None) -> int:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':
                 result = workflow.import_requirements(args.source, args.draft)
+            elif args.action in ('prepare-context-task','review-context-task','revoke-context-task'):
+                from app.core.task_context import TaskContextService
+                from app.core.baseline_files import read_bounded,write_export
+                from app.core.generation_proposal import proposal_bytes,decode_provider_json
+                service=TaskContextService(workflow.workspace)
+                read=lambda path:decode_provider_json(read_bounded(path,1048576),1048576)
+                if args.action=='prepare-context-task':
+                    result=service.prepare(read(args.request),read(args.applications) if args.applications else None,
+                        build_digest=args.build_digest,source_free=read(args.source_free_evidence) if args.source_free_evidence else None)
+                    write_export(args.output,proposal_bytes(result['binding']))
+                elif args.action=='review-context-task':
+                    result=service.review(read(args.binding),args.expected_digest,args.review_id,args.expected_m0_sequence,
+                        args.expires_at,args.reason,workflow.workspace.reviews.local_context())
+                    write_export(args.output,proposal_bytes(result['request']))
+                else:result=service.revoke(read(args.request),args.reason,workflow.workspace.reviews.local_context())
             elif args.action == 'assemble-scenario-context':
                 from app.core.baseline_files import write_export
                 from app.core.generation_proposal import proposal_bytes

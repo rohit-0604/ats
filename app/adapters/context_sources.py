@@ -3,6 +3,7 @@
 The knowledge adapter contains domain mappings. Retrieval/ranking contains none.
 """
 import json
+from collections.abc import Mapping
 from pathlib import Path
 
 from app.adapters.application_profiles import load_profile
@@ -15,6 +16,7 @@ from app.product_contracts import ProductError
 ROOT=Path(__file__).resolve().parents[2]
 CATALOG={
     'realworld-article-v1':dict(base='examples/realworld/article-ownership',
+        context_actor_ids=('a','b'),context_resource_ids=('owned-resource',),
         facts='examples/realworld/article-ownership/source-pack.json',
         bindings={'auth':['op_login','op_identity'], 'create':['op_create_article'],
                   'deny-delete':['op_delete_article','op_read_article','permissions'],
@@ -24,6 +26,7 @@ CATALOG={
                       'update_article':['op_create_article'], 'delete_article':['op_create_article']},
         format='Pinned upstream specification/source extraction'),
     'vikunja-task-v1':dict(base='examples/applications/vikunja',facts='examples/applications/vikunja/provenance.json',
+        context_actor_ids=('a','b'),context_resource_ids=('owned-resource',),
         bindings={'identity':['op_login','op_identity'],'project':['op_create_project'],
                   'task':['op_create_task','op_read_task'], 'authorization':['op_update_task','op_read_task','permissions'],
                   'cleanup':['op_delete_task','op_read_task','op_delete_project']},
@@ -85,3 +88,66 @@ def bind_application_request(request, documents):
     required.update(d.source_id for d in documents if selected&set(d.criterion_ids))
     return request.model_copy(update=dict(source_pins=tuple(SourcePinV1(source_id=d.source_id,revision=d.revision,document_digest=document_digest(d)) for d in sorted(documents,key=lambda d:d.source_id)),
                                           exact_source_ids=tuple(sorted(set(request.exact_source_ids)|required)),required_source_ids=tuple(sorted(required))))
+
+
+def task_source_plan(snapshot, request, selections):
+    """Qualified public-profile criterion witnesses; no inference or review decision.
+
+    M0 may contain several applications. Only selected criteria are projected, and
+    multi-application source keys are namespaced before dependency resolution.
+    Unsupported/changed criterion semantics need separate adapter qualification.
+    """
+    from app.core.application_adapters import profile_digest
+    from app.task_context_contracts import TaskApplicationV1,TaskGroundingV1
+    applications=[];grounding=[];documents=[];covered=[]
+    current={c.criterion_id:c for c in snapshot.criteria};evidence={s.evidence_id:s for s in snapshot.sources}
+    if (not isinstance(selections,Mapping) or not selections or len(selections)>8
+            or any(not isinstance(k,str) or not isinstance(v,(tuple,list)) or not all(isinstance(c,str) for c in v)
+                   for k,v in selections.items())):raise ProductError('TASK_APPLICATION_SCOPE_INVALID')
+    multi=len(selections)>1
+    for profile_id,criterion_ids in sorted(selections.items()):
+        profile=load_profile(profile_id);draft,cases=profile_inputs(profile_id)
+        if (set(request.subject.actor_ids)!=set(CATALOG[profile_id]['context_actor_ids'])
+                or set(request.subject.resource_ids)!=set(CATALOG[profile_id]['context_resource_ids'])):
+            raise ProductError('TASK_IDENTITY_SCOPE_UNSUPPORTED')
+        selected=tuple(sorted(criterion_ids));covered.extend(selected)
+        if not selected or len(selected)!=len(set(selected)):raise ProductError('TASK_APPLICATION_SCOPE_INVALID')
+        if not multi and request.subject.application_id!=profile_id:raise ProductError('TASK_APPLICATION_MISMATCH')
+        original={c['criterion_id']:c for c in draft['criteria']};witnesses={s['evidence_id']:s for s in draft['sources']}
+        case_keys={c['criterion_id']:c['case_key'] for c in cases['cases']}
+        keys=set();rows=[]
+        for criterion_id in selected:
+            c=current.get(criterion_id);expected=original.get(criterion_id)
+            if c is None or expected is None or criterion_id not in request.selected_criterion_ids:
+                raise ProductError('TASK_CRITERION_PROFILE_MISMATCH')
+            for key in ('requirement_id','action','expected_outcome','preconditions','source_ids'):
+                actual=getattr(c,key);wanted=expected[key]
+                if proposal_bytes(actual)!=proposal_bytes(wanted):raise ProductError('TASK_CRITERION_PROFILE_MISMATCH')
+            for source_id in c.source_ids:
+                actual=evidence.get(source_id);wanted=witnesses.get(source_id)
+                if actual is None or wanted is None or (actual.reference,actual.excerpt)!=(wanted['reference'],wanted['excerpt']):
+                    raise ProductError('TASK_BASELINE_WITNESS_MISMATCH')
+            required=CATALOG[profile_id]['bindings'].get(case_keys[criterion_id],['profile_contract','permissions'])
+            if not required:raise ProductError('TASK_GROUNDING_REQUIRED')
+            keys.update(required);rows.append((c,required))
+        subject=request.subject.model_copy(update={'application_id':profile_id})
+        available={d.source_id:d for d in application_documents(profile_id,subject)}
+        todo=list(keys)
+        while todo:
+            key=todo.pop()
+            if key not in available:raise ProductError('TASK_GROUNDING_REQUIRED')
+            for parent in available[key].dependencies:
+                if parent not in keys:keys.add(parent);todo.append(parent)
+        name=lambda key:profile_id+'.'+key if multi else key
+        for key in sorted(keys):
+            d=available[key]
+            documents.append(d.model_copy(update=dict(source_id=name(key),dependencies=tuple(name(k) for k in d.dependencies),
+                criterion_ids=tuple(c for c in d.criterion_ids if c in selected))))
+        applications.append(TaskApplicationV1(profile_id=profile_id,profile_revision=profile.revision,
+            profile_digest=profile_digest(profile),criterion_ids=selected))
+        for c,required in rows:
+            grounding.append(TaskGroundingV1(criterion_id=c.criterion_id,profile_id=profile_id,
+                baseline_source_ids=c.source_ids,required_source_ids=tuple(sorted(name(k) for k in required))))
+    if len(covered)!=len(set(covered)) or set(covered)!=set(request.selected_criterion_ids):
+        raise ProductError('TASK_APPLICATION_SCOPE_INVALID')
+    return tuple(applications),tuple(sorted(grounding,key=lambda g:g.criterion_id)),tuple(sorted(documents,key=lambda d:d.source_id))

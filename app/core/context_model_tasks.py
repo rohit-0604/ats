@@ -1,7 +1,7 @@
 """Context-to-existing-V2 adapters; no transport, grant issuer or orchestration."""
 from types import SimpleNamespace
 
-from app.context_contracts import ContextManifestV1
+from app.task_context_contracts import ContextManifestV2
 from app.core.generation_proposal import proposal_bytes, proposal_digest, decode_provider_json
 from app.generation_contracts import GenerationError, ScenarioProposalV1
 
@@ -12,7 +12,7 @@ SYSTEM = ('Return scenario JSON only. approved_business contains the exact M0 re
 
 
 def context_wire(adapter, policy, bundle, *, check_budget=True):
-    manifest=ContextManifestV1.model_validate(bundle['manifest'])
+    manifest=ContextManifestV2.model_validate(bundle['manifest'])
     grounding=bundle.get('intent_grounding')
     if grounding:
         from app.core.scenario_intent import intent_wire
@@ -37,7 +37,7 @@ def context_wire(adapter, policy, bundle, *, check_budget=True):
 def context_assessment(value, baseline, bundle):
     """Independent existing literal triage after compilation; no repair or approval."""
     from app.core.scenario_evaluation import assess_design
-    manifest=ContextManifestV1.model_validate(bundle['manifest'])
+    manifest=ContextManifestV2.model_validate(bundle['manifest'])
     selected=set(manifest.request.selected_criterion_ids)
     raw=None;kind='schema_scope_only'
     if bundle.get('intent_grounding'):

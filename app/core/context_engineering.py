@@ -109,7 +109,32 @@ def existing_baseline_context(snapshot, request):
     return proposal_bytes(dict(task='scenarios',baseline=snapshot.model_dump(mode='json'))).decode()
 
 
-def assemble_context(store, request, documents, *, counters=()) -> ContextManifestV1:
+def assemble_context(store, request, documents, *, counters=(),workspace=None):
+    """Admit only an exact, currently reviewed task before returning/sealing context."""
+    from app.task_context_contracts import parse_context_request,retrieval_request,ContextManifestV2
+    from app.core.task_context import TaskContextService
+    from app.core.lifecycle_service import authority_guards
+    request=parse_context_request(request)
+    if workspace is None:raise ProductError('CONTEXT_TASK_AUTHORITY_REQUIRED')
+    if store.path.resolve()!=workspace.baseline.path.resolve():raise ProductError('TASK_STORE_MISMATCH')
+    documents=tuple(documents)
+    with authority_guards(workspace.baseline,workspace.reviews):
+        request,binding,review=TaskContextService(workspace).admit(request,documents)
+        result=_retrieve_context_v1(store,retrieval_request(request),documents,counters=counters,
+            applications=frozenset(a.profile_id for a in binding.applications))
+        TaskContextService(workspace).admit(request,documents)  # Expiry/revocation at seal, too.
+        data=result.model_dump(mode='json')
+        data.update(schema_version=2,request=request.model_dump(mode='json'),request_digest=proposal_digest(proposal_bytes(request)),
+                    task_binding_digest=request.task_binding_digest,task_review_digest=request.task_review_digest)
+        return ContextManifestV2.model_validate(data)
+
+
+def _retrieve_context_v1(store, request, documents, *, counters=(),applications=None) -> ContextManifestV1:
+    """Non-authorizing retrieval kernel, retained for the V1 algorithm benchmark.
+
+    Its V1 completeness status is not a supported task admission or sealed context.
+    Public preparation and model routing must call assemble_context instead.
+    """
     request=ContextRequestV1.model_validate(request)
     if sensitive_content(request):
         raise ProductError('CONTEXT_SECRET_DENIED')
@@ -137,8 +162,9 @@ def assemble_context(store, request, documents, *, counters=()) -> ContextManife
         if SECRET.search(d.source_id):
             omitted.append(dict(source_id='withheld_'+proposal_digest(d.source_id.encode())[7:23],reason='secret_metadata_denied'));continue
         reason=None;p=pins.get(d.source_id)
-        if ((d.subject.project_id,d.subject.application_id,d.subject.environment_id,d.subject.tenant_id) !=
-                (subject.project_id,subject.application_id,subject.environment_id,subject.tenant_id)):
+        if ((d.subject.project_id,d.subject.environment_id,d.subject.tenant_id) !=
+                (subject.project_id,subject.environment_id,subject.tenant_id)
+                or d.subject.application_id not in (applications if applications is not None else {subject.application_id})):
             reason='subject_isolation'
         elif not set(d.subject.actor_ids)<=set(subject.actor_ids) or not set(d.subject.resource_ids)<=set(subject.resource_ids): reason='identity_isolation'
         elif d.classification not in request.allowed_data_classes or d.classification=='runtime_secret':reason='disclosure_denied'

@@ -1,0 +1,14 @@
+{
+  "starting_head": "7123ea8bb7c93eaea6fc24326b6af4870203e40f",
+  "fixture": "Fresh temporary approved copy of public RealWorld create criterion",
+  "profile": "vikunja-task-v1",
+  "status": "ready",
+  "selected_sources": [
+    "op_register"
+  ],
+  "required_sources": [],
+  "oracle_unchanged": true,
+  "provider_calls": 0,
+  "target_calls": 0,
+  "assembler_sha256": "f568d4af09ff47bfccdd58ffbaf05b4e47b09a6e83490a4090d5c26dad63dbd0"
+}

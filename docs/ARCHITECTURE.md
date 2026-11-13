@@ -2,6 +2,15 @@
 
 ## Provenance-aware context boundary
 
+N01 correction, 2026-11-13: additive reviewed `ContextRequestV2/ContextManifestV2`
+and `TaskContextBindingV1` bind each selected task to exact profile/source/grounding,
+build/disclosure/actor/resource scope and finite local review. Common admission
+reconstructs current sources/review at readiness, sealing and V2 dispatch. Explicit
+multi-app tasks namespace sources; source-free tasks require reviewed M0 evidence.
+Existing workspace custody/immutable publication is reused without database/schema
+or graph changes. Unbound V1 requests remain readable, not new-route eligible.
+[Decision, source-backed limitations and witnessed next seam](CONTEXT_ENGINEERING.md#exact-task-admission-n01-correction).
+
 2026-11-13: [context engineering V1](CONTEXT_ENGINEERING.md) adds a strict request/
 manifest and pure exact-reference/dependency/lexical assembler over existing M0
 authority and registered source projections. Approved criteria/oracles remain

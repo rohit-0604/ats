@@ -13,7 +13,7 @@ from app.core.product_workflow import ProductWorkflow
 from app.generation_contracts import GenerationError
 from app.product_contracts import ProductError
 from app.lifecycle_contracts import UsageV1
-from context_support import request_for,uid
+from context_support import request_for,uid,reviewed_task
 from test_model_effects import expiry
 from test_model_routing import routing_policy,route_budget
 from native_model_support import review_evidence
@@ -48,6 +48,8 @@ class ContextWorkflowTests(unittest.TestCase):
         p=self.root/name;p.write_bytes(proposal_bytes(data));return str(p)
 
     def prepare(self,grounding=None,rules=None):
+        if self.req.schema_version==1:
+            self.req,self.docs=reviewed_task(self.workspace,self.req)
         return self.flow.prepare_scenario_context(self.write('context-request.json',self.req),policy_path=self.write('routing-policy.json',self.policy),route_id=self.rid,
             grounding_path=self.write('grounding.json',grounding) if grounding else None,rules_path=self.write('evaluation-rules.json',rules) if rules else None)
 
@@ -134,6 +136,7 @@ print(json.dumps({'sends':0,'outcome':r['result']['outcome']}))'''
 
     def test_cli_assembly_exports_an_inert_manifest(self):
         self.setup_profile('vikunja-task-v1',['identity'])
+        self.req,self.docs=reviewed_task(self.workspace,self.req)
         request=self.write('request.json',self.req);output=self.root/'manifest.json'
         p=subprocess.run([sys.executable,'-B','-m','app.product_cli','--workspace',str(self.workspace.root),
             'assemble-scenario-context','--request',request,'--output',str(output)],cwd=ROOT,capture_output=True,text=True,timeout=30)

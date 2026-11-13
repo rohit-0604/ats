@@ -117,10 +117,10 @@
 
 ## Current authorization boundary
 
-The latest user request authorizes provenance-aware context assembly/retrieval and
-independent offline two-domain evaluation through the existing V2/graph/review path,
-plus a safe LOCAL commit of reviewed nonsecret changes. No push. This supersedes
-the prior adapter increment's context-implementation restriction.
+The latest user request authorizes the N01 exact reviewed task/application/source
+binding implementation and focused offline verification through existing context/
+V2/graph/review services, plus a reviewed nonsecret LOCAL commit. No push. Future
+domain-understanding proposals are a documented seam, not inference authorization.
 See [active engineering state](docs/CURRENT_STATE.md) and [context boundary](docs/CONTEXT_ENGINEERING.md).
 Preserve original M0-M5 contracts, approved oracles, real evidence, all four provider
 ledgers/unknown holds and all 19 capability owners. Historical grants remain consumed.

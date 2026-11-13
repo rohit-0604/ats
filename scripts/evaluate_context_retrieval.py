@@ -6,7 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests')]
 from context_support import reviewed_store,request_for,uid
 from app.context_contracts import SourcePinV1
-from app.core.context_engineering import assemble_context,existing_baseline_context,manifest_digest,document_digest
+from app.core.context_engineering import _retrieve_context_v1 as assemble_context,existing_baseline_context,manifest_digest,document_digest
+# Frozen V1 retrieval-algorithm comparison only; this does not admit/seal tasks.
 from app.core.context_evaluation import evaluate_context
 
 DATA=ROOT/'tests/fixtures/context/benchmark.json'
@@ -64,7 +65,8 @@ def run_benchmark(output):
         all_deterministic=all(c['deterministic'] for c in rows),seconds=round(time.perf_counter()-started,3),
         baseline='Existing routed adapter information strategy: whole approved baseline, no evidence retrieval; no synthetic truncation',
         token_measurement='UTF-8 byte upper bounds with explicit model budgets/reserved framing, not actual provider tokenizer counts',
-        limitations=['Same-author fixed-label corpus; evaluator implementation is separate from retriever, no independent human audit',
+        limitations=['Private V1 retrieval-kernel comparison only; supported task admission requires separately reviewed ContextRequestV2 and is tested separately',
+            'Same-author fixed-label corpus; evaluator implementation is separate from retriever, no independent human audit',
             'Retrieval was tuned on this corpus; this is not a held-out generalization benchmark',
             'Required evidence is provenance-bearing source-reference recall, not semantic fact recall; baseline M0 excerpts can overlap facts',
             'Irrelevance labels cover deliberate distractors; additional nonrequired genuine sources are separately reported',

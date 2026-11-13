@@ -205,20 +205,19 @@ class ProductWorkflow:
             return service.prepare_route(cursor,policy,route_id,service.operator_context())
 
     def prepare_scenario_context(self, request_path, *, policy_path=None, route_id=None, grounding_path=None, rules_path=None):
-        from app.adapters.context_sources import application_documents,bind_application_request
-        from app.context_contracts import ContextRequestV1
+        from app.core.task_context import TaskContextService
+        from app.task_context_contracts import parse_context_request
         from app.core.context_engineering import assemble_context,manifest_digest
         from app.core.generation_proposal import decode_provider_json
-        request=ContextRequestV1.model_validate(decode_provider_json(read_bounded(request_path),1048576))
-        documents=application_documents(request.subject.application_id,request.subject)
-        if not request.source_pins:request=bind_application_request(request,documents)
+        request=parse_context_request(decode_provider_json(read_bounded(request_path),1048576))
         with self.session() as (graph,_):
             cursor=self._cursor(graph)
             if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
             if (request.subject.project_id,request.baseline_digest)!=(cursor.project_id,cursor.baseline_digest):
                 raise ProductError('CONTEXT_PARENT_MISMATCH')
+            documents=TaskContextService(self.workspace).documents(request)
             if policy_path is None:
-                manifest=assemble_context(self.workspace.baseline,request,documents)
+                manifest=assemble_context(self.workspace.baseline,request,documents,workspace=self.workspace)
                 return dict(manifest=manifest.model_dump(mode='json'),manifest_digest=manifest_digest(manifest))
             from app.core.model_routing import RoutedModelEffects
             service=RoutedModelEffects(self.workspace)

@@ -37,3 +37,18 @@ def request_for(snapshot,profile,selected,budget=16000):
                      input_tokens=budget,output_tokens=2000,framing_reserve=2048)])
     documents=application_documents(profile,subject)
     return bind_application_request(req,documents),documents
+
+
+def reviewed_task(workspace,request,applications=None,*,source_free=None,build_digest=None,expires_at=None):
+    """Explicit temporary-fixture review. Never used by product admission itself."""
+    from app.core.task_context import TaskContextService
+    from app.task_context_contracts import ContextRequestV2
+    from datetime import datetime,timedelta,timezone
+    from uuid import uuid4
+    service=TaskContextService(workspace)
+    request=request.model_copy(update={'task_id':str(uuid4())})
+    prepared=service.prepare(request,applications,source_free=source_free,build_digest=build_digest)
+    expires_at=expires_at or (datetime.now(timezone.utc)+timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+    result=service.review(prepared['binding'],prepared['binding_digest'],str(uuid4()),prepared['baseline_project_sequence'],
+        expires_at,'Explicit review of isolated fixture task only',workspace.reviews.local_context())
+    return ContextRequestV2.model_validate(result['request']),service.documents(result['request'])

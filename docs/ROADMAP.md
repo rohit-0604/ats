@@ -482,6 +482,13 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-13 N01 completion: [task-binding reconciliation](CONTEXT_ENGINEERING.md#capability-and-assurance-reconciliation)
+records due/completed task/source/review and denial evidence for MODEL/EVAL/
+EFFICIENCY/WORKFLOW/EXT/DATA/AUTHENV/RECOVERY/OBS, retaining all 19 owners below.
+Next is witnessed domain proposals then independent obligation validity. N02/N03,
+FIT-03, runtime/portability/CI/UX/release and the two historical regression conflicts
+remain blocked/deferred with the existing owner/review triggers, not silently waived.
+
 2026-11-13 [all-19-owner context reconciliation](CONTEXT_ENGINEERING.md#capability-and-assurance-reconciliation):
 the due context/benchmark/integration slice is completed offline. MODEL/EVAL/
 EFFICIENCY/OBS/EXT/WORKFLOW receive scoped evidence; DATA/AUTHENV/EXEC/RECOVERY

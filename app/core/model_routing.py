@@ -45,8 +45,8 @@ class RoutedModelEffects(OperationalModelEffects):
 
     def prepare_context_route(self,cursor,policy,route_id,request,documents,context,*,intent_grounding=None,evaluation_rules=None):
         from app.core.context_engineering import assemble_context,sensitive_content
-        from app.context_contracts import ContextRequestV1
-        request=ContextRequestV1.model_validate(request);policy=RoutingPolicy.model_validate(policy)
+        from app.task_context_contracts import parse_context_request
+        request=parse_context_request(request);policy=RoutingPolicy.model_validate(policy)
         if set(request.allowed_data_classes)!={policy.data_class}:raise GenerationError('CONTEXT_DISCLOSURE_MISMATCH')
         if (request.subject.project_id,request.baseline_digest)!=(cursor.project_id,cursor.baseline_digest):
             raise GenerationError('CONTEXT_PARENT_MISMATCH')
@@ -84,7 +84,7 @@ class RoutedModelEffects(OperationalModelEffects):
         # Local bounded packing, no inference/retry: account for the actual
         # controlled protocol/schema/escaped-JSON overhead before any ledger row.
         for packing_pass in range(4):
-            manifest=assemble_context(self.workspace.baseline,request,documents)
+            manifest=assemble_context(self.workspace.baseline,request,documents,workspace=self.workspace)
             if manifest.status!='ready':raise GenerationError('CONTEXT_NOT_READY')
             bundle=dict(manifest=manifest.model_dump(mode='json'),intent_grounding=intent_grounding,evaluation_rules=evaluation_rules,
                 requested_context_digest=proposal_digest(proposal_bytes(requested)),packing_passes=packing_pass+1)
@@ -126,6 +126,9 @@ class RoutedModelEffects(OperationalModelEffects):
                 settings=SimpleNamespace(model_id=entry.model_id,max_output_tokens=policy.capabilities.output_tokens,max_input_tokens=policy.capabilities.input_tokens)
                 context_wire(ADAPTERS[entry.adapter](settings),settings,dict(context_bundle,baseline=baseline))
             route['context_bundle_digest']=self.workspace._put_bytes(proposal_bytes(context_bundle))
+            # Packing/serialization can cross review expiry. Re-admit the sealed
+            # bundle immediately before publishing any route/attempt ledger row.
+            self._context_bundle(route,baseline)
         digest=proposal_digest(proposal_bytes(route))
         def mutate(con,budget,stamp):
             if self._record(con,'route_prepare',route_id):raise GenerationError('ROUTE_EXISTS')
@@ -175,18 +178,23 @@ class RoutedModelEffects(OperationalModelEffects):
         return baseline
 
     def _context_bundle(self,route,baseline):
-        from app.context_contracts import ContextManifestV1
-        from app.core.context_engineering import _approved,sensitive_content
+        from app.task_context_contracts import ContextManifestV2
+        from app.core.context_engineering import assemble_context,manifest_digest
+        from app.core.task_context import TaskContextService
+        from app.product_contracts import ProductError
         bundle=decode_provider_json(self.workspace.get(route['context_bundle_digest']),1048576)
-        manifest=ContextManifestV1.model_validate(bundle['manifest'])
-        data=decode_provider_json(manifest.model_visible_context.encode(),1048576)
+        if bundle['manifest'].get('schema_version')!=2:raise GenerationError('CONTEXT_TASK_BINDING_REQUIRED')
+        manifest=ContextManifestV2.model_validate(bundle['manifest'])
+        try:
+            documents=TaskContextService(self.workspace).documents(manifest.request)
+            fresh=assemble_context(self.workspace.baseline,manifest.request,documents,workspace=self.workspace)
+        except ProductError as error:raise GenerationError(error.code) from None
         if (manifest.status!='ready' or manifest.request.subject.project_id!=baseline.project_id
                 or manifest.request.baseline_digest!=baseline.digest
                 or manifest.baseline_approval_sequence!=route['baseline_approval_sequence']
                 or manifest.model_context_digest!=proposal_digest(manifest.model_visible_context.encode())
                 or manifest.request_digest!=proposal_digest(proposal_bytes(manifest.request))
-                or proposal_bytes(data.get('approved_business'))!=proposal_bytes(_approved(baseline,manifest.request))
-                or sensitive_content(data)):
+                or manifest_digest(fresh)!=manifest_digest(manifest)):
             raise GenerationError('CONTEXT_SEALED_BINDING_MISMATCH')
         return bundle
 
@@ -293,8 +301,8 @@ class RoutedModelEffects(OperationalModelEffects):
         try:raw,assessment=context_assessment(value,baseline,bundle)
         except GenerationError as error:
             raw=None;failure=error
-            from app.context_contracts import ContextManifestV1
-            manifest=ContextManifestV1.model_validate(bundle['manifest'])
+            from app.task_context_contracts import ContextManifestV2
+            manifest=ContextManifestV2.model_validate(bundle['manifest'])
             assessment=dict(schema_version=1,task_id=manifest.request.task_id,manifest_digest=proposal_digest(proposal_bytes(manifest)),
                 proposal_digest=proposal_digest(proposal_bytes(value)),kind='rejected',reason=error.code,approval_issued=False,execution_authorized=False)
         def record(con,budget,stamp):return dict(code='OK',assessment=assessment),'usage_settled'

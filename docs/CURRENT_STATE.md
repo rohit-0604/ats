@@ -6,12 +6,13 @@ own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The completed context increment adds deterministic retrieval and a frozen two-domain
-offline benchmark through existing V2/graph/review services. The latest task is a
-[source-based AI/security/scalability assessment](AI_SYSTEMS_ASSESSMENT.md), with
-documentation-only changes and a safe reviewed local documentation commit authorized.
-No business behavior change, actual model/credential operation, target/Docker mutation,
-install, migration, new infrastructure, deployment or push. Existing evidence/holds survive.
+The latest increment implements the assessed N01 task/application/source-binding
+correction through existing context/V2/graph/review services. Exact reviewed tasks
+now precede context readiness, sealing and dispatch; explicit multi-app and
+source-free tasks are supported. [Contract, before/after and limits](CONTEXT_ENGINEERING.md#exact-task-admission-n01-correction).
+A reviewed nonsecret local commit is authorized. No actual model/credential operation,
+target/Docker mutation, install, migration, new infrastructure, UI redesign or push.
+Existing business oracles, original evidence, approvals and billing holds survive.
 
 ## Implemented and demonstrated
 
@@ -23,7 +24,7 @@ install, migration, new infrastructure, deployment or push. Existing evidence/ho
 | Operator console | Connected persistent inspection, search/filter/test/criterion/control/diff/review views; read-only loopback. [Guide](OPERATOR_CONSOLE.md) |
 | Model effects and routing | Existing V2 grant/reservation/launch/custody/accounting plus provider-neutral finite scenario policy, two distinct controlled adapters, per-attempt disclosure/grant and no-send replay. [Qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification) |
 | Two application adapters | Static source-checked profiles; Token/envelopes/string slug vs Bearer/flat payloads/integer task IDs; offline fixtures only. Vikunja M0 input is inferred/pending, not approved or executed |
-| Scenario context | Versioned provenance manifest, exact/dependency/lexical retrieval, scope/freshness/privacy/budget enforcement; both domains through controlled V2 to pending M1. [Frozen benchmark and limits](CONTEXT_ENGINEERING.md) |
+| Scenario context | Reviewed V2 task/profile/source-set/grounding/disclosure binding, finite local review/revocation, exact/dependency/lexical retrieval; both domains and mixed task through controlled V2 to pending M1. [Admission, frozen benchmark and limits](CONTEXT_ENGINEERING.md) |
 | Legacy containment | main/config/router/controller/evaluator/repair/HITL deny import before configuration, secrets or effects. Underlying findings remain open |
 
 Real scenario-generation attempts retain their original raw outputs and rejected
@@ -76,11 +77,20 @@ quality, full accessibility and representative human usability remain open.
 
 ## Latest scoped verification
 
-[Latest assessment](AI_SYSTEMS_ASSESSMENT.md#measured-facts-and-code-limits): 96 focused
+Task binding: **146 focused tests in 953.295 seconds: 144 passed, the same two
+historical failures, zero errors/skips**. New binding 21/21, context workflow 9/9,
+M0/M1 product 31/31, routing 27/27 and native V2 10/10 passed. Source fingerprints
+stayed unchanged; no actual provider/target/credential/Docker effects occurred.
+[Exact command, per-group counts, failures and log fingerprints](CONTEXT_ENGINEERING.md#task-binding-verification).
+No full-suite, production-security or general-model-quality claim follows.
+
+[Dated assessment](AI_SYSTEMS_ASSESSMENT.md#measured-facts-and-code-limits): 96 focused
 tests, 94 passed, the same two retained failures, zero errors/skips; 43.510 s tests /
 47.210 s including bounded local load probes. No new actual model/target operations.
-Its new wrong-application fixture returned ready context with an unrelated source;
-canonical task/baseline/application/source binding is the next correctness gate.
+Its wrong-application fixture returned ready context with an unrelated source.
+The fresh retained before fixture reproduces that result at `7123ea8`; current
+supported admission rejects it. [Current N01 verification](CONTEXT_ENGINEERING.md#task-binding-verification)
+owns the new counts, negative cases and focused compatibility limitations.
 
 [Context qualification record](checkpoints/context-engineering-20261113.json) retains
 that increment's focused command/counts, before/after retrieval metrics and provenance
@@ -99,6 +109,7 @@ unchanged, pending the selected-package workflow owner's compatibility review.
 
 The context increment started clean at `2d22b5126191eb6bc6ea64424fe660cd871a3125`;
 this assessment started clean at `63d8588073dc77ac89ec1f09e944711463eb8c5c`.
+The task-binding implementation started clean at `7123ea8bb7c93eaea6fc24326b6af4870203e40f`.
 Reviewed reset baseline is LOCAL commit `e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`;
 query `git log -2`/`git status` for the completion checkpoint. All75original project
 files, four provider ledgers/holds, original reviews1/1/2, package/oracle bytes and
@@ -116,13 +127,14 @@ Replaced repeated active handoffs with this page and short navigation pointers.
 
 ## Next evaluation slice and actual execution gate
 
-Next: exact task/baseline/application/source-set binding must reject the assessed
-RealWorld/Vikunja mismatch while retaining legitimate offline context/V2/M1 paths,
-required-evidence denials and no-send replay. [Priorities and three proposed increments](AI_SYSTEMS_ASSESSMENT.md#prioritized-reconciliation-and-next-three-increments)
-then address witnessed domain proposals and independent grounding/obligation evaluation.
+Next: a non-authorizing witnessed domain proposal using the implemented
+`TaskWitnessReferenceV1` and `TaskContextService.witnesses/verify_witness` seam.
+[Exact next interface and epistemic distinctions](CONTEXT_ENGINEERING.md#next-witnessed-domain-understanding-interface)
+precede independent grounding/obligation evaluation. [Assessment priorities](AI_SYSTEMS_ASSESSMENT.md#prioritized-reconciliation-and-next-three-increments)
+remain a proposal, not fresh execution or inference authorization.
 Existing intent/structured compilers already validate actor/resource order and captures;
-another checker of the same mechanics would duplicate them. No implementation or live
-effect is authorized by this assessment; all 19 owners and existing execution gates remain.
+another checker of the same mechanics would duplicate them. N02/N03, FIT-03 and
+production trust remain open; all 19 owners and existing execution gates remain.
 
 Full second-app acceptance remains a future gated requirement: reviewed M0/scope,
 scenario generation/M1 review, a package runtime qualified for Bearer and integer

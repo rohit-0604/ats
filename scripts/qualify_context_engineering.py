@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'scripts')]
 from evaluate_context_retrieval import run_benchmark
 
-MODULES=('test_context_engineering','test_context_workflow','test_model_routing','test_native_model_tasks',
+MODULES=('test_context_engineering','test_context_workflow','test_task_context_binding','test_product_workflow','test_model_routing','test_native_model_tasks',
          'test_scenario_intent','test_scenario_grounding','test_secure_foundation','test_m5_handoff')
 
 
@@ -30,7 +30,8 @@ def main():
     summary=dict(tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),seconds=round(time.perf_counter()-started,3),
         failed_tests=[t.id() for t,_ in result.failures],error_tests=[t.id() for t,_ in result.errors],source_unchanged=before==fingerprints(),source_hashes=before,
         full_suite=False,real_model_calls=0,actual_target_requests=0,credential_access=False,docker_mutations=0,
-        retained_regression='Historical pre-M2 blanket byte-preservation assertion is executed unchanged; a failure is not relabelled a clean suite.')
+        retained_regression='Unchanged historical pre-M2 source-byte policy and selected-package blocker-name assertions remain explicit failures; no clean-suite claim.',
+        retrieval_benchmark_scope='Private V1 retrieval kernel only; task admission is qualified by task binding and workflow tests, not these retrieval labels.')
     benchmark_dir=out/'benchmark';benchmark_dir.mkdir();benchmark=run_benchmark(benchmark_dir)
     summary['benchmark_summary']={k:v for k,v in benchmark.items() if k!='cases'}
     (out/'result.json').write_text(json.dumps(summary,indent=2)+'\n')

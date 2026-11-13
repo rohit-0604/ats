@@ -7,6 +7,20 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-13 N01 implementation: user authorizes the smallest additive exact reviewed
+task/application/source binding, focused offline tests and a reviewed nonsecret
+LOCAL commit, no push or actual effects. Keep M0/M2-R schemas and existing model
+grants/holds unchanged. Reuse existing workspace custody and immutable local
+fixture-review publication for finite context-use approval; do not mislabel an M0
+or package approval as task review, or introduce a new DB/review framework.
+Explicitly map selected criteria to pinned registered profiles rather than impose
+one application per baseline. A universal domain classifier would infer authority;
+the simpler unreviewed caller inventory reproduces N01. [Validation, trade-offs and
+remaining uncertainty](CONTEXT_ENGINEERING.md#exact-task-admission-n01-correction).
+Reconsider this local representation only for demonstrated concurrent/hosted identity
+requirements; it does not claim those properties. Future domain claims attach exact
+witnesses and remain proposals, never automatically approved M0 requirements.
+
 2026-11-13 context increment: user authorizes implementation, focused offline
 qualification and a reviewed nonsecret LOCAL commit, without push or actual effects.
 Keep a strict standalone evidence manifest, exact/dependency/lexical retrieval and

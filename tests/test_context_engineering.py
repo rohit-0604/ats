@@ -1,7 +1,9 @@
 import copy,json,tempfile,unittest
 from pathlib import Path
 from app.context_contracts import ContextRequestV1,SourcePinV1
-from app.core.context_engineering import assemble_context,document_digest,manifest_digest,ContextCounter
+from app.core.context_engineering import _retrieve_context_v1 as assemble_context,document_digest,manifest_digest,ContextCounter
+# These unchanged assertions qualify the non-authorizing retrieval kernel.
+# Supported readiness/admission is tested through the reviewed V2 task boundary.
 from app.core.context_evaluation import evaluate_context
 from app.core.generation_proposal import proposal_bytes,proposal_digest
 from app.baseline_contracts import ReviewCommandV1
