@@ -7,6 +7,11 @@ evidence, dependencies and due/blocked/deferred review triggers. Milestone verif
 records own historical counts. CAP-REG v3 and every requirement/acceptance ID remain
 unchanged by documentation consolidation; dated review notes below retain provenance.
 
+2026-11-13 scoped delivery: [context engineering](CONTEXT_ENGINEERING.md#capability-and-assurance-reconciliation)
+adds offline provenance, retrieval, budget, privacy and existing V2/graph integration
+evidence. All 19 requirements/owners remain; frozen reference recall is not full
+MODEL/EVAL acceptance or model-quality proof. Existing runtime/release gates survive.
+
 2026-11-12 scoped delivery: [two-application adapter qualification](APPLICATION_ADAPTERS.md)
 adds offline EXT/AUTHENV/WORKFLOW/EXEC/DATA/RECOVERY/DIAG evidence, preserving every
 requirement and all 19 owners. Actual second-app execution and full acceptance

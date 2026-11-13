@@ -1,17 +1,17 @@
 # Active engineering state
 
-Updated2026-11-12. This is the compact authoritative entry point for actual status,
+Updated2026-11-13. This is the compact authoritative entry point for actual status,
 current development and the next acceptance test. Contracts/approvals retain their
 own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The engineering reset is the preserved baseline. The latest increment adds legacy
-import quarantine and source-backed RealWorld/Vikunja application descriptions,
-request/capture/session boundaries and controlled offline qualification. Local
-checkpoint commits are authorized; no push. No UI redesign, new model/credential
-operation, target start/mutation, install, new orchestration/database or deployment.
-[Adapter scope, actual verification and remaining runtime gates](APPLICATION_ADAPTERS.md).
+The engineering reset and two-application adapters are preserved. The latest
+increment implements provenance-aware scenario context, deterministic retrieval
+and a frozen two-domain offline benchmark through existing V2/graph/review services.
+A safe reviewed local commit is authorized; no push. No UI redesign, actual model/
+credential operation, target/Docker mutation, install, new orchestrator/database or
+deployment. [Context behavior, evaluation and limitations](CONTEXT_ENGINEERING.md).
 
 ## Implemented and demonstrated
 
@@ -23,6 +23,7 @@ operation, target start/mutation, install, new orchestration/database or deploym
 | Operator console | Connected persistent inspection, search/filter/test/criterion/control/diff/review views; read-only loopback. [Guide](OPERATOR_CONSOLE.md) |
 | Model effects and routing | Existing V2 grant/reservation/launch/custody/accounting plus provider-neutral finite scenario policy, two distinct controlled adapters, per-attempt disclosure/grant and no-send replay. [Qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification) |
 | Two application adapters | Static source-checked profiles; Token/envelopes/string slug vs Bearer/flat payloads/integer task IDs; offline fixtures only. Vikunja M0 input is inferred/pending, not approved or executed |
+| Scenario context | Versioned provenance manifest, exact/dependency/lexical retrieval, scope/freshness/privacy/budget enforcement; both domains through controlled V2 to pending M1. [Frozen benchmark and limits](CONTEXT_ENGINEERING.md) |
 | Legacy containment | main/config/router/controller/evaluator/repair/HITL deny import before configuration, secrets or effects. Underlying findings remain open |
 
 Real scenario-generation attempts retain their original raw outputs and rejected
@@ -44,11 +45,12 @@ C=implementation/qualification required; D=optional technique without demonstrat
 | Multiple provider policy | A, offline only | Two different controlled wire/response protocols exercise eligibility, privacy, grants, bounds, failover and replay in V2 |
 | Genuine multiple providers | C | One Groq integration/consumed real attempts exist; no second real provider/tokenizer/disclosure/account qualification or live failover |
 | Human/model-authored workflow | A, scoped | Operator design and preserved/rejected model proposals use the same existing review stores; no automatic approval |
+| Context engineering/retrieval | A offline / C quality | Source-reference retrieval, deterministic manifests and no-send replay verified on fixtures; semantic fact recall, real tokenizer/model quality and production trust remain unqualified |
 | Application source unavailable | B | Requirements and scoped-observation inputs do not require source. No unrelated black-box full lifecycle is demonstrated |
 | Failure diagnosis/safe repair | A, tiny corpus | Three seeded primary causes and one unchanged-oracle repair; general/mixed/held-out mechanisms remain unqualified |
 | Versioned application changes | B | Versioned baseline/plan/package/build identities exist; changed-build impact selection and retest workflow remain unproven |
 | CI-driven execution | C | Local SQLite/graph restart is demonstrated; clean install, CI secrets/runner/target isolation and CI execution are unqualified |
-| LiteLLM/learned selector/knowledge graph | D | No current need for a new orchestration/retrieval system. A library still requires exact ATS per-attempt authority/accounting integration |
+| LiteLLM/learned selector/knowledge graph | D | No measured need for those techniques; deterministic retrieval is implemented. A library still requires exact ATS per-attempt authority/accounting integration |
 
 ## Critical security and release blockers
 
@@ -74,18 +76,24 @@ quality, full accessibility and representative human usability remain open.
 
 ## Latest scoped verification
 
-[Compact current record](checkpoints/application-adapters-20261112.json): initial
-focused261/263 passed; final affected109/110 passed,0 errors/skips. Remaining failure
-is the unchanged pre-M2 blanket source-byte assertion, conflicting with authorised
-later source changes. Link failures are fixed; routing27/27 passed. All18 existing
-contracts are byte-identical, and the seven legacy bodies differ only by denial
-guards. No clean broad-suite claim. The development-harness owner must resolve
-the historical preservation-policy conflict before CI/green-suite claims.
+[Context qualification record](checkpoints/context-engineering-20261113.json) owns
+the latest focused command/counts, before/after retrieval metrics and provenance
+example. Reference recall is not semantic fact recall or improved LLM quality;
+byte bounds are not measured native tokens. No broad suite was rerun.
+The unchanged pre-M2 blanket source-byte assertion conflicts with authorized later
+source changes; the development harness must adjudicate/version its policy before
+CI/green-suite claims. [Previous adapter counts](checkpoints/application-adapters-20261112.json)
+remain dated evidence. All18 existing contracts and original private artifacts/
+ledgers remain unchanged; the seven legacy bodies retain only denial guards.
+The focused run also exposes an intent test expecting the former M2 blocker name;
+the same failure was reproduced on the starting commit. Its assertion remains
+unchanged, pending the selected-package workflow owner's compatibility review.
 
 ## Recovery and repository hygiene
 
-Starting HEAD was `9cc814ac9d5c57def0a106934c0de924e47c3ece`. Reviewed reset baseline is LOCAL commit
-`e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`; query `git log -2`/`git status` for the completion checkpoint. All75original project
+This increment started clean at `2d22b5126191eb6bc6ea64424fe660cd871a3125`.
+Reviewed reset baseline is LOCAL commit `e83bbe5f1fe3d30ee3df8ba321fa7cf6119c15d9`;
+query `git log -2`/`git status` for the completion checkpoint. All75original project
 files, four provider ledgers/holds, original reviews1/1/2, package/oracle bytes and
 actual execution evidence remain. Source changes intentionally supersede their old
 qualification fingerprints; original identities/evidence are retained, not rewritten
@@ -99,13 +107,14 @@ tree after exact archive verification. The runtime custody catalog stays in plac
 Replaced repeated active handoffs with this page and short navigation pointers.
 [Cleanup/provenance](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md#2026-11-12-recoverable-consolidation).
 
-## Next context/evaluation slice and actual execution gate
+## Next evaluation slice and actual execution gate
 
-Next: implement the bounded provenance/freshness/budget context manifest and
-independent two-domain distractor/oracle evaluation described in
-[the exact next slice](APPLICATION_ADAPTERS.md#context-engineering-precise-next-slice).
-Use existing V2 proposal/graph/review interfaces and a simple curated baseline;
-no new engine, speculative RAG platform or unapproved model effect.
+Next: a held-out scenario-mechanism evaluator for actor/resource dependencies and
+required observations beyond literal wording, compared with the current gate over
+the same retained V2 outputs. The context/benchmark slice previously proposed in
+[the adapter handoff](APPLICATION_ADAPTERS.md#context-engineering-precise-next-slice)
+is implemented offline; broader retrieval generalization/model comparison is due
+at the next MODEL/EVAL increment. No new live effect is authorized.
 
 Full second-app acceptance remains a future gated requirement: reviewed M0/scope,
 scenario generation/M1 review, a package runtime qualified for Bearer and integer

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset_id": "two-domain-context-20261113-v1",
+  "authorship": "Source-derived labels fixed before retrieval implementation; same-author offline rubric, not an independent human review or LLM-quality benchmark.",
+  "cases": [
+    {"id":"rw-auth","profile":"realworld-article-v1","criteria":["auth"],"required":["profile_contract","op_login","op_identity"],"budget":16000},
+    {"id":"rw-create","profile":"realworld-article-v1","criteria":["create"],"required":["profile_contract","op_create_article","op_login","op_identity"],"budget":16000},
+    {"id":"rw-denial","profile":"realworld-article-v1","criteria":["deny-delete"],"required":["profile_contract","permissions","op_delete_article","op_read_article","op_create_article","op_login","op_identity"],"budget":16000},
+    {"id":"rw-opposites","profile":"realworld-article-v1","criteria":["deny-delete","owner-delete"],"required":["permissions","op_delete_article","op_read_article"],"budget":16000},
+    {"id":"rw-budget","profile":"realworld-article-v1","criteria":["deny-update"],"required":["profile_contract","permissions","op_update_article"],"budget":1100,"expect_incomplete":true},
+    {"id":"rw-missing","profile":"realworld-article-v1","criteria":["create"],"required":["op_create_article","op_login","op_identity"],"remove":"op_login","budget":16000,"expect_incomplete":true},
+    {"id":"vk-identity","profile":"vikunja-task-v1","criteria":["identity"],"required":["profile_contract","op_login","op_identity"],"budget":16000},
+    {"id":"vk-task","profile":"vikunja-task-v1","criteria":["task"],"required":["profile_contract","op_create_project","op_create_task","op_read_task","op_login","op_identity"],"budget":16000},
+    {"id":"vk-permission","profile":"vikunja-task-v1","criteria":["authorization"],"required":["profile_contract","permissions","op_update_task","op_read_task","op_create_task","op_create_project"],"budget":16000},
+    {"id":"vk-cleanup","profile":"vikunja-task-v1","criteria":["cleanup"],"required":["op_delete_task","op_read_task","op_delete_project","op_create_task","op_create_project"],"budget":16000},
+    {"id":"vk-budget","profile":"vikunja-task-v1","criteria":["authorization"],"required":["permissions","profile_contract","op_update_task"],"budget":1100,"expect_incomplete":true},
+    {"id":"vk-partial","profile":"vikunja-task-v1","criteria":["task"],"required":["op_create_task","op_create_project","op_login"],"remove":"op_create_project","budget":16000,"expect_incomplete":true}
+  ],
+  "forbidden_source_ids":["foreign_project","foreign_actor","foreign_environment","foreign_tenant","superseded","irrelevant","unverified_claim","injection","private_state"],
+  "evaluation_rules":"Exact source IDs and original selected M0 oracle text; source subject/version and span digests must match. Count missing evidence even when blocked. Never infer scenario quality."
+}

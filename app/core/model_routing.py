@@ -43,7 +43,72 @@ class RoutedModelEffects(OperationalModelEffects):
         if value is None:raise GenerationError('ROUTE_REQUIRED')
         return value['route']
 
+    def prepare_context_route(self,cursor,policy,route_id,request,documents,context,*,intent_grounding=None,evaluation_rules=None):
+        from app.core.context_engineering import assemble_context,sensitive_content
+        from app.context_contracts import ContextRequestV1
+        request=ContextRequestV1.model_validate(request);policy=RoutingPolicy.model_validate(policy)
+        if set(request.allowed_data_classes)!={policy.data_class}:raise GenerationError('CONTEXT_DISCLOSURE_MISMATCH')
+        if (request.subject.project_id,request.baseline_digest)!=(cursor.project_id,cursor.baseline_digest):
+            raise GenerationError('CONTEXT_PARENT_MISMATCH')
+        models={m.deployment_id:m for m in request.models}
+        for key in policy.chain:
+            entry=next(d for d in policy.deployments if d.deployment_id==key);m=models.get(key)
+            if (m is None or (m.provider_id,m.model_id)!=(entry.provider_id,entry.model_id)
+                    or m.input_tokens>policy.capabilities.input_tokens or m.context_tokens>entry.context_tokens
+                    or m.output_tokens!=policy.capabilities.output_tokens or m.counter_id!='utf8_byte_upper_bound'
+                    or m.input_tokens+m.output_tokens>entry.context_tokens):
+                raise GenerationError('CONTEXT_MODEL_BINDING_MISMATCH')
+        if intent_grounding:
+            from app.core.scenario_intent import validate_intent_grounding
+            snapshot=self.workspace.snapshot(cursor.baseline_digest)
+            g,_=validate_intent_grounding(intent_grounding,snapshot)
+            if set(g.selected_criterion_ids)!=set(request.selected_criterion_ids):raise GenerationError('CONTEXT_SCENARIO_SCOPE_MISMATCH')
+            intent_grounding=g.model_dump(mode='json')
+            # The validated session fields reference declared symbolic bindings,
+            # never runtime session values. Inspect them as aliases while retaining
+            # secret/runtime checks on all other catalog fields and alias strings.
+            privacy_projection=dict(intent_grounding,request_bindings=[
+                dict({k:v for k,v in row.items() if k!='session'},session_alias=row['session'])
+                for row in intent_grounding['request_bindings']])
+            if sensitive_content(privacy_projection):raise GenerationError('CONTEXT_SECRET_DENIED')
+        if evaluation_rules:
+            from app.core.scenario_evaluation import ScenarioEvaluationRulesV1
+            rules=ScenarioEvaluationRulesV1.model_validate(evaluation_rules)
+            if rules.baseline_digest!=request.baseline_digest or not {b.criterion_id for b in rules.behaviors}<=set(request.selected_criterion_ids):
+                raise GenerationError('CONTEXT_EVALUATION_BINDING_MISMATCH')
+            evaluation_rules=rules.model_dump(mode='json')
+            if sensitive_content(evaluation_rules):raise GenerationError('CONTEXT_SECRET_DENIED')
+        from app.core.context_model_tasks import context_wire
+        from types import SimpleNamespace
+        requested=request;baseline=self.workspace.snapshot(cursor.baseline_digest)
+        # Local bounded packing, no inference/retry: account for the actual
+        # controlled protocol/schema/escaped-JSON overhead before any ledger row.
+        for packing_pass in range(4):
+            manifest=assemble_context(self.workspace.baseline,request,documents)
+            if manifest.status!='ready':raise GenerationError('CONTEXT_NOT_READY')
+            bundle=dict(manifest=manifest.model_dump(mode='json'),intent_grounding=intent_grounding,evaluation_rules=evaluation_rules,
+                requested_context_digest=proposal_digest(proposal_bytes(requested)),packing_passes=packing_pass+1)
+            reserves={m.deployment_id:m.framing_reserve for m in request.models};fits=True;wire_counts={}
+            for key in policy.chain:
+                entry=next(d for d in policy.deployments if d.deployment_id==key)
+                model_limit=next(m for m in request.models if m.deployment_id==key)
+                settings=SimpleNamespace(model_id=entry.model_id,max_output_tokens=policy.capabilities.output_tokens,max_input_tokens=min(policy.capabilities.input_tokens,model_limit.input_tokens))
+                raw=context_wire(ADAPTERS[entry.adapter](settings),settings,dict(bundle,baseline=baseline),check_budget=False)
+                wire_counts[key]=len(raw)
+                if len(raw)>settings.max_input_tokens:
+                    fits=False;reserves[key]=max(reserves[key],len(raw)-len(manifest.model_visible_context.encode()))
+            if fits:break
+            if any(v>32768 for v in reserves.values()):raise GenerationError('CONTEXT_WIRE_BUDGET_EXCEEDED')
+            request=request.model_copy(update={'models':tuple(m.model_copy(update={'framing_reserve':reserves[m.deployment_id]}) for m in request.models)})
+        else:raise GenerationError('CONTEXT_WIRE_BUDGET_EXCEEDED')
+        bundle['requested_framing_reserves']={m.deployment_id:m.framing_reserve for m in requested.models}
+        bundle['controlled_wire_byte_upper_bounds']=wire_counts
+        return self._prepare_route(cursor,policy,route_id,context,context_bundle=bundle)
+
     def prepare_route(self, cursor, policy, route_id, context):
+        return self._prepare_route(cursor,policy,route_id,context)
+
+    def _prepare_route(self, cursor, policy, route_id, context, *, context_bundle=None):
         self._operator(context);route_id=identity(route_id);policy=RoutingPolicy.model_validate(policy)
         cursor=self.workspace.check_cursor(cursor)
         from app.core.product_proposals import ProductProposals
@@ -51,6 +116,16 @@ class RoutedModelEffects(OperationalModelEffects):
         route=dict(schema_version=1,route_id=route_id,binding_digest=self.binding_digest,
             baseline_digest=baseline.digest,baseline_approval_sequence=sequence,
             prior_plan_input_digest=cursor.plan_input_digest,policy=policy.model_dump(mode='json'))
+        if context_bundle:
+            from app.core.context_model_tasks import context_wire
+            from types import SimpleNamespace
+            if context_bundle['manifest']['baseline_approval_sequence']!=sequence:raise GenerationError('CONTEXT_BASELINE_CHANGED')
+            # Check every complete wire before writing route/attempt records.
+            for key in policy.chain:
+                entry=next(d for d in policy.deployments if d.deployment_id==key)
+                settings=SimpleNamespace(model_id=entry.model_id,max_output_tokens=policy.capabilities.output_tokens,max_input_tokens=policy.capabilities.input_tokens)
+                context_wire(ADAPTERS[entry.adapter](settings),settings,dict(context_bundle,baseline=baseline))
+            route['context_bundle_digest']=self.workspace._put_bytes(proposal_bytes(context_bundle))
         digest=proposal_digest(proposal_bytes(route))
         def mutate(con,budget,stamp):
             if self._record(con,'route_prepare',route_id):raise GenerationError('ROUTE_EXISTS')
@@ -64,7 +139,10 @@ class RoutedModelEffects(OperationalModelEffects):
                 max_total_tokens=policy.capabilities.input_tokens+policy.capabilities.output_tokens,
                 max_cost_microusd=policy.attempt_cost_hold_microusd,deadline_seconds=policy.attempt_deadline_seconds,
                 max_output_bytes=policy.max_response_bytes)
-            wire=ADAPTERS[entry.adapter](p).prepare(baseline)
+            if context_bundle:
+                from app.core.context_model_tasks import context_wire
+                wire=context_wire(ADAPTERS[entry.adapter](p),p,dict(context_bundle,baseline=baseline))
+            else:wire=ADAPTERS[entry.adapter](p).prepare(baseline)
             # Conservative byte upper bound is specific to these controlled adapters.
             # It is never a real-provider tokenizer/framing qualification.
             if len(wire)>p.max_input_tokens:raise GenerationError('ROUTE_INPUT_BOUND_EXCEEDED')
@@ -92,7 +170,32 @@ class RoutedModelEffects(OperationalModelEffects):
             binding_digest=route['binding_digest']
             baseline_digest=route['baseline_digest']
             baseline_approval_sequence=route['baseline_approval_sequence']
-        return ModelEffects._parent(self,Parent())
+        baseline=ModelEffects._parent(self,Parent())
+        if route.get('context_bundle_digest'):self._context_bundle(route,baseline)
+        return baseline
+
+    def _context_bundle(self,route,baseline):
+        from app.context_contracts import ContextManifestV1
+        from app.core.context_engineering import _approved,sensitive_content
+        bundle=decode_provider_json(self.workspace.get(route['context_bundle_digest']),1048576)
+        manifest=ContextManifestV1.model_validate(bundle['manifest'])
+        data=decode_provider_json(manifest.model_visible_context.encode(),1048576)
+        if (manifest.status!='ready' or manifest.request.subject.project_id!=baseline.project_id
+                or manifest.request.baseline_digest!=baseline.digest
+                or manifest.baseline_approval_sequence!=route['baseline_approval_sequence']
+                or manifest.model_context_digest!=proposal_digest(manifest.model_visible_context.encode())
+                or manifest.request_digest!=proposal_digest(proposal_bytes(manifest.request))
+                or proposal_bytes(data.get('approved_business'))!=proposal_bytes(_approved(baseline,manifest.request))
+                or sensitive_content(data)):
+            raise GenerationError('CONTEXT_SEALED_BINDING_MISMATCH')
+        return bundle
+
+    def _parent(self,request):
+        baseline=super()._parent(request)
+        if isinstance(request,RoutedRequestV2):
+            route=self.route(request.route_id)
+            if route.get('context_bundle_digest'):self._context_bundle(route,baseline)
+        return baseline
 
     def authorize_route(self, route_id, budget, review, context):
         route=self.route(route_id);self._route_parent(route)
@@ -181,6 +284,25 @@ class RoutedModelEffects(OperationalModelEffects):
         entry=next(d for d in policy.deployments if d.deployment_id==request.policy.deployment_id)
         return ADAPTERS[entry.adapter](request.policy)
 
+    def _candidate_bytes(self,request,adapter,value,baseline):
+        route=self.route(request.route_id) if isinstance(request,RoutedRequestV2) else {}
+        if not route.get('context_bundle_digest'):return super()._candidate_bytes(request,adapter,value,baseline)
+        from app.core.context_model_tasks import context_assessment
+        bundle=self._context_bundle(route,baseline)
+        failure=None
+        try:raw,assessment=context_assessment(value,baseline,bundle)
+        except GenerationError as error:
+            raw=None;failure=error
+            from app.context_contracts import ContextManifestV1
+            manifest=ContextManifestV1.model_validate(bundle['manifest'])
+            assessment=dict(schema_version=1,task_id=manifest.request.task_id,manifest_digest=proposal_digest(proposal_bytes(manifest)),
+                proposal_digest=proposal_digest(proposal_bytes(value)),kind='rejected',reason=error.code,approval_issued=False,execution_authorized=False)
+        def record(con,budget,stamp):return dict(code='OK',assessment=assessment),'usage_settled'
+        self._ok(self._command(command_id(request.request_id,'context-assessment'),'context_assessment',request.request_id,
+            dict(manifest_digest=assessment['manifest_digest'],proposal_digest=assessment['proposal_digest']),self.operator_context(),record)[0])
+        if failure:raise failure
+        return raw if raw is not None else super()._candidate_bytes(request,adapter,value,baseline)
+
     def inspect(self,request_id):
         result=super().inspect(request_id)
         if result['request'].get('admission')=='controlled_route_once':
@@ -228,7 +350,9 @@ class RoutedModelEffects(OperationalModelEffects):
             decisions=[decode(r)['decision'] for c,r in con.execute('SELECT content,result FROM commands')
                 if decode(c)['operation']=='route_decision' and decode(c)['request_id']==route_id and decode(r)['code']=='OK']
             attempts=[self.inspect(command_id(route_id,'attempt:'+str(i))) for i in range(len(route['policy']['chain']))]
-        return dict(route=route,authority=authority,decisions=decisions,result=finished,attempts=attempts,
+        with self._open() as con:
+            assessments=[self._record(con,'context_assessment',a['request']['request_id']) for a in attempts]
+        return dict(route=route,authority=authority,decisions=decisions,result=finished,attempts=attempts,context_assessments=assessments,
             provenance='controlled_adapters_only',live_dispatch='disabled',execution='disabled')
 
     def cancel_route(self,route_id,context):

@@ -14,6 +14,12 @@ retains historical provenance. Detailed workstream obligations below remain in f
 
 ## Latest scoped product increment
 
+2026-11-13 [context engineering](CONTEXT_ENGINEERING.md) implements deterministic
+source-aware scenario context through the existing V2/graph/M1 path, with a frozen
+two-domain reference benchmark and explicit disclosure/budget denials. No actual
+inference or second-target execution. Next is a held-out scenario-mechanism
+evaluator; retrieval alone does not establish model quality or complete any broad CAP.
+
 2026-11-12 [read-only operator console](OPERATOR_CONSOLE.md) connects actual stores
 and evidence in one local interface. This completes the requested inspection subset,
 including honest HOLD/deferred and unreviewed states. Review/execution actions,
@@ -476,11 +482,21 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-13 [all-19-owner context reconciliation](CONTEXT_ENGINEERING.md#capability-and-assurance-reconciliation):
+the due context/benchmark/integration slice is completed offline. MODEL/EVAL/
+EFFICIENCY/OBS/EXT/WORKFLOW receive scoped evidence; DATA/AUTHENV/EXEC/RECOVERY
+receive denials/custody/replay evidence. DIAG/COVERAGE retain unchanged expectations.
+POM/FRAMEWORK/MANUAL/HITL/PORT/LAB/SHOWCASE keep existing package/manual/UX/runtime/
+release triggers. Live inference/target work is blocked by qualification and fresh
+authorization; broader generalization and release remain due. The historical source-
+byte policy conflict remains with the development harness before CI/green-suite claims.
+
 2026-11-12 [secure foundation/application adapters](APPLICATION_ADAPTERS.md#capability-reconciliation):
 EXT/AUTHENV wire/session/lifecycle definitions and EXEC legacy denial receive
 controlled offline evidence; WORKFLOW/DIAG pending M0/fixture intake does not finish
 second-target generation/execution/M3. DATA/RECOVERY/OBS preserve custody/checkpoints.
-MODEL/EVAL/EFFICIENCY context provenance and independent evaluation are due next.
+MODEL/EVAL/EFFICIENCY context provenance and independent evaluation were due next
+at that dated checkpoint; the 2026-11-13 entry above records their scoped delivery.
 Remaining owners keep the explicit runtime/framework/manual/UX/release/PORT/LAB
 review triggers in that reconciliation. No CAP acceptance or requirement is removed.
 

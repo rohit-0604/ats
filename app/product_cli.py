@@ -41,6 +41,15 @@ def parser() -> argparse.ArgumentParser:
     application.add_argument('--file', required=True)
     profile = actions.add_parser('inspect-application-profile', help='Inspect a registered offline wire/lifecycle profile; no credentials or authority')
     profile.add_argument('--profile', required=True)
+    for name in ('assemble-scenario-context','prepare-context-scenario-route'):
+        context_action=actions.add_parser(name,help='Pinned public-profile context through existing M0/V2; no live sends')
+        context_action.add_argument('--request',required=True)
+        if name=='assemble-scenario-context':context_action.add_argument('--output',required=True)
+        else:
+            context_action.add_argument('--policy',required=True)
+            context_action.add_argument('--route-id',required=True)
+            context_action.add_argument('--grounding')
+            context_action.add_argument('--rules')
     discovery_review = actions.add_parser('review-fixture-discovery', help='Explicit exact-digest local fixture review; never a live grant')
     discovery_review.add_argument('--onboarding', required=True)
     discovery_review.add_argument('--scope', required=True)
@@ -193,6 +202,14 @@ def main(argv: list[str] | None = None) -> int:
             workflow = ProductWorkflow(ProductWorkspace(args.workspace))
             if args.action == 'import-requirements':
                 result = workflow.import_requirements(args.source, args.draft)
+            elif args.action == 'assemble-scenario-context':
+                from app.core.baseline_files import write_export
+                from app.core.generation_proposal import proposal_bytes
+                result=workflow.prepare_scenario_context(args.request)
+                write_export(args.output,proposal_bytes(result['manifest']))
+            elif args.action == 'prepare-context-scenario-route':
+                result=workflow.prepare_scenario_context(args.request,policy_path=args.policy,route_id=args.route_id,
+                    grounding_path=args.grounding,rules_path=args.rules)
             elif args.action=='design-scenario-coverage':
                 from app.core.baseline_files import write_export
                 from app.core.generation_proposal import proposal_bytes

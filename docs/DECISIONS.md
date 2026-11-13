@@ -7,6 +7,20 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-13 context increment: user authorizes implementation, focused offline
+qualification and a reviewed nonsecret LOCAL commit, without push or actual effects.
+Keep a strict standalone evidence manifest, exact/dependency/lexical retrieval and
+registered application projections over existing M0/V2/graph/review services.
+The simpler whole-baseline-only prompt lacks source-reference custody and task
+selection; retain it as the measured comparison. Vector/graph databases and a new
+orchestrator add no demonstrated benefit for this small pinned corpus. Reconsider
+them only on held-out retrieval failures, scale or latency evidence. Curated lessons
+stay evidence rather than business authority; no autonomous learning/oracle evolution.
+The frozen same-author corpus and separate evaluator do not satisfy independent
+human review/FIT-03 or prove LLM quality. [Actual behavior, acceptance and limits](CONTEXT_ENGINEERING.md).
+Original artifacts/oracles/ledgers/holds remain, and the unchanged pre-M2 source-byte
+assertion remains an explicit regression-policy conflict, not a green-suite waiver.
+
 2026-11-12 secure-foundation/second-application increment: user authorizes reviewed
 LOCAL checkpoint commits without push, narrow legacy fail-closed containment,
 authoritative public-source research and minimal two-application adapters with

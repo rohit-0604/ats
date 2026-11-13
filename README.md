@@ -12,6 +12,8 @@ current objective, capability reality check, blockers and next acceptance test.
 ## Implemented product paths
 
 - Source-backed RealWorld/Vikunja wire profiles and controlled offline adapter qualification.
+- Provenance-aware context assembly, scoped retrieval and a frozen two-domain offline
+  benchmark through existing V2 scenario routing. [Use and limits](docs/CONTEXT_ENGINEERING.md).
 - Legacy runtime import quarantine before configuration, credentials or effects.
 - Immutable requirements, scenario/package review and deterministic result mapping.
 - One reviewed RealWorld API package: six passing tests, five passed criteria,

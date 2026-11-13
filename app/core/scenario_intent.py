@@ -338,7 +338,7 @@ def intent_wire(adapter, baseline, grounding):
         'Request rows=[operation,actor,session,resource,produces]; oracle rows=[zero-based criterion index,operation,actor,owner,status,checks]; '
         'check rows=[path,operator,value]; manual rows=[criterion index,requires,procedure], all unresolved. '
         'Order every consumer after its session/resource producer using after scenario keys (or earlier actions). '
-        'Authenticate and verify BOTH A and B. Owner cleanup follows ALL article consumers including manual designs. '
+        'Authenticate and verify every required actor. Owner cleanup follows all resource consumers including manual designs. '
         'Keep denial then same-resource state-preservation checks. Do not invent behavior or omit required observations. '
         'UI criteria use evidence manual, actions [], and approved manual reference(s); UI remains unresolved, unexecuted. '
         'No raw payloads, paths, credentials, selectors, sessions, captures, statuses, assertions or dispositions in output. '

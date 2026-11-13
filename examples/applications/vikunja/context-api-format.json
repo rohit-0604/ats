@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "revision": "c934124b88e6ca239377ca39d32645b64b17e3de",
+  "source": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/swagger/swagger.json",
+  "retrieved_source_digest": "sha256:54cb8bf844629cebc2164d1dfff7e4125ec70e9c8f83c23028cf4a93320b747f",
+  "swagger": "2.0",
+  "basePath": "/api/v1",
+  "securityDefinitions": {
+    "BasicAuth": {
+      "type": "basic"
+    },
+    "JWTKeyAuth": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header"
+    }
+  },
+  "parsing": "Swagger2 paths and definitions; bearer value specified by pinned authorization description, not an OpenAPI3 security scheme"
+}

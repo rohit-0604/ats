@@ -1,5 +1,22 @@
 # Existing architecture
 
+## Provenance-aware context boundary
+
+2026-11-13: [context engineering V1](CONTEXT_ENGINEERING.md) adds a strict request/
+manifest and pure exact-reference/dependency/lexical assembler over existing M0
+authority and registered source projections. Approved criteria/oracles remain
+separate from retrieved evidence and model proposals. Scope, source pins, freshness,
+privacy and explicit budgets are enforced before context can enter a route.
+
+An optional content-addressed bundle digest in existing route command metadata
+binds context to V2 wire/disclosure/grants/receipts and pending M1 review. No M0-M5,
+V2 grant/request schema, graph or database migration occurs. A small candidate hook
+reuses the existing intent compiler and independent literal triage; raw responses
+and rejected outcomes remain. Existing routes retain their default conversion.
+Controlled complete-wire byte bounds are estimates, not real tokenizer qualification.
+Frozen two-domain reference retrieval evidence does not establish LLM quality or
+production ingestion trust. [Acceptance/FIT reconciliation](CONTEXT_ENGINEERING.md#capability-and-assurance-reconciliation).
+
 ## Secure foundation and application adapter boundary
 
 2026-11-12: [application adapters](APPLICATION_ADAPTERS.md) add strict non-authorizing

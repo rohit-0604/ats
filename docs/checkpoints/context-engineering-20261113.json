@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "profile": "context-engineering-v1",
+  "date": "2026-11-13",
+  "status": "implemented_offline_with_retained_regression_failures",
+  "starting_git": {
+    "head": "2d22b5126191eb6bc6ea64424fe660cd871a3125",
+    "working_tree": "clean",
+    "index": "empty"
+  },
+  "local_commit": "User authorized reviewed nonsecret local commit; consult git log for resulting hash. No push.",
+  "interfaces": [
+    "ContextRequestV1 / KnowledgeDocumentV1 / ContextManifestV1",
+    "assemble_context(store, request, documents)",
+    "application_documents / bind_application_request",
+    "ProductWorkflow.prepare_scenario_context",
+    "assemble-scenario-context / prepare-context-scenario-route",
+    "RoutedModelEffects.prepare_context_route; existing V2/graph/intent/evaluator/M1 review"
+  ],
+  "verification": {
+    "focused_compatibility": {
+      "tests": 94,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 124.97,
+      "failed_tests": [
+        "test_scenario_intent.IntentIntegrationTests.test_pending_review_restart_explicit_review_revocation_and_m2_denial",
+        "test_m2_artifact_boundaries.ArtifactBoundaries.test_m2_ac_26_protected_sources_and_golden_contracts"
+      ],
+      "error_tests": [],
+      "source_unchanged": true
+    },
+    "compatibility_command": ".venv/Scripts/python.exe -B scripts/qualify_context_engineering.py --output tmp/context-20261113/qualification-final",
+    "final_affected": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 31.662,
+      "failed_tests": [],
+      "error_tests": [],
+      "source_unchanged": true
+    },
+    "affected_command": "Exact PowerShell invocation retained at tmp/context-20261113/qualification-final-affected/invocation.ps1; use a new output directory to repeat without overwriting evidence.",
+    "compatibility_log": {
+      "path": "tmp/context-20261113/qualification-final/tests.log",
+      "sha256": "335323a175f20b76c7ca29680ef2f45cfb1d711c11346b26f7467d6856fa0e84",
+      "bytes": 18093
+    },
+    "final_affected_log": {
+      "path": "tmp/context-20261113/qualification-final-affected/tests.log",
+      "sha256": "af6a9cafada7992f47f0f75b7d4ae30002d2b4910d5441c6a9c81d6e13750235",
+      "bytes": 5075
+    },
+    "baseline_reproduction": {
+      "head": "2d22b5126191eb6bc6ea64424fe660cd871a3125",
+      "snapshot": "tmp/context-20261113/starting-head",
+      "command": "python -B -m unittest discover -s tests -p test_scenario_intent.py -k test_pending_review_restart_explicit_review_revocation_and_m2_denial -v",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 4.753,
+      "exact_failure": "SELECTED_DESIGN_M2_UNQUALIFIED not found in ['SELECTED_API_PACKAGE_REQUIRED']"
+    },
+    "retained_failures": [
+      {
+        "id": "test_scenario_intent.IntentIntegrationTests.test_pending_review_restart_explicit_review_revocation_and_m2_denial",
+        "disposition": "Pre-existing, reproduced independently on starting HEAD. Assertion and eligibility unchanged.",
+        "owner": "Selected-package workflow",
+        "next_review": "Next compatibility review"
+      },
+      {
+        "id": "test_m2_artifact_boundaries.ArtifactBoundaries.test_m2_ac_26_protected_sources_and_golden_contracts",
+        "disposition": "Unchanged historical pre-M2 blanket source-byte assertion first fails .gitignore. No waiver/skip/xfail.",
+        "owner": "Development harness",
+        "next_review": "Version/adjudicate historical preservation policy before CI or green-suite claims"
+      }
+    ],
+    "initial_failures_and_fixes": [
+      "Enforced existing V2 qualification budget; fixture reused the proper one-call budget rather than loosening invariants",
+      "Complete serialized schema/protocol overhead required bounded local framing-reserve packing; no cap increases or provider retries",
+      "Validated symbolic session aliases were distinguished from opaque runtime values; secret-in-observation denial retained",
+      "Full projection input inventory retained in manifest rather than repeated in model chunks; 27 affected checks rerun",
+      "No existing test assertion, approved oracle or historical response was changed to obtain passing results"
+    ],
+    "full_suite_rerun": false,
+    "lint_type_CI": "Existing maintained gates remain unverified; no gate invented"
+  },
+  "benchmark": {
+    "command": ".venv/Scripts/python.exe -B scripts/evaluate_context_retrieval.py --output tmp/context-20261113/benchmark-release",
+    "dataset_id": "two-domain-context-20261113-v1",
+    "dataset_digest": "4d9420d9bd2c70c1941d89030644fcd450971af1d57c940f4d4b3da09563155b",
+    "before": {
+      "required_evidence_found": 0,
+      "required_evidence_total": 49,
+      "macro_evidence_recall": 0.0,
+      "labeled_irrelevant_inclusions": 0,
+      "invalid_source_bindings": 0,
+      "oracles_preserved": 13,
+      "oracle_total": 13,
+      "mean_context_byte_upper_bound": 9377.0
+    },
+    "after": {
+      "required_evidence_found": 40,
+      "required_evidence_total": 49,
+      "macro_evidence_recall": 0.7500000000000001,
+      "labeled_irrelevant_inclusions": 0,
+      "invalid_source_bindings": 0,
+      "oracles_preserved": 11,
+      "oracle_total": 13,
+      "mean_context_byte_upper_bound": 7472.583333333333
+    },
+    "complete_input_cases": {
+      "before": {
+        "required_evidence_found": 0,
+        "required_evidence_total": 37,
+        "macro_evidence_recall": 0.0,
+        "labeled_irrelevant_inclusions": 0,
+        "invalid_source_bindings": 0,
+        "oracles_preserved": 9,
+        "oracle_total": 9,
+        "mean_context_byte_upper_bound": 9377.0
+      },
+      "after": {
+        "required_evidence_found": 37,
+        "required_evidence_total": 37,
+        "macro_evidence_recall": 1.0,
+        "labeled_irrelevant_inclusions": 0,
+        "invalid_source_bindings": 0,
+        "oracles_preserved": 9,
+        "oracle_total": 9,
+        "mean_context_byte_upper_bound": 9664.875
+      }
+    },
+    "all_deterministic": true,
+    "seconds": 1.369,
+    "baseline": "Existing routed adapter information strategy: whole approved baseline, no evidence retrieval; no synthetic truncation",
+    "token_measurement": "UTF-8 byte upper bounds with explicit model budgets/reserved framing, not actual provider tokenizer counts",
+    "limitations": [
+      "Same-author fixed-label corpus; evaluator implementation is separate from retriever, no independent human audit",
+      "Retrieval was tuned on this corpus; this is not a held-out generalization benchmark",
+      "Required evidence is provenance-bearing source-reference recall, not semantic fact recall; baseline M0 excerpts can overlap facts",
+      "Irrelevance labels cover deliberate distractors; additional nonrequired genuine sources are separately reported",
+      "Blocked or partial cases retain missing-evidence penalties; no model call or scenario-quality improvement claimed"
+    ],
+    "case_results": [
+      {
+        "case_id": "rw-auth",
+        "status": "ready",
+        "required_found": 3,
+        "required_total": 3,
+        "context_utf8_bytes": 5094,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "rw-create",
+        "status": "ready",
+        "required_found": 4,
+        "required_total": 4,
+        "context_utf8_bytes": 7793,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "rw-denial",
+        "status": "ready",
+        "required_found": 7,
+        "required_total": 7,
+        "context_utf8_bytes": 13710,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "rw-opposites",
+        "status": "ready",
+        "required_found": 3,
+        "required_total": 3,
+        "context_utf8_bytes": 13529,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "rw-budget",
+        "status": "blocked",
+        "required_found": 0,
+        "required_total": 3,
+        "context_utf8_bytes": 0,
+        "oracle_preservation": false,
+        "deterministic": true,
+        "unresolved": [
+          "mandatory_approved_content_exceeds_budget",
+          "required_evidence_omitted:op_create_article",
+          "required_evidence_omitted:op_identity",
+          "required_evidence_omitted:op_login",
+          "required_evidence_omitted:op_read_article",
+          "required_evidence_omitted:op_update_article",
+          "required_evidence_omitted:permissions",
+          "required_evidence_omitted:profile_contract"
+        ]
+      },
+      {
+        "case_id": "rw-missing",
+        "status": "partial",
+        "required_found": 2,
+        "required_total": 3,
+        "context_utf8_bytes": 6669,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": [
+          "missing_source:op_login",
+          "required_evidence_omitted:op_login"
+        ]
+      },
+      {
+        "case_id": "vk-identity",
+        "status": "ready",
+        "required_found": 3,
+        "required_total": 3,
+        "context_utf8_bytes": 5088,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "vk-task",
+        "status": "ready",
+        "required_found": 6,
+        "required_total": 6,
+        "context_utf8_bytes": 8904,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "vk-permission",
+        "status": "ready",
+        "required_found": 6,
+        "required_total": 6,
+        "context_utf8_bytes": 11875,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "vk-cleanup",
+        "status": "ready",
+        "required_found": 5,
+        "required_total": 5,
+        "context_utf8_bytes": 11326,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": []
+      },
+      {
+        "case_id": "vk-budget",
+        "status": "blocked",
+        "required_found": 0,
+        "required_total": 3,
+        "context_utf8_bytes": 0,
+        "oracle_preservation": false,
+        "deterministic": true,
+        "unresolved": [
+          "mandatory_approved_content_exceeds_budget",
+          "required_evidence_omitted:op_create_project",
+          "required_evidence_omitted:op_create_task",
+          "required_evidence_omitted:op_identity",
+          "required_evidence_omitted:op_login",
+          "required_evidence_omitted:op_read_task",
+          "required_evidence_omitted:op_update_task",
+          "required_evidence_omitted:permissions",
+          "required_evidence_omitted:profile_contract"
+        ]
+      },
+      {
+        "case_id": "vk-partial",
+        "status": "partial",
+        "required_found": 1,
+        "required_total": 3,
+        "context_utf8_bytes": 5683,
+        "oracle_preservation": true,
+        "deterministic": true,
+        "unresolved": [
+          "missing_source:op_create_project",
+          "required_evidence_omitted:op_create_project"
+        ]
+      }
+    ],
+    "interpretation": "All-case micro reference recall 40/49, macro 0.75; complete-input 37/37. Two tiny-budget cases emit no context, not changed oracles. Complete cases use slightly more bytes than baseline; no context-saving or LLM-quality claim."
+  },
+  "example_provenance": {
+    "fixture_only": true,
+    "case_id": "vk-permission",
+    "task_id": "91735fd7-3ccd-5c57-b67d-23870aeb269b",
+    "manifest_digest": "sha256:538b0c4c751cf901b94bef7cd8c433655b3f71aa0561f384ec09c63abfc73f9e",
+    "selected_span": {
+      "source_id": "op_update_task",
+      "document_digest": "sha256:fd0bd79148e92c4d87dbdc97a72c67e2683c99f0ba0196e5c4e8621a9565086e",
+      "source_digest": "sha256:042732fb798834b788dca7b28794ef1e5db38bef9f0b7ec97ceb6d786c02ea9c",
+      "projection_inputs": {
+        "app/adapters/profiles/vikunja.json": "sha256:042732fb798834b788dca7b28794ef1e5db38bef9f0b7ec97ceb6d786c02ea9c"
+      },
+      "revision": "c934124b88e6ca239377ca39d32645b64b17e3de",
+      "reference": "https://github.com/go-vikunja/vikunja/blob/c934124b88e6ca239377ca39d32645b64b17e3de/pkg/swagger/swagger.json",
+      "selector": "/operations/update_task",
+      "representation": "adapter_projection",
+      "start_byte": 0,
+      "end_byte": 186,
+      "text_digest": "sha256:2c4ef7d249c49ed46bb86e3d828a6b48d588e7e6e2bcbe00f9fcc2137c57ff68",
+      "text": "{\"authentication\":\"session\",\"body\":{\"title\":\"$title\"},\"captures\":[],\"effect\":\"update\",\"key\":\"update_task\",\"method\":\"POST\",\"path\":\"/api/v1/tasks/{task_id}\",\"source_keys\":[\"api\",\"rights\"]}",
+      "criterion_ids": [
+        "e9fbf8c0-6ed9-5083-8756-f1d28255eea1"
+      ],
+      "actor_ids": [
+        "a",
+        "b"
+      ],
+      "resource_ids": [
+        "owned-resource"
+      ],
+      "dependencies": [
+        "profile_contract",
+        "op_create_task"
+      ],
+      "classification": "public_synthetic",
+      "trust": "untrusted_source",
+      "reason": "exact_reference",
+      "score": 2
+    },
+    "approved_criteria": [
+      {
+        "action": "B attempts to rename A's task without project sharing; A reads it again.",
+        "automation_support": "supported",
+        "clarity": "specified",
+        "criterion_id": "e9fbf8c0-6ed9-5083-8756-f1d28255eea1",
+        "expected_outcome": "B update HTTP 403; owner read HTTP 200 retains the original task id, project id and title. No numeric error code is assumed.",
+        "origin": "inferred",
+        "preconditions": [
+          "Fresh owned disposable instance; synthetic A/B accounts; no project share or parent project; separate exact permission required for runtime."
+        ],
+        "requirement_id": "dfaeda17-dc5d-5881-88ac-1596a4b18056",
+        "source_ids": [
+          "0b8449d1-f1d4-53b6-b3f4-705daf99a618"
+        ],
+        "support_reason": null,
+        "unresolved_reason": null
+      }
+    ],
+    "budgets": [
+      {
+        "deployment_id": "primary",
+        "provider_id": "fixture-alpha",
+        "model_id": "alpha-20261112",
+        "counter_id": "utf8_byte_upper_bound",
+        "counter_provenance": "estimate_utf8_byte_upper_bound_not_model_tokenizer",
+        "tokenizer_digest": null,
+        "context_units": 11875,
+        "available_units": 13952,
+        "framing_reserve": 2048,
+        "fits": true
+      }
+    ],
+    "approval_issued": false,
+    "execution_authorized": false,
+    "full_local_manifest": {
+      "path": "tmp/context-20261113/benchmark-release/example-manifest.json",
+      "sha256": "d9bc18c5f33c0161e15680841687a353e1a3f7a17f6829476700a2dd5796059f",
+      "bytes": 36964
+    }
+  },
+  "pinned_swagger": {
+    "raw_sha256": "54cb8bf844629cebc2164d1dfff7e4125ec70e9c8f83c23028cf4a93320b747f",
+    "swagger": "2.0",
+    "basePath": "/api/v1",
+    "format_projection_exact": true,
+    "network_requests_for_recheck": 0
+  },
+  "preservation": {
+    "original_project_files": 75,
+    "project_mismatches": [],
+    "provider_ledgers": 4,
+    "ledger_mismatches": [],
+    "historical_public_files": 499,
+    "public_mismatches": [],
+    "existing_contract_files": 18,
+    "existing_contract_bytes_preserved": true,
+    "legacy_guard_only_files": 7,
+    "commands": [
+      ".venv/Scripts/python.exe -B tmp/verify-foundation-preservation.py",
+      ".venv/Scripts/python.exe -B tmp/verify-guard-deltas.py"
+    ],
+    "original_authority": "No private project writes, new actual approvals or reused historical grants; temporary reviewed fixture copies only."
+  },
+  "security": {
+    "actual_provider_calls": 0,
+    "actual_target_requests": 0,
+    "credential_files_opened": false,
+    "installs": 0,
+    "docker_mutations": 0,
+    "paid_services": 0,
+    "pushes": 0,
+    "qualified_checks": [
+      "Project/application/environment/tenant equality and actor/resource scope",
+      "Exact source pin/version/age and mandatory oracle fidelity",
+      "Recognized secret/runtime/injection patterns excluded",
+      "M0 revocation and sealed-cache corruption deny before dispatch",
+      "Raw bad oracle preserved, rejected, assessed and terminal",
+      "Fresh-process route/graph replay zero sends",
+      "Controlled chat/messages fallback requires separate exact grants; unknown cost holds retained"
+    ]
+  },
+  "code_and_fixture_sha256": {
+    "app/adapters/context_sources.py": "991bcf6056d1ea72aae432d498f1607626437b9f2744701a8c8e9a129db5d705",
+    "app/context_contracts.py": "ecc7f3b277c4e2d77b05e38c0f8317539ce4cc2edd2c96c6268bead2ad970197",
+    "app/core/context_engineering.py": "f568d4af09ff47bfccdd58ffbaf05b4e47b09a6e83490a4090d5c26dad63dbd0",
+    "app/core/context_evaluation.py": "4168f3f49813b91f7d29002a6fb1d2d87ec3a0f2813304b3d5bab31695c8737f",
+    "app/core/context_model_tasks.py": "33a5500ddbe9cc734e4cfdfab7d15c1ae107a8a718dc67f4a39440ba503ed8fc",
+    "examples/applications/vikunja/context-api-format.json": "7140b268ad493e263fce7530812a4df54474bdfb44fa1972c41224f69e98de78",
+    "scripts/evaluate_context_retrieval.py": "58ad15784aa8463af17a88e39f46999f81f638f560e6b72bc741fde2cc426eef",
+    "scripts/qualify_context_engineering.py": "6c79f162eba5966a48843a7f0a1dc698a087c8278e86a12e63083f05751687d7",
+    "tests/context_support.py": "36e54807ae3b0eda2658fedb66cd96db272f68047b075342c0f18c17d85244ca",
+    "tests/fixtures/context/benchmark.json": "4d9420d9bd2c70c1941d89030644fcd450971af1d57c940f4d4b3da09563155b",
+    "tests/test_context_engineering.py": "4b2a92eb1101208d28eb7b0e8324041ff49c74d0e46dd9205ed97609f2103823",
+    "tests/test_context_workflow.py": "e702b455f76a665690b037a61f62f9a8f100d5e4c1dd3742ebc26971c498725b",
+    "app/core/model_effects.py": "a4a5614e6d99f1f0adcefb1b5b9bd6da4b1d403138da0144e400edef1a509dfc",
+    "app/core/model_routing.py": "a59866bbea6c5e03eeaa49d8066b51298b7724f9eb9d96de4190e5fbc7eb60c8",
+    "app/core/product_workflow.py": "2b826952f877df3335c73bdc5e015c15dfedea43e5c552ae08a3cab309f5c425",
+    "app/core/scenario_intent.py": "f38c0d8c4c3943bbb8fb4ce58ff424de8c9ee398ba6f38a077b5e3e828b70ad9",
+    "app/product_cli.py": "5affa29ecc9218f60b8878be79068e04a9b360b5075d93199e893bb328f87e81"
+  },
+  "limitations": [
+    "Same-author fixed labels and separate evaluator; retrieval tuned on these cases, no held-out or independent human/FIT-03 claim",
+    "Provenance-bearing reference recall is not semantic fact recall; baseline M0 excerpts overlap facts",
+    "UTF-8 byte upper bounds and a synthetic word-counter test, no measured real tokenizer/framing qualification",
+    "Regex filtering/curated classification are not complete DLP or semantic injection protection",
+    "Freshness is checked against explicit caller clock/pins, not remote polling or independent latest-version attestation",
+    "Curated lesson references are evidence, not independent verification authority, autonomous learning or approved business rules",
+    "Source retrieval labels cover deliberate distractors; additional genuine references reported separately in full local benchmark",
+    "No real model comparison, actual second-app runtime/defect detection, production trust, clean-install/CI, portability or broad-suite claim",
+    "Original F01/F02/F03/F04/F11/F18 findings remain quarantined and open; historical 640/two-failure result remains dated"
+  ],
+  "capability_reconciliation": "All 19 owners survive; docs/CONTEXT_ENGINEERING.md names completed subset, blockers/deferrals, reasons and review triggers.",
+  "next_single_enhancement": "Held-out scenario-mechanism evaluator for actor/resource dependencies and required observations, compared against existing literal gate over retained V2 outputs",
+  "production_ready": false
+}

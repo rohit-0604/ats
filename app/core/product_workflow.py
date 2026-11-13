@@ -204,6 +204,28 @@ class ProductWorkflow:
             service=RoutedModelEffects(self.workspace)
             return service.prepare_route(cursor,policy,route_id,service.operator_context())
 
+    def prepare_scenario_context(self, request_path, *, policy_path=None, route_id=None, grounding_path=None, rules_path=None):
+        from app.adapters.context_sources import application_documents,bind_application_request
+        from app.context_contracts import ContextRequestV1
+        from app.core.context_engineering import assemble_context,manifest_digest
+        from app.core.generation_proposal import decode_provider_json
+        request=ContextRequestV1.model_validate(decode_provider_json(read_bounded(request_path),1048576))
+        documents=application_documents(request.subject.application_id,request.subject)
+        if not request.source_pins:request=bind_application_request(request,documents)
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            if (request.subject.project_id,request.baseline_digest)!=(cursor.project_id,cursor.baseline_digest):
+                raise ProductError('CONTEXT_PARENT_MISMATCH')
+            if policy_path is None:
+                manifest=assemble_context(self.workspace.baseline,request,documents)
+                return dict(manifest=manifest.model_dump(mode='json'),manifest_digest=manifest_digest(manifest))
+            from app.core.model_routing import RoutedModelEffects
+            service=RoutedModelEffects(self.workspace)
+            return service.prepare_context_route(cursor,decode_provider_json(read_bounded(policy_path,65536)),route_id,request,documents,
+                service.operator_context(),intent_grounding=decode_provider_json(read_bounded(grounding_path)) if grounding_path else None,
+                evaluation_rules=decode_provider_json(read_bounded(rules_path)) if rules_path else None)
+
     def simulate_routed_scenarios(self, route_id, fixture_path):
         from app.core.model_routing import RoutedModelEffects
         from app.core.routing_fixtures import fixtures

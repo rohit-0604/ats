@@ -616,6 +616,16 @@ class ModelEffects:
     def _proposal_adapter(self, request):
         return GroqProposalAdapter(request.policy)
 
+    def _candidate_bytes(self, request, adapter, value, baseline):
+        grounding=decode(self.workspace.get(request.grounding_digest)) if getattr(request,'grounding_digest',None) else None
+        if grounding and grounding.get('design_profile')=='intent_binding_v1':
+            from app.core.scenario_intent import intent_candidate
+            return intent_candidate(value,baseline,grounding)
+        if grounding and grounding.get('design_profile')=='structured_interactions_v1':
+            from app.core.scenario_design import structured_candidate
+            return structured_candidate(value,baseline,grounding)
+        return adapter.candidate('scenarios',value,baseline)
+
     def _finish(self, request_id, context):
         with self._open() as con:
             request = self._request(con, request_id)
@@ -633,16 +643,7 @@ class ModelEffects:
                 adapter = self._proposal_adapter(request)
                 value, _, _ = adapter.response(body)
                 baseline = self._parent(request)
-                if getattr(request,'grounding_digest',None):
-                    grounding=decode(self.workspace.get(request.grounding_digest))
-                else:grounding=None
-                if grounding and grounding.get('design_profile')=='intent_binding_v1':
-                    from app.core.scenario_intent import intent_candidate
-                    raw=intent_candidate(value,baseline,grounding)
-                elif grounding and grounding.get('design_profile')=='structured_interactions_v1':
-                    from app.core.scenario_design import structured_candidate
-                    raw=structured_candidate(value,baseline,grounding)
-                else:raw=adapter.candidate('scenarios',value,baseline)
+                raw=self._candidate_bytes(request,adapter,value,baseline)
                 candidate = self.workspace._put_bytes(raw)
                 code, status = 'PROPOSAL_REQUIRES_HUMAN_REVIEW', 'candidate'
         except GenerationError as error:
