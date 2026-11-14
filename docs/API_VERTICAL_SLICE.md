@@ -31,6 +31,106 @@ Diagnosis acceptance follows that run:
 | Changed requirements | New explicitly approved M0 revision with a different expected outcome | Impact/review new descendants; original results retain their original baseline |
 | Flaky/inconclusive | Controlled intermittent or incomplete evidence; retain every attempt and uncertain mutation | Report inconsistency/unknown, no automatic retry or assertion weakening; independent verification of any proposed repair |
 
+## Preferred-provider single-criterion preparation
+
+2026-11-14. **One real generation request was rejected with HTTP429; no AI scenario
+or product acceptance.** The exact packet received actual operator approval before
+fresh V2 authority/grant; old allocations, unknown holds and grants were not reused. Evidence is retained under
+`tmp/preferred-realworld-20261114/`, including `measured-packet.json`, exact wires,
+read-only discovery, public tokenizer pins, final qualification and guarded launch.
+
+The task selects approved criterion `e69a906f-9f8e-59d6-a0ac-da7e34d39bac` under
+unchanged M0 `ad98870b...3ad2c6`, current approval sequence1: distinct authenticated
+B denied updating A's article,403/forbidden, original body retained. The model chooses
+scenario intent, references, prerequisites, order and observations. Existing mechanics
+and seven operator-authored supporting/control/manual-HOLD rows stay attributable;
+the existing compiler independently rejects actor/owner/oracle/observation/dependency
+changes. No general natural-language entailment or entire-AI-package claim.
+
+First candidate: [OpenRouter Gemma4 26B A4B free](https://openrouter.ai/google/gemma-4-26b-a4b-it:free),
+exact Google AI Studio backend, optional thinking disabled. Reported40tokens/s and
+0.95s latency support this bounded relational task, not a statistically meaningful
+ATS quality ranking. Account GET reports50free requests remaining. Request fixes zero
+price ceilings, no provider fallback, JSON support and data-collection denial;
+[limits](https://openrouter.ai/docs/api/reference/limits) and
+[routing controls](https://openrouter.ai/docs/guides/routing/provider-selection).
+Pinned official tokenizer yields925content+2,048framing reserve=2,973input and
+1,024output cap (3,997combined),30s deadline. Service rendering/actual usage remain
+unobserved. Groq alternative reserves4,393combined under its documented8K TPM/60s
+local spacing; current organization balance is unknown. NVIDIA metadata is accessible,
+but trial balance/JSON-mode qualification remains absent. Other free models were not
+added without exact tokenizer/latency evidence. Gemini is expressly excluded.
+
+Targeted command `.venv/Scripts/python.exe -B tmp/preferred-realworld-20261114/qualify.py`:
+27passed/23.347s,0failures/errors/skips. Final metadata-allowlist follow-up1passed/
+0.794s; final2credential/destination/read-only checks passed in0.823s. Source
+fingerprints/syntax retained in `qualification-last.json`. Original
+development failure was a report-envelope KeyError, corrected before qualification.
+No target/generated code ran; no broad regression/CI/lint/type/release claim. Provider
+failures now record an unmeasured quality value, retaining separate outcome telemetry.
+
+Actual OpenRouter request `ce2cbc6f-8696-43ed-9746-47e397a80ac9`, grant
+`a0183d99-c73c-4b97-a1e2-66fc7499fa7d`, returned a complete429after655ms,
+`PROVIDER_RATE_LIMITED`. No model content, token usage, billed cost or semantic
+assessment. V2 keeps3,997reserved tokens and10,000micro-USD unknown cost hold.
+Allocation CLOSED `2026-11-14T15:48:53.709700Z`, holds_released=false. No second
+model, retry, renamed task, package or target call. All prior holds survive.
+The account counter remains0used/50remaining before and after; advertised backend
+health remains available. Neither establishes whether the429originated at
+OpenRouter or upstream. Quality is null; no model/application defect inferred.
+Read-only receipt verification confirms1request/grant/state/receipt. Closed replay
+in0.048s made0sends/key/discovery/count lookups and changed none of four DB hashes.
+[Sanitized actual result](../examples/model-routing/preferred-realworld.public.json).
+Next corrective action is read-only provider request-log/quota diagnosis, then
+model-specific quota qualification before a fresh task with valid authority.
+Unused closed allowance is not a retry or fallback grant. M1/package/target review
+remains necessary if a future real proposal qualifies.
+
+Against [all19owners](ROADMAP.md#persistent-capability-delivery-tracker): MODEL/EXT/
+WORKFLOW/EFFICIENCY have this scoped implementation and controlled evidence; EVAL/
+OBS/DATA/RECOVERY/AUTHENV retain exact source/output/authority/usage boundaries.
+**Due:** genuine model intent and HITL scenario/package review. **Blocked:** actual provider429and unknown usage; this allocation is closed; EXEC/LAB/POM/FRAMEWORK/COVERAGE/DIAG target,
+package and M3 acceptance on actual reviewed artifacts. Review at each next decision.
+**Deferred:** existing MANUAL/UI,PORT,SHOWCASE and broader owner obligations at their
+named roadmap triggers; no requirement removed. FIT-01/02/06/07/08 receive scoped
+compiler/denial/replay evidence; FIT-03/09, production trust and both historical failures
+remain open. Simpler choice retained: finite existing task routing and compiler;
+no learned selector, new orchestrator, vector DB or additional runtime provider family.
+
+### Direct Groq one-call actual result
+
+2026-11-14. **One genuine GPT-OSS20B response completed; schema-valid intent was
+rejected for missing state observation and B-auth producer dependency.** Actual
+one-call approval and fresh V2 grant precede request `1c5569e7-371b-4911-8d6b-b0a0629ce800`.
+Groq latency1,141ms,911input+220output=1,131tokens (69reasoning included in220),
+workflow15.386s. No provider error. Original `deny_update_by_non_owner` selected the
+correct403/forbidden B-update oracle and criterion/requirement IDs. It omitted the
+required original-body reread and `authenticate_b` ancestor for b_session. Cleanup
+findings are consequences. Original response/assessment are immutable; evaluator,
+oracles and expected actors/ownership were not changed. No qualifying AI candidate,
+pending M1, package, target execution or M3. [Actual result and original intent](../examples/model-routing/groq-realworld.public.json).
+
+One-call allocation CLOSED `2026-11-14T16:21:18.878981Z`, no retry/fallback. Known
+usage leaves0token reservation; unknown billed cost keeps10,000micro-USD hold.
+All prior unknown holds remain.0.080s replay made0sends/key/discovery/count requests
+and changed none of four DB hashes. Six affected preflight tests passed/18.867s,
+0failures/errors/skips; four copy-only omission cases confirm that either omission
+alone rejects and fixing both compiles. Human-edited copies are not AI output or
+registered candidates. No production source changes or broad suite rerun.
+
+The one focused read-only OpenRouter429pass ended unknown: limit_source/reset/
+Retry-After/correlation absent, activity date400/default403management-key required.
+No additional inference for diagnosis or hold settlement. Current aggregate quota/
+health cannot establish request-specific execution or accounting.
+
+MODEL gains one observed direct completion; EVAL/OBS/DATA/RECOVERY retain the
+original incomplete intent, precise findings and accounting. **Due:** complete
+AI intent, WORKFLOW/HITL actual M1/package review and EXEC/LAB/POM/FRAMEWORK/
+COVERAGE/DIAG exact target/M3. Next smallest change is explicit coverage of both
+approved observations and B-auth producer dependency in a fresh reviewed request;
+no new evaluator/router needed. All19owners/FIT gates and both historical failures
+remain at existing roadmap triggers. Primary AI-to-pending-M1 milestone remains open.
+
 ## Product delivery reset: real AI attempts
 
 2026-11-13. **The requested AI-generated end-to-end lifecycle remains incomplete.**

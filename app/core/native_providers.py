@@ -26,6 +26,11 @@ def make_wire(profile,messages):
     else:
         value['max_tokens']=value.pop('max_completion_tokens')
         value['provider']=dict(allow_fallbacks=False,require_parameters=True,max_price={'prompt':0,'completion':0})
+        if profile.model_id=='google/gemma-4-26b-a4b-it:free':
+            # Exact qualified backend, no gateway fallback, tools or paid route.
+            value.pop('n')
+            value['provider'].update(only=['google-ai-studio'],data_collection='deny')
+            value['reasoning']=dict(enabled=False,exclude=True)
     return proposal_bytes(value)
 
 def wire_messages(profile,wire):
@@ -40,8 +45,9 @@ def wire_messages(profile,wire):
 
 def token_bound(workspace,profile,wire,*,count_remote=False):
     messages=wire_messages(profile,wire)
-    if profile.token_counter=='pinned_gptoss_bpe':
-        raw=read_bounded(workspace.path('groq-tokenizer.json'),32*1024*1024);frame_raw=read_bounded(workspace.path('groq-framing.json'),16384)
+    if profile.token_counter in ('pinned_gptoss_bpe','pinned_gemma4_json'):
+        prefix='gemma4' if profile.token_counter=='pinned_gemma4_json' else 'groq'
+        raw=read_bounded(workspace.path(prefix+'-tokenizer.json'),32*1024*1024);frame_raw=read_bounded(workspace.path(prefix+'-framing.json'),16384)
         if (proposal_digest(raw),proposal_digest(frame_raw))!=(profile.tokenizer_digest,profile.framing_digest):raise GenerationError('TOKEN_ASSET_IDENTITY_MISMATCH')
         frame=decode_provider_json(frame_raw)
         if frame['model_id']!=profile.model_id or frame['fixed_tokens']+2*frame['per_message_tokens']!=profile.framing_reserve:raise GenerationError('TOKEN_FRAMING_MISMATCH')

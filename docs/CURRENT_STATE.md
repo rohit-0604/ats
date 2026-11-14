@@ -1,5 +1,158 @@
 # Active engineering state
 
+## Direct Groq actual response - 2026-11-14
+
+**Groq returned genuine model intent; the unchanged compiler rejected it for two
+omissions.** Exact one-call approval `call_d5f87fc254c943c286444b4318b106c1` preceded
+fresh V2 authority. Model `openai/gpt-oss-20b`; request
+`1c5569e7-371b-4911-8d6b-b0a0629ce800`, task
+`4687cb36-e8ab-4332-8e7c-58642b7bd0d2`, consumed grant
+`9bf5b6f7-1622-4279-b59e-270114766b1e`.1call/1,141ms;911input+220output=1,131
+provider-reported tokens;69reasoning tokens are included in220. Workflow15.386s.
+
+Original schema-valid `deny_update_by_non_owner` uses correct criterion/requirement
+IDs and B update/403-forbidden oracle, but omits `read_b`/`deny_update_retain_body_2`
+and the explicit `authenticate_b` predecessor. B-auth prose is not a producer edge.
+`INTENT_DESIGN_REJECTED`; cleanup findings propagate from the invalid row. No
+provider failure, evaluator change, accepted scenario, pending M1, package or M3.
+Four offline copy-only cases confirm both omissions: each isolated correction still
+fails; adding both passes existing compilation. No edited copy is AI success or
+registered. Original output, original assessment and source remain unchanged.
+
+Allocation CLOSED `2026-11-14T16:21:18.878981Z`, no retry/fallback/new grant.
+Known token dimensions reconcile to1,131actual/0remaining reservation; billed cost
+unknown,10,000micro-USD cost hold retained, paid spend authorized0. All historical
+holds, closed Gemini/OpenRouter tasks, archives and unrelated Git edits unchanged.
+No further inference follows from this result.
+
+Evidence: `tmp/groq-realworld-20261114/trial/` (original response/content, exact wire,
+assessment, grant/authority, closure); `actual-verification.json` and
+`omission-analysis.json` in its parent. V2 ledger SHA256
+`cc79caa349329793f38d70b55faed09511cad5f20129b854bd8cad619d1e9406`.
+0.080s replay made0sends/key/discovery/count requests; allfour DB hashes unchanged.
+Six affected checks passed/18.867s before approval;4new offline omission cases.
+0test failures/errors/skips; no broad regression rerun or historical/FIT-03 closure.
+
+The single OpenRouter429diagnostic pass ended unknown: original limit_source,
+Retry-After/reset/correlation absent; activity date400/default403management-key
+required. Daily50remaining and healthy catalog do not establish upstream execution.
+Groq now has one observed operational completion; no general quality/quota guarantee.
+Next minimal correction: explicit accounting of both required observations and B-auth
+producer dependency in the next reviewed task; no new evaluator/provider framework.
+Fresh inference authority is required. M1/package and exact target execution approval
+remain separate. Original403/forbidden/owner/body invariant and execution controls
+survive. HEAD `731f5652f7450f85c9d105cb20b8d06f9760cd52`; index empty, existing
+source/tests and new results/docs uncommitted. No install/stage/commit/push/target.
+[Actual source-grounded intent result](../examples/model-routing/groq-realworld.public.json).
+
+## Preferred-provider actual result - 2026-11-14
+
+**One real OpenRouter generation request returned complete HTTP429 after655ms;
+no model output or AI scenario.** Exact operator envelope was approved in actual
+reply `call_6937410fb74d4146b182f2b153387ac0` and recorded before fresh V2 authority.
+Model `google/gemma-4-26b-a4b-it:free`, backend `google-ai-studio`, thinking disabled,
+JSON mode,30s deadline, zero price ceilings, data-collection denial/no backend fallback.
+Gemini excluded; no Groq/NVIDIA inference, retry, target call or paid fallback.
+
+Request `ce2cbc6f-8696-43ed-9746-47e397a80ac9`, task
+`a9386c81-05b6-48a3-90e9-26d29c396d38`, consumed grant
+`a0183d99-c73c-4b97-a1e2-66fc7499fa7d`; grant present/not revoked, not reusable.
+Wire `sha256:09fd4703885394fa3ca97886ab18af54f6c23244d97f4e2614377a97046d83ca`.
+State `failed`/`PROVIDER_RATE_LIMITED`; usage and billed cost unknown. Retain
+**3,997token reservation (2,973input+1,024output) and10,000micro-USD cost hold**.
+4-call/24,000-token/$0 allocation CLOSED at `2026-11-14T15:48:53.709700Z`,
+holds_released=false. Three unused calls confer no further send/renamed-task authority.
+Before/after authenticated metadata still reports0/50used/50remaining; endpoint
+health available.429platform-versus-upstream origin is unproven. This is a provider
+failure with null model-quality score, not a semantic/model/application failure.
+
+All evidence: `tmp/preferred-realworld-20261114/`; actual wire, safe complete error
+receipt/digest, authority, grant, state and closure under `trial/`. V2 ledger
+`trial/project/model-effects-v2.sqlite3`, SHA256
+`cd5ce775a5ff021bd61a407e8771fd4bdfb44b739cf0f81619f47460af23357b`.
+`actual-verification.json` confirms1request/1grant/1state/1receipt and0model
+assessments; no candidate, M1, package, application result or M3.0.048s replay made
+0sends/key/discovery/count lookups, with allfour DB hashes unchanged. Historical
+ledgers/holds, aborted ZIP and unrelated comparison edit remain byte-identical.
+
+Focused existing-compiler composition and pinned OpenRouter token counting are
+implemented; no source changed during the actual attempt.27targeted/compatibility
+checks passed/23.347s plus1discovery check/0.794s and2security checks/0.823s,
+0failures/errors/skips in final checks. First development report-envelope KeyError
+was fixed before approval. Broader regression/two historical failures/FIT-03 remain
+open. One prospective AI row and seven fixed operator rows stay attributable;
+403/forbidden/original-body/actor/resource/dependency/cleanup checks stay unchanged.
+
+HEAD `731f5652f7450f85c9d105cb20b8d06f9760cd52`; index empty. New source/tests,
+sanitized result and two existing docs remain uncommitted; unrelated user edit
+preserved. No install, stage, commit, push or target execution. Read-only provider
+request-log/account diagnosis is next; qualify actual model-specific quota before
+a fresh task with valid authority. Do not retry this task, reuse closed allowances
+or automatically choose Gemini. M1/package/target decisions remain separate.
+[Actual result and scoped capability/fitness status](API_VERTICAL_SLICE.md#preferred-provider-single-criterion-preparation).
+
+## Compaction checkpoint - 2026-11-14
+
+HEAD `731f5652f7450f85c9d105cb20b8d06f9760cd52`; index empty, no
+non-ignored untracked files. Before this handoff update, the only worktree change
+was the unrelated `examples/model-routing/actual-comparison.public.json` edit
+(SHA256 `fd272a02186925e79800a7aa5ffebd332e41857b537c0fcfcf393ae3a47274e6`).
+This handoff update is an additional uncommitted documentation change; no staging,
+commit, push, install, provider call or target effect occurred during preservation.
+
+The aborted single-criterion source changes were **reverted at the user's request**.
+Both modified core files match HEAD byte-for-byte; the added focused adapter, test
+and public summary are absent from active source. All five files, including the
+pre-revert source changes and tests, survive in
+`tmp/single-realworld-20261114/reverted-worktree.zip`, SHA256
+`d05d6052f4c32f215249e7cbf3869e21831010da68a460ed5ec952d4e2464f66`.
+`rollback-record.json` records their exact paths/hashes. Do not extract over the tree
+or treat the archived focused adapter as currently implemented.
+
+The new, separate RealWorld experiment has one Gemini `gemini-3.8-flash` attempt:
+request `f4a8028e-5f68-4d7f-a4c8-6777ef145edd`, task
+`eed19871-87a7-47e4-9794-c7a05350ebe0`. Exact request:
+`tmp/single-realworld-20261114/trial/f4a8028e-5f68-4d7f-a4c8-6777ef145edd-exact-request.json`;
+wire digest `sha256:8a85ec74641e413f17a58b004f2664ca8f5f024f1d2f896e28d4b0aea5d1a4c8`.
+It timed out at **30,000ms**, `PROVIDER_TIMEOUT_UNKNOWN`, state `uncertain`, receipt
+body NULL. No completion, usage, AI scenario, model-quality assessment, M1 decision,
+package, target execution or M3 result exists. The compact input preflight was987tokens
+plus32reserve; output cap1,536. Actual input/output/total/billed usage remain unknown.
+
+V2 ledger: `tmp/single-realworld-20261114/trial/project/model-effects-v2.sqlite3`,
+SHA256 `b28e675c8137d02f952eaed726e9213eb6e171691635d5f9178896b948f5791e`.
+Grant `170c430a-0bc3-45d0-adc2-3b83aa68c2e9` is present/not revoked, with one launch
+consumed; it is not reusable. The4-attempt/24,000-token/$0 allocation closed at
+`2026-11-14T14:55:25.857531Z`, holds_released=false. Retain **2,555token reservations
+(1,019input+1,536output) and10,000micro-USD cost hold**, plus all earlier holds.
+No retry, provider switch on this uncertain candidate, ledger reset or new grant.
+Read-only SQLite mode=ro/immutable verification confirms1request/1grant/1state/1receipt;
+all four experiment DB hashes remain unchanged. Exact grant/request linkage and
+wire bytes were checked; no effectful application service was invoked.
+
+Historical checks for the now-archived changes:6focused checks passed/11.231s,
+0failures/errors/skips;3legacy intent/oracle checks passed/1.543s,0failures/errors/skips.
+`fast-checks.json` hashes match ZIP contents; `compatibility.json`/`.log` retain the
+other results. These passes do not qualify a genuine AI scenario or the reverted
+feature as active. No tests were rerun during preservation. The two historical
+compatibility failures, FIT-03, production trust and application acceptance stay open.
+Evidence, approval, exact wires, timeout receipt, manifests and rollback proof remain
+under ignored `tmp/single-realworld-20261114/`; no data was erased.
+
+Next-session decisions: **do not automatically choose Gemini again**. Prioritize
+qualification of Groq, OpenRouter and NVIDIA free-model deployments; none gains
+new authority from this handoff. Investigate repeated Gemini timeouts using existing
+evidence/transport code without spending inference quota. Precise backend/transport
+failure phase is unknown; distinguish provider/transport failures from model-quality
+failures. Resume product delivery only through a fresh task with valid authority.
+Preserve criterion `e69a906f-9f8e-59d6-a0ac-da7e34d39bac`, requirement
+`04d0c911-e941-51ed-ae64-4cf0c15ac427`, exact403/forbidden/original-body oracle,
+source witnesses, original contracts and test-execution controls. No provider calls,
+target execution, dependency installs, staging, commit or push without separate
+permission. This checkpoint supersedes older next-step/model-choice text below.
+
+The earlier committed state is retained below without modification.
+
 Updated2026-11-13. This is the compact authoritative entry point for actual status,
 current development and the next acceptance test. Contracts/approvals retain their
 own authorities; a registered requirement is not an implemented capability.

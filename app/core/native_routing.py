@@ -113,7 +113,7 @@ class NativeRoutedEffects(ModelEffects):
     def _verify_bound(self,request,profile):
         wire=self.workspace.get(request.wire_digest);wire_messages(profile,wire);bound=request.input_bound
         if bound.get('wire_digest')!=request.wire_digest or bound.get('method')!=profile.token_counter:raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
-        if profile.token_counter=='pinned_gptoss_bpe':
+        if profile.token_counter in ('pinned_gptoss_bpe','pinned_gemma4_json'):
             if token_bound(self.workspace,profile,wire)!=bound:raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
         elif profile.token_counter=='gemini_count_tokens':
             proof=decode(self.workspace.get(bound['count_receipt_digest']))
@@ -205,7 +205,10 @@ class NativeRoutedEffects(ModelEffects):
                 observation.pop('quote')
             messages[1]['content']=proposal_bytes(user).decode()
         elif task=='scenarios':
-            if bundle.get('intent_grounding'):
+            if (bundle.get('intent_grounding') or {}).get('profile')=='reviewed_fixture_focus_v1':
+                from app.core.scenario_focus import focus_messages
+                messages=focus_messages(bundle['intent_grounding'],self.workspace.snapshot(request.baseline_digest))
+            elif bundle.get('intent_grounding'):
                 from app.core.scenario_intent import intent_wire
                 facade=SimpleNamespace(policy=SimpleNamespace(model_id=profile.model_id,max_output_tokens=profile.output_tokens,max_input_bytes=131072))
                 intent=decode(intent_wire(facade,self.workspace.snapshot(request.baseline_digest),bundle['intent_grounding']))
@@ -405,6 +408,7 @@ class NativeRoutedEffects(ModelEffects):
         precision=report.get('supported_claim_precision',0);recall=report.get('supported_obligation_recall',0)
         if 'behavior_count' in report:quality=report['behavior_text_evidence_count']/report['behavior_count'] if report['behavior_count'] else 0
         elif report.get('kind')=='intent_compiled' and report.get('status')=='reviewable':quality=1
+        elif not assessments:quality=None
         else:quality=min(precision or 0,recall or 0)
         if state.code=='PROVIDER_RATE_LIMITED':
             from datetime import datetime,timezone,timedelta
@@ -415,6 +419,7 @@ class NativeRoutedEffects(ModelEffects):
             from datetime import datetime,timezone,timedelta
             self.health(request.policy.deployment_id,cooldown_until=(datetime.now(timezone.utc)+timedelta(seconds=self.deployment(request.policy.deployment_id).minimum_interval_seconds)).strftime('%Y-%m-%dT%H:%M:%S.%fZ'),remaining_requests=None,reason='Conservative local post-request spacing, not a claim about remaining provider quota',context=context)
         def mutate(con,budget,stamp):return dict(code='OK',request_id=request_id,task=request.task_kind,deployment_id=request.policy.deployment_id,quality=quality,
+            outcome_class='assessed_proposal' if assessments else 'provider_or_protocol_failure',
             quality_basis='Existing finite assessor or textual triage, not independent semantic truth',latency_ms=state.consumed.runtime_ms,assessment=report),'usage_settled'
         self._ok(self._command(cid(request_id,'quality'),'model_quality',request_id,{},context,mutate)[0])
 
