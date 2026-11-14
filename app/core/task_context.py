@@ -171,10 +171,10 @@ class TaskContextService:
         return (app,),tuple(rows),tuple(sorted(docs,key=lambda d:d.source_id))
 
     def prepare_analysis(self,request,evidence,policy,*,build_digest=None):
-        from app.domain_contracts import DomainAssessmentPolicyV1
+        from app.domain_semantic_contracts import parse_domain_policy
         request=AnalysisRequestV1.model_validate(request);current=self._baseline(request)
         evidence=tuple(AnalysisSourceV1.model_validate(r) for r in evidence)
-        policy=DomainAssessmentPolicyV1.model_validate(policy)
+        policy=parse_domain_policy(policy)
         if sensitive_content(policy):raise GenerationError('CONTEXT_SECRET_DENIED')
         apps,grounding,docs=self._analysis_plan(request,evidence,current.snapshot)
         pins=tuple(SourcePinV1(source_id=d.source_id,revision=d.revision,document_digest=document_digest(d)) for d in docs)

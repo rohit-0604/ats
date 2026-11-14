@@ -1,5 +1,14 @@
 # Existing architecture
 
+2026-11-13 product delivery correction: native routing accepts the existing typed
+intent contract and reuses its compiler, registration claim and pending M1 graph.
+Full source custody and exact text survive a smaller prompt projection. Opt-in
+DomainAssessmentPolicyV2 normalizes a finite term vocabulary before the unchanged
+V1 assessor; decoded JSON witnesses map to original bytes. Exact human413 exception,
+combined-request quota ceiling and the original30s deadline remain inside V2 and the
+one-shot HTTP engine. Actual413/timeout yielded no proposal or target run.
+[Product result and limitations](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts).
+
 ## Provenance-aware context boundary
 
 Native multi-model increment, 2026-11-13: additive `native_routing_v2` metadata,

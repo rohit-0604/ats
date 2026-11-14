@@ -7,6 +7,8 @@ from app.core.context_engineering import assemble_context,sensitive_content
 from app.core.task_context import TaskContextService
 from app.core.domain_evidence import extract_evidence,deterministic_proposal
 from app.core.domain_assessment import assess_domain
+from app.core.domain_semantics import assess_domain_policy
+from app.domain_semantic_contracts import parse_domain_policy
 from app.generation_contracts import GenerationError
 from app.plan_contracts import PlanError
 
@@ -40,7 +42,7 @@ class DomainUnderstanding:
 
     def policy(self,manifest,evidence):
         _,binding,_,_=self.tasks._load(manifest.request)
-        policy=DomainAssessmentPolicyV1.model_validate(self._json(binding.assessment_policy_digest))
+        policy=parse_domain_policy(self._json(binding.assessment_policy_digest))
         # Labels stay out of the model wire; an unsupported label is not authority.
         quotes=[o.quote for o in evidence.observations]
         for rule in policy.obligations:
@@ -71,7 +73,7 @@ class DomainUnderstanding:
             if (proposal.task_id,proposal.task_binding_digest,proposal.manifest_digest,proposal.application_id,proposal.build_digest)!=(
                     manifest.request.task_id,manifest.task_binding_digest,evidence.manifest_digest,manifest.request.subject.application_id,manifest.request.build_digest):
                 raise GenerationError('DOMAIN_PROPOSAL_SCOPE_MISMATCH')
-            report=assess_domain(proposal,evidence,policy)
+            report=assess_domain_policy(proposal,evidence,policy)
             if origin in ('controlled_ai_response','native_model_response','native_fixture_response'):
                 for verdict in report['verdicts'].values():verdict['confidence']='model_self_report_unqualified'
             report['confidence_authority']='Observed source grounding and host-recorded origin only; model confidence/provenance declarations never calibrate or authorize.'
@@ -123,7 +125,7 @@ class DomainUnderstanding:
             if current['assessment_digest']!=expected_assessment:raise GenerationError('DOMAIN_ASSESSMENT_CHANGED')
             proposal=DomainProposalV1.model_validate(current['proposal'])
             if set(decisions)!={c.claim_id for c in proposal.claims}:raise GenerationError('DOMAIN_ADJUDICATION_INCOMPLETE')
-            report=assess_domain(proposal,evidence,self.policy(manifest,evidence))
+            report=assess_domain_policy(proposal,evidence,self.policy(manifest,evidence))
             if any(value=='accept_advisory' and (not report['verdicts'][key]['grounded'] or next(c for c in proposal.claims if c.claim_id==key).epistemic in ('unknown','contradicted')) for key,value in decisions.items()):
                 raise GenerationError('DOMAIN_UNSUPPORTED_ADJUDICATION')
             record=DomainAdjudicationV1(schema_version=1,proposal_digest=digest,assessment_digest=expected_assessment,
@@ -145,7 +147,7 @@ class DomainUnderstanding:
         if proposal_digest(proposal_bytes(fresh))!=current['receipt']['evidence_digest']:raise GenerationError('DOMAIN_EVIDENCE_CHANGED')
         proposal=DomainProposalV1.model_validate(current['proposal'])
         accepted=current['adjudication']['decisions']
-        report=assess_domain(proposal,fresh,self.policy(manifest,fresh))
+        report=assess_domain_policy(proposal,fresh,self.policy(manifest,fresh))
         if any(value=='accept_advisory' and not report['verdicts'][key]['grounded'] for key,value in accepted.items()):
             raise GenerationError('DOMAIN_UNSUPPORTED_ADJUDICATION')
         return dict(schema_version=1,proposal_digest=digest,task_binding_digest=proposal.task_binding_digest,

@@ -311,12 +311,13 @@ class ProductWorkflow:
                 service.operator_context(),domain_manifest=manifest)
             return service.inspect(request_id)
 
-    def run_native_route(self,request_path,task,*,preference=None,quality_alternative=False,rules_path=None):
+    def run_native_route(self,request_path,task,*,preference=None,quality_alternative=False,rules_path=None,grounding_path=None):
         from app.core.native_routing import NativeRoutedEffects,decode
         from app.core.provider_credentials import RuntimeCredentials
         from app.task_context_contracts import parse_context_request
         request=parse_context_request(decode(read_bounded(request_path)))
         rules=decode(read_bounded(rules_path)) if rules_path else None
+        grounding=decode(read_bounded(grounding_path)) if grounding_path else None
         with self.session() as (graph,_):
             cursor=self._cursor(graph)
             if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
@@ -329,9 +330,27 @@ class ProductWorkflow:
                     try:credentials.resolve(profile.provider_id,profile.credential_source);availability[profile.deployment_id]=True
                     except ProductError:availability[profile.deployment_id]=False
             result=service.run_task(cursor,request,task,service.operator_context(),credential_availability=availability,
-                preference=preference,quality_alternative=quality_alternative,rules=rules,count_remote=True)
+                preference=preference,quality_alternative=quality_alternative,rules=rules,count_remote=True,intent_grounding=grounding)
             graph.update_state(self.config,dict(last_native_route_digest=result['route_digest']))
             return dict(stage='native_advisory_review_required',routing=result,approval_issued=False,execution_authorized=False)
+
+    def register_native_scenarios(self,request_id):
+        from app.core.native_routing import NativeRoutedEffects
+        with self.session() as (graph,_):
+            cursor=self._cursor(graph)
+            if cursor is None:raise ProductError('REQUIREMENTS_REQUIRED')
+            updated=NativeRoutedEffects(self.workspace).register(cursor,request_id)
+            graph.invoke(dict(cursor=updated.model_dump(mode='json'),ai_request_id=None),self.config)
+            return dict(self.workspace.observe(self._cursor(graph)),model_request_id=request_id,
+                approval_issued=False,execution_authorized=False)
+
+    def continue_native_rejection(self,request_id):
+        from app.core.native_routing import NativeRoutedEffects
+        with self.session() as (graph,_):
+            service=NativeRoutedEffects(self.workspace)
+            result=service.continue_rejected_attempt(request_id,service.operator_context())
+            graph.update_state(self.config,dict(last_native_route_digest=result['route_digest']))
+            return result
 
     def prepare_domain_trial(self,request_path,policy_path,output,pins_path=None):
         from app.core.domain_trial import prepare_trial_packet

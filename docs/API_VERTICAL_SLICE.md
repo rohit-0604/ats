@@ -31,6 +31,132 @@ Diagnosis acceptance follows that run:
 | Changed requirements | New explicitly approved M0 revision with a different expected outcome | Impact/review new descendants; original results retain their original baseline |
 | Flaky/inconclusive | Controlled intermittent or incomplete evidence; retain every attempt and uncertain mutation | Report inconsistency/unknown, no automatic retry or assertion weakening; independent verification of any proposed repair |
 
+## Product delivery reset: real AI attempts
+
+2026-11-13. **The requested AI-generated end-to-end lifecycle remains incomplete.**
+The prior six-pass API run above remains genuine operator-authored evidence. It
+does not prove an AI proposal or authorize a new target run.
+
+| Actual attempt | Observed result | Accounting / latency |
+| --- | --- | --- |
+| Groq `openai/gpt-oss-20b`, `f06aa393-1b7f-408f-8f31-ffa037f293f3` | Complete HTTP413 `rate_limit_exceeded`; no model proposal | Usage unknown;16,081token reservation;500ms |
+| Gemini `gemini-3.8-flash`, `d043e3a9-8eb7-400a-b23a-31bcdc74d53e` | Exact new human decision recorded before fresh V2 grant; timeout without response | Usage unknown;13,368token reservation;15,765ms |
+
+One actual reviewed task retains allnine baseline criteria, seven selected including
+two manual/HOLD designs. No oracle, label or historical decision was changed.
+The initial wire duplicated source/catalog metadata. An exact-text projection removed
+that metadata for the separately approved successor, without deleting source text,
+approved business context or criterion obligations. The explicit exception after a
+complete413 preserves old holds; the default gate still denies hopping on unknown
+usage. Timeout/503/uncertain outcomes cannot use that exception.
+
+The fresh12-call/80,000combined-token/$0 allocation closed at
+`2026-11-13T17:09:20.981419Z` after the task's two distinct attempts. Both usage
+totals remain unknown, **not zero**. Retained reservations total29,449tokens and
+20,000micro-USD cost holds; no synthetic settlement or invoice verification.
+There were two model-list discovery requests and one Gemini countTokens preflight;
+the7,192 preflight count is not actual inference usage. Target requests/mutations0,
+human scenario/package reviews0, qualified proposals0, M3/diagnosis of application
+results absent. Read-only Docker29.9.3 discovery is not new runtime qualification.
+
+Implemented product corrections:
+
+- `run-native-route --grounding` uses the existing intent contract/compiler. The
+  original model response stays in V2 custody; exact compilation and independent
+  actor/oracle/obligation checks produce a pending M1 candidate with attributable
+  model intent versus deterministic mechanics. `register-native-scenarios` reuses
+  the original registration/CAS/review graph, with no approval or execution.
+- Explicit quality alternatives stop on a qualified candidate. A new separately
+  evidenced whole-request token ceiling denies oversized requests before a grant
+  or inference. [Groq's current table](https://console.groq.com/docs/rate-limits)
+  lists8K combined TPM for this model; the retained safe error does not include the exact account threshold. Model context size alone is insufficient.
+- Native read timeout now uses the already authorized request deadline, still
+  bounded by the original overall timer/cancellation/one-shot engine. The prior
+ 15s read cap explains why the Gemini call ended before its30s overall allowance;
+  response availability after15s is unknown. No replay/retry was used to validate it.
+- Literal decoded JSON quotes resolve to exact original source-field byte ranges.
+  The retained historical classification quote now resolves in a separate diagnostic
+  artifact; its original rejection remains unchanged. Witness validity is not semantic
+  approval. The old frozen extractor/assessor/contracts/corpus remain byte-identical.
+- Additive `DomainAssessmentPolicyV2` opts into a small finite term lexicon before
+  the same assessor: for example `needs`/`requires`. Actors, polarity, exact evidence,
+  completeness and invented privileges remain checked. It is not general natural
+  language entailment; novel paraphrases and the earlier missing obligations remain
+  review work. The counterexample set uses different synthetic facts and is same-author
+  engineering evidence, not independent human attestation or model-quality proof.
+
+An evidence-export helper initially assumed a response body existed. Its post-send
+TypeError did not erase the durable timeout/route; final evidence was recovered by
+read-only ledger inspection, with zero resend. Both original wires, the complete
+credential-safe413 receipt/digest and the no-response timeout receipt are retained
+under `tmp/product-delivery-20261113/trial/results`. No provider error text was exposed.
+[Sanitized actual result](../examples/model-routing/product-delivery.public.json).
+
+### Product delivery verification
+
+```powershell
+.venv/Scripts/python.exe -B scripts/qualify_product_delivery.py --output tmp/product-delivery-20261113/qualification
+.venv/Scripts/python.exe -B tmp/product-delivery-20261113/run_followup.py
+.venv/Scripts/python.exe -B tmp/product-delivery-20261113/run_final_quota.py
+.venv/Scripts/python.exe -B tmp/product-delivery-20261113/verify_replay.py
+```
+
+The checkpoint ran64tests in571.607s:62passed,2unchanged historical
+failures,0errors/skips; source stayed unchanged. It covers the native-intent product
+path, source/normalization counterexamples, native authority/usage/replay, unchanged
+intent oracles and selected API compiler denials. Historical failures retain the
+selected M2 blocker-name mismatch and pre-M2 `.gitignore` source-byte policy conflict;
+exit1 is retained, with no full-suite/CI/lint/type/green claim.
+
+Five final targeted checks passed in89.704s including AST parsing
+(81.131s unittest),0failures/errors/skips and unchanged source. Final review retained
+the two catalog instructions that were not literal duplicates of source text; the
+approved Gemini wire remains unchanged. It also bounded invalid policy/quota inputs,
+verified the actual configured30s HTTP read budget with a controlled transport, and
+bound explicit continuation to the existing LangGraph route bookmark. The64-test
+checkpoint predates these added assertions. A final two-check regression passed
+in24.265s with0failures/errors/skips and unchanged source: lower quota denial
+at grant/launch for an already prepared request, and no second model after a
+qualified first response. Final file hashes match this latest receipt except one AST-equivalent EOF blank-line cleanup in `tests/test_product_delivery.py`; no assertion or behavior changed. The preparation command now requires the operator's current Groq combined
+quota ceiling and its official evidence reference before a new allocation is prepared.
+
+Zero-effect replay inspected both closed attempts in0.919s, with provider send,
+credential resolution and token-count functions patched to fail. Model ledger hash
+was unchanged. Preservation checked689existing files, including all historical
+stores/holds/evidence, the frozen Snipe-IT corpus/three assessor-contract files, and
+the pre-existing user edit. Document check:10docs/537local links/0issues, original LF
+styles retained. Both original V2 provider outcomes and the separate human decision
+survive. No new inference, target mutation, application result or M3 proof followed.
+
+### Next exact product acceptance
+
+This reviewed task is terminal; do not rename it or reuse unused allocation. A new
+bounded scope needs explicit review of unresolved usage and current provider/quota
+evidence. Apply the quota/deadline corrections, obtain genuine model intent, retain
+independent grounding assessment, and obtain actual human scenario/package decisions.
+Only then qualify and authorize the exact synthetic disposable RealWorld target for
+one isolated run, M3 and failure classification. No application defect or passing
+test can be inferred from the two provider failures. Immediately continue to Vikunja
+after that genuine RealWorld lifecycle; its runtime/session/isolation qualification
+remains due. No new orchestration framework, vector DB or architecture audit is needed.
+
+### Product delivery capability and fitness reconciliation
+
+All19 [capability owners](ROADMAP.md#persistent-capability-delivery-tracker) and
+existing acceptance IDs survive. **Completed locally:** MODEL/WORKFLOW/EXT bridge
+native intent to pending M1; EVAL retains exact rejection/timeout and finite
+counterexamples; EFFICIENCY/OBS/DATA/RECOVERY preserve context/accounting/custody and
+bounded replay. **Due:** HITL actual human scenario/package review; AUTHENV/EXEC/LAB
+exact fresh target/runtime/permission; POM/FRAMEWORK executable package acceptance;
+DIAG/COVERAGE actual unchanged-oracle M3/diagnosis. **Blocked:** this task's uncertain
+second outcome and no proposal; review at the next exact fresh-scope decision.
+**Deferred with existing triggers:** MANUAL/UI qualification, PORT deployment/two-profile
+proof and SHOWCASE publication at their named roadmap gates. Broader RAG/graphs/memory,
+specialization, multiple frameworks, security, scalability and CI/CD remain required.
+FIT-01/02/06/07/08 receive scoped lineage/denial/compatibility evidence; FIT-09 model
+quality and FIT-03 independent code review remain open. FIT-04/05/10/12/14 and production
+trust are not established. Both historical regression assertions remain unchanged.
+
 ## Implemented connection
 
 The new `selected_api_package_v1` envelope contains the original V1 byte inventory

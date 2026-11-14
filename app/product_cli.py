@@ -67,6 +67,15 @@ def parser() -> argparse.ArgumentParser:
     native_run=actions.add_parser('run-native-route',help='One native task and optional distinct comparison inside recorded free-only authority')
     native_run.add_argument('--request',required=True);native_run.add_argument('--task',required=True)
     native_run.add_argument('--preference');native_run.add_argument('--rules');native_run.add_argument('--quality-alternative',action='store_true')
+    native_run.add_argument('--grounding',help='Existing reviewed intent-binding profile; no operator-authored scenario output')
+    native_register=actions.add_parser('register-native-scenarios',help='Register the exact qualified AI intent candidate for pending M1 review; no approval')
+    native_register.add_argument('--request-id',required=True)
+    native_ack=actions.add_parser('acknowledge-native-rejection',help='Exact new human decision for one distinct model after complete 413 refusal; preserves unknown holds')
+    for name in ('predecessor','successor','authorization-source-digest','reason'):native_ack.add_argument('--'+name,required=True)
+    native_continue=actions.add_parser('continue-native-rejection',help='Send only the exact acknowledged distinct successor; no automatic fallback')
+    native_continue.add_argument('--request-id',required=True)
+    native_quota=actions.add_parser('record-native-quota',help='Record an evidenced conservative combined request-token ceiling; no provider call')
+    native_quota.add_argument('--deployment-id',required=True);native_quota.add_argument('--combined-token-ceiling',required=True,type=int);native_quota.add_argument('--reason',required=True)
     for arg in ('request','policy','pins','request-id','command-id'):native_domain.add_argument('--'+arg,required=True)
     trial=actions.add_parser('prepare-domain-trial',help='Inspect exact blocked native trial packet; never issues authority/grants or sends')
     for arg in ('request','policy','output'):trial.add_argument('--'+arg,required=True)
@@ -281,7 +290,19 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     service=NativeRoutedEffects(workflow.workspace)
                     result=service.close_experiment(args.reason,service.operator_context()) if args.action=='close-native-experiment' else service.authorize_experiment(decode(read_bounded(args.authorization)),service.operator_context())
-            elif args.action=='run-native-route':result=workflow.run_native_route(args.request,args.task,preference=args.preference,quality_alternative=args.quality_alternative,rules_path=args.rules)
+            elif args.action=='run-native-route':result=workflow.run_native_route(args.request,args.task,preference=args.preference,quality_alternative=args.quality_alternative,rules_path=args.rules,grounding_path=args.grounding)
+            elif args.action=='register-native-scenarios':result=workflow.register_native_scenarios(args.request_id)
+            elif args.action=='acknowledge-native-rejection':
+                from app.core.native_routing import NativeRoutedEffects
+                service=NativeRoutedEffects(workflow.workspace)
+                result=service.acknowledge_rejected_attempt(args.predecessor,args.successor,args.authorization_source_digest,args.reason,service.operator_context())
+            elif args.action=='continue-native-rejection':
+                result=workflow.continue_native_rejection(args.request_id)
+            elif args.action=='record-native-quota':
+                from app.core.native_routing import NativeRoutedEffects
+                service=NativeRoutedEffects(workflow.workspace)
+                with service._open() as con:health=service._health(con,args.deployment_id)
+                result=service.health(args.deployment_id,cooldown_until=health['cooldown_until'],remaining_requests=health['remaining_requests'],reason=args.reason,request_token_ceiling=args.combined_token_ceiling,context=service.operator_context())
             elif args.action=='prepare-domain-trial':result=workflow.prepare_domain_trial(args.request,args.policy,args.output,args.pins)
             elif args.action in ('simulate-native-domain','send-native-domain'):result=workflow.native_domain(args.request_id,args.response if args.action=='simulate-native-domain' else None)
             elif args.action in ('inspect-domain-proposal','adjudicate-domain-proposal','export-domain-advisory'):

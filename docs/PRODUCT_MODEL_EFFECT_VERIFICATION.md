@@ -1060,6 +1060,22 @@ The next product acceptance is a second unrelated application without changing
 application-independent core. [Active engineering state](CURRENT_STATE.md) owns the
 minimum interface list, concrete RealWorld coupling and security/release blockers.
 
+## Product delivery native-intent integration
+
+2026-11-13. [Current product attempt and scoped corrections](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts):
+`run-native-route --grounding` and `register-native-scenarios` now connect exact model
+intent to the existing compiler and pending M1 graph. Domain/generic advisories remain
+ineligible for scenario registration. Original native experiments below remain dated,
+closed and unmodified; their no-registration result describes those tasks.
+
+`record-native-quota` records an evidenced conservative combined-request ceiling.
+`acknowledge-native-rejection` requires an exact new human decision for a complete413
+rate_limit_exceeded refusal and exact distinct successor; `continue-native-rejection`
+sends only that successor under fresh V2 grant/budget checks. Timeout/503/uncertainty
+cannot use the exception; no hold is released. Human M1/package review and exact
+target authority remain independent. The new task exhausted both attempts with413
+and timeout; the12-call/80,000-token allocation is now closed, no qualifying proposal.
+
 ## Native multi-model routing and actual experiments
 
 2026-11-13; started clean at `cf358f8c307b921018fb8b172e4200007470c333`.

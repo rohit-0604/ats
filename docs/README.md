@@ -25,7 +25,7 @@ Read affected authorities below before changing behavior; do not load every docu
 | Authentic-source baseline / native domain trial / exact blocked authorization packet | [First real-trial readiness](CONTEXT_ENGINEERING.md#first-real-domain-trial-readiness) |
 | Onboarding / auth / observations | [APPLICATION_ONBOARDING](APPLICATION_ONBOARDING.md), [scoped discovery](SCOPED_DISCOVERY_VERIFICATION.md); actual profiles are narrower than the generic contracts |
 | Connected operator interface | [OPERATOR_CONSOLE](OPERATOR_CONSOLE.md); inspection only |
-| API package/execution and remaining coupling | [API_VERTICAL_SLICE](API_VERTICAL_SLICE.md) |
+| AI-generated RealWorld product acceptance / actual provider blockers / API execution | [API_VERTICAL_SLICE](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts) |
 | Diagnosis / oracle-preserving repair | [FAILURE_INTELLIGENCE](FAILURE_INTELLIGENCE.md) |
 
 ## Binding contracts

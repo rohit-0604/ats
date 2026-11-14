@@ -482,6 +482,14 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-13 product delivery reset: [due/completed/blocked/deferred owner reconciliation](API_VERTICAL_SLICE.md#product-delivery-capability-and-fitness-reconciliation)
+records the native intent/pending-M1 connection and two real provider failures, with
+no AI-generated test or new target run. The allocation is closed; all holds survive.
+Next exact acceptance is the fresh-scoped real AI RealWorld lifecycle after explicit
+unknown-usage review, then Vikunja immediately. All19owners and broader RAG/graphs/
+memory/specialization/framework/security/scale/CI requirements remain; no intervening
+comprehensive architecture audit or new orchestration/DB is required.
+
 2026-11-13 native multi-model completion: [due/completed/blocked/deferred record](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments)
 adds real MODEL/EXT/WORKFLOW protocols/selection, EVAL failed matched-case responses,
 EFFICIENCY counters/cache and DATA/AUTHENV/OBS/RECOVERY grants/custody/holds/replay.

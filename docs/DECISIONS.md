@@ -7,6 +7,26 @@ is described in [ARCHITECTURE](ARCHITECTURE.md); proposed work is sequenced in
 
 ## Accepted constraints
 
+2026-11-13 Product Delivery Reset: a new12-call/80,000-token/public-synthetic/free-only
+allocation, maximum two distinct models per reviewed task, secure existing keys and
+reviewed nonsecret local commits are explicitly authorized; no push/deploy. Human
+scenario/package decisions and exact local disposable target permission remain
+separate. The user additionally approved the exact Gemini request d043e3a9 after
+the complete Groq413 refusal, preserving its unknown holds. No such exception applies
+to timeout/503/uncertainty. The task consumed both attempts and the allocation closed;
+all29,449token reservations/20,000micro-USD holds survive. No qualifying proposal,
+human plan/package approval, target execution or M3 result is claimed.
+
+Use the existing intent compiler and deterministic source/actor/oracle checks rather
+than a second semantic evaluator or model judge: a smaller native adapter closes the
+actual integration gap and leaves model authorship attributable. A finite opt-in
+normalization policy and exact decoded witnesses address representation problems;
+arbitrary semantic similarity could admit changed actors/permissions and is not
+justified. Counterexamples and retained-source diagnostics validate only that narrow
+behavior. Prompt metadata compaction preserves all source text and approved criteria;
+do not drop difficult obligations to fit quota. [Actual results, limitations and
+next review trigger](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts).
+
 2026-11-13 native multi-model increment: user explicitly delegates existing-key
 resolution, public/synthetic real inference, comparisons and finite fallback within
 16 calls, two distinct attempts per reviewed task, 120,000 combined tokens and $0

@@ -6,19 +6,22 @@ own authorities; a registered requirement is not an implemented capability.
 
 ## Current objective and boundary
 
-The latest increment implements task-aware native Groq/Gemini inference through
-the existing V2 ledger, genuine delegated operator authorization and fresh exact
-attempt grants. [Implementation, six actual calls and limitations](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments).
-Five model responses were rejected; RealWorld received HTTP 503 after sending,
-with unknown usage and no provider hop. No proposal was approved or promoted.
-The explicit 16-call/120,000-token/public-only/free-only experiment is now CLOSED
-after six calls; every unknown-cost/token hold survives. Replay performs zero sends,
-key lookups or token-count API requests. All original oracles and N01 binding remain.
-The old 4,096-token packet and frozen Snipe-IT baseline are unchanged historical
-artifacts; new deployment caps do not rewrite them. The latest request authorized
-secure credential resolution and bounded real inference; a reviewed nonsecret local
-commit is authorized. No target/Docker mutation, install, infrastructure, UI redesign or push.
-Existing business oracles, original evidence, approvals and billing holds survive.
+The current product objective is an AI-generated, human-reviewed RealWorld API
+lifecycle through the existing graph/compiler/isolated runner/M3/diagnosis path.
+The latest attempt did **not** complete it: Groq returned complete HTTP413
+rate_limit_exceeded; the exact separately human-approved Gemini successor timed
+out without response/usage. Two model attempts, zero model proposals, zero target
+requests. The fresh 12-call/80,000-token allocation is CLOSED with29,449token
+reservations and20,000micro-USD cost holds preserved. No renamed task or timeout
+retry follows from unused allowance. [Actual product result and corrections](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts).
+
+Native routing now connects the existing typed intent catalog to the unchanged
+compiler and pending M1 registration. No automatic human approval or target effect.
+Exact decoded JSON witnesses and opt-in finite actor/polarity-preserving term
+normalization address representation errors; original raw output and V1 assessment
+history remain. Source quota preflight and the existing full30s read window are
+corrected for future use; no post-timeout send validates them live. Reviewed
+nonsecret local commits are authorized; no push/deployment or target mutation.
 
 ## Implemented and demonstrated
 
@@ -84,6 +87,24 @@ production trusted ingestion, historical640/two failures, portability, general m
 quality, full accessibility and representative human usability remain open.
 
 ## Latest scoped verification
+
+Product delivery checkpoint: **64 tests/571.607s:62passed, the same
+two historical failures, zero errors/skips; source unchanged during that run**.
+Final review retained both intent-catalog instructions, bounded policy/health input
+errors and connected explicit continuation to the existing graph bookmark.
+**Five targeted follow-up checks/89.704s including Python AST parsing
+(81.131s unittest):0failures/errors/skips, source unchanged**. Those checks verify
+the final projection/pending-M1 path, exact continuation/replay, effective30s HTTP
+read budget, pre-send quota denial and invalid-policy boundaries. A final two-check quota-race/early-stop regression passed in24.265s,0failures/errors/
+skips; it rechecks a lowered quota at grant/launch and a two-model chain that stops
+after one qualified response. Final hashes match that latest receipt except one AST-equivalent EOF blank-line cleanup in `tests/test_product_delivery.py`; no assertion or behavior changed. The64-test
+run predates these final assertions.
+Closed actual-task replay:0sends/key/count requests, unchanged model-ledger hash,
+0.919s. Original689files including the existing user comparison edit, historical
+stores/holds and frozen corpus/extractor/assessor/contracts are unchanged. No generated
+test was run on the host and no target was started or mutated.
+
+Previous native multi-model checkpoint (dated):
 
 Native multi-model final qualification: **84 tests in 683.750 seconds: 82 passed,
 two unchanged historical failures, zero errors/skips; source fingerprints stayed
@@ -178,28 +199,19 @@ tree after exact archive verification. The runtime custody catalog stays in plac
 Replaced repeated active handoffs with this page and short navigation pointers.
 [Cleanup/provenance](history/DOCUMENTATION_CONSOLIDATION_2026-11-07.md#2026-11-12-recoverable-consolidation).
 
-## Next evaluation slice and actual execution gate
+## Next product acceptance and actual execution gate
 
-Next: independently review the source-witness representation and finite atom/
-obligation semantics before a fresh held-out product acceptance task. Preserve the
-decoded-quote false negative, schema-invalid abstention, unsupported permission and
-post-send 503 as distinct evidence. No model ranking/general accuracy follows from
-these samples. The six-call experiment is closed; no retry of these responses or
-reuse of historical grants follows from unused budget. New inference needs fresh
-scoped authorization/authority, current profiles/disclosure and exact grants.
-[Actual results, next acceptance and blockers](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments).
-Source labels/review notes remain same-author/model-assisted, not blind human truth.
-Existing intent/structured compilers already validate actor/resource order and captures;
-another checker of the same mechanics would duplicate them. N02, broader N03, FIT-03 and
-production trust remain open; all 19 owners and existing execution gates remain.
+The exact two-attempt task is terminal. Before another model experiment, explicitly
+review its unresolved usage and fresh scope; preserve both holds and original wires.
+Use current free/quota evidence, the combined request-token ceiling and the full
+authorized30s read window. Do not discard criteria to fit quota. A qualified model
+intent must pass unchanged actor/oracle/dependency assessment, actual human M1 and
+whole-package review, exact target/runtime qualification/authorization, isolated
+API execution, M3 and diagnosis. Then immediately extend the working lifecycle to
+Vikunja; no intervening architecture audit. [Concrete product blockers](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts).
 
-Full second-app acceptance remains a future gated requirement: reviewed M0/scope,
-scenario generation/M1 review, a package runtime qualified for Bearer and integer
-captures, isolated target/session/data setup, exact fresh execution authority, M3
-and genuine diagnosis evidence. Vikunja's scratch image cannot use RealWorld's
-Node-in-target pipe unchanged. Actual deployment/resource compatibility is unknown.
-[Prerequisites and all-19-owner dispositions](APPLICATION_ADAPTERS.md).
-
-For another real provider, deployment-specific adapter/tokenizer/framing,
-privacy/account/free-tier evidence and explicit per-attempt permission remain due.
-Controlled provider failover and application mocks grant no live authority.
+Vikunja retains its existing scope/package/session/Bearer/integer-ID/isolation gates;
+the RealWorld Node-in-target transport is not qualified for its scratch image.
+Broader RAG/graphs/memory/specialization/framework/security/scale/CI requirements,
+all19owners, FIT-03, N02/N03 and both historical regression conflicts remain due
+at the existing delivery triggers. No new orchestration or database is justified.

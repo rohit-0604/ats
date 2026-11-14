@@ -35,7 +35,7 @@ def main():
                     with service._open() as con:
                         if not any(r['route']['task_id']==req['task_id'] for r in service._record(con,'native_route')):
                             failures.append(dict(case_id=case['case_id'],reason='NO_ROUTE_TO_REPLAY'));continue
-                result=flow.run_native_route(case['request'],case['task'],quality_alternative=case['quality_alternative'],rules_path=case.get('rules'),preference=case.get('preference'))
+                result=flow.run_native_route(case['request'],case['task'],quality_alternative=case['quality_alternative'],rules_path=case.get('rules'),preference=case.get('preference'),grounding_path=case.get('grounding'))
                 (out/(case['case_id']+'-route.json')).write_bytes(proposal_bytes(result))
                 for item in result['routing']['attempts']:
                     request=item['request'];state=item['state'];usage=state['usage'] or {};rid=request['request_id']
@@ -62,11 +62,12 @@ def main():
             states=service._states_for_budget(con,None);budget=service._metadata(con)
             actual_calls=sum(s.consumed.model_calls for s in states);known_tokens=sum((s.usage.total_tokens or 0) if s.usage else 0 for s in states)
             unresolved_tokens=sum(s.held.input_tokens+s.held.output_tokens for s in states);cost_hold=sum(s.held.cost_microunits for s in states)
-        assert actual_calls<=16 and known_tokens+unresolved_tokens<=120000
+        with service._open() as con:authority=service._authority(con)
+        assert actual_calls<=authority.max_calls and known_tokens+unresolved_tokens<=authority.max_combined_tokens
         summary=dict(schema_version=1,actual_inference_calls=actual_calls,known_combined_tokens=known_tokens,unresolved_token_reservations=unresolved_tokens,unknown_cost_holds_microusd=cost_hold,
             paid_spend_authorized=0,billing_invoice_verified=False,provider_ids=sorted({r['provider'] for r in rows}),rows=rows,failures=failures,
             seconds=round(time.perf_counter()-started,3),replay_only=args.replay_only,
-            limits='16 requests, two distinct model attempts per reviewed task, 120000 combined tokens. One shared existing V2 ledger. No paid fallback.',
+            limits=f'{authority.max_calls} requests, two distinct model attempts per reviewed task, {authority.max_combined_tokens} combined tokens. One shared existing V2 ledger. No paid fallback.',
             quality_limitations='Same-author labels and finite source/atom or literal triage; exploratory cases, not statistically significant ranking or human acceptance. Original frozen Snipe-IT baseline unchanged.')
         name='replay-report.json' if args.replay_only else 'quality-report.json';(out/name).write_text(json.dumps(summary,indent=2)+'\n')
         print(json.dumps({k:v for k,v in summary.items() if k!='rows'}),flush=True)

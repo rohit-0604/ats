@@ -7,6 +7,14 @@ evidence, dependencies and due/blocked/deferred review triggers. Milestone verif
 records own historical counts. CAP-REG v3 and every requirement/acceptance ID remain
 unchanged by documentation consolidation; dated review notes below retain provenance.
 
+2026-11-13 product delivery reset: [native-intent connection, actual413/timeout and
+all19-owner dispositions](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts)
+preserve every CAP/acceptance ID. The new allocation is closed after two attempts;
+no genuine proposal or AI-to-target acceptance exists. Local pending-M1/finite
+normalization/quota/deadline checks do not close EVAL, HITL, EXEC, FIT-03 or production
+obligations. Next: fresh scoped model task after review of unknown usage, actual
+human scenario/package review and exact isolated target acceptance, then Vikunja.
+
 2026-11-13 native multi-model slice: [actual protocols, comparison and owner reconciliation](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments)
 add bounded real Groq/Gemini MODEL/EXT/WORKFLOW/EVAL evidence and EFFICIENCY/DATA/
 AUTHENV/OBS/RECOVERY checks. Six calls, no accepted proposal, one post-send 503;

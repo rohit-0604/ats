@@ -166,6 +166,86 @@ class NativeRoutingTests(unittest.TestCase):
         with self.assertRaises(GenerationError) as error:self.service.grant_attempt(second,self.context)
         self.assertEqual('NATIVE_PRIOR_ATTEMPT_UNKNOWN',error.exception.code)
 
+    def test_complete_413_needs_exact_new_human_decision_and_preserves_every_hold(self):
+        rid=self.prepare();self.service.grant_attempt(rid,self.context)
+        raw=proposal_bytes({'error':{'code':'rate_limit_exceeded','message':'SYNTHETIC rejected size'}})
+        first=self.service.send(rid,self.context,transport=httpx.MockTransport(lambda _:httpx.Response(413,content=raw)),resolver=FixtureSecretResolver('SYNTHETIC_ONLY'))
+        self.assertEqual('PROVIDER_HTTP_REJECTED',first['state']['code']);held=first['state']['held']
+        second=self.prepare('gemini')
+        with self.assertRaises(GenerationError) as error:self.service.grant_attempt(second,self.context)
+        self.assertEqual('TASK_PRIOR_SEND_UNRESOLVED',error.exception.code)
+        with self.assertRaises(GenerationError):self.service.acknowledge_rejected_attempt(rid,second,self.authorization['source_request_digest'],'Original general authority is insufficient',self.context)
+        result=self.service.acknowledge_rejected_attempt(rid,second,proposal_digest(b'NEW SYNTHETIC HUMAN DECISION'),'One exact distinct successor; preserve unknown holds',self.context)
+        self.assertFalse(result['unknown_holds_released']);self.service.grant_attempt(second,self.context)
+        self.assertEqual(held,self.service.inspect(rid)['state']['held']);self.assertIsNone(self.service.inspect(second)['state'])
+
+    def test_complete_503_cannot_be_acknowledged_as_a_rejected_size(self):
+        rid=self.prepare();self.service.grant_attempt(rid,self.context)
+        self.service.send(rid,self.context,transport=httpx.MockTransport(lambda _:httpx.Response(503,content=proposal_bytes({'error':{'code':'rate_limit_exceeded'}}))),resolver=FixtureSecretResolver('SYNTHETIC_ONLY'))
+        second=self.prepare('gemini')
+        with self.assertRaises(GenerationError) as error:self.service.acknowledge_rejected_attempt(rid,second,proposal_digest(b'NEW SYNTHETIC HUMAN DECISION'),'Cannot permit an unknown outcome',self.context)
+        self.assertEqual('REJECTION_EXCEPTION_DENIED',error.exception.code)
+
+    def test_quota_ceiling_rejects_oversized_wire_before_grant_or_send(self):
+        prepared_before_quota=self.prepare()
+        with self.assertRaises(GenerationError):self.service.health('groq-dev',cooldown_until='',remaining_requests=None,request_token_ceiling=500,reason='',context=self.context)
+        self.service.health('groq-dev',cooldown_until='',remaining_requests=None,request_token_ceiling=500,
+            reason='Synthetic independently recorded quota ceiling',context=self.context)
+        with self.assertRaises(GenerationError) as error:self.prepare()
+        self.assertEqual('PROVIDER_REQUEST_QUOTA_LIMIT',error.exception.code)
+        with self.service._open() as con:
+            self.assertEqual(1,con.execute('SELECT count(*) FROM requests').fetchone()[0])
+            self.assertEqual(0,con.execute('SELECT count(*) FROM grants').fetchone()[0])
+        with self.assertRaises(GenerationError) as error:self.service.grant_attempt(prepared_before_quota,self.context)
+        self.assertEqual('PROVIDER_REQUEST_QUOTA_LIMIT',error.exception.code)
+        self.service.health('groq-dev',cooldown_until='',remaining_requests=None,reason='Keep the quota across a health update',context=self.context)
+        with self.service._open() as con:self.assertEqual(500,self.service._health(con,'groq-dev')['request_token_ceiling'])
+
+    def test_first_qualified_candidate_stops_a_two_model_quality_chain(self):
+        sent=[];resolver=FixtureSecretResolver('SYNTHETIC_ONLY')
+        def handler(request):sent.append(request.content);return httpx.Response(200,content=envelope(self.value))
+        with patch('app.core.provider_discovery.public_request',side_effect=AssertionError('UNNECESSARY_SECOND_COUNTER')):
+            result=self.service.run_task(self.cursor,self.data['request'],'domain_analysis',self.context,
+                credential_availability={'groq-dev':True,'gemini-dev':True},preference='groq-dev',quality_alternative=True,
+                mocks={'groq-dev':httpx.MockTransport(handler),'gemini-dev':httpx.MockTransport(lambda _:self.fail('UNNECESSARY_SECOND_SEND'))},
+                resolvers={'groq-dev':resolver,'gemini-dev':FixtureSecretResolver('SYNTHETIC_SECOND_ONLY')})
+        self.assertEqual(1,len(sent));self.assertEqual(1,len(result['attempts']));self.assertFalse(result['route']['quality_alternative'])
+        self.assertEqual('candidate',result['attempts'][0]['state']['status'])
+
+    def test_explicit_refusal_continuation_updates_graph_and_replay_never_sends(self):
+        first=self.service.run_task(self.cursor,self.data['request'],'domain_analysis',self.context,
+            credential_availability={'groq-dev':True},preference='groq-dev',quality_alternative=True,
+            mocks={'groq-dev':httpx.MockTransport(lambda _:httpx.Response(413,content=proposal_bytes({'error':{'code':'rate_limit_exceeded'}})))},
+            resolvers={'groq-dev':FixtureSecretResolver('SYNTHETIC_ONLY')})
+        predecessor=first['attempts'][0]['request']['request_id'];held=first['attempts'][0]['state']['held']
+        successor=self.prepare('gemini')
+        self.service.acknowledge_rejected_attempt(predecessor,successor,proposal_digest(b'EXACT NEW SYNTHETIC DECISION'),'Explicit fixture successor',self.context)
+        original=NativeRoutedEffects.send;resolver=FixtureSecretResolver('SYNTHETIC_ONLY');sent=[]
+        def handler(request):sent.append(request.content);return httpx.Response(200,content=envelope(self.value,'gemini'))
+        def fake_native(service,rid,context):return original(service,rid,context,transport=httpx.MockTransport(handler),resolver=resolver)
+        with patch.object(NativeRoutedEffects,'send',fake_native):result=self.flow.continue_native_rejection(successor)
+        self.assertEqual(1,len(sent));self.assertEqual(1,resolver.calls);self.assertEqual(2,len(result['attempts']))
+        self.assertEqual(held,self.service.inspect(predecessor)['state']['held'])
+        with self.flow.session() as (graph,_):self.assertEqual(result['route_digest'],graph.get_state(self.flow.config).values['last_native_route_digest'])
+        with patch.object(NativeProviderTransport,'admitted',side_effect=AssertionError('REPLAY_SEND')):
+            replay=self.flow.continue_native_rejection(successor)
+        self.assertTrue(replay['replay']);self.assertEqual(1,len(sent));self.assertEqual(1,resolver.calls)
+
+    def test_native_http_read_timeout_uses_full_authorized_30_seconds(self):
+        from app.core.model_effects import _NATIVE_PERMITS,_NATIVE_PERMIT_LOCK
+        from app.core.groq_proposal_transport import _LivePermit
+        from app.native_routing_contracts import NativePolicy
+        p=self.registry.deployments[0].model_copy(update={'deadline_seconds':30})
+        wire=make_wire(p,[dict(role='system',content='Synthetic protocol check'),dict(role='user',content='Synthetic input')])
+        policy=NativePolicy(provider_id=p.provider_id,model_id=p.model_id,deployment_id=p.deployment_id,max_input_tokens=1000,max_output_tokens=4096,max_total_tokens=5096,deadline_seconds=30,max_input_bytes=65536,max_output_bytes=65536)
+        observed=[]
+        def handler(request):observed.append(request.extensions['timeout']);return httpx.Response(200,content=b'{}')
+        permit=_LivePermit()
+        with _NATIVE_PERMIT_LOCK:_NATIVE_PERMITS[permit]=dict(profile='native_routing_v2',wire_digest=proposal_digest(wire),policy_digest=proposal_digest(proposal_bytes(policy)),deployment_digest=proposal_digest(proposal_bytes(p)),expires_at=expiry(60),cancelled=lambda:False,late_receipt=lambda _:None,domain='fixture_native_routing',transport=httpx.MockTransport(handler),resolver=FixtureSecretResolver('SYNTHETIC_ONLY'))
+        result=NativeProviderTransport(p).admitted(permit,policy,wire)
+        self.assertEqual('HTTP_RESPONSE_RECEIVED',result.code);self.assertEqual(1,len(observed))
+        self.assertGreater(observed[0]['read'],20);self.assertLessEqual(observed[0]['read'],30);self.assertLessEqual(observed[0]['connect'],5)
+
     def test_gemini_credential_echo_is_filtered_before_custody(self):
         rid=self.prepare('gemini');self.service.grant_attempt(rid,self.context);secret='SYNTHETIC_ECHO_SECRET_ONLY'
         result=self.service.send(rid,self.context,transport=httpx.MockTransport(lambda _:httpx.Response(200,content=proposal_bytes({'candidates':secret}))),resolver=FixtureSecretResolver(secret))

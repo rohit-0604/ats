@@ -105,7 +105,7 @@ class NativeProviderTransport(GroqOneShotTransport):
                 or entry['expires_at']<=now() or entry['cancelled']()):raise GenerationError('LIVE_OPERATION_NOT_AUTHORIZED')
         access=object()
         with _LOOKUP_LOCK:_LOOKUPS[access]=(entry['domain'],self.profile,entry['resolver'],entry['expires_at'])
-        try:return self._exchange(policy,wire,entry['transport'],connect_seconds=5,read_seconds=15,overall_seconds=policy.deadline_seconds,
+        try:return self._exchange(policy,wire,entry['transport'],connect_seconds=5,read_seconds=policy.deadline_seconds,overall_seconds=policy.deadline_seconds,
             envelope_limit=65536,cancelled=entry['cancelled'],late_receipt=entry['late_receipt'],access=access,
             provenance='provider_reported' if entry['domain']=='live_native_routing' else 'mock_native')
         finally:
