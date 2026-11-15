@@ -1,0 +1,18 @@
+{
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/node_modules/**": true,
+    "**/__pycache__/**": true,
+    "**/tmp/**": true,
+    "**/artifacts/**": true
+  },
+  "search.exclude": {
+    "**/.venv/**": true,
+    "**/node_modules/**": true,
+    "**/tmp/**": true,
+    "**/artifacts/**": true
+  },
+  "files.exclude": {
+    "**/__pycache__": true
+  }
+}

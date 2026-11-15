@@ -1,5 +1,23 @@
 # Active engineering state
 
+## Engineering consolidation - 2026-11-15
+
+The requested local consolidation is implemented; see the single
+[measured report](ENGINEERING_CONSOLIDATION.md). Starting HEAD was
+`076aa875997782d696c9738d4cb577f63b644ccd`. Shared M3 transcript checks retain
+application-specific gates; validation reuses only its own freshly compiled evidence.
+Paired authority medians improved14.70% Vikunja/3.11% RealWorld; no target rerun.
+Operator-approved16-file cleanup saved7.60MiB net after verified inspection archives;
+all6,344 historical files and the unrelated comparison JSON remain byte-preserved.
+Both retained M3 reports reproduce exactly.103distinct affected checks are verified:
+initial102checks had one pre-existing stale blocker expectation; its correction and
+five inventory checks passed in the six-check follow-up. No full-suite claim.
+Detailed manifests/checks and any authorized checkpoint receipt are under
+`artifacts/consolidation/20261115/`. Git determines current HEAD/index.
+Config-only onboarding remains partial; a finite preflight envelope is proposed,
+not implemented. Stop after this increment. No new inference, target run, install,
+third application, push or deployment is authorized. Historical holds remain intact.
+
 ## Vikunja AI-to-execution acceptance - 2026-11-15
 
 **The bounded Vikunja milestone passed:** actual source/M0 review, six genuine Groq

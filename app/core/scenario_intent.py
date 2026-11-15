@@ -289,6 +289,15 @@ def resolve_design_evidence(value, baseline):
 
 def render_design_evidence(value, baseline):
     evidence = resolve_design_evidence(value, baseline)
+    return _render_resolved_design_evidence(value, evidence)
+
+
+def _render_resolved_design_evidence(value, evidence):
+    """Render an exact resolution already verified in this same trust boundary.
+
+    No resolution/authority is cached across calls. The public renderer always
+    resolves first; reference validation can reuse its own fresh resolution.
+    """
     rendered = render_scenarios(evidence.proposal, evidence.grounding)
     if value.get('evidence_profile') in ('intent_binding_v1','intent_dependencies_v2'):
         intent = ScenarioIntentProposalV1.model_validate(value['intent'])

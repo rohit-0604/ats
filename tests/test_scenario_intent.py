@@ -217,7 +217,9 @@ class IntentIntegrationTests(unittest.TestCase):
         self.assertEqual(status['plan_digest'],ProductWorkflow(ProductWorkspace(self.workspace.root)).resume()['plan_digest'])
         approved=self.review('plan')  # Fixture-only explicit local operator decision.
         self.assertTrue(approved['plan_review']['plan_review_effective'])
-        self.assertIn('SELECTED_DESIGN_M2_UNQUALIFIED',approved['blockers'])
+        self.assertIn('SELECTED_API_PACKAGE_REQUIRED',approved['blockers'])
+        self.assertEqual('blocked',approved['generation'])
+        self.assertEqual('disabled',approved['execution'])
         self.review('baseline','revoke')
         self.assertFalse(self.flow.status()['plan_review']['plan_review_effective'])
 

@@ -39,6 +39,19 @@ def decode_native_report(raw):
     return value
 
 
+def host_transcript_issues(receipt,reconciled,counts,request_ceiling):
+    """Shared mechanical pass-support checks; application oracles stay in adapters."""
+    calls=receipt.get('calls',[]);issues=[]
+    if [c.get('ordinal') for c in calls]!=list(range(1,len(calls)+1)) or len(calls)>request_ceiling:
+        issues.append('HOST_TRANSCRIPT_INTEGRITY')
+    for pair in reconciled.pairs:
+        if pair.final_outcome=='passed':
+            observed=[c for c in calls if c.get('scenario_id')==pair.scenario_id]
+            if len(observed)!=counts[pair.scenario_id] or not all(c.get('checks') and all(k.get('passed') is True for k in c['checks']) for c in observed):
+                issues.append('RUNNER_PASS_WITHOUT_HOST_SUPPORT:'+pair.test_id)
+    return issues
+
+
 def reconcile_selected_api(baseline_raw,plan_raw,package_raw,runner_raw,receipt):
     baseline=validate_model(BaselineSnapshotV1,parse_json(baseline_raw))
     plan=parse_plan(plan_raw);package=parse_package(package_raw)

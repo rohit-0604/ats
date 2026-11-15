@@ -15,7 +15,7 @@ def validate_plan_references(plan, snapshot):
     if not isinstance(plan,SelectedPlanDraftV1):return legacy.validate_plan_references(plan,snapshot)
     plan=type(plan).model_validate(plan)
     from app.core.scenario_design import validate_grounding
-    from app.core.scenario_intent import resolve_design_evidence, render_design_evidence
+    from app.core.scenario_intent import resolve_design_evidence, _render_resolved_design_evidence
     evidence=resolve_design_evidence(plan.design,snapshot)
     g=validate_grounding(evidence.grounding,snapshot)
     if (plan.project_id,plan.baseline_digest,plan.selection)!=(snapshot.project_id,snapshot.digest,g.selection):
@@ -23,7 +23,7 @@ def validate_plan_references(plan, snapshot):
     # Reuse every frozen referential/disposition rule on the exact full inventory.
     plain=ScenarioPlanDraftV1.model_validate(plan.model_dump(mode='json',exclude={'review_profile','selection','design','digest'}))
     legacy.validate_plan_references(plain,snapshot)
-    if (sorted([s.model_dump(mode='json') for s in plan.scenarios],key=lambda s:s['scenario_id']) != sorted(render_design_evidence(plan.design,snapshot),key=lambda s:s['scenario_id'])
+    if (sorted([s.model_dump(mode='json') for s in plan.scenarios],key=lambda s:s['scenario_id']) != sorted(_render_resolved_design_evidence(plan.design,evidence),key=lambda s:s['scenario_id'])
             or sorted(plan.dispositions,key=lambda d:d.criterion_id) != sorted(evidence.proposal.dispositions,key=lambda d:d.criterion_id)):
         raise PlanError('INVALID_REFERENCE')
     dispositions={d.criterion_id:d for d in plan.dispositions}

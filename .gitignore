@@ -68,7 +68,8 @@ blob-report/
 # Machine-specific tooling, logs, and temporary files.
 /.codex/
 /.agents/*.local.*
-/.vscode/
+/.vscode/*
+!/.vscode/settings.json
 /.idea/
 *.code-workspace
 *.log

@@ -493,6 +493,15 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-15 consolidation: **completed scoped DATA/RECOVERY/OBS/EFFICIENCY/EXT**:
+exact approved cleanup, immutable-evidence verification, shared transcript checks
+and measured same-boundary compilation reuse. **Due:** reviewed local checkpoint.
+**Blocked:** configuration-only live onboarding and preflight-envelope qualification.
+**Deferred:** broader quality/framework/auth/manual/UI/CI/PORT/release obligations
+retain existing owners and gates; revisit at a fresh onboarding/runtime/release task.
+All19owner rows remain unchanged. Stop this increment; no new application/model/run
+authority. [Measurements, tests and limits](ENGINEERING_CONSOLIDATION.md).
+
 2026-11-15 Vikunja increment: **completed for this bounded workflow:** actual
 source/M0 review, six unchanged genuine Groq business scenarios, typed source/actor/
 ownership/oracle assessment, actual M1/package review, Bearer/integer compilation,
