@@ -1,5 +1,31 @@
 # Scenario intent and deterministic contract binding
 
+## Opt-in dependency compilation - 2026-11-14
+
+`intent_dependencies_v2` preserves the original `ScenarioIntentProposalV1` and
+stores compiler-produced `inferred_dependencies` separately in the selected M1
+subject. The generic [resolver](../app/core/intent_dependencies.py) adds only unique
+session/resource producer edges and safe cleanup ordering between existing rows.
+It creates no actions, producers, business observations or assertions. Missing or
+ambiguous producers, forward self-use, cycles, wrong actors/owners, missing required
+observations and altered oracles still fail the existing independent checks.
+Read/review/import recompute both edges and projection; tampering is denied.
+
+The unchanged `intent_binding_v1` profile retains the strict historical behavior
+described below. This explicit opt-in version avoids silently changing stored V1
+plans. The RealWorld V2 prompt requires every reviewed business observation while
+delegating safely derivable execution edges to compilation. Raw model authorship,
+fixed operator rows and compiler mechanics remain separately attributable. Focused
+counterexamples include cross-owner shared records, reversed actor/resource roles,
+missing observations, ambiguous producers and explicit contradictory ordering.
+One genuine Groq row now has source-grounding acceptance, actual M1/package approval
+and a separately authorized isolated RealWorld run with six passing API tests and
+M3 acceptance. [Current product evidence](../examples/model-routing/product-m1.public.json)
+attributes the AI row, compiler mechanics and operator support separately; broader
+quality/independent review and manual/deferred criteria remain open.
+
+## Historical V1 profile
+
 2026-11-10, additive `intent_binding_v1` profile after recovered local checkpoint
 `3878cac5f0630ab94570b46051fe626a25391491`. This is a bounded application profile,
 not a universal test language, runner, new graph, database or provider subsystem.

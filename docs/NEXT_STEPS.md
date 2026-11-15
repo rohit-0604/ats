@@ -1,16 +1,18 @@
 # Next product increment
 
-Complete the [genuine AI RealWorld lifecycle](API_VERTICAL_SLICE.md#product-delivery-reset-real-ai-attempts).
-The two-attempt task is terminal: complete Groq413 and uncertain Gemini timeout;
-closed allocation, all holds preserved. No retry or renamed task is authorized.
+The [genuine AI RealWorld milestone](API_VERTICAL_SLICE.md#product-milestone-1-planning-boundary)
+is complete for its bounded API scope: actual AI proposal, source grounding, M1/package
+approval, isolated application execution and M3 pass. Six tests/five API criteria
+passed; two manual HOLD/two deferred remain. Exact run/authority is consumed; all
+unknown-cost holds, original output and prior failed qualification evidence survive.
 
-Next exact decision: fresh bounded scope after explicit review of unresolved usage.
-Apply current whole-request quota evidence and the corrected existing30s deadline,
-preserving every selected criterion/oracle. Obtain a genuine model intent, independent
-grounding assessment and actual human scenario/package review, then qualify and
-authorize its exact disposable target, run once in isolation, reconcile M3 and diagnose.
-Immediately pursue Vikunja's reviewed API lifecycle after RealWorld acceptance.
+Next is the small Vikunja API milestone through the existing workflow, with fresh
+application/task/review/target authority. Continue a nonblocking genuine second-model
+comparison after exact transport/tokenizer/free-quota qualification; NVIDIA/OpenRouter
+gaps remain. No automatic Gemini, reuse of consumed grants, new inference or target
+execution is authorized by completion of this RealWorld run.
 
-[CURRENT_STATE](CURRENT_STATE.md) owns current evidence; [ROADMAP](ROADMAP.md#persistent-capability-delivery-tracker)
-retains all19owners and broader RAG/graph/memory/specialization/framework/security/
-scale/CI obligations. No comprehensive audit, new framework or DB is a prerequisite.
+[CURRENT_STATE](CURRENT_STATE.md) owns current evidence and uncommitted Git state.
+The [19-owner tracker](ROADMAP.md#persistent-capability-delivery-tracker) retains all
+broader capabilities, FIT-03, manual/UI, model-quality, portability/CI and release gates.
+No new architecture audit or orchestration framework is a prerequisite for Vikunja.

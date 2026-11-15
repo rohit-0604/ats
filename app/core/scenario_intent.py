@@ -98,6 +98,11 @@ class IntentDesignEvidenceV1(ProposalRecord):
     proposal: ScenarioDesignProposalV1
 
 
+class IntentDependencyEvidenceV2(IntentDesignEvidenceV1):
+    evidence_profile: Literal['intent_dependencies_v2']
+    inferred_dependencies: dict[Key, tuple[Key, ...]]
+
+
 def structured_grounding(grounding: ScenarioIntentGroundingV1) -> ScenarioDesignGroundingV1:
     value = grounding.model_dump(mode='json', exclude={
         'request_bindings', 'oracle_bindings', 'manual_bindings', 'case_types'})
@@ -265,6 +270,14 @@ def compile_intent(value, baseline, grounding):
 
 def resolve_design_evidence(value, baseline):
     """Recompile on every trust boundary; an edited compiled projection fails."""
+    if value.get('evidence_profile') == 'intent_dependencies_v2':
+        from app.core.intent_dependencies import compile_intent_dependencies
+        evidence=IntentDependencyEvidenceV2.model_validate(value)
+        compiled,trace=compile_intent_dependencies(evidence.intent,baseline,evidence.grounding)
+        if (proposal_bytes(trace['inferred_dependencies'])!=proposal_bytes(evidence.model_dump(mode='json')['inferred_dependencies'])
+                or proposal_bytes(compiled)!=proposal_bytes(evidence.proposal)):
+            raise GenerationError('INTENT_COMPILATION_MISMATCH')
+        return StructuredDesignEvidenceV1(grounding=structured_grounding(evidence.grounding),proposal=compiled)
     if value.get('evidence_profile') != 'intent_binding_v1':
         return StructuredDesignEvidenceV1.model_validate(value)
     evidence = IntentDesignEvidenceV1.model_validate(value)
@@ -277,29 +290,34 @@ def resolve_design_evidence(value, baseline):
 def render_design_evidence(value, baseline):
     evidence = resolve_design_evidence(value, baseline)
     rendered = render_scenarios(evidence.proposal, evidence.grounding)
-    if value.get('evidence_profile') == 'intent_binding_v1':
+    if value.get('evidence_profile') in ('intent_binding_v1','intent_dependencies_v2'):
         intent = ScenarioIntentProposalV1.model_validate(value['intent'])
         for row, scenario in zip(rendered, intent.scenarios):
             row['preconditions'] = [*scenario.preconditions, *row['preconditions']]
     return rendered
 
 
-def _intent_candidate(value, baseline, grounding):
+def _intent_candidate(value, baseline, grounding, *, resolve_dependencies=False):
     from app.selected_plan_contracts import SelectedPlanDraftV1
     from app.core.selected_plan_policy import validate_plan_references
     g, design = validate_intent_grounding(grounding, baseline)
     intent = ScenarioIntentProposalV1.model_validate(value)
-    proposal, _ = compile_intent(intent, baseline, g)
+    if resolve_dependencies:
+        from app.core.intent_dependencies import compile_intent_dependencies
+        proposal, trace = compile_intent_dependencies(intent, baseline, g)
+    else:proposal, trace = compile_intent(intent, baseline, g)
     rendered = render_scenarios(proposal, design)
     # Preserve authored preconditions in the readable projection as well as the
     # original intent. They confer no authority or capture availability.
     for row, scenario in zip(rendered, intent.scenarios):
         row['preconditions'] = [*scenario.preconditions, *row['preconditions']]
+    evidence=dict(evidence_profile='intent_dependencies_v2' if resolve_dependencies else 'intent_binding_v1',
+        grounding=g.model_dump(mode='json'),intent=intent.model_dump(mode='json'),proposal=proposal.model_dump(mode='json'))
+    if resolve_dependencies:evidence['inferred_dependencies']=trace['inferred_dependencies']
     draft = SelectedPlanDraftV1.model_validate(dict(schema_version=1,
         project_id=baseline.project_id, baseline_digest=baseline.digest,
         review_profile='selected_design_v1', selection=g.selection,
-        design=dict(evidence_profile='intent_binding_v1', grounding=g.model_dump(mode='json'),
-            intent=intent.model_dump(mode='json'), proposal=proposal.model_dump(mode='json')),
+        design=evidence,
         scenarios=rendered, dispositions=[d.model_dump(mode='json') for d in proposal.dispositions]))
     validate_plan_references(draft, baseline)
     return canonical_plan_bytes(draft)
@@ -312,6 +330,11 @@ def intent_candidate(value, baseline, grounding):
         # All untrusted plan/rendering failures must settle as a failed proposal,
         # never strand a provider receipt in an unfinished state.
         raise GenerationError('CANDIDATE_CONTRACT_REJECTED') from None
+
+
+def intent_candidate_dependencies(value,baseline,grounding):
+    try:return _intent_candidate(value,baseline,grounding,resolve_dependencies=True)
+    except (PlanError,M0Error):raise GenerationError('CANDIDATE_CONTRACT_REJECTED') from None
 
 
 def intent_wire(adapter, baseline, grounding):

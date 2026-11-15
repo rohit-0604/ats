@@ -14,6 +14,17 @@ retains historical provenance. Detailed workstream obligations below remain in f
 
 ## Latest scoped product increment
 
+2026-11-14 [Product Milestone1](API_VERTICAL_SLICE.md#product-milestone-1-planning-boundary):
+MODEL/EVAL have one genuine source-grounded Groq row; HITL has actual M1/package
+approval; WORKFLOW/POM/FRAMEWORK/EXEC/AUTHENV/LAB/COVERAGE have its exact isolated
+RealWorld execution and M3 pass: six API tests/five criteria,2manual HOLD/2deferred.
+DATA/RECOVERY/OBS retain all holds/raw output and zero-send replay; one known
+pre-process mount failure is preserved before a separately approved fresh qualification.
+Due next: Vikunja's fresh reviewed API milestone and nonblocking qualified second-model
+comparison. All19owners/acceptance IDs survive; broader DIAG/quality, manual/UI,
+portability/CI and publication remain deferred at existing triggers. No general CAP,
+independent code-review or production-trust completion is claimed; FIT-03 stays open.
+
 2026-11-13 [context engineering](CONTEXT_ENGINEERING.md) implements deterministic
 source-aware scenario context through the existing V2/graph/M1 path, with a frozen
 two-domain reference benchmark and explicit disclosure/budget denials. No actual

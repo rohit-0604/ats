@@ -31,6 +31,53 @@ Diagnosis acceptance follows that run:
 | Changed requirements | New explicitly approved M0 revision with a different expected outcome | Impact/review new descendants; original results retain their original baseline |
 | Flaky/inconclusive | Controlled intermittent or incomplete evidence; retain every attempt and uncertain mutation | Report inconsistency/unknown, no automatic retry or assertion weakening; independent verification of any proposed repair |
 
+## Product Milestone 1 planning boundary
+
+2026-11-14. **The genuine AI RealWorld milestone passed.** Original Groq business
+intent progressed through source-grounding assessment, actual M1 sequence1, actual
+whole-package sequence2, exact-package worker qualification and separately approved
+disposable application execution. Run `17acb4ee-e239-48c8-850f-cd8d93035621`,
+packet `b9ba595c...7fa87bf`, package `609630c0...f06fdc6`, plan `0adbb64f...9bd144e`.
+Six API tests passed, five API criteria passed, two manual HOLD/two deferred retained.
+One genuine AI business row plus five operator API support/control tests and two
+operator manual designs; no entirely AI-generated package claim.
+
+Host receipts confirm13requests/0uncertain/0retries,76.265s: B update403/forbidden,
+then same-article200/original body; owner deletion204, then404/not found. M3 has
+no host-transcript issues. Native exit0; final SQLite integrity ok,2users and zero
+articles/comments/tags. Read-only postflight confirms both containers stopped and
+volume retained.0.047s replay/cached execute made zero Docker/process calls; four
+DB hashes unchanged. Exact authority consumed; no further execution is authorized.
+[Actual acceptance, scope and accounting](../examples/model-routing/product-m1.public.json).
+Full evidence: `tmp/product-m1-20261114/actual-acceptance.json`, `actual-postflight.json`
+and `tmp/api-run-20261110/17acb4ee-e239-48c8-850f-cd8d93035621/REPORT.md`.
+
+Groq request `2f3c072f-37cc-4084-8514-a116b2b3f25f` produced the unchanged AI row:
+1,064input+176output=1,240tokens,1,233ms. It explicitly chose denial plus retained-
+body observation; compilation only derived the two unique prerequisite edges.
+[V2 generic counterexamples](SCENARIO_INTENT_BINDING.md#opt-in-dependency-compilation---2026-11-14)
+include reversed actor/resource relationships. Original source/oracles/response remain
+intact. Body preservation stays the approved inferred ATS invariant. Model allocation
+is closed; billed cost unknown,10,000micro-USD held,0token reservation. All earlier
+holds/failures and unrelated edits are preserved. No further model call or paid fallback.
+
+Reviewed checkpoint `902804df81945fc6f6f54484abc487cc30194fd1` contains11files with
+28checks/41.814s. New work remains uncommitted.36planning-boundary checks/55.647s
+and39runner/package integration checks/22.288s passed separately, with overlapping
+coverage. First synthetic worker launch failed before process start due to missing
+empty nested readonly mountpoint; preserved as environment preparation failure.
+A separately authorized fresh pass corrected that directory and passed all eight
+synthetic modes/123.507s. No old launch, model request or target was silently retried.
+
+Completed scoped MODEL/EVAL genuine AI example; HITL/WORKFLOW actual review chain;
+EXEC/AUTHENV/LAB/POM/FRAMEWORK/COVERAGE exact AI-to-M3 run; DATA/RECOVERY/OBS custody,
+unknown-cost retention and no-send replay. Due next: Vikunja's separately authorized
+API milestone and a nonblocking second-model comparison. NVIDIA quota/transport and
+Particle exact-tokenizer/capacity remain unqualified; no second send or automatic Gemini.
+All19owner requirements survive. MANUAL/UI,PORT,SHOWCASE and broader model/security/CI
+proof remain deferred at existing triggers. FIT-03/09/general production trust and
+the known historical M2 blocker-name regression conflict remain open. No new orchestrator.
+
 ## Preferred-provider single-criterion preparation
 
 2026-11-14. **One real generation request was rejected with HTTP429; no AI scenario

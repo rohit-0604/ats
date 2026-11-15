@@ -205,7 +205,7 @@ class NativeRoutedEffects(ModelEffects):
                 observation.pop('quote')
             messages[1]['content']=proposal_bytes(user).decode()
         elif task=='scenarios':
-            if (bundle.get('intent_grounding') or {}).get('profile')=='reviewed_fixture_focus_v1':
+            if (bundle.get('intent_grounding') or {}).get('profile') in ('reviewed_fixture_focus_v1','reviewed_fixture_dependencies_v2'):
                 from app.core.scenario_focus import focus_messages
                 messages=focus_messages(bundle['intent_grounding'],self.workspace.snapshot(request.baseline_digest))
             elif bundle.get('intent_grounding'):

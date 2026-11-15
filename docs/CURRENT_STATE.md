@@ -1,5 +1,60 @@
 # Active engineering state
 
+## Product Milestone 1 - genuine AI RealWorld execution passed - 2026-11-14
+
+**The first genuine AI-designed, actually M1/package-reviewed RealWorld scenario
+executed against the isolated application and passed M3.** Six API tests passed;
+five API criteria passed, two manual criteria remain HOLD and two remain deferred.
+One business scenario is original Groq intent; five API support/control tests and
+two manual designs remain explicitly operator-authored. No whole-package AI claim.
+
+Run `17acb4ee-e239-48c8-850f-cd8d93035621`, exact execution packet
+`sha256:b9ba595c195a2142d91318d614b5c1511a2b3d7500d81035c928679b77fa87bf`.
+Actual operator approvals: M1 `call_10e51407f198498a9b66994aefe6e3c6`, package
+`call_8d95cb2d10a0444890a2e6db3e56d57d`, fresh worker
+`call_d6abaf3504ac4185a4af6569481168d4`, target
+`call_bb074cec9d6149b88ea0e97933f4335b`. M0/M1/package sequences1/1/2 persist.
+Plan `sha256:0adbb64f2f7c283befeb9c3491a93f64dd5079466e9427600281151ae9bd144e`;
+package `sha256:609630c0c550cacedbe2391c3ebd1cf7f0cb85535c6bfa4c6f0480200f06fdc6`.
+
+Thirteen host-observed HTTP requests, no uncertain request/retry,76.265s operation.
+B update A's article ->403/forbidden; B reread same article ->200/original body.
+Owner cleanup ->204, then404/not found. Native runner exit0; no M3 host-transcript
+issues. Final dataset integrity ok:2users,0articles/comments/tags. Read-only postflight
+verified target and worker stopped; fresh volume retained.0.047s cached replay and
+cached execute made zero Docker/process calls; allfour DB hashes unchanged.
+The exact one-use execution claim is consumed; no further run/inference authority.
+
+Groq GPT-OSS20B request `2f3c072f-37cc-4084-8514-a116b2b3f25f`, task
+`34737438-38c4-441c-936d-d0d981705a38`:1,064input+176output=1,240tokens
+(12reasoning included),1,233ms provider. Original response/intent is byte-preserved;
+compiler separately derived B-authentication and article-creation edges. Original
+403/forbidden oracle and already-approved inferred ATS body invariant remain intact.
+Model allocation CLOSED `2026-11-14T17:10:11.273437Z`; estimated free cost0,
+billed cost unknown,10,000micro-USD hold retained,0token reservation. Historical
+provider failures, raw outputs, grants, unknown holds and unrelated edits survive.
+
+Evidence: `tmp/product-m1-20261114/actual-acceptance.json`, `actual-postflight.json`,
+all approval/review packets and original `trial/` output. New native Playwright/M3,
+host receipts and report: `tmp/api-run-20261110/17acb4ee-e239-48c8-850f-cd8d93035621/`.
+[Public acceptance and accounting](../examples/model-routing/product-m1.public.json).
+No historical operator-authored execution evidence was substituted.
+
+Runner now binds fresh qualification assets to exact approved payloads.39affected
+checks passed/22.288s;36planning checks/55.647s passed separately (overlapping).
+The first worker launch failed during OCI initialization: missing empty readonly
+nested mountpoint; no process started. Failure/claim/container are preserved.
+A separately authorized fresh pass fixed only that directory and passed eight
+synthetic modes/123.507s. This was an environment preparation failure, not model quality.
+
+HEAD `902804df81945fc6f6f54484abc487cc30194fd1`:11-file reviewed checkpoint,
+28checks/41.814s. New implementation/results/docs remain uncommitted; index empty.
+No install/push/deployment. No blocker remains for this bounded AI-to-M3 milestone.
+Next: fresh Vikunja milestone scope/authority; distinct-model evaluation continues
+without blocking delivery. NVIDIA/Particle quota/transport/tokenizer gaps remain;
+no second send or automatic Gemini. All19owners, FIT-03, broader model quality,
+historical regression failures, manual/UI, portability/CI and release gates remain open.
+
 ## Direct Groq actual response - 2026-11-14
 
 **Groq returned genuine model intent; the unchanged compiler rejected it for two

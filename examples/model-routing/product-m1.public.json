@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "source_checkpoint": "902804df81945fc6f6f54484abc487cc30194fd1",
+  "status": "genuine_ai_grounded_reviewed_executed_m3_pass",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "actual_generation_requests": 1,
+  "request_id": "2f3c072f-37cc-4084-8514-a116b2b3f25f",
+  "task_id": "34737438-38c4-441c-936d-d0d981705a38",
+  "grant_id": "b9436e80-1bb5-40ee-89ee-4ef751bd0078",
+  "wire_digest": "sha256:2eaecf98b2e1444b50c6a7177e69ac7049abfe343e70c8bd711aebf02f6edbb5",
+  "original_response_digest": "sha256:ad7daadac48d1545e3e8dcde29a9040cd4bdb2bd35f0db536e10d3ba28a51dc2",
+  "original_ai_intent": {
+    "schema_version": 1,
+    "scenarios": [
+      {
+        "criterion_id": "e69a906f-9f8e-59d6-a0ac-da7e34d39bac",
+        "requirement_id": "04d0c911-e941-51ed-ae64-4cf0c15ac427",
+        "scenario_key": "deny_update_retain_body",
+        "purpose": "Prevent non\u2011owner from updating article body and ensure body remains unchanged",
+        "test_type": "negative",
+        "evidence": "api",
+        "preconditions": [
+          "Article belongs to A; distinct member B is authenticated."
+        ],
+        "after": [],
+        "actions": [
+          {
+            "request": "update_b",
+            "oracle": "deny_update_retain_body_1"
+          },
+          {
+            "request": "read_b",
+            "oracle": "deny_update_retain_body_2"
+          }
+        ],
+        "manual": []
+      }
+    ]
+  },
+  "original_model_row_unchanged": true,
+  "operator_corrections": 0,
+  "grounding_accepted": true,
+  "grounding_basis": "Existing exact source/actor/owner/oracle/observation checks and typed dependency compiler; unrestricted prose semantics still require human review",
+  "compiled_observations": [
+    {
+      "operation": "update_article",
+      "actor": "b",
+      "resource_owner": "a",
+      "status": 403,
+      "check": "errors.article[0] contains forbidden"
+    },
+    {
+      "operation": "read_article",
+      "actor": "b",
+      "resource_owner": "a",
+      "status": 200,
+      "check": "article.body equals original fixture body"
+    }
+  ],
+  "body_invariant_origin": "Already-approved inferred ATS safety invariant, not an explicit upstream Hurl assertion",
+  "compiler_profile": "intent_dependencies_v2",
+  "compiler_mechanics": {
+    "deny_update_retain_body": [
+      "authenticate_b",
+      "create_bound_article"
+    ]
+  },
+  "authorship": {
+    "authenticate_a": "existing_operator_fixture_or_control",
+    "authenticate_b": "existing_operator_fixture_or_control",
+    "create_bound_article": "existing_operator_fixture_or_control",
+    "deny_delete_article_survives": "existing_operator_fixture_or_control",
+    "deny_update_retain_body": "original_model_intent",
+    "nonowner_controls_design": "existing_operator_fixture_or_control",
+    "owner_cleanup_and_absence": "existing_operator_fixture_or_control",
+    "rendered_article_design": "existing_operator_fixture_or_control"
+  },
+  "scope": {
+    "total_criteria": 9,
+    "selected_criteria": 7,
+    "automated_criteria": 5,
+    "manual_hold_criteria": 2,
+    "deferred_criteria": 2,
+    "total_scenarios": 8,
+    "model_authored_scenarios": 1,
+    "operator_supporting_scenarios": 7
+  },
+  "plan_digest": "sha256:0adbb64f2f7c283befeb9c3491a93f64dd5079466e9427600281151ae9bd144e",
+  "m1_status": "approved",
+  "m1_review_sequence": 1,
+  "m1_approved": true,
+  "package_compiled": true,
+  "package_approved": true,
+  "target_requests": 13,
+  "M3_outcome": "pass",
+  "usage": {
+    "input_tokens": 1064,
+    "output_tokens_including_reasoning": 176,
+    "reasoning_tokens_included_in_output": 12,
+    "total_tokens": 1240,
+    "latency_ms": 1233,
+    "workflow_wall_seconds": 24.511,
+    "provenance": "provider_reported",
+    "estimated_cost_microusd": 0,
+    "billed_cost_microusd": null,
+    "unknown_cost_hold_microusd": 10000,
+    "remaining_token_reservation": 0
+  },
+  "paid_spend_authorized": 0,
+  "closed_at": "2026-11-14T17:10:11.273437Z",
+  "holds_released_by_closure": false,
+  "retry_or_fallback_requests": 0,
+  "no_effect_replay": {
+    "seconds": 0.137,
+    "sends": 0,
+    "credential_lookups": 0,
+    "discovery_or_count_requests": 0
+  },
+  "historical_ledgers_holds_outputs_and_unrelated_edit_unchanged": true,
+  "validation": {
+    "affected_checks_passed": 36,
+    "seconds": 55.647,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "known_historical_m2_blocker_name_failure_unchanged": true,
+    "package_binding_and_integration": {
+      "containers_started": 0,
+      "errors": 0,
+      "failures": 0,
+      "generated_code_executed": false,
+      "inference_requests": 0,
+      "seconds": 22.288,
+      "skips": 0,
+      "source_hashes": {
+        "app/adapters/realworld_execution.py": "4c888f05d2fb42058bbfd96994794190ab45bc022531b4366217f83cfa3ccb26",
+        "tests/test_api_package_binding.py": "449a4ec3d8816df8883239025552b0edf686243ac3ac11429091832454ad3b53"
+      },
+      "source_unchanged": true,
+      "target_requests": 0,
+      "tests_run": 39
+    }
+  },
+  "evidence_directory": "tmp/product-m1-20261114",
+  "exact_review": "tmp/product-m1-20261114/m1-review.json",
+  "remaining_blockers": [],
+  "second_model_comparison": "Scoped separately; tokenizer/direct-transport/free-quota gaps remain, no second send and no impact on this acceptance",
+  "limitation": "One genuine source-grounded AI-authored row among seven existing operator-authored supporting/manual rows; not an entirely AI-generated package or general model-quality proof",
+  "package_digest": "sha256:609630c0c550cacedbe2391c3ebd1cf7f0cb85535c6bfa4c6f0480200f06fdc6",
+  "package_approval_sequence": 2,
+  "exact_package_review": "tmp/product-m1-20261114/package-review.json",
+  "four_database_hashes_unchanged_during_pre_m1_replay": true,
+  "post_review_state": {
+    "m1_and_package_decisions_intentionally_change_reviews_and_checkpoints": true,
+    "closed_model_effects_ledger_unchanged": true
+  },
+  "worker_qualification": {
+    "first_launch": "failed_before_process_start",
+    "cause": "Missing empty node_modules directory required for nested readonly mount",
+    "model_quality_failure": false,
+    "generated_tests_executed": 0,
+    "real_target_requests": 0,
+    "retry_performed": false,
+    "original_claim_and_container_preserved": true,
+    "fresh_mountpoint_prepared": true,
+    "fresh_worker_authorization": "actually_approved",
+    "exact_review": "tmp/product-m1-20261114/worker-review.json",
+    "fresh_modes_passed": 8,
+    "fresh_modes_seconds": 123.507,
+    "qualified": true,
+    "exact_execution_review": "tmp/product-m1-20261114/execution-review.json",
+    "execution_packet_digest": "sha256:b9ba595c195a2142d91318d614b5c1511a2b3d7500d81035c928679b77fa87bf",
+    "exact_target_authorization": "actually_approved"
+  },
+  "exact_execution_review": "tmp/product-m1-20261114/execution-review.json",
+  "execution_authority_consumed": true,
+  "actual_execution": {
+    "run_id": "17acb4ee-e239-48c8-850f-cd8d93035621",
+    "packet_digest": "sha256:b9ba595c195a2142d91318d614b5c1511a2b3d7500d81035c928679b77fa87bf",
+    "report_digest": "sha256:a2bbcc1e4eb37ea782b2b75ec66daf41d4828565be329dde12a610dd73c67492",
+    "native_report_digest": "sha256:5875d2458367dd63b64f0ec6522e533230bb397191cb86b8dbf9651944867db3",
+    "worker_receipt_digest": "sha256:3a5c7830b32f7302e07cbb1bb755512ae2e8070a397deb3dfca73ceb4357fab3",
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "api_criteria_passed": 5,
+    "manual_hold": 2,
+    "deferred": 2,
+    "host_requests": 13,
+    "uncertain_requests": 0,
+    "retries": 0,
+    "host_transcript_issues": 0,
+    "body_preservation_confirmed": true,
+    "both_containers_stopped": true,
+    "operation_elapsed_ms": 76265.0,
+    "worker_elapsed_ms": 64749,
+    "replay": {
+      "all_four_database_hashes_unchanged": true,
+      "docker_calls": 0,
+      "process_calls": 0,
+      "seconds": 0.047,
+      "subprocesses": 0
+    },
+    "volume_retained": true,
+    "volume_name": "ats-api-17acb4ee-e23-data",
+    "evidence_directory": "tmp/api-run-20261110/17acb4ee-e239-48c8-850f-cd8d93035621",
+    "actual_operator_target_approval": "call_bb074cec9d6149b88ea0e97933f4335b",
+    "independent_code_review": "OPEN"
+  },
+  "next_milestone": "Vikunja API through fresh scope/authority; parallel second-model qualification remains nonblocking",
+  "historical_and_broader_obligations": "Two manual HOLD/two deferred criteria, historical regressions, FIT03 and general model quality/production trust remain open"
+}

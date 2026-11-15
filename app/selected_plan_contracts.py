@@ -49,6 +49,9 @@ class SelectedPlanDraftV1(ScenarioPlanDraftV1):
     @field_validator('design')
     @classmethod
     def typed_design(cls, value):
+        if value.get('evidence_profile') == 'intent_dependencies_v2':
+            from app.core.scenario_intent import IntentDependencyEvidenceV2
+            return IntentDependencyEvidenceV2.model_validate(value).model_dump(mode='json')
         if value.get('evidence_profile') == 'intent_binding_v1':
             from app.core.scenario_intent import IntentDesignEvidenceV1
             return IntentDesignEvidenceV1.model_validate(value).model_dump(mode='json')

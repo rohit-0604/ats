@@ -28,20 +28,66 @@ def asset_digest():
     paths += [ROOT/'playwright_project/package.json',ROOT/'playwright_project/package-lock.json']
     return proposal_digest(proposal_bytes({p.relative_to(ROOT).as_posix():file_digest(p) for p in sorted(paths)}))
 
-def verify_qualification_evidence(q):
-    modes=('typecheck','boundary','pipe','pipe_limits','list','good','fail','interrupted')
-    required={'qualification-'+mode+'.json' for mode in modes}|{'metadata-preflight.json','focused-verification.json'}
-    if set(q.get('evidence_digests',{}))!=required:raise ProductError('API_QUALIFICATION_INCOMPLETE')
+PACKAGE_BOUND_QUALIFICATION='package-bound-api-qualification-v2'
+
+
+def qualification_directory(q):
     directory=q.get('evidence_directory','tmp/api-run-20261110')
     if not isinstance(directory,str):raise ProductError('API_QUALIFICATION_PATH')
     logical=Path(directory)
     if logical.is_absolute() or '..' in logical.parts or not logical.parts or logical.parts[0]!='tmp':raise ProductError('API_QUALIFICATION_PATH')
     base=(ROOT/logical).resolve()
     if not base.is_relative_to((ROOT/'tmp').resolve()):raise ProductError('API_QUALIFICATION_PATH')
+    validate_path(ROOT/logical/'containment.probe')
+    return base
+
+
+def qualification_assets(q):
+    # Historical packets keep their paths. New packets bind fresh assets beside
+    # their exact-package evidence; they cannot relabel historical mode results.
+    if q.get('profile')==PACKAGE_BOUND_QUALIFICATION:
+        directory=qualification_directory(q)
+        return directory/'qualification',directory/'runtime-manifest.json'
+    if q.get('profile') not in (None,'owned-selected-api-worker-v1'):
+        raise ProductError('API_QUALIFICATION_PROFILE')
+    return ROOT/'tmp/api-run-20261110/qualification',ROOT/'tmp/api-run-20261110/runtime-manifest.json'
+
+
+def verify_runtime_assets(q,package,expected_digest):
+    base,manifest_path=qualification_assets(q)
+    if file_digest(manifest_path)!=expected_digest:raise ProductError('API_RUNTIME_CHANGED')
+    manifest=json.loads(read_bounded(manifest_path))
+    if {path.relative_to(base).as_posix() for path in base.rglob('*') if path.is_file()}!=set(manifest['files']):
+        raise ProductError('API_RUNTIME_INVENTORY_CHANGED')
+    for name,expected in manifest['files'].items():
+        logical=Path(name)
+        if logical.is_absolute() or '..' in logical.parts:raise ProductError('API_RUNTIME_PATH')
+        path=validate_path(base/logical,exists=True)
+        if not path.is_relative_to(base.resolve()):raise ProductError('API_RUNTIME_PATH')
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:raise ProductError('API_RUNTIME_CHANGED')
+    # A self-consistent runtime manifest alone cannot bind the mounted code to
+    # the approved package. Compare every payload and reject additional files.
+    from app.artifact_contracts import decode_payload
+    expected={payload.path:decode_payload(payload.content_base64) for payload in package.payloads}
+    actual={path.relative_to(base/'package').as_posix() for path in (base/'package').rglob('*') if path.is_file()}
+    if actual!=set(expected):raise ProductError('API_MOUNTED_PACKAGE_CHANGED')
+    for name,raw in expected.items():
+        if read_bounded(base/'package'/name)!=raw:raise ProductError('API_MOUNTED_PACKAGE_CHANGED')
+    return base
+
+
+def verify_qualification_evidence(q):
+    modes=('typecheck','boundary','pipe','pipe_limits','list','good','fail','interrupted')
+    required={'qualification-'+mode+'.json' for mode in modes}|{'metadata-preflight.json','focused-verification.json'}
+    if set(q.get('evidence_digests',{}))!=required:raise ProductError('API_QUALIFICATION_INCOMPLETE')
+    base=qualification_directory(q)
     for name,digest in q['evidence_digests'].items():
         if file_digest(base/name)!=digest:raise ProductError('API_QUALIFICATION_EVIDENCE_CHANGED')
     for mode in modes:
         record=json.loads(read_bounded(base/('qualification-'+mode+'.json')))
+        if q.get('profile')==PACKAGE_BOUND_QUALIFICATION and any(
+            not q.get(key) or record.get(key)!=q[key] for key in ('package_digest','runtime_digest','assets_digest')):
+            raise ProductError('API_QUALIFICATION_SUBJECT_CHANGED')
         if record.get('mode')!='qualify_'+mode:raise ProductError('API_QUALIFICATION_MODE')
         if mode in ('typecheck','list') and (record['requests'] or record['exit']['code']!=0):raise ProductError('API_QUALIFICATION_FAILED')
         if mode in ('boundary','pipe','pipe_limits') and not record['ok']:raise ProductError('API_QUALIFICATION_FAILED')
@@ -107,6 +153,7 @@ class APIExecution:
         r=reviews.assess_package_review(self.workspace.reviews,self.workspace.baseline,current.subject.subject_digest)
         if not r.package_review_effective:raise ProductError('API_PACKAGE_NOT_REVIEWED')
         package=parse_package(current.canonical_content)
+        verify_runtime_assets(q,package,q['runtime_digest'])
         rid=str(uuid4());name='ats-api-'+rid[:12]
         p=APIExecutionPacketV1(schema_version=1,profile='owned-selected-api-worker-v1',project_id=r.subject.project_id,
             run_id=rid,attempt_id=str(uuid4()),fixture_id=str(uuid4()),baseline_digest=r.subject.baseline_digest,
@@ -148,16 +195,10 @@ class APIExecution:
         q=json.loads(read_bounded(self._path('api-qualification-'+p.run_id+'.json')))
         if proposal_digest(proposal_bytes(q))!=p.qualification_digest or not q['qualified']:raise ProductError('API_QUALIFICATION_CHANGED')
         verify_qualification_evidence(q)
-        manifest_path=ROOT/'tmp/api-run-20261110/runtime-manifest.json'
-        if file_digest(manifest_path)!=p.runtime_digest:raise ProductError('API_RUNTIME_CHANGED')
-        manifest=json.loads(read_bounded(manifest_path))
-        base=ROOT/'tmp/api-run-20261110/qualification'
-        if {path.relative_to(base).as_posix() for path in base.rglob('*') if path.is_file()}!=set(manifest['files']):
-            raise ProductError('API_RUNTIME_INVENTORY_CHANGED')
-        for name,expected in manifest['files'].items():
-            path=(base/name).resolve()
-            if not path.is_relative_to(base.resolve()) or path.is_symlink():raise ProductError('API_RUNTIME_PATH')
-            if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:raise ProductError('API_RUNTIME_CHANGED')
+        if q.get('package_digest')!=p.package_digest or q.get('runtime_digest')!=p.runtime_digest or q.get('assets_digest')!=p.assets_digest:
+            raise ProductError('API_QUALIFICATION_SUBJECT_CHANGED')
+        package=parse_package(self.workspace.reviews.export_subject('package',p.package_digest))
+        verify_runtime_assets(q,package,p.runtime_digest)
         return q
 
     def replay(self,digest):
@@ -226,6 +267,7 @@ class APIExecution:
 class _Run:
     def __init__(self,service,p,package,digest):
         self.s,self.p,self.package,self.digest=service,p,package,digest
+        self.runtime_base,_=qualification_assets(service.verify_assets(p))
         self.started=time.monotonic();self.calls=[];self.dispatches=0;self.container_ids={};self.values={};self.secrets=[];self.captures={}
         self.private_root=ROOT/'tmp/api-run-20261110';self.worker=None;self.blocked=False;self.stats=[]
         validate_path(self.private_root/'containment.probe')
@@ -398,7 +440,7 @@ class _Run:
                 if response['status']!=201 or self.field(body,'user.username')!=self.values[actor+'_username']:raise ProductError('API_SETUP_FAILED')
             initial=self.dataset();self.save('provisioned-dataset.json',initial)
             if initial['table_counts']!={'User':2,'Article':0,'Comment':0,'Tag':0}:raise ProductError('API_FIXTURE_IDENTITY_FAILED')
-            base=self.private_root/'qualification'
+            base=self.runtime_base
             args=['run','-i','--name',self.p.worker_name,*self.options(),'--user','1000:1000','--add-host','realworld-api:127.0.0.1',
                 '--tmpfs','/run/ats-api:rw,noexec,nosuid,nodev,size=1m,uid=1000,gid=1000,mode=0700']
             for source,target_path in [(base/'package','/work/package'),(base/'runtime/node_modules','/work/package/node_modules'),

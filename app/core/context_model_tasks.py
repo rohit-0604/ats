@@ -25,7 +25,7 @@ DOMAIN_SYSTEM = ('Return a DomainProposalV1 JSON application-understanding propo
 
 def validate_context_intent(grounding, baseline, request):
     """Reuse the executable intent contract, including its exact reviewed scope."""
-    if isinstance(grounding,dict) and grounding.get('profile')=='reviewed_fixture_focus_v1':
+    if isinstance(grounding,dict) and grounding.get('profile') in ('reviewed_fixture_focus_v1','reviewed_fixture_dependencies_v2'):
         from app.core.scenario_focus import reviewed_fixture
         reviewed_fixture(grounding,baseline)
         if request.task_type!='scenario_generation' or list(request.selected_criterion_ids)!=[grounding['criterion_id']]:
@@ -124,7 +124,7 @@ def context_assessment(value, baseline, bundle):
     manifest=ContextManifestV2.model_validate(bundle['manifest'])
     selected=set(manifest.request.selected_criterion_ids)
     raw=None;kind='schema_scope_only'
-    if (bundle.get('intent_grounding') or {}).get('profile')=='reviewed_fixture_focus_v1':
+    if (bundle.get('intent_grounding') or {}).get('profile') in ('reviewed_fixture_focus_v1','reviewed_fixture_dependencies_v2'):
         from app.core.scenario_focus import focus_candidate
         return focus_candidate(value,baseline,bundle['intent_grounding'])
     if bundle.get('intent_grounding'):
