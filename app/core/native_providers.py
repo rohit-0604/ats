@@ -14,6 +14,19 @@ def endpoint(profile):
     if profile.provider_id=='gemini':return 'https://generativelanguage.googleapis.com/v1beta/models/'+profile.model_id+':generateContent'
     return ENDPOINTS[profile.provider_id]
 
+
+def intent_reference_schema(catalog):
+    """Constrain reference spelling, never choose observations or their order."""
+    def obj(properties):return dict(type='object',properties=properties,required=list(properties),additionalProperties=False)
+    action=obj(dict(request=dict(type='string',enum=sorted(catalog['requests'])),oracle=dict(type='string',enum=sorted(catalog['oracles']))))
+    row=obj(dict(criterion_id=dict(type='string',enum=sorted({r['criterion_id'] for r in catalog['criteria']})),
+        requirement_id=dict(type='string',enum=sorted({r['requirement_id'] for r in catalog['criteria']})),
+        scenario_key=dict(type='string'),purpose=dict(type='string'),
+        test_type=dict(type='string',enum=['positive','negative','boundary','manual']),evidence=dict(type='string',enum=['api','manual']),
+        preconditions=dict(type='array',items=dict(type='string')),after=dict(type='array',items=dict(type='string')),
+        actions=dict(type='array',items=action),manual=dict(type='array',items=dict(type='string'))))
+    return obj(dict(schema_version=dict(type='integer',enum=[1]),scenarios=dict(type='array',items=row)))
+
 def make_wire(profile,messages):
     profile=NativeDeployment.model_validate(profile)
     if len(messages)!=2 or [m.get('role') for m in messages]!=['system','user'] or any(set(m)!={'role','content'} or type(m['content']) is not str for m in messages):raise GenerationError('TOKEN_INPUT_UNSUPPORTED')
@@ -22,6 +35,14 @@ def make_wire(profile,messages):
         return proposal_bytes(dict(systemInstruction={'parts':[{'text':messages[0]['content']}]},contents=[{'role':'user','parts':[{'text':messages[1]['content']}]}],
             generationConfig=dict(responseMimeType='application/json',maxOutputTokens=profile.output_tokens,temperature=0,candidateCount=1,thinkingConfig=dict(thinking,includeThoughts=False))))
     value=dict(model=profile.model_id,messages=messages,response_format={'type':'json_object'},max_completion_tokens=profile.output_tokens,temperature=0,n=1,stream=False)
+    try:catalog=decode_provider_json(messages[1]['content'].encode(),131072)
+    except GenerationError:catalog={}
+    if isinstance(catalog,dict) and catalog.get('response_contract')=='exact_intent_references_v1':
+        if profile.provider_id!='groq' or profile.model_id not in ('openai/gpt-oss-20b','openai/gpt-oss-120b'):
+            raise GenerationError('MODEL_RESPONSE_CONTRACT_UNQUALIFIED')
+        try:schema=intent_reference_schema(catalog)
+        except (KeyError,TypeError):raise GenerationError('MODEL_RESPONSE_CONTRACT_INVALID') from None
+        value['response_format']=dict(type='json_schema',json_schema=dict(name='ats_intent_references_v1',strict=True,schema=schema))
     if profile.provider_id=='groq':value.update(reasoning_effort='low',include_reasoning=False)
     else:
         value['max_tokens']=value.pop('max_completion_tokens')
@@ -31,6 +52,10 @@ def make_wire(profile,messages):
             value.pop('n')
             value['provider'].update(only=['google-ai-studio'],data_collection='deny')
             value['reasoning']=dict(enabled=False,exclude=True)
+        elif profile.model_id=='recursive/flint-v1.0:free':
+            value.pop('n')
+            value['provider'].update(only=['recursive'],quantizations=['bf16'],data_collection='deny')
+            value['reasoning']=dict(effort='low',exclude=True)
     return proposal_bytes(value)
 
 def wire_messages(profile,wire):
@@ -45,8 +70,8 @@ def wire_messages(profile,wire):
 
 def token_bound(workspace,profile,wire,*,count_remote=False):
     messages=wire_messages(profile,wire)
-    if profile.token_counter in ('pinned_gptoss_bpe','pinned_gemma4_json'):
-        prefix='gemma4' if profile.token_counter=='pinned_gemma4_json' else 'groq'
+    if profile.token_counter in ('pinned_gptoss_bpe','pinned_gemma4_json','pinned_flint_json'):
+        prefix={'pinned_gemma4_json':'gemma4','pinned_gptoss_bpe':'groq','pinned_flint_json':'flint'}[profile.token_counter]
         raw=read_bounded(workspace.path(prefix+'-tokenizer.json'),32*1024*1024);frame_raw=read_bounded(workspace.path(prefix+'-framing.json'),16384)
         if (proposal_digest(raw),proposal_digest(frame_raw))!=(profile.tokenizer_digest,profile.framing_digest):raise GenerationError('TOKEN_ASSET_IDENTITY_MISMATCH')
         frame=decode_provider_json(frame_raw)
@@ -55,8 +80,15 @@ def token_bound(workspace,profile,wire,*,count_remote=False):
         tokenizer=Tokenizer.from_str(raw.decode());tokenizer.no_padding();tokenizer.no_truncation()
         ids=[tokenizer.encode(m['content'],add_special_tokens=False).ids for m in messages]
         if any(tokenizer.decode(v,skip_special_tokens=False)!=m['content'] for v,m in zip(ids,messages)):raise GenerationError('TOKEN_ROUND_TRIP_DENIED')
+        schema=decode_provider_json(wire).get('response_format',{}).get('json_schema',{}).get('schema')
+        extra={}
+        if schema is not None:
+            schema_text=proposal_bytes(schema).decode();encoded=tokenizer.encode(schema_text,add_special_tokens=False).ids
+            if tokenizer.decode(encoded,skip_special_tokens=False)!=schema_text:raise GenerationError('TOKEN_ROUND_TRIP_DENIED')
+            extra['schema_tokens']=len(encoded)
         return dict(method=profile.token_counter,wire_digest=proposal_digest(wire),content_tokens=sum(map(len,ids)),reserve=profile.framing_reserve,
-            input_tokens_upper=sum(map(len,ids))+profile.framing_reserve,tokenizer_digest=profile.tokenizer_digest,framing_digest=profile.framing_digest)
+            input_tokens_upper=sum(map(len,ids))+extra.get('schema_tokens',0)+profile.framing_reserve,
+            tokenizer_digest=profile.tokenizer_digest,framing_digest=profile.framing_digest,**extra)
     if profile.token_counter=='gemini_count_tokens' and count_remote:
         from app.core.provider_discovery import public_request
         payload=dict(generateContentRequest=dict(decode_provider_json(wire),model='models/'+profile.model_id))
@@ -80,6 +112,8 @@ def parse_response(profile,body):
             content=''.join(p['text'] for p in parts)
         else:
             if value['model']!=profile.model_id:raise GenerationError('PROVIDER_MODEL_MISMATCH')
+            if profile.model_id=='recursive/flint-v1.0:free' and str(value.get('provider','')).casefold()!='recursive':
+                raise GenerationError('PROVIDER_DEPLOYMENT_MISMATCH')
             if len(value['choices'])!=1 or value['choices'][0]['finish_reason']!='stop':raise GenerationError('PROVIDER_COMPLETION_INCOMPLETE')
             message=value['choices'][0]['message']
             if message.get('tool_calls') or message.get('function_call') or message.get('refusal'):raise GenerationError('PROVIDER_TOOL_OR_REASONING_DENIED')

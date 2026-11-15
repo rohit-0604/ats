@@ -21,7 +21,7 @@ class NativeDeployment(ProposalRecord):
     deadline_seconds:Annotated[StrictInt,Field(ge=1,le=30)]
     max_input_bytes:Annotated[StrictInt,Field(ge=1,le=131072)]=65536
     max_output_bytes:Annotated[StrictInt,Field(ge=1,le=65536)]=65536
-    token_counter:Literal['pinned_gptoss_bpe','pinned_gemma4_json','gemini_count_tokens','unqualified']
+    token_counter:Literal['pinned_gptoss_bpe','pinned_gemma4_json','pinned_flint_json','gemini_count_tokens','unqualified']
     tokenizer_digest:Digest|None=None
     framing_digest:Digest|None=None
     framing_reserve:Annotated[StrictInt,Field(ge=0,le=4096)]=2048
@@ -44,6 +44,8 @@ class NativeDeployment(ProposalRecord):
         if self.provider_id=='gemini' and self.token_counter!='gemini_count_tokens':raise GenerationError('TOKEN_QUALIFICATION_UNAVAILABLE')
         if self.token_counter=='pinned_gemma4_json' and (self.provider_id,self.model_id)!=('openrouter','google/gemma-4-26b-a4b-it:free'):raise GenerationError('TOKEN_QUALIFICATION_UNAVAILABLE')
         if self.token_counter=='pinned_gemma4_json' and self.reasoning!='disabled':raise GenerationError('MODEL_DEPLOYMENT_POLICY_MISMATCH')
+        if self.token_counter=='pinned_flint_json' and (self.provider_id,self.model_id)!=('openrouter','recursive/flint-v1.0:free'):
+            raise GenerationError('TOKEN_QUALIFICATION_UNAVAILABLE')
         if self.provider_id=='openrouter' and self.billing=='free_catalog_verified' and not self.model_id.endswith(':free'):raise GenerationError('PAID_MODEL_DENIED')
         return self
 

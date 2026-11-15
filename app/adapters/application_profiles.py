@@ -29,3 +29,11 @@ def load_profile(profile_id: str) -> ApplicationProfileV1:
         if not resolved.is_relative_to(ROOT) or proposal_digest(read_bounded(resolved)) != source.local_digest:
             raise ProductError('ADAPTER_SOURCE_CHANGED')
     return profile
+
+
+def api_package_material(environment,evidence,baseline):
+    """Static application integration selection, never a caller-supplied plugin."""
+    if environment.get('application_profile_id')=='vikunja-task-v1':
+        from app.adapters.vikunja_package import material
+        return material(environment,evidence,baseline)
+    raise ProductError('APPLICATION_PROFILE_UNSUPPORTED')

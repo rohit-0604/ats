@@ -46,7 +46,7 @@ class ApiDesignContractV1(ProposalRecord):
 
 class DesignCheckV1(ProposalRecord):
     path: Content
-    operator: Literal['eq', 'contains', 'nonempty', 'absent']
+    operator: Literal['eq', 'contains', 'nonempty', 'absent', 'positive_integer']
     value: Content | None
 
 
@@ -234,7 +234,7 @@ def assess_structured_design(proposal, baseline, grounding):
             for check in step.checks:
                 if check.path not in paths:issue('UNREVIEWED_RESPONSE_FIELD',key,pointer+':'+check.path)
                 if check.operator in ('eq','contains') and check.value is None:issue('CHECK_VALUE_REQUIRED',key,pointer)
-                if check.operator in ('nonempty','absent') and check.value is not None:issue('UNEXPECTED_CHECK_VALUE',key,pointer)
+                if check.operator in ('nonempty','absent','positive_integer') and check.value is not None:issue('UNEXPECTED_CHECK_VALUE',key,pointer)
                 if check.value and check.value.startswith('$'):reference(check.value[1:])
             for name,path in step.saves.items():
                 b=bindings.get(name)

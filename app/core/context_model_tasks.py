@@ -25,6 +25,14 @@ DOMAIN_SYSTEM = ('Return a DomainProposalV1 JSON application-understanding propo
 
 def validate_context_intent(grounding, baseline, request):
     """Reuse the executable intent contract, including its exact reviewed scope."""
+    if isinstance(grounding,dict) and grounding.get('profile') in ('source_grounded_dependencies_v2','source_grounded_dependencies_v3'):
+        from app.core.dependency_planning import reviewed_grounding
+        g=reviewed_grounding(grounding,baseline)
+        if request.task_type!='scenario_generation' or set(request.selected_criterion_ids)!=set(g.selected_criterion_ids):
+            raise GenerationError('CONTEXT_SCENARIO_SCOPE_MISMATCH')
+        # Reuse the existing secret/scope validation on the complete inner data.
+        validate_context_intent(g.model_dump(mode='json'),baseline,request)
+        return dict(profile=grounding['profile'],grounding=g.model_dump(mode='json'))
     if isinstance(grounding,dict) and grounding.get('profile') in ('reviewed_fixture_focus_v1','reviewed_fixture_dependencies_v2'):
         from app.core.scenario_focus import reviewed_fixture
         reviewed_fixture(grounding,baseline)
@@ -124,6 +132,9 @@ def context_assessment(value, baseline, bundle):
     manifest=ContextManifestV2.model_validate(bundle['manifest'])
     selected=set(manifest.request.selected_criterion_ids)
     raw=None;kind='schema_scope_only'
+    if (bundle.get('intent_grounding') or {}).get('profile') in ('source_grounded_dependencies_v2','source_grounded_dependencies_v3'):
+        from app.core.dependency_planning import candidate
+        return candidate(value,baseline,bundle['intent_grounding'])
     if (bundle.get('intent_grounding') or {}).get('profile') in ('reviewed_fixture_focus_v1','reviewed_fixture_dependencies_v2'):
         from app.core.scenario_focus import focus_candidate
         return focus_candidate(value,baseline,bundle['intent_grounding'])

@@ -23,8 +23,10 @@ TEMPLATES = Path(__file__).resolve().parents[1] / 'templates' / 'selected_api'
 
 def _environment(raw):
     value = parse_json(raw, 16384)
-    if (set(value) != {'schema_version', 'environment_ref', 'origin', 'build_digest', 'status'}
-            or type(value['schema_version']) is not int or value['schema_version'] != 1
+    expected={'schema_version', 'environment_ref', 'origin', 'build_digest', 'status'}
+    if value.get('schema_version')==2:expected|={'application_profile_id','application_profile_digest'}
+    if (set(value) != expected
+            or type(value['schema_version']) is not int or value['schema_version'] not in (1,2)
             or value['status'] != 'proposed_not_authorized'
             or type(value['environment_ref']) is not str or not value['environment_ref'].strip()
             or type(value['origin']) is not str):
@@ -33,6 +35,8 @@ def _environment(raw):
     from pydantic import TypeAdapter, ValidationError
     try:
         TypeAdapter(Digest).validate_python(value['build_digest'], strict=True)
+        if value['schema_version']==2:
+            TypeAdapter(Digest).validate_python(value['application_profile_digest'],strict=True)
     except ValidationError:
         raise ArtifactError('INVALID_INPUT') from None
     u = urlsplit(value['origin'])
@@ -59,9 +63,14 @@ def response_path(value: str) -> str:
 
 def compile_artifact(plan, snapshot, environment_raw: bytes) -> ArtifactPackageV1:
     from app.core.selected_artifact_policy import projection
-    _environment(environment_raw)
+    environment=_environment(environment_raw)
     rows, _ = projection(plan, snapshot)
     evidence = resolve_design_evidence(plan.design, snapshot)
+    material=dict(templates=TEMPLATES,spec_path='specs/ownership.spec.ts',bindings={})
+    if environment['schema_version']==2:
+        from app.adapters.application_profiles import api_package_material
+        material=api_package_material(environment,evidence,snapshot)
+    templates=material['templates'];spec_path=material['spec_path']
     designed = {s.scenario_key: s for s in evidence.proposal.scenarios}
     operations = {o.key: o for o in evidence.grounding.operations}
     identities = {s.scenario_key: s.scenario_id for s in plan.scenarios}
@@ -110,6 +119,8 @@ def compile_artifact(plan, snapshot, environment_raw: bytes) -> ArtifactPackageV
                     source += f'  expect({field}).toBeUndefined();\n'
                 elif check.operator == 'nonempty':
                     source += f'  expect(typeof {field} === "string" && Boolean({field})).toBe(true);\n'
+                elif check.operator == 'positive_integer' and environment['schema_version']==2:
+                    source += f'  expect(Number.isSafeInteger({field}) && Number({field}) > 0).toBe(true);\n'
                 else:
                     raise ArtifactError('INVALID_REFERENCE')
             for alias, path in sorted(step.saves.items()):
@@ -117,14 +128,14 @@ def compile_artifact(plan, snapshot, environment_raw: bytes) -> ArtifactPackageV
         end = len(source.encode('utf-8'))
         source += '});\n'
         tests.append(dict(test_id=identity, scenario_id=identities[key], test_key='api',
-            spec_path='specs/ownership.spec.ts', configuration_keys=['api'],
-            assertions=[dict(path='specs/ownership.spec.ts', start_byte=start, end_byte=end, criterion_id=s.criterion_id)]))
+            spec_path=spec_path, configuration_keys=['api'],
+            assertions=[dict(path=spec_path, start_byte=start, end_byte=end, criterion_id=s.criterion_id)]))
     if not tests:
         raise ArtifactError('INVALID_REFERENCE')
     files = {
-        'specs/ownership.spec.ts': ('spec', source.encode('utf-8')),
-        'api/scoped-api.ts': ('helper', (TEMPLATES/'api.ts.txt').read_bytes()),
-        'fixtures/api.fixture.ts': ('fixture', (TEMPLATES/'fixture.ts.txt').read_bytes()),
+        spec_path: ('spec', source.encode('utf-8')),
+        'api/scoped-api.ts': ('helper', (templates/'api.ts.txt').read_bytes()),
+        'fixtures/api.fixture.ts': ('fixture', (templates/'fixture.ts.txt').read_bytes()),
         'playwright.config.ts': ('config', (TEMPLATES/'playwright.config.ts.txt').read_bytes()),
         'data/environment.proposed.json': ('data', environment_raw),
         'tsconfig.json': ('data', proposal_bytes(dict(compilerOptions=dict(
@@ -134,14 +145,14 @@ def compile_artifact(plan, snapshot, environment_raw: bytes) -> ArtifactPackageV
         'data/bindings.json': ('data', proposal_bytes(dict(
             initial=sorted(b.key for b in evidence.grounding.bindings if b.initial),
             privateAliases=sorted(b.key for b in evidence.grounding.bindings if b.kind in ('credential', 'session')),
-            requestLimit=sum(len(designed[k].steps) for k in api_keys)))),
+            requestLimit=sum(len(designed[k].steps) for k in api_keys),**material['bindings']))),
         'runtime.json': ('runtime_descriptor', proposal_bytes(dict(
             profile='playwright-1.58.2-ts-api-candidate-v1', library='@playwright/test', version='1.58.2',
             private_input='/run/ats-api/input.json', execution_authorized=False,
             required_supervisor=['exact origin/operation and actor admission', 'private fixed input, no host mounts/provider environment',
                 'durable one-shot claim before fixture seed/send', 'request/body/time/resource ceilings outside package',
                 'immutable sanitized evidence and cancellation/uncertainty recovery'],
-            manual_fixture='Separate future fresh setup; never reuse deleted API article',
+            manual_fixture='Separate future fresh setup; never reuse deleted API article' if environment['schema_version']==1 else 'Separate future fresh setup; never reuse deleted API resources',
             retries=0, browser=False, node='>=22', qualification='not yet executed or isolated-worker qualified'))),
     }
     # Keep the complete existing resolved dependency graph; no installation or

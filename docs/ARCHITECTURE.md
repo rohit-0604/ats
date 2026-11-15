@@ -1,5 +1,13 @@
 # Existing architecture
 
+2026-11-15 bounded application-independence evidence: RealWorld acceptance is locally
+checkpointed; a separate source/M0-reviewed Vikunja workflow now has six genuine AI
+business scenarios, actual M1/package approval, isolated application execution and
+M3 (six tests/five criteria). Static application adapters supply Bearer/integer and
+runtime/M3 mechanics through existing contracts/graph; no new orchestrator or ledger.
+This establishes one additional API workflow, not broad autonomy, held-out model
+quality, production isolation, FIT-03 or PORT completion. [Actual state/evidence](CURRENT_STATE.md).
+
 2026-11-13 product delivery correction: native routing accepts the existing typed
 intent contract and reuses its compiler, registration claim and pending M1 graph.
 Full source custody and exact text survive a smaller prompt projection. Opt-in

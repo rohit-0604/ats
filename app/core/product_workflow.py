@@ -551,12 +551,12 @@ class ProductWorkflow:
                 package_review='not_registered', execution='disabled')
 
     def prepare_api_execution(self, qualification_path: str, package_digest: str) -> dict:
-        from app.core.api_execution import APIExecution
+        from app.core.api_execution import for_package,for_packet
         with self.session() as (graph, _):
             cursor=self._cursor(graph)
             package=self.workspace.package(cursor) if cursor else None
             if package is None or package.digest!=package_digest:raise ProductError('SUBJECT_MISMATCH')
-            packet,digest=APIExecution(self.workspace).prepare(qualification_path,package_digest)
+            packet,digest=for_package(self.workspace,package).prepare(qualification_path,package_digest)
             return dict(packet_digest=digest,packet=packet.model_dump(mode='json'),authority='not_issued',execution='not_started')
 
     def diagnose_api_run(self, packet_digest: str) -> dict:
@@ -583,26 +583,26 @@ class ProductWorkflow:
         raise ProductError('INVALID_ARGUMENTS')
 
     def authorize_api_execution(self, packet_digest: str) -> dict:
-        from app.core.api_execution import APIExecution
+        from app.core.api_execution import for_package,for_packet
         with self.session() as (graph, _):
-            return APIExecution(self.workspace).authorize(packet_digest,self.workspace.reviews.local_context())
+            return for_packet(self.workspace,packet_digest).authorize(packet_digest,self.workspace.reviews.local_context())
 
     def run_api_package(self, packet_digest: str) -> dict:
-        from app.core.api_execution import APIExecution
+        from app.core.api_execution import for_package,for_packet
         with self.workspace.locked():
-            return APIExecution(self.workspace).execute(packet_digest)
+            return for_packet(self.workspace,packet_digest).execute(packet_digest)
 
     def inspect_api_run(self, packet_digest: str) -> dict:
-        from app.core.api_execution import APIExecution
-        return APIExecution(self.workspace).replay(packet_digest)
+        from app.core.api_execution import for_package,for_packet
+        return for_packet(self.workspace,packet_digest).replay(packet_digest)
 
     def cancel_api_run(self, packet_digest: str) -> dict:
-        from app.core.api_execution import APIExecution
-        return APIExecution(self.workspace).cancel(packet_digest,self.workspace.reviews.local_context())
+        from app.core.api_execution import for_package,for_packet
+        return for_packet(self.workspace,packet_digest).cancel(packet_digest,self.workspace.reviews.local_context())
 
     def recover_api_run(self, packet_digest: str) -> dict:
-        from app.core.api_execution import APIExecution
-        return APIExecution(self.workspace).recover(packet_digest,self.workspace.reviews.local_context())
+        from app.core.api_execution import for_package,for_packet
+        return for_packet(self.workspace,packet_digest).recover(packet_digest,self.workspace.reviews.local_context())
 
     def propose_ai(self, task: str, policy_path: str, request_id: str, *, dry_run_response: str | None = None) -> dict:
         policy = read_bounded(policy_path, 16384)

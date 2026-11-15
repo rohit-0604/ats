@@ -113,7 +113,7 @@ class NativeRoutedEffects(ModelEffects):
     def _verify_bound(self,request,profile):
         wire=self.workspace.get(request.wire_digest);wire_messages(profile,wire);bound=request.input_bound
         if bound.get('wire_digest')!=request.wire_digest or bound.get('method')!=profile.token_counter:raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
-        if profile.token_counter in ('pinned_gptoss_bpe','pinned_gemma4_json'):
+        if profile.token_counter in ('pinned_gptoss_bpe','pinned_gemma4_json','pinned_flint_json'):
             if token_bound(self.workspace,profile,wire)!=bound:raise GenerationError('TOKEN_BOUND_IDENTITY_MISMATCH')
         elif profile.token_counter=='gemini_count_tokens':
             proof=decode(self.workspace.get(bound['count_receipt_digest']))
@@ -205,7 +205,10 @@ class NativeRoutedEffects(ModelEffects):
                 observation.pop('quote')
             messages[1]['content']=proposal_bytes(user).decode()
         elif task=='scenarios':
-            if (bundle.get('intent_grounding') or {}).get('profile') in ('reviewed_fixture_focus_v1','reviewed_fixture_dependencies_v2'):
+            if (bundle.get('intent_grounding') or {}).get('profile') in ('source_grounded_dependencies_v2','source_grounded_dependencies_v3'):
+                from app.core.dependency_planning import messages as dependency_messages
+                messages=dependency_messages(bundle['intent_grounding'],self.workspace.snapshot(request.baseline_digest),profile.model_id,profile.output_tokens)
+            elif (bundle.get('intent_grounding') or {}).get('profile') in ('reviewed_fixture_focus_v1','reviewed_fixture_dependencies_v2'):
                 from app.core.scenario_focus import focus_messages
                 messages=focus_messages(bundle['intent_grounding'],self.workspace.snapshot(request.baseline_digest))
             elif bundle.get('intent_grounding'):

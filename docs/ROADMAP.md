@@ -493,6 +493,22 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-15 Vikunja increment: **completed for this bounded workflow:** actual
+source/M0 review, six unchanged genuine Groq business scenarios, typed source/actor/
+ownership/oracle assessment, actual M1/package review, Bearer/integer compilation,
+eight isolated synthetic modes and real Vikunja M3 (6tests/5criteria/14HTTP,0retries,
+78.359s). Four containers stopped, default Inbox IDs1/2 preserved,0.267s zero-effect
+replay with all four DBs/evidence unchanged. RealWorld closure committed at3aeb31b.
+**Due next:** next authentic reviewed requirement and separately bounded model
+comparison (MODEL/EVAL/OBS). **Blocked:** usable distinct-model output; Recursive
+Flint admitted a zero-price request but exhausted completion with null content;
+Groq strict-schema HTTP400 retains unresolved usage. Preserve all holds. Review at
+fresh task/envelope approval; no automatic Gemini/retries. **Deferred with existing
+triggers:** held-out quality, FIT-03, broader frameworks/auth/manual/UI, CI/PORT and
+publication remain at their existing owner/release gates. All19 owners survive;
+no full capability closes. [Current evidence](CURRENT_STATE.md).
+
+
 2026-11-13 product delivery reset: [due/completed/blocked/deferred owner reconciliation](API_VERTICAL_SLICE.md#product-delivery-capability-and-fitness-reconciliation)
 records the native intent/pending-M1 connection and two real provider failures, with
 no AI-generated test or new target run. The allocation is closed; all holds survive.

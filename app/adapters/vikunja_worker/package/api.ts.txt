@@ -1,0 +1,78 @@
+import type { APIRequestContext } from '@playwright/test';
+export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
+export type Scalar = string | number;
+export function validScalar(value: unknown, kind: string): value is Scalar {
+  if (kind === 'string') return typeof value === 'string' && value.length > 0 && value.length <= 4096;
+  return typeof value === 'number' && Number.isSafeInteger(value) &&
+    (kind === 'positive_integer' ? value > 0 : kind === 'nonnegative_integer' && value >= 0);
+}
+export function field(body: Json, path: readonly (string | number)[]): Json | undefined {
+  let value: any = body;
+  for (const key of path) {
+    if (value === null || typeof value !== 'object' || !Object.hasOwn(value, key)) return undefined;
+    value = value[key];
+  }
+  return value;
+}
+export class ScopedApi {
+  private requests = 0;
+  readonly captures = new Map<string, Scalar>();
+  constructor(private context: APIRequestContext, readonly origin: string,
+    private initial: Record<string, Scalar>, readonly requestLimit: number,
+    private privateAliases: string[], private scalarKinds: Record<string, string>, private scheme: string) {
+    if (scheme !== 'Bearer') throw new Error('AUTHENTICATION_SCHEME_DENIED');
+  }
+  contains(value: Json | undefined, expected: string | null): boolean {
+    return typeof expected === 'string' && ((typeof value === 'string' && value.includes(expected)) ||
+      (Array.isArray(value) && value.includes(expected)));
+  }
+  public(value: Json | undefined): Json {
+    if (typeof value === 'string') {
+      for (const alias of this.privateAliases) {
+        const secret = this.captures.get(alias) ?? this.initial[alias];
+        if (typeof secret === 'string' && secret) value = value.split(secret).join('[redacted]');
+      }
+      return value.replace(/(?:gsk_|sk-or-v1-|nvapi-)[A-Za-z0-9_-]{16,}|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[redacted]').slice(0, 1024);
+    }
+    if (Array.isArray(value)) return value.slice(0, 16).map(v => this.public(v));
+    if (value !== null && typeof value === 'object') return '[structured field redacted]';
+    return value ?? null;
+  }
+  value(key: string): Scalar {
+    const value = this.captures.get(key) ?? this.initial[key];
+    if (!validScalar(value, this.scalarKinds[key])) throw new Error('BOUND_VALUE_UNAVAILABLE');
+    return value;
+  }
+  resolve(value: Json): Json {
+    if (typeof value === 'string' && value.startsWith('$')) return this.value(value.slice(1));
+    if (Array.isArray(value)) return value.map(v => this.resolve(v));
+    if (value !== null && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, this.resolve(v)]));
+    return value;
+  }
+  save(alias: string, body: Json, path: readonly (string | number)[]): void {
+    const value = field(body, path);
+    if (this.captures.has(alias) || !validScalar(value, this.scalarKinds[alias])) throw new Error('INVALID_CAPTURE');
+    this.captures.set(alias, value);
+  }
+  async send(method: string, route: string, session: string | null, resource: string | null,
+    payload: Json): Promise<{ status: number; body: Json }> {
+    if (++this.requests > this.requestLimit) throw new Error('REQUEST_LIMIT');
+    const path = resource ? route.replace('{resource}', encodeURIComponent(String(this.value(resource)))) : route;
+    const url = new URL(path, this.origin);
+    if (url.origin !== this.origin || !path.startsWith('/') || path.startsWith('//') ||
+        path.includes('\\') || url.search || url.hash || url.username || url.password) throw new Error('DESTINATION_DENIED');
+    let response;
+    try {
+      response = await this.context.fetch(url.href, { method,
+        data: method === 'GET' || method === 'DELETE' ? undefined : this.resolve(payload),
+        headers: session ? { Authorization: `${this.scheme} ${this.value(session)}` } : {},
+        maxRedirects: 0, maxRetries: 0, failOnStatusCode: false, timeout: 10000 });
+      const status = response.status();
+      if (status >= 300 && status < 400) throw new Error('REDIRECT_DENIED');
+      const bytes = await response.body();
+      if (bytes.length > 65536) throw new Error('RESPONSE_LIMIT');
+      return { status, body: bytes.length ? JSON.parse(bytes.toString('utf8')) : null };
+    } catch { throw new Error('API_RESPONSE_UNAVAILABLE_OR_UNCERTAIN'); }
+    finally { if (response) await response.dispose(); }
+  }
+}

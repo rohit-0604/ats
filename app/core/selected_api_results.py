@@ -72,23 +72,16 @@ def reconcile_selected_api(baseline_raw,plan_raw,package_raw,runner_raw,receipt)
     reconciled=_reconcile_inventory(baseline,plan,package,canonical_result_bytes(batch),runner_raw,{termination_digest:termination_raw},
         native_paths={t.test_id:t.spec_path.removeprefix('specs/') for t in package.manifest.tests},decode_document=decode_native_report)
     transcript_issues=[]
-    if receipt.get('source')=='owned_realworld_worker':
+    if receipt.get('source') in ('owned_realworld_worker','owned_vikunja_worker'):
         from app.core.scenario_intent import resolve_design_evidence
         evidence=resolve_design_evidence(plan.design,baseline)
         counts={next(s.scenario_id for s in plan.scenarios if s.scenario_key==scenario.scenario_key):len(scenario.steps)
             for scenario in evidence.proposal.scenarios if scenario.evidence=='api'}
-        calls=receipt.get('calls',[])
-        if [c.get('ordinal') for c in calls]!=list(range(1,len(calls)+1)) or len(calls)>13:
-            transcript_issues.append('HOST_TRANSCRIPT_INTEGRITY')
-        for pair in reconciled.pairs:
-            if pair.final_outcome=='passed':
-                observed=[c for c in calls if c.get('scenario_id')==pair.scenario_id]
-                if len(observed)!=counts[pair.scenario_id] or not all(c.get('checks') and all(check.get('passed') is True for check in c['checks']) for c in observed):
-                    transcript_issues.append('RUNNER_PASS_WITHOUT_HOST_SUPPORT:'+pair.test_id)
-        if all(p.final_outcome=='passed' for p in reconciled.pairs):
-            final=receipt.get('final_dataset') or {}
-            if final.get('table_counts')!={'User':2,'Article':0,'Comment':0,'Tag':0}:
-                transcript_issues.append('FINAL_DATASET_CONFLICT')
+        if receipt['source']=='owned_realworld_worker':
+            from app.adapters.realworld_results import host_issues
+        else:
+            from app.adapters.vikunja_results import host_issues
+        transcript_issues=host_issues(receipt,reconciled,counts)
     rows=[]
     tests={t.test_id:t for t in package.manifest.tests}
     for pair in reconciled.pairs:
@@ -128,7 +121,7 @@ def render_report(report):
         text=html.escape(str(value)).replace('|','&#124;').replace('\n',' ')
         for char in ('\\','[',']','`','*','_','~','#'):text=text.replace(char,'\\'+char)
         return text
-    lines=['# ATS RealWorld API execution report','',f"Run: `{report['run_id']}`",'',
+    lines=['# ATS API execution report','',f"Run: `{report['run_id']}`",'',
         f"Package: `{report['package_digest']}`",'',f"Evidence source: {safe(report['source'])}",'',
         report['defect_classification'],'','| Test ID | Criterion ID | Outcome |','| --- | --- | --- |']
     lines += [f"| {r['test_id']} | {r['criterion_id']} | {safe(r['outcome'])} |" for r in report['tests']]

@@ -139,6 +139,9 @@ class APIExecution:
             raise ProductError('API_EXECUTION_AUTHORITY_CHANGED')
         package=parse_package(self.workspace.reviews.export_subject('package',p.package_digest))
         if package.qualification.selection_digest!=p.selection_digest:raise ProductError('API_SELECTION_CHANGED')
+        from app.artifact_contracts import decode_payload
+        environment=json.loads(next(decode_payload(x.content_base64) for x in package.payloads if x.path=='data/environment.proposed.json'))
+        if environment.get('schema_version')!=getattr(self,'environment_schema_version',1):raise ProductError('API_APPLICATION_PROFILE_MISMATCH')
         return package
 
     def prepare(self,qualification_path,package_digest):
@@ -269,7 +272,7 @@ class _Run:
         self.s,self.p,self.package,self.digest=service,p,package,digest
         self.runtime_base,_=qualification_assets(service.verify_assets(p))
         self.started=time.monotonic();self.calls=[];self.dispatches=0;self.container_ids={};self.values={};self.secrets=[];self.captures={}
-        self.private_root=ROOT/'tmp/api-run-20261110';self.worker=None;self.blocked=False;self.stats=[]
+        self.private_root=getattr(self,'artifact_root',ROOT/'tmp/api-run-20261110');self.worker=None;self.blocked=False;self.stats=[]
         validate_path(self.private_root/'containment.probe')
         self.dir=self.private_root/p.run_id
         if not self.dir.resolve().is_relative_to(self.private_root.resolve()) or not self.private_root.resolve().is_relative_to(ROOT.resolve()):raise ProductError('API_ARTIFACT_PATH')

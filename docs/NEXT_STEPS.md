@@ -1,18 +1,20 @@
 # Next product increment
 
-The [genuine AI RealWorld milestone](API_VERTICAL_SLICE.md#product-milestone-1-planning-boundary)
-is complete for its bounded API scope: actual AI proposal, source grounding, M1/package
-approval, isolated application execution and M3 pass. Six tests/five API criteria
-passed; two manual HOLD/two deferred remain. Exact run/authority is consumed; all
-unknown-cost holds, original output and prior failed qualification evidence survive.
+The bounded RealWorld and Vikunja AI-to-execution workflows both passed actual
+M0/M1/package review, isolated application execution and M3. Vikunja's six original
+Groq business scenarios cover five criteria; its14-request run retained the two
+default Inbox projects and stopped all four containers. See [CURRENT_STATE](CURRENT_STATE.md)
+for exact identities, original evidence, setup failures, checkpoint and Git status.
+Consumed grants never authorize another run; preserve all historical unknown holds.
 
-Next is the small Vikunja API milestone through the existing workflow, with fresh
-application/task/review/target authority. Continue a nonblocking genuine second-model
-comparison after exact transport/tokenizer/free-quota qualification; NVIDIA/OpenRouter
-gaps remain. No automatic Gemini, reuse of consumed grants, new inference or target
-execution is authorized by completion of this RealWorld run.
+Next actual comparison requires a fresh reviewed task and explicit bounded V2
+authorization. Recursive Flint admitted one free request but returned null content
+at its completion cap; no semantic quality ranking is supported. NVIDIA free quota
+and direct transport remain unqualified. No automatic Gemini or retry. Do not block
+completed product acceptance on another provider-discovery milestone.
 
-[CURRENT_STATE](CURRENT_STATE.md) owns current evidence and uncommitted Git state.
-The [19-owner tracker](ROADMAP.md#persistent-capability-delivery-tracker) retains all
-broader capabilities, FIT-03, manual/UI, model-quality, portability/CI and release gates.
-No new architecture audit or orchestration framework is a prerequisite for Vikunja.
+Select the next authentic requirement/workflow through existing source/review gates;
+no architecture reset or speculative framework is a prerequisite. The [19-owner
+tracker](ROADMAP.md#persistent-capability-delivery-tracker) retains held-out quality,
+FIT-03, broader framework/auth/manual/UI, portability/CI and release obligations.
+No new inference, target execution, push or deployment follows from this completion.

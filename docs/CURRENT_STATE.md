@@ -1,5 +1,80 @@
 # Active engineering state
 
+## Vikunja AI-to-execution acceptance - 2026-11-15
+
+**The bounded Vikunja milestone passed:** actual source/M0 review, six genuine Groq
+business scenarios, accepted source/actor/oracle assessment, actual M1/package review,
+isolated real Vikunja execution and M3. Six tests/all five criteria passed. Four
+containers stopped; fresh volume retained. RealWorld was not rerun and its15-file
+closure is committed at `3aeb31b246b50219ca9f940f8399c94e9063d276`.
+
+Run `6bd54332-2a02-4135-b9fb-2aaff557ee75`; exact consumed packet
+`sha256:6ae1c433744a2f46d357b2003bd2716bb160ea4f1682be45fa19ed99e4108014`.
+Actual approvals: M0 `call_edf897f1ab274c8a95a070059046cded`, M1
+`call_6ff8c82671c24e498022b1e304546192`, package/workers
+`call_e32fdca7fabb4e6faa305c24305ae793`, target
+`call_ea73144b3c6c45b2a23ffed4d2e872ca`. M0/M1/package sequences1/1/2.
+Baseline `005ae7c6...977b797`, plan `96590f0b...f99cb0d`, package `57a9d652...bd11093`.
+Pinned official image `751ee43b...ca5691` reported Vikunja0.24.6/go1.23.4; no
+source-build attestation claimed. Separate V2 application/target authority, fresh
+Bearer sessions and integer project/task IDs; no RealWorld sessions/data/authority.
+
+Fourteen authorized HTTP requests,0 retries/uncertain requests,78.359s host operation.
+A created project3/task1; authenticated unshared B rename403; owner A reread200,
+same task/project IDs and original title. Owner cleanup200/404/200. Final SQLite
+integrity ok:2users,2default Inbox projects (IDs1,2),0tasks, identical to provisioned
+baseline. Native exit0, no M3 host issues.0.267s cached inspection/execute replay
+made zero Docker/process/key calls; all four DBs and all run evidence unchanged.
+
+Groq request `ebdf00fc-6ef4-4433-a28c-9adf98dc899a`:2,629input+802output=3,431tokens,
+20reasoning included,2,280ms. Original six AI rows unchanged, no operator support
+rows. Source-reviewed bindings supply mechanics/oracle values; compiler adds only
+unique dependency edges. Positive IDs and retained title/IDs remain explicitly
+approved M0 test invariants. Allocation CLOSED; estimated free cost0, billed cost
+unknown,10,000micro-USD held,0token reservation. No inference/run authority remains.
+
+Eight exact-package synthetic worker modes passed/128.861s;38affected offline
+checks/106.430s;31host/M3 checks/5.991s before the successful run. Cohorts overlap.
+Two separately authorized setup failures remain preserved: first initializer was
+never started (CAP_CHOWN/Desktop path canonicalization); second exited1 before
+application start (UID1000/mode0700 copy-up). Both made0HTTP. Mandatory volume-nocopy
+prevents image-state inheritance; root initializer retains only CHOWN, then exits.
+Scratch target joins a trusted225s private PID/network anchor; generated code runs
+in a separate nonroot network-none worker. All host mounts read-only, no ports.
+
+Two prior Groq JSON-object outputs remain rejected for one invalid oracle key.
+Strict-schema Groq request `a4c74699-349c-4f95-923f-87758b050fc0`: complete
+HTTP400/json_validate_failed,2,202ms, no usable output/usage; cause beyond that code
+unknown.6,786tokens+10,000micro-USD remain held. Fresh pre-inference paired catalog
+labels changed no source/actor/obligation/oracle value or compiler rule, and repaired
+no historical output. Recursive Flint request `837ca4bb-8cfc-4a22-a446-db3343d542a0`
+was admitted on exact Recursive/BF16 but returned length/null content:2,461+2,048=
+4,509tokens,20,969ms,provider-reported cost0. Its2,471reasoning breakdown exceeds
+completion; do not add it to total. No scenario-quality comparison is possible.
+All five Vikunja allocations are CLOSED; all historical holds/raw outputs/grants,
+stop markers, claims and failed containers/volumes survive. No automatic Gemini.
+
+Evidence: `tmp/vikunja-m1-20261115/paired-labels/actual-acceptance.json`, exact
+approvals, original output and `actual-nocopy-postflight.json`. Native/host/M3:
+`tmp/vikunja-run-20261115/6bd54332-2a02-4135-b9fb-2aaff557ee75/`.
+[Public acceptance](../examples/model-routing/vikunja-m1.public.json);
+[actual comparison limits](../examples/model-routing/vikunja-model-comparison.public.json).
+Accepted source archive before restoring three existing Python files' LF style:
+`tmp/vikunja-m1-20261115/accepted-source-before-newline.zip`,
+SHA256 `80b6040474d1f7b6727e2e078fa0f9d1fceb39b8be5c021b6bc0b38ea7612564`;
+verified41-file inventory in `accepted-source-recovery.json`. Never extract over
+active work. Payload/worker bytes unchanged; no approved evidence rewritten.
+Final post-formatting cohort:46 focused checks passed/8.438s,0failures/errors/skips; no target/provider calls.
+
+Exact Vikunja source inventory and any authorized local-commit receipt are kept in
+`tmp/vikunja-m1-20261115/reviewed-inventory.json` and `local-checkpoint.json`.
+Check Git for current HEAD/index; the completion summary reports the actual state.
+The unrelated comparison JSON is byte-preserved/excluded. No install/push/deployment.
+No blocker remains for this bounded workflow. Next distinct-model comparison needs
+a new reviewed task/envelope: Flint output exhausted its cap, NVIDIA quota/transport
+remain unqualified. FIT-03, held-out quality, broader framework/auth/manual/UI,
+portability/CI/release and both known historical regression failures stay open.
+
 ## Product Milestone 1 - genuine AI RealWorld execution passed - 2026-11-14
 
 **The first genuine AI-designed, actually M1/package-reviewed RealWorld scenario

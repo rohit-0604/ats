@@ -1,5 +1,33 @@
 # Secure foundation and two application adapters
 
+## Actual Vikunja acceptance - 2026-11-15
+
+The source-reviewed [M0](../examples/applications/vikunja/baseline.reviewed.json)
+and [source witnesses](../examples/applications/vikunja/source-bundle.reviewed.json)
+received actual approval; the older draft below remains historical. Six original
+Groq business rows passed actual M1/package review and real isolated Vikunja0.24.6
+execution:6tests/5criteria/14HTTP,78.359s,0retries/uncertain calls. Owner A's task1
+in project3 survived B's403 rename with original title; cleanup restored default
+Inbox project IDs1/2 and no tasks. All four containers stopped.0.267s zero-effect
+replay left all four DBs/evidence unchanged. [Acceptance](../examples/model-routing/vikunja-m1.public.json).
+
+The existing compiler now activates Bearer/integer support through explicit V2
+application environment binding; V1 bytes remain qualified by affected tests.
+Positive-integer plans require the updated reader; legacy V1 compilation rejects
+that operator. Explicit V2 environment/profile binding activates it; old persisted
+bytes are not migrated.
+A separate static application execution adapter preserves authority, no-resend,
+private IPC and M3 while avoiding RealWorld data/session/target assumptions.
+The scratch target uses a bounded private PID/network anchor; generated code has
+its own nonroot network-none worker. Fresh volumes forbid image copy-up. Two early
+setup failures and all inference failures/holds remain intact; no oracle weakened.
+Review-only pinned upstream text retains its source/license notices; no upstream
+Go implementation is incorporated into ATS execution logic. [Source notice](../examples/applications/vikunja/NOTICE.md).
+No general model quality, production isolation, portable release or independent
+security review is established. [CURRENT_STATE](CURRENT_STATE.md) owns exact evidence.
+
+## Historical offline boundary - 2026-11-12
+
 2026-11-12. Offline implementation and local checkpoints are authorized. No new
 model call, credential access, target start/mutation, install, publication or deployment.
 [CURRENT_STATE](CURRENT_STATE.md) is the handoff; this page owns the adapter boundary.
