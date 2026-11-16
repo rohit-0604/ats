@@ -1,15 +1,18 @@
-# After engineering consolidation
+# After configured API onboarding acceptance
 
-Stop after the requested consolidation. See [CURRENT_STATE](CURRENT_STATE.md) and
-the [measured report](ENGINEERING_CONSOLIDATION.md) for cleanup, shared mechanics,
-authority-check timings, regression results and preserved acceptance evidence.
+The requested PocketBase onboarding and real end-to-end speed comparison passed.
+See [CURRENT_STATE](CURRENT_STATE.md) and the
+[acceptance/limits](APPLICATION_ADAPTERS.md#configured-api-onboarding-acceptance---2026-11-16).
+The earlier [consolidation report](ENGINEERING_CONSOLIDATION.md) remains historical;
+do not repeat its inventory, cleanup or completed targets.
 The reviewed local checkpoint requires exact staging approval; check Git and the
-receipt under `artifacts/consolidation/20261115/` for the actual committed state.
+receipt under `artifacts/onboarding/20261116/` for the actual committed state.
 
-No third application, provider experiment or target rerun follows automatically.
+No further application, provider experiment or target rerun follows automatically.
 Any next product task must define fresh source/review/authority scope. Configuration-
-driven onboarding still needs explicit profile/template, provisioning and runtime
-qualification; the proposed finite preflight envelope needs a separately reviewed
+driven onboarding is now proved for the bounded V3 family; new auth/schema/runtime
+families and automatic source-to-configuration need their own qualification.
+The earlier proposed finite preflight envelope still needs a separately reviewed
 versioned contract and negative tests. Existing consumed grants cannot be reused.
 
 RealWorld and Vikunja remain completed bounded observations. All nineteen capability

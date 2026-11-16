@@ -51,6 +51,12 @@ def compile_intent_dependencies(value,baseline,grounding):
         for action in row['actions']:
             request=requests[action['request']]
             needed.extend(alias for alias in (request.session,request.resource) if alias and alias not in available)
+            # Observations can consume a created identity even when the request
+            # has no resource URL (for example login returning that identity).
+            oracle=oracles.get(action['oracle'])
+            if oracle is not None:
+                needed.extend(c.value[1:] for c in oracle.checks
+                    if isinstance(c.value,str) and c.value.startswith('$') and c.value[1:] not in available)
             for alias in tuple(needed):
                 if alias in available:continue
                 producer=producers.get(alias)
@@ -72,8 +78,14 @@ def compile_intent_dependencies(value,baseline,grounding):
             if (operations[request.operation].effect!='delete' or oracle is None or not 200<=oracle.status<300):continue
             for consumer in rows:
                 if consumer is row:continue
+                bindings={b.key:b for b in g.bindings}
+                resource=bindings.get(request.resource)
                 if consumer['evidence']=='manual' or any(requests[a['request']].resource==request.resource and request.resource is not None
-                    or request.resource in requests[a['request']].saves for a in consumer['actions']):
+                    or request.resource in requests[a['request']].saves
+                    or (resource is not None and resource.purpose=='authentication_identity'
+                        and requests[a['request']].session is not None
+                        and bindings[requests[a['request']].session].actor==resource.actor)
+                    for a in consumer['actions']):
                     edge(row['scenario_key'],consumer['scenario_key'])
     normalized=ScenarioIntentProposalV1.model_validate(resolved)
     # The unchanged V1 compiler still enforces every business observation, exact

@@ -1,4 +1,94 @@
-# Secure foundation and two application adapters
+# Application profiles and configured API execution
+
+## Configured API onboarding acceptance - 2026-11-16
+
+**PocketBase v0.40.6 was actually onboarded and executed through configuration**,
+with zero new application-specific Python modules. Four inputs are
+[profile](../examples/applications/pocketbase-users-v1/profile.json),
+[M0 draft](../examples/applications/pocketbase-users-v1/baseline.draft.json),
+[intent grounding](../examples/applications/pocketbase-users-v1/intent-grounding.json)
+and [target configuration](../examples/applications/pocketbase-users-v1/target.json).
+The [source bundle](../examples/applications/pocketbase-users-v1/source-bundle.json)
+and [MIT notice](../examples/applications/pocketbase-users-v1/NOTICE.md) are review
+evidence, not additional executable adapters. No custom target schema/hook was added.
+Pinned upstream `9d281ccaba65f2686eb7b0b614ccda72d1116a1b` creates the default users
+collection with owner-only view/update/delete and open registration. Failed owner
+update filtering returns404; Bearer compatibility is explicit in source. The official
+Linux zip and extracted binary are hash-bound; no source-build attestation is claimed.
+
+Actual M0/M1/package sequences1/1/2 accepted four criteria, seven unchanged genuine
+Groq rows and eight AI-selected business actions. A/B separately register and login;
+B's rename of A returns404; owner A rereads the same ID/original name; each owner
+deletes204. Retained ID/name and final users0 remain explicitly operator-approved
+inferred invariants. No operator support rows, repaired output or weakened oracle.
+Groq used1956input+882output=2838tokens (48reasoning included),2483ms; estimated free
+cost0, billed cost unknown,10000micro-USD held. All historical holds remain.
+
+The existing `ApplicationProfileV1` now admits reviewed data at a contained convention
+path; no Python registry edit is required. Environment V3 uses shared typed templates
+and verifies profile/source/capture bindings. The existing intent compiler additionally
+resolves producer edges used by observations and declared `authentication_identity`
+session lifetimes. It invents no business action or assertion. A finite packet V3 and
+configured service reuse M0/M1/package review, source/authority checks, pre-effect
+single-use claims, private IPC, cancellation/recovery and M3. The simpler option of
+changing hardcoded V1 would alter its golden generation/authority scope; additive V3
+keeps V1/V2 contracts and historical results compatible. No new graph, ledger or
+plugin framework was introduced.
+
+Ten exact-package synthetic modes passed/86.484s; one root CHOWN-only empty-volume
+initializer and ten nonroot workers stopped. A hash-format admission bug first stopped
+before any claim/Docker call. The old packet/approval/closure remain; fresh corrected
+worker approval preceded the pass. Negative controls assert failure/interruption;
+their intentional native failures are successful qualification, not application M3.
+The final affected cohort passed67checks/23.144s with zero failures/errors/skips;
+seven worker scripts passed syntax checks. No full-suite/CI/lint/type claim.
+
+Fresh bind baseline `84147c0a-2163-4123-8133-98d2044bc0c9` and volume-backed
+`739035ab-e953-43a7-a6af-1c6b307f6001` both passed actual M3:7tests/4criteria/8HTTP.
+Same package `900dd012…d7689f`, image, binary, assertions and instrumentation; separate
+grants/data/identities. No RealWorld/Vikunja target rerun. All17containers stopped,
+five new volumes retained. Both cached runs replayed with zero process/Docker/key
+calls, four DBs/68run files unchanged; all6,344historical files remain identical.
+
+| Measured interval, seconds | Bind baseline | Read-only dependency volume |
+| --- | ---: | ---: |
+| Full authorized workflow wall | 67.850 | 37.186 |
+| Host run, including setup/shutdown | 57.625 | 26.656 |
+| Worker child | 42.810 | 15.655 |
+| Playwright program loading (nested in startup) | 13.065 | 0.823 |
+| Startup to reporter construction | 15.337 | 1.538 |
+| Reporter construction to collection complete | 0.389 | 0.334 |
+| Collection complete to first test (worker dispatch/import window) | 14.328 | 1.366 |
+| Actual application HTTP, summed | 0.379 | 0.394 |
+| Host bridge, including Docker/IPC | 1.642 | 1.703 |
+| M3 reconciliation/export | 0.485 | 0.468 |
+
+The measured change is **45.19% lower full authorized workflow wall**, not a
+microbenchmark claim. Loading qualifies as the bottleneck; collection and actual HTTP
+were small. A sealed671-file archive prepares an independent fresh Linux volume,
+mounted read-only in the nonroot worker; package/root/host mounts and all business
+assertions stay protected. Extra preparation is included. Timing intervals overlap;
+do not sum nested measures. This is one ordered Windows Docker Desktop pair, not a
+statistical or portability result. First-time source-review completion to ready
+packet was3957.462s (~66min), including generic development/reviews/operator waits;
+earlier selection and active human time were not measured. Inert materialization/
+verification alone took22.138s; this is not a future-app setup benchmark.
+
+[Public metrics and limitations](../examples/model-routing/profile-onboarding.public.json).
+Original output/approvals and comparison are under `artifacts/onboarding/20261116/`;
+native/host/M3 evidence under `artifacts/api-runs/<run-id>/`. No raw model output,
+database, grant, receipt or runtime binary belongs in source control.
+
+**Remaining scope:** manual source/configuration curation; one compatible JSON API
+using synthetic string inputs, finite Token/Bearer descriptions and typed captures;
+the actual new target exercises Bearer/string IDs and a pinned single Linux binary
+with SQLite observation in the existing Node/Bun image. Other auth/cookies/query/
+multipart/schema/runtime/database families need explicit qualification, not hidden
+application code. General model quality, independent FIT-03 attestation, clean install,
+maintained CI, portability and production isolation remain open. FIT-01/02/06/07/08/
+11/13 receive this scoped evidence; FIT-04/05/09/10/12 retain existing owners/triggers.
+No consumed grant permits another inference or target run. All19capability owners
+remain in the tracker; no universal configuration-only onboarding claim follows.
 
 ## Actual Vikunja acceptance - 2026-11-15
 

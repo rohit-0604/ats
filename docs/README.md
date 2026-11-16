@@ -19,7 +19,7 @@ Read affected authorities below before changing behavior; do not load every docu
 | Routing / V2 effect accounting | [Provider-neutral offline qualification](PRODUCT_MODEL_EFFECT_VERIFICATION.md#provider-neutral-routing-offline-qualification), [MODEL requirements](CAPABILITY_REQUIREMENTS.md#cap-model---adaptive-model-selection-and-routing) |
 | Genuine native multi-model routing / actual public experiments / closed authorization | [Native implementation, metrics and limits](PRODUCT_MODEL_EFFECT_VERIFICATION.md#native-multi-model-routing-and-actual-experiments) |
 | Requirements/scenario/package CLI | [Product package workflow](PRODUCT_PACKAGE_VERIFICATION.md); [existing proposal path](PRODUCT_AI_PROPOSAL_VERIFICATION.md) |
-| Two application profiles | [APPLICATION_ADAPTERS](APPLICATION_ADAPTERS.md) |
+| Application profiles / configured API onboarding acceptance | [APPLICATION_ADAPTERS](APPLICATION_ADAPTERS.md) |
 | Measured repository hygiene, shared mechanics and execution timing | [Engineering consolidation](ENGINEERING_CONSOLIDATION.md) |
 | Reviewed task/application/source binding / context / frozen retrieval benchmark | [CONTEXT_ENGINEERING](CONTEXT_ENGINEERING.md) |
 | Witnessed domain proposals / controlled AI interpretation / advisory adjudication | [Domain implementation and evaluation](CONTEXT_ENGINEERING.md#witnessed-domain-understanding) |

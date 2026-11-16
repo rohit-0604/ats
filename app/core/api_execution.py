@@ -16,6 +16,9 @@ def for_package(workspace,package):
     from app.product_contracts import ProductError
     environment=json.loads(next(decode_payload(p.content_base64) for p in package.payloads if p.path=='data/environment.proposed.json'))
     if environment.get('schema_version')==1:return APIExecution(workspace)
+    if environment.get('schema_version')==3:
+        from app.core.profile_api_execution import ProfileAPIExecution
+        return ProfileAPIExecution(workspace)
     if environment.get('schema_version')==2 and environment.get('application_profile_id')=='vikunja-task-v1':
         from app.adapters.vikunja_execution import VikunjaExecution
         return VikunjaExecution(workspace)
@@ -32,6 +35,9 @@ def for_packet(workspace,digest):
     if proposal_digest(raw)!=digest:raise ProductError('API_PACKET_INTEGRITY')
     profile=json.loads(raw).get('profile')
     if profile=='owned-selected-api-worker-v1':return APIExecution(workspace)
+    if profile=='owned-profile-api-worker-v3':
+        from app.core.profile_api_execution import ProfileAPIExecution
+        return ProfileAPIExecution(workspace)
     if profile=='owned-vikunja-api-worker-v2':
         from app.adapters.vikunja_execution import VikunjaExecution
         return VikunjaExecution(workspace)

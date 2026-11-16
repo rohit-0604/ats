@@ -1,5 +1,14 @@
 # Existing architecture
 
+2026-11-16: a finite configured API environment/packet V3 extends the existing
+profile, intent, compiler, review, execution and M3 boundaries. PocketBase's default
+users workflow passed genuine AI/M0/M1/package/two fresh execution/M3 through four
+configuration files and no new named application Python module. Legacy V1/V2
+generation/results remain compatible. Qualified read-only dependency volumes reduce
+the observed full workflow67.850s ->37.186s on one ordered Windows pair. No plugin,
+new graph or ledger was introduced; arbitrary runtime/auth/schema onboarding remains
+unqualified. [Contracts, evidence and limits](APPLICATION_ADAPTERS.md#configured-api-onboarding-acceptance---2026-11-16).
+
 2026-11-15 bounded application-independence evidence: RealWorld acceptance is locally
 checkpointed; a separate source/M0-reviewed Vikunja workflow now has six genuine AI
 business scenarios, actual M1/package approval, isolated application execution and

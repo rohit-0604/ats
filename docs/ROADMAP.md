@@ -493,6 +493,20 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-16 reusable onboarding: **completed scoped EXT/AUTHENV/MODEL/WORKFLOW/HITL**
+source/configuration, genuine unchanged seven-row intent and actual M0/M1/package
+decisions; **completed scoped EXEC/DATA/OBS/EFFICIENCY qualification** is ten isolated
+synthetic worker modes and phase instrumentation, not application acceptance.
+**Completed actual EXEC/DATA/RECOVERY/EFFICIENCY:** separate fresh baseline and
+optimized PocketBase runs both passed M3 (7tests/4criteria/8HTTP each);67.850s
+->37.186s full authorized workflow wall. All17containers stopped/five volumes kept;
+zero-effect cached replay preserved four DBs/68run files and6,344historical files.
+**Due:** reviewed local checkpoint. **Blocked/deferred:** broader config-only
+families, automatic source/config curation, held-out quality, FIT-03, CI/PORT
+and release stay with existing owners; revisit at next independently scoped
+onboarding/runtime/release task. All19owners/acceptance obligations remain intact;
+no further model/target authority. [Exact acceptance/limits](APPLICATION_ADAPTERS.md#configured-api-onboarding-acceptance---2026-11-16).
+
 2026-11-15 consolidation: **completed scoped DATA/RECOVERY/OBS/EFFICIENCY/EXT**:
 exact approved cleanup, immutable-evidence verification, shared transcript checks
 and measured same-boundary compilation reuse. **Due:** reviewed local checkpoint.

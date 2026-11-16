@@ -264,7 +264,9 @@ class APIExecution:
             package=self.authority(p);self.verify_assets(p)
             write_export(self._path('api-claim-'+p.run_id+'.json'),proposal_bytes(dict(packet_digest=digest,run_id=p.run_id,
                 started_epoch=time.time(),rule='Single use; a claim without a result is uncertain and must never resend.')))
-        return _Run(self,p,package,digest).run()
+        return self._run(p,package,digest)
+
+    def _run(self,p,package,digest):return _Run(self,p,package,digest).run()
 
 
 class _Run:
@@ -277,6 +279,10 @@ class _Run:
         self.dir=self.private_root/p.run_id
         if not self.dir.resolve().is_relative_to(self.private_root.resolve()) or not self.private_root.resolve().is_relative_to(ROOT.resolve()):raise ProductError('API_ARTIFACT_PATH')
         self.dir.mkdir(mode=0o700);validate_path(self.dir/'receipt.probe')
+        self.load_design()
+
+    def load_design(self):
+        service,p=self.s,self.p
         from app.selected_plan_contracts import parse_plan
         parent=parse_plan(service.workspace.reviews.export_subject('plan',p.plan_digest))
         evidence=resolve_design_evidence(parent.design,service.workspace.snapshot(p.baseline_digest))
@@ -290,6 +296,7 @@ class _Run:
         scenario_ids={s.scenario_key:s.scenario_id for s in parent.scenarios}
         self.step_owners=[scenario_ids[key] for key in order for step in scenarios[key].steps]
         self.ops={op.key:op for op in evidence.grounding.operations}
+        self.design_bindings={b.key:b for b in evidence.grounding.bindings}
 
     def save(self,name,value):
         raw=proposal_bytes(value);self.assert_private_free(raw)

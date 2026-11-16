@@ -52,6 +52,41 @@ def host_transcript_issues(receipt,reconciled,counts,request_ceiling):
     return issues
 
 
+def profile_host_issues(receipt,reconciled,counts,package):
+    """V3 host support is checked against reviewed configuration, never its own claim."""
+    from app.profile_execution_contracts import ProfileExecutionPacketV3
+    from app.core.profile_api_runtime import target_for
+    from app.artifact_contracts import decode_payload
+    from app.core.generation_proposal import proposal_digest
+    from app.result_contracts import ResultError
+    try:
+        packet=ProfileExecutionPacketV3.model_validate(receipt.get('environment',{}))
+        environment=json.loads(next(decode_payload(p.content_base64) for p in package.payloads if p.path=='data/environment.proposed.json'))
+        profile,target=target_for(environment['application_profile_id'])
+    except Exception:raise ResultError('AUTHORITY_MISMATCH') from None
+    if (environment.get('schema_version')!=3 or (packet.application_profile_id,packet.application_profile_digest,packet.origin,
+            packet.package_digest,packet.run_id,packet.attempt_id)!=(environment['application_profile_id'],environment['application_profile_digest'],
+            environment['origin'],package.digest,receipt['run_id'],receipt['attempt_id'])
+            or packet.target_configuration_digest!=proposal_digest(proposal_bytes(target))
+            or packet.request_ceiling!=sum(counts.values())):
+        raise ResultError('AUTHORITY_MISMATCH')
+    issues=host_transcript_issues(receipt,reconciled,counts,sum(counts.values()));calls=receipt.get('calls',[])
+    if receipt.get('attempted_requests')!=len(calls) or receipt.get('uncertain_requests'):
+        if 'HOST_TRANSCRIPT_INTEGRITY' not in issues:issues.insert(0,'HOST_TRANSCRIPT_INTEGRITY')
+    if all(p.final_outcome=='passed' for p in reconciled.pairs):
+        initial=receipt.get('initial_dataset') or {};final=receipt.get('final_dataset') or {}
+        expected_initial={t.name:t.initial_count for t in target.tables};expected_final={t.name:t.final_count for t in target.tables}
+        valid=(len(calls)==sum(counts.values()) and initial.get('integrity')=='ok' and final.get('integrity')=='ok'
+            and initial.get('table_counts')==expected_initial and final.get('table_counts')==expected_final
+            and receipt.get('dataset_quality')=='quiescent_after_runner_report')
+        for table in target.tables:
+            before=initial.get('ids',{}).get(table.name);after=final.get('ids',{}).get(table.name)
+            if (not isinstance(before,list) or not isinstance(after,list) or len(before)!=table.initial_count or len(after)!=table.final_count
+                    or table.initial_count==table.final_count and before!=after):valid=False
+        if not valid:issues.append('FINAL_DATASET_CONFLICT')
+    return issues
+
+
 def reconcile_selected_api(baseline_raw,plan_raw,package_raw,runner_raw,receipt):
     baseline=validate_model(BaselineSnapshotV1,parse_json(baseline_raw))
     plan=parse_plan(plan_raw);package=parse_package(package_raw)
@@ -85,16 +120,17 @@ def reconcile_selected_api(baseline_raw,plan_raw,package_raw,runner_raw,receipt)
     reconciled=_reconcile_inventory(baseline,plan,package,canonical_result_bytes(batch),runner_raw,{termination_digest:termination_raw},
         native_paths={t.test_id:t.spec_path.removeprefix('specs/') for t in package.manifest.tests},decode_document=decode_native_report)
     transcript_issues=[]
-    if receipt.get('source') in ('owned_realworld_worker','owned_vikunja_worker'):
+    if receipt.get('source') in ('owned_realworld_worker','owned_vikunja_worker','owned_profile_api_worker'):
         from app.core.scenario_intent import resolve_design_evidence
         evidence=resolve_design_evidence(plan.design,baseline)
         counts={next(s.scenario_id for s in plan.scenarios if s.scenario_key==scenario.scenario_key):len(scenario.steps)
             for scenario in evidence.proposal.scenarios if scenario.evidence=='api'}
         if receipt['source']=='owned_realworld_worker':
             from app.adapters.realworld_results import host_issues
-        else:
+        elif receipt['source']=='owned_vikunja_worker':
             from app.adapters.vikunja_results import host_issues
-        transcript_issues=host_issues(receipt,reconciled,counts)
+        if receipt['source']=='owned_profile_api_worker':transcript_issues=profile_host_issues(receipt,reconciled,counts,package)
+        else:transcript_issues=host_issues(receipt,reconciled,counts)
     rows=[]
     tests={t.test_id:t for t in package.manifest.tests}
     for pair in reconciled.pairs:

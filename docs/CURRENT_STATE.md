@@ -1,5 +1,40 @@
 # Active engineering state
 
+## Reusable API onboarding accepted - 2026-11-16
+
+Starting HEAD `e1d0c5940bb7c07c61689463ba1a93b71593c734`; unrelated comparison
+edit remains byte-preserved. Four declarative configurations plus source/license
+evidence describe PocketBase0.40.6 default users; no new named application Python
+adapter, worker or compiler. Generic environment/packet V3 reuse existing reviews,
+single-use claims, isolated worker and M3; legacy V1/V2 paths remain supported.
+Actual M0/M1/package sequences1/1/2. Groq returned seven unchanged AI scenarios /
+eight actions covering four criteria: A/B registration/login, B404 rename denial,
+owner same-ID/original-name reread and owner204 cleanup / final users0. Actual
+usage1956+882=2838tokens,2483ms; allocation closed,10000micro-USD cost hold retained.
+All15historical model ledgers and both original M3 reports are unchanged.
+Ten synthetic worker modes passed/86.484s;all11containers stopped,volumes retained.
+Final affected cohort:67checks passed/23.144s,zero failures/errors/skips; no full-suite claim.
+One initial qualification hash-format preflight made zero Docker calls/claims;
+its original review and closure remain. Fresh corrected worker-only approval was
+actually obtained before the successful pass. Actual target approval
+`call_0c1a295d09ff4cd2a98977cf2aa364e2` admitted two separate fresh V3 grants.
+Both real PocketBase runs passed M3:7tests/4criteria/8HTTP each. Baseline run
+`84147c0a-2163-4123-8133-98d2044bc0c9`; optimized
+`739035ab-e953-43a7-a6af-1c6b307f6001`. Full authorized workflow wall
+67.850s ->37.186s (45.19%); host run57.625s ->26.656s. Identical approved package,
+binary/oracles, fresh data; only dependency storage changed. One ordered pair,
+not a statistical/general performance benchmark. Application HTTP~0.38/0.39s;
+Playwright program loading13.065s ->0.823s identified the actual bottleneck.
+All17qualification/acceptance containers stopped;five volumes retained. Both
+cached runs replayed with zero process/Docker/key calls and all four DBs/68run
+files unchanged. All6,344 historical files remain byte-identical. No grant remains
+for another model/target run. No push/deployment/deletion. Check Git and the local
+checkpoint receipt under `artifacts/onboarding/20261116/` for committed state.
+[Acceptance and precise limitations](APPLICATION_ADAPTERS.md#configured-api-onboarding-acceptance---2026-11-16);
+[public metrics](../examples/model-routing/profile-onboarding.public.json).
+This proves the bounded Bearer/string-ID/single-binary SQLite family, not arbitrary
+configuration-only onboarding or production trust. No next application is automatic.
+
 ## Engineering consolidation - 2026-11-15
 
 The requested local consolidation is implemented; see the single

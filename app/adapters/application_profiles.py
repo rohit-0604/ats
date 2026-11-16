@@ -15,9 +15,13 @@ PROFILES = {
 
 
 def load_profile(profile_id: str) -> ApplicationProfileV1:
-    if profile_id not in PROFILES:
+    import re
+    if not isinstance(profile_id,str) or not re.fullmatch(r'[a-z][a-z0-9_-]{0,63}',profile_id):
         raise ProductError('APPLICATION_PROFILE_UNSUPPORTED')
-    raw = read_bounded(ROOT / 'app/adapters/profiles' / PROFILES[profile_id])
+    path=(ROOT / 'app/adapters/profiles' / PROFILES[profile_id]) if profile_id in PROFILES else ROOT/'examples/applications'/profile_id/'profile.json'
+    if not path.is_file():raise ProductError('APPLICATION_PROFILE_UNSUPPORTED')
+    from app.core.baseline_files import validate_path
+    raw = read_bounded(validate_path(path,exists=True))
     profile = ApplicationProfileV1.model_validate(parse_json(raw))
     if profile.profile_id != profile_id:
         raise ProductError('APPLICATION_PROFILE_IDENTITY')
@@ -33,6 +37,9 @@ def load_profile(profile_id: str) -> ApplicationProfileV1:
 
 def api_package_material(environment,evidence,baseline):
     """Static application integration selection, never a caller-supplied plugin."""
+    if environment.get('schema_version')==3:
+        from app.core.profile_api_material import material
+        return material(environment,evidence,baseline)
     if environment.get('application_profile_id')=='vikunja-task-v1':
         from app.adapters.vikunja_package import material
         return material(environment,evidence,baseline)

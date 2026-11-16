@@ -1,0 +1,35 @@
+import { readFileSync, openSync, fstatSync, closeSync, constants } from 'node:fs';
+import { test as base, expect } from '@playwright/test';
+import { ScopedApi, validScalar, type Scalar } from '../api/scoped-api';
+import environment from '../data/environment.proposed.json';
+import bindings from '../data/bindings.json';
+
+function privateInput(): { origin: string; values: Record<string, Scalar> } {
+  const fd = openSync('/run/ats-api/input.json', constants.O_RDONLY | constants.O_NOFOLLOW);
+  let input: any;
+  try {
+    const stat = fstatSync(fd);
+    if (!stat.isFile() || stat.size > 16384) throw new Error('PRIVATE_INPUT_LIMIT');
+    input = JSON.parse(readFileSync(fd, 'utf8'));
+  } finally { closeSync(fd); }
+  if (!input || Object.keys(input).sort().join(',') !== 'fixture_id,origin,run_id,values' ||
+      typeof input.run_id !== 'string' || !/^[a-f0-9-]{36}$/.test(input.run_id) ||
+      typeof input.fixture_id !== 'string' || !/^[a-f0-9-]{36}$/.test(input.fixture_id) ||
+      input.run_id === input.fixture_id || input.origin !== environment.origin ||
+      new URL(input.origin).origin !== input.origin || !input.values ||
+      Object.keys(input.values).sort().join(',') !== bindings.initial.sort().join(',') ||
+      Object.entries(input.values).some(([key, value]) => !validScalar(value, (bindings.scalars as Record<string, string>)[key]))) {
+    throw new Error('PRIVATE_INPUT_BINDING_DENIED');
+  }
+  return input;
+}
+export const test = base.extend<{}, { api: ScopedApi }>({
+  api: [async ({ playwright }, use) => {
+    const input = privateInput();
+    const context = await playwright.request.newContext({ ignoreHTTPSErrors: false, timeout: 10000 });
+    try { await use(new ScopedApi(context, input.origin, input.values, bindings.requestLimit, bindings.privateAliases,
+      bindings.scalars, bindings.authorizationScheme)); }
+    finally { await context.dispose(); }
+  }, { scope: 'worker' }],
+});
+export { expect };

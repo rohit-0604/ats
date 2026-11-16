@@ -157,6 +157,9 @@ def task_source_plan(snapshot, request, selections):
                    for k,v in selections.items())):raise ProductError('TASK_APPLICATION_SCOPE_INVALID')
     multi=len(selections)>1
     for profile_id,criterion_ids in sorted(selections.items()):
+        if profile_id not in CATALOG:
+            if multi:raise ProductError('TASK_APPLICATION_SCOPE_INVALID')
+            return configured_task_sources(profile_id,snapshot,request,criterion_ids)
         profile=load_profile(profile_id);draft,cases=profile_inputs(profile_id,snapshot)
         reviewed=_reviewed_snapshot(profile_id,snapshot) is not None
         if (set(request.subject.actor_ids)!=set(CATALOG[profile_id]['context_actor_ids'])
@@ -204,3 +207,60 @@ def task_source_plan(snapshot, request, selections):
     if len(covered)!=len(set(covered)) or set(covered)!=set(request.selected_criterion_ids):
         raise ProductError('TASK_APPLICATION_SCOPE_INVALID')
     return tuple(applications),tuple(sorted(grounding,key=lambda g:g.criterion_id)),tuple(sorted(documents,key=lambda d:d.source_id))
+
+
+def configured_task_sources(profile_id,snapshot,request,criterion_ids):
+    """Exact M0/profile/config witnesses, without a per-application Python catalog."""
+    from datetime import datetime
+    from app.core.application_adapters import profile_digest
+    from app.core.baseline_review import freeze_baseline,validate_draft
+    from app.core.dependency_planning import reviewed_grounding
+    from app.core.baseline_files import validate_path
+    from app.task_context_contracts import TaskApplicationV1,TaskGroundingV1
+    profile=load_profile(profile_id)  # Also rejects traversal and changed sources.
+    base=ROOT/'examples/applications'/profile_id
+    draft_path=validate_path(base/'baseline.draft.json',exists=True)
+    binding_path=validate_path(base/'intent-grounding.json',exists=True)
+    expected=freeze_baseline(validate_draft(read_bounded(draft_path)))
+    if proposal_bytes(expected)!=proposal_bytes(snapshot):raise ProductError('TASK_BASELINE_WITNESS_MISMATCH')
+    binding_raw=read_bounded(binding_path);binding=json.loads(binding_raw)
+    grounding=reviewed_grounding(binding,snapshot)
+    selected=tuple(sorted(criterion_ids))
+    if (not selected or len(set(selected))!=len(selected) or selected!=tuple(sorted(request.selected_criterion_ids))
+            or request.subject.application_id!=profile_id or set(selected)!=set(grounding.selected_criterion_ids)
+            or set(request.subject.actor_ids)!={b.actor for b in grounding.bindings if b.actor is not None}
+            or set(request.subject.resource_ids)!={b.key for b in grounding.bindings if b.kind=='resource'}):
+        raise ProductError('TASK_APPLICATION_SCOPE_INVALID')
+    documents=[];rows=[]
+    for source in snapshot.sources:
+        witnesses=[w for w in profile.sources if w.local_digest==source.content_digest]
+        if not witnesses:raise ProductError('TASK_BASELINE_WITNESS_MISMATCH')
+        witness=witnesses[0];raw=read_bounded(validate_path(ROOT/witness.local_path,exists=True))
+        if proposal_digest(raw)!=source.content_digest:raise ProductError('TASK_BASELINE_WITNESS_MISMATCH')
+        metadata=json.loads(raw)
+        observed=datetime.fromisoformat(metadata['retrieved_utc'].replace('Z','+00:00')).strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+        text=raw.decode('utf-8');representation='source_text'
+        if witness.selector.startswith('/'):
+            # An explicit reviewed JSON pointer can disclose source facts while
+            # the full source bundle/hash remains in M0 custody. No redaction or
+            # regex exceptions are inferred from a detector failure.
+            projected=metadata
+            for key in witness.selector[1:].split('/'):
+                if not key or '~' in key or not isinstance(projected,dict) or key not in projected:
+                    raise ProductError('TASK_BASELINE_WITNESS_MISMATCH')
+                projected=projected[key]
+            text=proposal_bytes(projected).decode('utf-8');representation='adapter_projection'
+        documents.append(KnowledgeDocumentV1(schema_version=1,source_id='source_'+source.evidence_id,
+            subject=request.subject,revision=profile.revision,source_digest=source.content_digest,
+            projection_inputs={witness.local_path:source.content_digest,binding_path.relative_to(ROOT).as_posix():proposal_digest(binding_raw)},
+            reference=source.reference,selector=witness.selector,representation=representation,kind='document',
+            classification='public_synthetic',observed_at=observed,
+            criterion_ids=tuple(sorted(c.criterion_id for c in snapshot.criteria if source.evidence_id in c.source_ids)),
+            dependencies=(),text=text))
+    for criterion in sorted(snapshot.criteria,key=lambda c:c.criterion_id):
+        if criterion.criterion_id in selected:
+            rows.append(TaskGroundingV1(criterion_id=criterion.criterion_id,profile_id=profile_id,
+                baseline_source_ids=criterion.source_ids,required_source_ids=tuple(sorted('source_'+s for s in criterion.source_ids))))
+    app=TaskApplicationV1(profile_id=profile_id,profile_revision=profile.revision,
+        profile_digest=profile_digest(profile),criterion_ids=selected)
+    return (app,),tuple(rows),tuple(sorted(documents,key=lambda d:d.source_id))

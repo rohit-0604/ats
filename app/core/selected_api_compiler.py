@@ -24,9 +24,9 @@ TEMPLATES = Path(__file__).resolve().parents[1] / 'templates' / 'selected_api'
 def _environment(raw):
     value = parse_json(raw, 16384)
     expected={'schema_version', 'environment_ref', 'origin', 'build_digest', 'status'}
-    if value.get('schema_version')==2:expected|={'application_profile_id','application_profile_digest'}
+    if value.get('schema_version') in (2,3):expected|={'application_profile_id','application_profile_digest'}
     if (set(value) != expected
-            or type(value['schema_version']) is not int or value['schema_version'] not in (1,2)
+            or type(value['schema_version']) is not int or value['schema_version'] not in (1,2,3)
             or value['status'] != 'proposed_not_authorized'
             or type(value['environment_ref']) is not str or not value['environment_ref'].strip()
             or type(value['origin']) is not str):
@@ -35,7 +35,7 @@ def _environment(raw):
     from pydantic import TypeAdapter, ValidationError
     try:
         TypeAdapter(Digest).validate_python(value['build_digest'], strict=True)
-        if value['schema_version']==2:
+        if value['schema_version'] in (2,3):
             TypeAdapter(Digest).validate_python(value['application_profile_digest'],strict=True)
     except ValidationError:
         raise ArtifactError('INVALID_INPUT') from None
@@ -67,7 +67,7 @@ def compile_artifact(plan, snapshot, environment_raw: bytes) -> ArtifactPackageV
     rows, _ = projection(plan, snapshot)
     evidence = resolve_design_evidence(plan.design, snapshot)
     material=dict(templates=TEMPLATES,spec_path='specs/ownership.spec.ts',bindings={})
-    if environment['schema_version']==2:
+    if environment['schema_version'] in (2,3):
         from app.adapters.application_profiles import api_package_material
         material=api_package_material(environment,evidence,snapshot)
     templates=material['templates'];spec_path=material['spec_path']
@@ -119,7 +119,7 @@ def compile_artifact(plan, snapshot, environment_raw: bytes) -> ArtifactPackageV
                     source += f'  expect({field}).toBeUndefined();\n'
                 elif check.operator == 'nonempty':
                     source += f'  expect(typeof {field} === "string" && Boolean({field})).toBe(true);\n'
-                elif check.operator == 'positive_integer' and environment['schema_version']==2:
+                elif check.operator == 'positive_integer' and environment['schema_version'] in (2,3):
                     source += f'  expect(Number.isSafeInteger({field}) && Number({field}) > 0).toBe(true);\n'
                 else:
                     raise ArtifactError('INVALID_REFERENCE')
