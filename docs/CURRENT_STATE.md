@@ -1,5 +1,42 @@
 # Active engineering state
 
+## Bounded URL discovery accepted - 2026-11-16
+
+Starting/current HEAD `74484fa21f00374d05d8db4fd2f4b2a180b27306`; unrelated
+comparison edit remains byte-identical. Actual operator approval
+`call_f06cfb945b57498badc6b03057aebd12` admitted ONE journey
+`937c1be8-45c2-428a-a864-8a02f0576559`, packet
+`1e2d2a0e6094cb8258976e3d56ec75b222df6921a16804182a0b5f6785ddeec9`.
+The sandboxed/offline Chromium context actually discovered four routes/five states:
+`/`, `/library` collapsed/expanded, `/help`, `/library/item`. Three actual client-side
+route transitions plus one permitted filter toggle;29graph edges distinguish four
+followed transitions,12visible-link observations and13scope-blocked links.
+52locator candidate checks verified uniqueness AND same-node binding, covering46
+of52element/state observations. Six candidate checks were ambiguous; six element/state
+observations remain unresolved (duplicate Save buttons and unnamed controls).
+Two ambiguous Preview candidates gained uniquely bound semantic ancestor scopes.
+No nth/first candidate selection, invented oracle or application-specific Python module.
+
+Nine approved GETs reached the target; four unreviewed GETs and four POSTs were
+blocked before send. No login/form/destructive control was exercised. The fixture
+receipt reports zero writes and stopped server; TCP inspection showed no listener.
+The browser operation exited under its Windows kill-on-close descendant job; OS WMI
+process enumeration was unavailable, so no independent process-list attestation.
+Eight focused offline checks passed/0.391s before launch; actual evidence acceptance
+and preserved-file validation passed/9.885s. Cached replay made zero child-process/
+target calls and preserved all12then-existing run files. All6,344historical files,
+68PocketBase acceptance files/four DBs, original model output and unrelated edit
+remain unchanged. No provider, credential, install, Docker or API target rerun.
+
+Inspectable HTML, typed JSON, exact approvals, claim/launch, target receipt and
+acceptance checks: `artifacts/url-discovery/20261116/journey-2/`.
+[Contract, report and precise limits](SCOPED_DISCOVERY_VERIFICATION.md#url-discovery-and-state-bound-locators).
+Generic discovery implementation/status changes remain uncommitted; index empty.
+The authorized journey is consumed; stop here. No new target or model grant follows.
+Browser context/sandbox isolation is not an OS-isolated generated-code worker.
+Source-reviewed UI expectations, genuine AI planning/M1, browser POM/package and
+qualified generated-code execution remain due. All19capability owners survive.
+
 ## Reusable API onboarding accepted - 2026-11-16
 
 Starting HEAD `e1d0c5940bb7c07c61689463ba1a93b71593c734`; unrelated comparison

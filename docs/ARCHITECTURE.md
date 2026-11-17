@@ -1,5 +1,14 @@
 # Existing architecture
 
+2026-11-16 bounded URL discovery adds an observation-only local profile beside the
+existing static discovery path. Exact reviewed scope, immutable claim/export, numeric
+GET broker and fresh sandboxed/offline Chromium feed state/DOM/accessibility/locator
+witnesses. No legacy agent, graph/database replacement or automatic M0 promotion.
+One exact operator-authorized journey observed4routes/5states with52verified locator
+checks, scope-denied traffic and zero-effect replay. The browser context/job is not
+an OS-isolated generated-code worker. [Contract and qualification status](SCOPED_DISCOVERY_VERIFICATION.md#url-discovery-and-state-bound-locators).
+
+
 2026-11-16: a finite configured API environment/packet V3 extends the existing
 profile, intent, compiler, review, execution and M3 boundaries. PocketBase's default
 users workflow passed genuine AI/M0/M1/package/two fresh execution/M3 through four

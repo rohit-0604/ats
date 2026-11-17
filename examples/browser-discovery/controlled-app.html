@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor reading room</title>
+<style>
+body{font:18px system-ui;background:#f3f7fb;color:#1c314b;max-width:920px;margin:50px auto;padding:24px}nav{display:flex;gap:24px;background:#fff;padding:20px;border-radius:12px}main,section{background:#fff;padding:24px;margin:20px 0;border-radius:12px}button,input{font:inherit;padding:8px;margin:6px}a{color:#075eaf}aside{border-left:4px solid #e4a841;padding:12px}code{font-size:14px}
+</style>
+<nav aria-label="Reading room" data-testid="main-nav">
+  <a href="/">Home</a><a href="/library">Library</a><a href="/help">Help</a>
+  <a href="/account">My private shelf</a><a href="/logout">Sign out</a>
+  <a href="https://example.invalid/elsewhere?token=synthetic-secret">External collection</a>
+</nav>
+<main id="view"></main>
+<script>
+// A deliberately small owned, synthetic application. UI observations are not requirements.
+const view = document.getElementById('view');
+function render() {
+  if (location.pathname === '/') {
+    view.innerHTML = '<h1>Harbor reading room</h1><p>A controlled URL-discovery target.</p><a href="/library">Browse collection</a><aside>The private shelf requires authentication and is outside this anonymous journey.</aside>';
+  } else if (location.pathname === '/library') {
+    view.innerHTML = '<h1>Library</h1><label for="filter">Filter items</label><input id="filter" readonly placeholder="No input permitted in this journey"><button aria-expanded="false" aria-controls="filters">Show filters</button><section id="filters" hidden><h2>Available filters</h2><label><input type="checkbox" disabled>Reference only</label></section><a href="/library/item">Open sample book</a><section><h2>Unreviewed controls</h2><button>Save</button><button>Save</button><button><span aria-hidden="true">◇</span></button><button data-testid="delete-book">Delete book</button></section>';
+    view.querySelector('[aria-controls="filters"]').onclick = e => {
+      const panel = document.getElementById('filters'); panel.hidden = !panel.hidden;
+      e.target.setAttribute('aria-expanded', String(!panel.hidden));
+    };
+    // Controlled negative operations: the broker must block both before target send.
+    fetch('/unreviewed-read?token=synthetic-secret').catch(()=>{});
+    fetch('/delete-book', {method:'POST',body:'synthetic-only'}).catch(()=>{});
+    // One permitted read supplies actual observed API traffic, not an API specification.
+    fetch('/api/status').then(r=>r.json()).then(()=>{}).catch(()=>{});
+  } else if (location.pathname === '/library/item') {
+    view.innerHTML = '<h1>Sample book</h1><p>A small synthetic reference entry.</p><section data-testid="book-actions"><button>Preview</button></section><section data-testid="shelf-actions"><button>Preview</button></section><a href="/library">Back to library</a>';
+  } else if (location.pathname === '/help') {
+    view.innerHTML = '<h1>Help</h1><p>Only reviewed navigation and the Show filters toggle are permitted.</p><label for="question">Question</label><textarea id="question" readonly></textarea><form action="/send-question" method="post"><button>Send question</button></form><a href="/not-reviewed">Unreviewed archive</a>';
+  }
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || link.origin !== location.origin) return;
+  event.preventDefault(); history.pushState({}, '', link.href); render();
+});
+window.addEventListener('popstate', render);
+render();
+</script>
+</html>

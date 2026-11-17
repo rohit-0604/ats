@@ -1,23 +1,22 @@
-# After configured API onboarding acceptance
+# Bounded URL discovery completed
 
-The requested PocketBase onboarding and real end-to-end speed comparison passed.
-See [CURRENT_STATE](CURRENT_STATE.md) and the
-[acceptance/limits](APPLICATION_ADAPTERS.md#configured-api-onboarding-acceptance---2026-11-16).
-The earlier [consolidation report](ENGINEERING_CONSOLIDATION.md) remains historical;
-do not repeat its inventory, cleanup or completed targets.
-The reviewed local checkpoint requires exact staging approval; check Git and the
-receipt under `artifacts/onboarding/20261116/` for the actual committed state.
+The requested owned local journey is demonstrated; stop this increment. Four routes,
+five actual states, three client-side link transitions and one authorized UI toggle.
+52verified locator candidate checks cover46element/state observations;6observations
+remain unresolved. Nine approved GETs reached the target;8unreviewed GET/POST attempts
+were blocked before send. No business mutation, login or invented UI expectation.
+[Actual HTML report](../artifacts/url-discovery/20261116/journey-2/report.html);
+[contract/evidence/limits](SCOPED_DISCOVERY_VERIFICATION.md#url-discovery-and-state-bound-locators).
+The exact one-use approval is consumed; replay is cached inspection only.
 
-No further application, provider experiment or target rerun follows automatically.
-Any next product task must define fresh source/review/authority scope. Configuration-
-driven onboarding is now proved for the bounded V3 family; new auth/schema/runtime
-families and automatic source-to-configuration need their own qualification.
-The earlier proposed finite preflight envelope still needs a separately reviewed
-versioned contract and negative tests. Existing consumed grants cannot be reused.
+Implementation/status changes are uncommitted; index empty. Starting/current HEAD
+`74484fa21f00374d05d8db4fd2f4b2a180b27306`. Preserve the unrelated comparison edit,
+all original acceptance/evidence/approvals/holds and all nineteen capability owners.
+No staging/commit, inference, credentials, install, other target, push or deployment.
 
-RealWorld and Vikunja remain completed bounded observations. All nineteen capability
-owners retain their [existing obligations and triggers](ROADMAP.md#persistent-capability-delivery-tracker),
-including held-out quality, FIT-03, broader auth/framework/manual/UI, CI/portability
-and release. Preserve all historical outputs, approvals, receipts and unknown holds.
-No automatic Gemini, paid fallback, inference, target execution, install, push or
-deployment is authorized by this handoff.
+A complete AI-generated UI test still needs source-reviewed UI requirements/oracles,
+genuine AI design and M1, browser POM/package review, qualified generated-code worker
+and fresh execution authority. Protected sessions, additional transports/targets and
+broader locator stability need separately scoped qualification. Future MODEL, context/
+RAG, KG, agents, memory/verified learning, diagnosis/repair and framework obligations
+remain required; this increment supplies reusable observations only.

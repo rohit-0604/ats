@@ -1,0 +1,7 @@
+{
+  "/": "examples/browser-discovery/controlled-app.html",
+  "/library": "examples/browser-discovery/controlled-app.html",
+  "/library/item": "examples/browser-discovery/controlled-app.html",
+  "/help": "examples/browser-discovery/controlled-app.html",
+  "/api/status": "examples/browser-discovery/status.json"
+}

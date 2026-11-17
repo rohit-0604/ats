@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "profile": "owned-loopback-browser-v1",
+  "starting_url": "http://127.0.0.1:41873/",
+  "allowed_origin": "http://127.0.0.1:41873",
+  "navigation_paths": ["/", "/library", "/library/item", "/help"],
+  "read_paths": ["/api/status"],
+  "state_actions": [{"path":"/library","locator":{"strategy":"role","role":"button","value":"Show filters"},"reviewed_semantics":"nonmutating_ui_only"}],
+  "reviewed_navigation_semantics": "nonmutating_reads_and_links",
+  "data_class": "public_synthetic",
+  "actor": "anonymous",
+  "route_budget": 4,
+  "state_budget": 8,
+  "interaction_budget": 8,
+  "request_budget": 24,
+  "depth_budget": 4,
+  "element_budget": 48,
+  "seconds": 90
+}

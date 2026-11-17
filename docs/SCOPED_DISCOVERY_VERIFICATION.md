@@ -1,5 +1,90 @@
 # Scoped authenticated discovery: static loopback qualification
 
+## URL discovery and state-bound locators
+
+2026-11-16 implementation: `owned-loopback-browser-v1` is a separate anonymous,
+public/synthetic observation profile, not a migration of the static V1 profile.
+`app/browser_discovery_contracts.py` defines exact origin/read/navigation/action
+permissions and route/state/interaction/request/time budgets. `app/core/url_discovery.py`
+uses existing immutable file publication, canonical digests, exclusive claims and
+`discovery_child.NumericConnection`; `browser_evidence.py` records page-state,
+accessibility, DOM and locator witnesses. Legacy crawler imports model/config/memory
+and its selectors were unverified; it is neither imported nor reactivated.
+
+A static-only DOM scan was the simpler alternative but cannot observe SPA route
+transitions or toggled states. The scoped entry therefore permits reviewed local JS
+in sandboxed Chromium with a fresh anonymous offline context; only its numeric
+GET broker reaches exact reviewed paths. Redirects, cookies, downloads, forms,
+workers, frames, popup destinations, WebSockets and ambient DNS/proxy egress are
+not enabled. A Windows kill-on-close job contains the trusted child/browser tree.
+The applied CSP and offline behavior are disclosed observation perturbations.
+This is not an OS-isolated worker for generated code or arbitrary hostile targets.
+
+Role/name, label and test-ID candidates are executed through actual Playwright
+locators: uniqueness alone is insufficient; two counts and element-object identity
+must agree with the observed node. A semantic ancestor test-ID may resolve a
+same-name ambiguity. No nth/first candidate tie breaker is published. Proof applies
+to that state only; unstable/detached, missing and ambiguous candidates stay unresolved.
+Unknown controls/links are evidence, never permission. Values, bodies, headers,
+cookies and storage are not exported; query values and credential-shaped text are
+redacted. No completeness, accessibility conformance or business-oracle claim follows.
+
+The compact inspectable output is immutable `result.json` plus escaped, script-free
+`report.html` in a fresh `artifacts/url-discovery/<date>/<journey>/` directory.
+Packet/source/runtime hashes and claim/launch/result references preserve lineage.
+No M0 baseline is fabricated to observe a URL. Future context/graph/domain consumers
+may use these typed observations, but requirements, AI intent, reviewed business
+expectations and test execution authority remain separate.
+
+Actual acceptance after operator decision `call_f06cfb945b57498badc6b03057aebd12`:
+run `937c1be8-45c2-428a-a864-8a02f0576559` completed once through the exact approved
+packet `1e2d2a0e6094cb8258976e3d56ec75b222df6921a16804182a0b5f6785ddeec9`.
+
+| Actual evidence | Result |
+| --- | --- |
+| Routes / states | Four / five: home, library collapsed/expanded, help, item |
+| Browser interactions | Three client-side link transitions and one approved filter toggle |
+| Graph | 29edges:4followed,12visible-only,13scope-blocked observations |
+| Locator checks | 52verified candidates across46element/state observations;6ambiguous candidates |
+| Unresolved elements | Six observations: duplicate Save and unnamed controls in two states |
+| Semantic scoping | Two same-name Preview buttons bind uniquely within distinct ancestor test-IDs |
+| Actual network | Nine approved GETs;4unreviewed GETs+4POSTs blocked before send;no target writes |
+| Unknowns | Private shelf/logout/external/unreviewed links unvisited;auth/protection not inferred;other controls unexercised |
+| Shutdown | Server receipt stopped;no TCP listener;browser operation exited under Windows descendant job |
+| Replay / preservation | Zero child/target calls;12run files unchanged;6,344historical files,68prior API run files,four DBs/raw output/unrelated edit unchanged |
+
+[Actual inspectable HTML report](../artifacts/url-discovery/20261116/journey-2/report.html)
+and [typed original observations](../artifacts/url-discovery/20261116/journey-2/result.json)
+are local retained artifacts, not committed evidence. Packet/result digests, actual
+human approval, claim/launch, target receipt and `acceptance-checks.json` are beside
+them. The report displays the actual accessibility evidence and count/identity proof;
+it is not a unit-test mock. An individual verified locator may refer to an unapproved
+control: binding evidence never authorizes clicking or invents an expected outcome.
+Eight focused offline tests/0.391s, JS syntax and Windows job preflight passed before
+launch. Actual acceptance/replay/preservation checks passed/9.885s. No extra browser
+or target run followed. OS WMI process enumeration returned access denied; process
+shutdown relies on the verified job lifecycle/child exit rather than independent WMI
+attestation. No full OS/process/network isolation or broad browser-compatibility claim.
+The first unapproved preparation remains superseded with a zero-effect closure after
+an integer-timer correction; no authorized run failed or was retried. Original actual
+output/reviews remain immutable. No API target or model/accounting store changed.
+
+CAP/FIT: completed scoped WORKFLOW/AUTHENV anonymous state observation, POM locator
+evidence, OBS/DATA lineage, RECOVERY single-use/replay and EXT reuse. Blocked for a
+complete AI UI test: reviewed UI requirements/oracles, genuine AI/M1, browser package/
+POM and qualified generated-code worker/authority; observations alone cannot fill them.
+Deferred with triggers: protected sessions/auth and external/HTTPS/asset profiles at
+a separately approved target increment; AI UI planning/M1/package/oracles and generated
+browser execution at their existing product/worker gates. MODEL, RAG/context, KG,
+specialized agents, memory/learning, diagnosis/repair and framework expansion retain
+all permanent requirements and owners; none is implemented or removed here.
+FIT-01/02/06/07/08/11/13 have scoped contract/actual-journey/replay evidence. FIT-03,
+clean install/CI/portability, model/defect quality and production worker trust stay open.
+Official references: [Playwright locators](https://playwright.dev/python/docs/locators),
+[network interception](https://playwright.dev/python/docs/network); installed Python
+Playwright1.58.0 signatures and Chromium metadata were checked, with no installation.
+
+
 2026-11-09. Implemented and demonstrated a **fixture-only static observation profile**
 in the existing product/crawler path. HEAD remains
 `6a12a3e3ca559fe51b61d27be4636b917b1aa1f1`. Prior working edits/data are preserved.

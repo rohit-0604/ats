@@ -493,6 +493,18 @@ These entries neither create additional frameworks nor move future work into M1.
 
 ## Persistent capability delivery tracker
 
+2026-11-16 URL-discovery specification review: due WORKFLOW/AUTHENV bounded anonymous
+state discovery, POM locator witnesses, OBS/DATA provenance, RECOVERY one-shot/replay
+and EXT reuse. Completion: eight offline checks and one actual approved journey
+passed (4routes/5states,52verified locator checks,6unresolved element observations,
+zero-effect replay). No generated UI test, business-oracle or protected auth claim.
+Those remain blocked on reviewed UI expectations/AI/M1/browser package/qualified
+worker authority. All nineteen owner rows remain intact. MODEL, RAG/context, KG/workflow,
+specialized agents, memory/verified learning, diagnosis/repair and framework expansion
+remain required at their existing product gates; this evidence interface supplies
+observations only. Next review: a fresh UI product scope after this completed journey;
+no automatic model/target continuation. [Exact scope/status](SCOPED_DISCOVERY_VERIFICATION.md#url-discovery-and-state-bound-locators).
+
 2026-11-16 reusable onboarding: **completed scoped EXT/AUTHENV/MODEL/WORKFLOW/HITL**
 source/configuration, genuine unchanged seven-row intent and actual M0/M1/package
 decisions; **completed scoped EXEC/DATA/OBS/EFFICIENCY qualification** is ten isolated
